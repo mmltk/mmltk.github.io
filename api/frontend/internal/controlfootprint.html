@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ControlFootprint · struct · Browser and frontend · MMLTK API</title>
+<meta name="description" content="Measures responsive controls behind an opaque viewer without exposing input or drawing.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/frontend/internal/controlfootprint.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="ControlFootprint · struct · Browser and frontend · MMLTK API">
+<meta property="og:description" content="Measures responsive controls behind an opaque viewer without exposing input or drawing.">
+<meta property="og:url" content="https://mmltk.github.io/api/frontend/internal/controlfootprint.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ControlFootprint · struct · Browser and frontend · MMLTK API">
+<meta name="twitter:description" content="Measures responsive controls behind an opaque viewer without exposing input or drawing.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/frontend/internal/controlfootprint.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/frontend/internal/controlfootprint.html#breadcrumbs"},"description":"Measures responsive controls behind an opaque viewer without exposing input or drawing.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/frontend/internal/controlfootprint.html#article"},"name":"ControlFootprint · struct · Browser and frontend · MMLTK API","url":"https://mmltk.github.io/api/frontend/internal/controlfootprint.html"},{"@id":"https://mmltk.github.io/api/frontend/internal/controlfootprint.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Measures responsive controls behind an opaque viewer without exposing input or drawing.","headline":"ControlFootprint · struct · Browser and frontend","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/frontend/internal/controlfootprint.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/frontend/internal/controlfootprint.html"},{"@id":"https://mmltk.github.io/api/frontend/internal/controlfootprint.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/","name":"Browser and frontend","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/views/","name":"Views","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/internal/controlfootprint.html","name":"ControlFootprint","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><div class="topics"><a href="/api/frontend/protocol/">Protocol</a><a href="/api/frontend/views/" aria-current="location">Views</a><a href="/api/frontend/live-controls/">Live controls</a><a href="/api/frontend/dataset-views/">Dataset views</a><a href="/api/frontend/workflow-views/">Workflow views</a><a href="/api/frontend/shared-controls/">Shared controls</a><a href="/api/frontend/workspace-state/">Workspace state</a><a href="/api/frontend/inspection-and-automation/">Inspection and automation</a><a href="/api/frontend/studio/">Studio</a><a href="/api/frontend/application-state/">Application state</a></div><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/frontend/">Browser and frontend</a> / <a href="/api/frontend/views/">Views</a> / ControlFootprint<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">ControlFootprint</h1><div class="kind" data-pagefind-meta="kind">Rust · struct · Browser and frontend · Implementation detail</div><article id="s-ad4bd3ea87f68c9f" data-symbol-id="source-05127352c009b072a46aeb0c73f160bc"><h2><a href="#s-ad4bd3ea87f68c9f">src/frontend/iced/src/view/image_viewer.rs::<wbr>ControlFootprint</a></h2><p class="brief">Measures responsive controls behind an opaque viewer without exposing input or drawing.</p><pre class="signature"><code><span class="keyword">struct</span> ControlFootprint&lt;'a, Message&gt;(
+    <a href="/api/frontend/element.html">Element</a>&lt;'a, Message&gt;,
+);</code></pre><p class="meta" data-pagefind-ignore>Rust · struct · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/image_viewer.rs#L222">src/frontend/iced/src/view/image_viewer.rs:222</a></p></article><h2 id="methods">Methods</h2><details class="member"><summary><code>diff</code> Reconcile the measured child’s tree across layout changes.</summary><article id="s-8509f26f8ab181e0" data-symbol-id="source-b9c4e4264c2043f41b982375822dfe6e"><h2><a href="#s-8509f26f8ab181e0">src/frontend/iced/src/view/image_viewer.rs::<wbr>impl&lt;Message&gt; iced::<wbr>advanced::<wbr>Widget&lt;Message, crate::<wbr>fluent_theme::<wbr>Theme, iced::<wbr>Renderer&gt;
+    for ControlFootprint&lt;'_, Message&gt;::<wbr>diff</a></h2><p class="brief">Reconcile the measured child’s tree across layout changes.</p><pre class="signature"><code><span class="keyword">fn</span> diff(&amp;<span class="keyword">mut</span> self, tree: &amp;<span class="keyword">mut</span> iced::advanced::widget::Tree)</code></pre><h3>Parameters</h3><dl><dt data-argument=""><code>&amp;<span class="keyword">mut</span> self</code></dt><dt data-argument="tree"><code>tree: &amp;<span class="keyword">mut</span> iced::advanced::widget::Tree</code></dt></dl><p class="meta" data-pagefind-ignore>Rust · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/image_viewer.rs#L230">src/frontend/iced/src/view/image_viewer.rs:230</a></p></article></details><details class="member"><summary><code>size</code> Use the wrapped control’s requested dimensions.</summary><article id="s-ca8c4bfc72055f4e" data-symbol-id="source-e9209b72cba96a8f208d570edfd63636"><h2><a href="#s-ca8c4bfc72055f4e">src/frontend/iced/src/view/image_viewer.rs::<wbr>impl&lt;Message&gt; iced::<wbr>advanced::<wbr>Widget&lt;Message, crate::<wbr>fluent_theme::<wbr>Theme, iced::<wbr>Renderer&gt;
+    for ControlFootprint&lt;'_, Message&gt;::<wbr>size</a></h2><p class="brief">Use the wrapped control’s requested dimensions.</p><pre class="signature"><code><span class="keyword">fn</span> size(&amp;self) -&gt; iced::Size&lt;Length&gt;</code></pre><h3>Parameters</h3><dl><dt data-argument=""><code>&amp;self</code></dt></dl><h3>Returns</h3><code class="result">iced::Size&lt;Length&gt;</code><p class="meta" data-pagefind-ignore>Rust · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/image_viewer.rs#L234">src/frontend/iced/src/view/image_viewer.rs:234</a></p></article></details><details class="member"><summary><code>layout</code> Measure the original controls under the provided limits.</summary><article id="s-3c6239842ff2cf82" data-symbol-id="source-3f31150dcc57438da3715e2a9a98aefe"><h2><a href="#s-3c6239842ff2cf82">src/frontend/iced/src/view/image_viewer.rs::<wbr>impl&lt;Message&gt; iced::<wbr>advanced::<wbr>Widget&lt;Message, crate::<wbr>fluent_theme::<wbr>Theme, iced::<wbr>Renderer&gt;
+    for ControlFootprint&lt;'_, Message&gt;::<wbr>layout</a></h2><p class="brief">Measure the original controls under the provided limits.</p><pre class="signature"><code><span class="keyword">fn</span> layout(
+        &amp;<span class="keyword">mut</span> self,
+        tree: &amp;<span class="keyword">mut</span> iced::advanced::widget::Tree,
+        renderer: &amp;iced::Renderer,
+        limits: &amp;iced::advanced::layout::Limits,
+    ) -&gt; iced::advanced::layout::Node</code></pre><h3>Parameters</h3><dl><dt data-argument=""><code>&amp;<span class="keyword">mut</span> self</code></dt><dt data-argument="tree"><code>tree: &amp;<span class="keyword">mut</span> iced::advanced::widget::Tree</code></dt><dt data-argument="renderer"><code>renderer: &amp;iced::Renderer</code></dt><dt data-argument="limits"><code>limits: &amp;iced::advanced::layout::Limits</code></dt></dl><h3>Returns</h3><code class="result">iced::advanced::layout::Node</code><p class="meta" data-pagefind-ignore>Rust · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/image_viewer.rs#L238">src/frontend/iced/src/view/image_viewer.rs:238</a></p></article></details><details class="member"><summary><code>draw</code> Leave the reserved area visually empty.</summary><article id="s-bb55e09bbb776356" data-symbol-id="source-e2c00ba98ba7c0b574059102aeca4a99"><h2><a href="#s-bb55e09bbb776356">src/frontend/iced/src/view/image_viewer.rs::<wbr>impl&lt;Message&gt; iced::<wbr>advanced::<wbr>Widget&lt;Message, crate::<wbr>fluent_theme::<wbr>Theme, iced::<wbr>Renderer&gt;
+    for ControlFootprint&lt;'_, Message&gt;::<wbr>draw</a></h2><p class="brief">Leave the reserved area visually empty.</p><pre class="signature"><code><span class="keyword">fn</span> draw(
+        &amp;self,
+        _tree: &amp;iced::advanced::widget::Tree,
+        _renderer: &amp;<span class="keyword">mut</span> iced::Renderer,
+        _theme: &amp;crate::fluent_theme::Theme,
+        _style: &amp;iced::advanced::renderer::Style,
+        _layout: iced::advanced::Layout&lt;'_&gt;,
+        _cursor: iced::advanced::mouse::Cursor,
+        _viewport: &amp;iced::Rectangle,
+    )</code></pre><h3>Parameters</h3><dl><dt data-argument=""><code>&amp;self</code></dt><dt data-argument="_tree"><code>_tree: &amp;iced::advanced::widget::Tree</code></dt><dt data-argument="_renderer"><code>_renderer: &amp;<span class="keyword">mut</span> iced::Renderer</code></dt><dt data-argument="_theme"><code>_theme: &amp;crate::fluent_theme::Theme</code></dt><dt data-argument="_style"><code>_style: &amp;iced::advanced::renderer::Style</code></dt><dt data-argument="_layout"><code>_layout: iced::advanced::Layout&lt;'_&gt;</code></dt><dt data-argument="_cursor"><code>_cursor: iced::advanced::mouse::Cursor</code></dt><dt data-argument="_viewport"><code>_viewport: &amp;iced::Rectangle</code></dt></dl><p class="meta" data-pagefind-ignore>Rust · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/image_viewer.rs#L249">src/frontend/iced/src/view/image_viewer.rs:249</a></p></article></details><h2 id="implementation-details">Implementation details</h2><details><summary>Show 1 members</summary><details class="member"><summary><code>0</code> Wrapped control subtree retained exclusively for sizing.</summary><article id="s-c72490d108faef74" data-symbol-id="source-0021e622844c92eae2a2427fd8fe8749"><h2><a href="#s-c72490d108faef74">src/frontend/iced/src/view/image_viewer.rs::<wbr>ControlFootprint::<wbr>0</a></h2><p class="brief">Wrapped control subtree retained exclusively for sizing.</p><pre class="signature"><code><a href="/api/frontend/element.html">Element</a>&lt;'a, Message&gt;</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/image_viewer.rs#L224">src/frontend/iced/src/view/image_viewer.rs:224</a></p></article></details></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/application-wire.html">Handbook · Application protocol</a></li><li><a href="/api/src/frontend/iced/src/view/image_viewer.rs.html">src/frontend/iced/src/view/image_viewer.rs</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-ad4bd3ea87f68c9f">Declaration</a><a href="#methods">Methods</a><a href="#implementation-details">Implementation details</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

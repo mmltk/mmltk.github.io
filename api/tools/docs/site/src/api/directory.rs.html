@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tools/docs/site/src/api/directory.rs · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in tools/docs/site/src/api/directory.rs.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/tools/docs/site/src/api/directory.rs.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="tools/docs/site/src/api/directory.rs · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in tools/docs/site/src/api/directory.rs.">
+<meta property="og:url" content="https://mmltk.github.io/api/tools/docs/site/src/api/directory.rs.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="tools/docs/site/src/api/directory.rs · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in tools/docs/site/src/api/directory.rs.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/tools/docs/site/src/api/directory.rs.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/tools/docs/site/src/api/directory.rs.html#breadcrumbs"},"description":"Declarations and implementations in tools/docs/site/src/api/directory.rs.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/tools/docs/site/src/api/directory.rs.html#article"},"name":"tools/docs/site/src/api/directory.rs · MMLTK API","url":"https://mmltk.github.io/api/tools/docs/site/src/api/directory.rs.html"},{"@id":"https://mmltk.github.io/api/tools/docs/site/src/api/directory.rs.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in tools/docs/site/src/api/directory.rs.","headline":"tools/docs/site/src/api/directory.rs","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/tools/docs/site/src/api/directory.rs.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/tools/docs/site/src/api/directory.rs.html"},{"@id":"https://mmltk.github.io/api/tools/docs/site/src/api/directory.rs.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/tools/docs/","name":"tools/docs","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/tools/docs/site/src/api/directory.rs.html","name":"directory.rs","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><div class="topics"><a href="/api/tools/testing/">Testing</a><a href="/api/tools/diagnostics/">Diagnostics</a><a href="/api/tools/documentation/">Documentation</a><a href="/api/tools/build-and-maintenance/">Build and maintenance</a></div><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/tools/docs/">tools/docs</a> / directory.rs<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>directory.rs</h1><span id="s-9645d89bc9bda15d"></span><details class="member"><summary><code>FILTER</code> Local filtering is optional.</summary><article id="s-a1f0a49840882c29" data-symbol-id="source-845c037d9d119cfa866b4afad8589fc5"><h2><a href="#s-a1f0a49840882c29">tools/docs/site/src/api/directory.rs::<wbr>FILTER</a></h2><p class="brief">Local filtering is optional. Every row remains accessible without JavaScript.</p><pre class="signature"><code><span class="keyword">const</span> FILTER: &amp;str = r#"&lt;div hidden <span class="keyword">class</span>="api-filter" data-pagefind-ignore&gt;&lt;input type="search" aria-label="Filter this list" placeholder="Filter this list by name or scope"&gt;&lt;small role="status"&gt;&lt;/small&gt;&lt;/div&gt;"#;</code></pre><p class="meta" data-pagefind-ignore>Rust · constant · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/docs/site/src/api/directory.rs#L4">tools/docs/site/src/api/directory.rs:4</a></p></article></details><span id="s-1edd58cedf09ebd0"></span><details class="member"><summary><code>INDEXES</code> Secondary ways to find declarations when their workflow is unknown.</summary><article id="s-8b6a1447a782cc74" data-symbol-id="source-de8e0c7fc8d76efdbba5ce7ebe2693ad"><h2><a href="#s-8b6a1447a782cc74">tools/docs/site/src/api/directory.rs::<wbr>INDEXES</a></h2><p class="brief">Secondary ways to find declarations when their workflow is unknown.</p><pre class="signature"><code><span class="keyword">const</span> INDEXES: [(&amp;str, &amp;str); 5] = [
+    ("types", "Types"),
+    ("functions", "Functions and methods"),
+    ("namespaces", "Namespaces"),
+    ("internals", "Implementation details"),
+    ("files", "Source files"),
+];</code></pre><p class="meta" data-pagefind-ignore>Rust · constant · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/docs/site/src/api/directory.rs#L7">tools/docs/site/src/api/directory.rs:7</a></p></article></details><div class="source-entry" id="s-c7de666ec1fa10bb" data-pagefind-ignore><a href="/api/tools/map/rail.html#s-b4711e9e0ec0489f">tools/docs/site/src/api/directory.rs::impl Map::rail</a> <small>· function · line 17</small></div><div class="source-entry" id="s-76dca608843c1b7b" data-pagefind-ignore><a href="/api/tools/map/references.html#s-c108b99ad0cefefb">tools/docs/site/src/api/directory.rs::impl Map::references</a> <small>· function · line 72</small></div><span id="s-f856c3733f689b59"></span><details class="member"><summary><code>section</code> Section navigation must point to the same anchors as the visible headings.</summary><article id="s-d778b012c30cf977" data-symbol-id="source-fd612158c79d70d53804b1b2431c9831"><h2><a href="#s-d778b012c30cf977">tools/docs/site/src/api/directory.rs::<wbr>section</a></h2><p class="brief">Section navigation must point to the same anchors as the visible headings.</p><pre class="signature"><code><span class="keyword">pub</span>(super) <span class="keyword">fn</span> section(body: &amp;<span class="keyword">mut</span> String, toc: &amp;<span class="keyword">mut</span> String, title: &amp;str) -&gt; <a href="/api/frontend/result.html">Result</a>&lt;()&gt;</code></pre><h3>Parameters</h3><dl><dt data-argument="body"><code>body: &amp;<span class="keyword">mut</span> String</code></dt><dt data-argument="toc"><code>toc: &amp;<span class="keyword">mut</span> String</code></dt><dt data-argument="title"><code>title: &amp;str</code></dt></dl><h3>Returns</h3><code class="result"><a href="/api/frontend/result.html">Result</a>&lt;()&gt;</code><p class="meta" data-pagefind-ignore>Rust · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/docs/site/src/api/directory.rs#L94">tools/docs/site/src/api/directory.rs:94</a></p></article></details><div class="source-entry" id="s-225e0379e8f8af7c" data-pagefind-ignore><a href="/api/tools/internal/catalog.html#s-df13f765c2f8d702">tools/docs/site/src/api/directory.rs::impl Catalog&lt;'_&gt;::flow</a> <small>· function · line 103</small></div><div class="source-entry" id="s-05c9574a227355a3" data-pagefind-ignore><a href="/api/tools/internal/catalog.html#s-43b48f5519ea251a">tools/docs/site/src/api/directory.rs::impl Catalog&lt;'_&gt;::entry</a> <small>· function · line 187</small></div><div class="source-entry" id="s-ac6b1086292b697c" data-pagefind-ignore><a href="/api/tools/internal/catalog.html#s-bed8dc87c8c1e67d">tools/docs/site/src/api/directory.rs::impl Catalog&lt;'_&gt;::counts</a> <small>· function · line 215</small></div><div class="source-entry" id="s-b1caea6bd851f205" data-pagefind-ignore><a href="/api/tools/internal/catalog.html#s-b4cc7d8ea06a446b">tools/docs/site/src/api/directory.rs::impl Catalog&lt;'_&gt;::table</a> <small>· function · line 224</small></div><div class="source-entry" id="s-5f143bfca9bdedba" data-pagefind-ignore><a href="/api/tools/internal/catalog.html#s-a5ce20efd36fe16c">tools/docs/site/src/api/directory.rs::impl Catalog&lt;'_&gt;::directories</a> <small>· function · line 245</small></div><div class="source-entry" id="s-1bfe3c590a848941" data-pagefind-ignore><a href="/api/tools/internal/catalog.html#s-4224537e5175c93a">tools/docs/site/src/api/directory.rs::impl Catalog&lt;'_&gt;::capability</a> <small>· function · line 314</small></div><div class="source-entry" id="s-99ad5f45e48a30d9" data-pagefind-ignore><a href="/api/tools/internal/catalog.html#s-5e9ae7c008c3f80b">tools/docs/site/src/api/directory.rs::impl Catalog&lt;'_&gt;::guide</a> <small>· function · line 433</small></div><div class="source-entry" id="s-c1ff2ecd8ae7db39" data-pagefind-ignore><a href="/api/tools/internal/catalog.html#s-fa902fbff89341d7">tools/docs/site/src/api/directory.rs::impl Catalog&lt;'_&gt;::list</a> <small>· function · line 449</small></div><div class="source-entry" id="s-8575f589aa609bf6" data-pagefind-ignore><a href="/api/tools/internal/catalog.html#s-f54d9ee37e5054d2">tools/docs/site/src/api/directory.rs::impl Catalog&lt;'_&gt;::index</a> <small>· function · line 460</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/docs/site/src/api/directory.rs">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SettingsRelation · class · Application and presentation · MMLTK API</title>
+<meta name="description" content="Bind a catalog relation to the settings subtree containing its selector.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/application/settingsrelation.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="SettingsRelation · class · Application and presentation · MMLTK API">
+<meta property="og:description" content="Bind a catalog relation to the settings subtree containing its selector.">
+<meta property="og:url" content="https://mmltk.github.io/api/application/settingsrelation.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SettingsRelation · class · Application and presentation · MMLTK API">
+<meta name="twitter:description" content="Bind a catalog relation to the settings subtree containing its selector.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/application/settingsrelation.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/application/settingsrelation.html#breadcrumbs"},"description":"Bind a catalog relation to the settings subtree containing its selector.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/application/settingsrelation.html#article"},"name":"SettingsRelation · class · Application and presentation · MMLTK API","url":"https://mmltk.github.io/api/application/settingsrelation.html"},{"@id":"https://mmltk.github.io/api/application/settingsrelation.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Bind a catalog relation to the settings subtree containing its selector.","headline":"SettingsRelation · class · Application and presentation","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/application/settingsrelation.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/application/settingsrelation.html"},{"@id":"https://mmltk.github.io/api/application/settingsrelation.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/application/","name":"Application and presentation","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/application/settings/","name":"Settings","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/application/settingsrelation.html","name":"SettingsRelation","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><div class="topics"><a href="/api/application/composition/">Composition</a><a href="/api/application/presentation/">Presentation</a><a href="/api/application/services/">Services</a><a href="/api/application/settings/" aria-current="location">Settings</a><a href="/api/application/workflow-contracts/">Workflow contracts</a><a href="/api/application/requests-and-state/">Requests and state</a></div><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/application/">Application and presentation</a> / <a href="/api/application/settings/">Settings</a> / SettingsRelation<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">SettingsRelation</h1><div class="kind" data-pagefind-meta="kind">C++ · class · Application and presentation</div><article id="s-8b3a09e999b6023c" data-symbol-id="native-32929953fa89f3bfc67046254a425fde"><h2><a href="#s-8b3a09e999b6023c">mmltk::<wbr>controller::<wbr>contracts::<wbr>SettingsRelation</a></h2><p class="brief">Bind a catalog relation to the settings subtree containing its selector.</p><pre class="signature"><code><span class="keyword">template</span> &lt;<span class="keyword">class</span> Root, <span class="keyword">class</span> Relation, <span class="keyword">auto</span> Selector&gt;
+<span class="keyword">struct</span> SettingsRelation <span class="keyword">final</span></code></pre><p class="meta" data-pagefind-ignore>C++ · record · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/contracts/settings/settings_projection.h#L261">src/controller/contracts/settings/settings_projection.h:261</a></p></article><h2 id="methods">Methods</h2><table class="catalog"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/application/settingsrelation/visit_destinations.html">visit_destinations</a></td><td>Visit each relation entry with its destination rebased onto settings.</td></tr></tbody></table><h2 id="other-members">Other members</h2><details class="member"><summary><code>rebase</code> Translate a destination-relative member path to the enclosing settings root.</summary><article id="s-00575d7016e66a0e" data-symbol-id="native-f1638856651e2e037f23254b604d1ac0"><h2><a href="#s-00575d7016e66a0e">mmltk::<wbr>controller::<wbr>contracts::<wbr>SettingsRelation::<wbr>rebase</a></h2><p class="brief">Translate a destination-relative member path to the enclosing settings root.</p><pre class="signature"><code><span class="keyword">template</span> &lt;<span class="keyword">auto</span> Relative&gt;
+  <span class="keyword">static</span> constexpr <span class="keyword">auto</span> rebase =
+      frameworks::reflection::rebase_member_path&lt;Root, <span class="keyword">typename</span> Relation::destination_type&gt;(
+          Selector, Relative);</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/contracts/settings/settings_projection.h#L264">src/controller/contracts/settings/settings_projection.h:264</a></p></article></details><details class="member"><summary><code>overrides</code> Root-relative accessor for the relation's private override storage.</summary><article id="s-7bb23f08201ad6eb" data-symbol-id="native-53cbeed5c30c9303410c75a11c703d79"><h2><a href="#s-7bb23f08201ad6eb">mmltk::<wbr>controller::<wbr>contracts::<wbr>SettingsRelation::<wbr>overrides</a></h2><p class="brief">Root-relative accessor for the relation's private override storage.</p><pre class="signature"><code><span class="keyword">static</span> constexpr <span class="keyword">auto</span> overrides = rebase&lt;Relation::destination_override_state&gt;;</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/contracts/settings/settings_projection.h#L269">src/controller/contracts/settings/settings_projection.h:269</a></p></article></details><details class="member"><summary><code>valid</code> Check selector identity, override storage shape and unique editable destinations at compile time.</summary><article id="s-d4b76bcdbee8dff1" data-symbol-id="native-ed9a592774f492a0f60cb5f105a0a6cc"><h2><a href="#s-d4b76bcdbee8dff1">mmltk::<wbr>controller::<wbr>contracts::<wbr>SettingsRelation::<wbr>valid</a></h2><p class="brief">Check selector identity, override storage shape and unique editable destinations at compile
+time.</p><pre class="signature"><code><span class="keyword">static</span> constexpr <span class="keyword">bool</span> valid = [] consteval {
+    /// Inspect reflected storage and accessor identities during <a href="/api/application/visualsourceprojection/relation.html">relation</a> validation.
+    using namespace frameworks::reflection;
+    /// Actual <span class="keyword">override</span> value type reached from the enclosing settings object.
+    using <a href="/api/application/internal/settingsrelation/override.html">Override</a> = <a href="/api/shared/accessor_value_t.html">accessor_value_t</a>&lt;Root, overrides&gt;;
+    /// Unsigned mask type representing allowed <a href="/api/application/visualsourceprojection/relation.html">relation</a> <span class="keyword">override</span> bits.
+    using <a href="/api/application/internal/settingsrelation/bits.html">Bits</a> = std::remove_cvref_t&lt;decltype(Relation::valid_bits)&gt;;
+    if constexpr (!std::same_as&lt;<a href="/api/application/internal/settingsrelation/override.html">Override</a>, <span class="keyword">typename</span> Relation::override_state_type&gt; ||
+                  !std::unsigned_integral&lt;<a href="/api/application/internal/settingsrelation/bits.html">Bits</a>&gt; ||
+                  !std::same_as&lt;<a href="/api/shared/accessor_value_t.html">accessor_value_t</a>&lt;Root, Selector&gt;,
+                                <a href="/api/shared/accessor_value_t.html">accessor_value_t</a>&lt;<span class="keyword">typename</span> Relation::destination_type,
+                                                 Relation::destination_selector&gt;&gt;)
+      return false;
+    else {
+      if (!Relation::audit() ||
+          !opaque_relation_storage_shape_is_valid&lt;<a href="/api/application/internal/settingsrelation/override.html">Override</a>&gt;(
+              static_cast&lt;std::uint64_t&gt;(Relation::valid_bits)) ||
+          !kUniqueMutableSettingsLeaf&lt;Root, Selector&gt; ||
+          accessor_member_identity&lt;Root, Selector&gt;() !=
+              accessor_member_identity&lt;Root, rebase&lt;Relation::destination_selector&gt;&gt;())
+        return false;
+      std::vector&lt;<a href="/api/shared/reflectedmemberidentity.html">ReflectedMemberIdentity</a>&gt; destinations;
+      <span class="keyword">bool</span> unique = true;
+      <a href="/api/application/settingsrelation/visit_destinations.html">visit_destinations</a>([&amp;]&lt;<span class="keyword">class</span> <a href="/api/live/sourcemeasurement/entry.html">Entry</a>, <span class="keyword">auto</span> <a href="/api/datasets/destination.html">Destination</a>&gt;() {
+        constexpr <span class="keyword">auto</span> identity = accessor_member_identity&lt;Root, <a href="/api/datasets/destination.html">Destination</a>&gt;();
+        for (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; prior : destinations)
+          unique = unique &amp;&amp; prior != identity;
+        destinations.push_back(identity);
+        unique = unique &amp;&amp; kUniqueMutableSettingsLeaf&lt;Root, <a href="/api/datasets/destination.html">Destination</a>&gt;;
+      });
+      return unique;
+    }
+  }();</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/contracts/settings/settings_projection.h#L280">src/controller/contracts/settings/settings_projection.h:280</a></p></article></details><h2 id="implementation-details">Implementation details</h2><details><summary>Show 3 members</summary><table class="catalog"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/application/internal/settingsrelation/override.html">Override</a></td><td>Actual override value type reached from the enclosing settings object.</td></tr><tr><td><a href="/api/application/internal/settingsrelation/bits.html">Bits</a></td><td>Unsigned mask type representing allowed relation override bits.</td></tr></tbody></table><details class="member"><summary><code>reflection</code> Inspect reflected storage and accessor identities during relation validation.</summary><article id="s-dce0809a71ba3628" data-symbol-id="native-7e5f74e9568f845237231bba2047f7c4"><h2><a href="#s-dce0809a71ba3628">mmltk::<wbr>controller::<wbr>contracts::<wbr>SettingsRelation::<wbr>reflection</a></h2><p class="brief">Inspect reflected storage and accessor identities during relation validation.</p><pre class="signature"><code>using namespace frameworks::reflection;</code></pre><p class="meta" data-pagefind-ignore>C++ · using · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/contracts/settings/settings_projection.h#L282">src/controller/contracts/settings/settings_projection.h:282</a></p></article></details></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/architecture.html">Handbook · Source guide</a></li><li><a href="/api/src/controller/contracts/settings/settings_projection.h.html">src/controller/contracts/settings/settings_projection.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-8b3a09e999b6023c">Declaration</a><a href="#methods">Methods</a><a href="#other-members">Other members</a><a href="#implementation-details">Implementation details</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

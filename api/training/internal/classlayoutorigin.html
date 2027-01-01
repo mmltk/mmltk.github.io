@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassLayoutOrigin · enum · Training · MMLTK API</title>
+<meta name="description" content="Records the provenance of the saved classifier interpretation.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/training/internal/classlayoutorigin.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="ClassLayoutOrigin · enum · Training · MMLTK API">
+<meta property="og:description" content="Records the provenance of the saved classifier interpretation.">
+<meta property="og:url" content="https://mmltk.github.io/api/training/internal/classlayoutorigin.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ClassLayoutOrigin · enum · Training · MMLTK API">
+<meta name="twitter:description" content="Records the provenance of the saved classifier interpretation.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/training/internal/classlayoutorigin.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/training/internal/classlayoutorigin.html#breadcrumbs"},"description":"Records the provenance of the saved classifier interpretation.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/training/internal/classlayoutorigin.html#article"},"name":"ClassLayoutOrigin · enum · Training · MMLTK API","url":"https://mmltk.github.io/api/training/internal/classlayoutorigin.html"},{"@id":"https://mmltk.github.io/api/training/internal/classlayoutorigin.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Records the provenance of the saved classifier interpretation.","headline":"ClassLayoutOrigin · enum · Training","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/training/internal/classlayoutorigin.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/training/internal/classlayoutorigin.html"},{"@id":"https://mmltk.github.io/api/training/internal/classlayoutorigin.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/training/","name":"Training","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/training/training-loop/","name":"Training loop","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/training/internal/classlayoutorigin.html","name":"ClassLayoutOrigin","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><div class="topics"><a href="/api/training/run-control/">Run control</a><a href="/api/training/optimization/">Optimization</a><a href="/api/training/augmentation/">Augmentation</a><a href="/api/training/training-loop/" aria-current="location">Training loop</a></div><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/training/">Training</a> / <a href="/api/training/training-loop/">Training loop</a> / ClassLayoutOrigin<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">ClassLayoutOrigin</h1><div class="kind" data-pagefind-meta="kind">C++ · enum · Training · Implementation detail</div><article id="s-914f9b601744c57c" data-symbol-id="native-7dfccceb04a2f179187b41166c94506f"><h2><a href="#s-914f9b601744c57c">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>detail::<wbr>training_identity_v1::<wbr>ClassLayoutOrigin</a></h2><p class="brief">Records the provenance of the saved classifier interpretation.</p><pre class="signature"><code><span class="keyword">enum</span> <span class="keyword">class</span> ClassLayoutOrigin : std::uint8_t</code></pre><p class="meta" data-pagefind-ignore>C++ · enum · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/detail/training_identity_v1.h#L71">src/backend/models/rfdetr/training/detail/training_identity_v1.h:71</a></p></article><h2 id="values">Values</h2><details class="member"><summary><code>Unresolved</code> No source of class semantics has been established.</summary><article id="s-c3efbb8a254d0e16" data-symbol-id="native-3b2511a5ed4a2766bc8cdaff362fe2d7"><h2><a href="#s-c3efbb8a254d0e16">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>detail::<wbr>training_identity_v1::<wbr>ClassLayoutOrigin::<wbr>Unresolved</a></h2><p class="brief">No source of class semantics has been established.</p><pre class="signature"><code>Unresolved</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/detail/training_identity_v1.h#L73">src/backend/models/rfdetr/training/detail/training_identity_v1.h:73</a></p></article></details><details class="member"><summary><code>NativeTraining</code> Derives the mapping from the native training catalog.</summary><article id="s-55141125479502e2" data-symbol-id="native-e575bc1d0e32b1a85763c5e9da70fcbd"><h2><a href="#s-55141125479502e2">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>detail::<wbr>training_identity_v1::<wbr>ClassLayoutOrigin::<wbr>NativeTraining</a></h2><p class="brief">Derives the mapping from the native training catalog.</p><pre class="signature"><code>NativeTraining</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/detail/training_identity_v1.h#L75">src/backend/models/rfdetr/training/detail/training_identity_v1.h:75</a></p></article></details><details class="member"><summary><code>Embedded</code> Takes class semantics from metadata embedded in the model.</summary><article id="s-82514fcc9ee910bc" data-symbol-id="native-47281e6636950086a85eb8a58bfe7722"><h2><a href="#s-82514fcc9ee910bc">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>detail::<wbr>training_identity_v1::<wbr>ClassLayoutOrigin::<wbr>Embedded</a></h2><p class="brief">Takes class semantics from metadata embedded in the model.</p><pre class="signature"><code>Embedded</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/detail/training_identity_v1.h#L77">src/backend/models/rfdetr/training/detail/training_identity_v1.h:77</a></p></article></details><details class="member"><summary><code>DigestDescriptor</code> Uses an external descriptor tied to the artifact digest.</summary><article id="s-5608430987fd98ea" data-symbol-id="native-80fa3b11180dbfcd8270332aac114809"><h2><a href="#s-5608430987fd98ea">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>detail::<wbr>training_identity_v1::<wbr>ClassLayoutOrigin::<wbr>DigestDescriptor</a></h2><p class="brief">Uses an external descriptor tied to the artifact digest.</p><pre class="signature"><code>DigestDescriptor</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/detail/training_identity_v1.h#L79">src/backend/models/rfdetr/training/detail/training_identity_v1.h:79</a></p></article></details><details class="member"><summary><code>VerifiedAsset</code> Uses class evidence associated with a verified model asset.</summary><article id="s-43ffdcf51ff0a250" data-symbol-id="native-859caf2dd7519e56ff73468803b5aaf5"><h2><a href="#s-43ffdcf51ff0a250">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>detail::<wbr>training_identity_v1::<wbr>ClassLayoutOrigin::<wbr>VerifiedAsset</a></h2><p class="brief">Uses class evidence associated with a verified model asset.</p><pre class="signature"><code>VerifiedAsset</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/detail/training_identity_v1.h#L81">src/backend/models/rfdetr/training/detail/training_identity_v1.h:81</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/rfdetr-training.html">Handbook · RF-DETR training</a></li><li><a href="/api/src/backend/models/rfdetr/training/detail/training_identity_v1.h.html">src/backend/models/rfdetr/training/detail/training_identity_v1.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-914f9b601744c57c">Declaration</a><a href="#values">Values</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

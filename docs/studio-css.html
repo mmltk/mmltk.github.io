@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio styles and layout · MMLTK</title>
+<meta name="description" content="Style Studio components with selectors, responsive layouts, text, color and motion. Check which properties the Iced renderer supports.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/studio-css.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Studio styles and layout · MMLTK">
+<meta property="og:description" content="Style Studio components with selectors, responsive layouts, text, color and motion. Check which properties the Iced renderer supports.">
+<meta property="og:url" content="https://mmltk.github.io/docs/studio-css.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Studio styles and layout · MMLTK">
+<meta name="twitter:description" content="Style Studio components with selectors, responsive layouts, text, color and motion. Check which properties the Iced renderer supports.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/studio-css.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/studio-css.html#breadcrumbs"},"description":"Style Studio components with selectors, responsive layouts, text, color and motion. Check which properties the Iced renderer supports.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/studio-css.html#article"},"name":"Studio styles and layout · MMLTK","url":"https://mmltk.github.io/docs/studio-css.html"},{"@id":"https://mmltk.github.io/docs/studio-css.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Architecture","description":"Style Studio components with selectors, responsive layouts, text, color and motion. Check which properties the Iced renderer supports.","headline":"Studio styles and layout","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/studio-css.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/studio-css.html"},{"@id":"https://mmltk.github.io/docs/studio-css.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/studio-css.html","name":"Styles and layout","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html" aria-current="page">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Styles and layout<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="studio-styles-and-layout">Studio styles and layout</h1>
+<p>Studio resolves styles into Iced layout and paint. To find the accepted
+vocabulary for the installed version, use the <a href="/docs/studio.html">compiler reference</a>.
+For a misplaced control start with the <a href="/docs/layout.html">workspace atlas</a>.</p>
+<h2 id="layout-stylesheets">Layout stylesheets</h2>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/layouts/index.studio.html">layout index</a>
+orders sheets for each choice. Dock, Sheet and Stage share
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/layouts/common.scss">common.scss</a>. Put a change
+that belongs to only one layout in its last sheet.</p>
+<p>A later layout assignment replaces an earlier one for the same token and
+theme before rules resolve. Match the existing class or give a wrapper a
+distinct name. A broad selector can reach several pages.</p>
+<h3 id="layout-exports">Layout exports</h3>
+<p>Share a measurement with Iced through a declared export. Keep the installed
+name and unit when <a href="/docs/studio.html#preview-local-values">previewing</a>. Check both
+the styled box and the corresponding measured region.</p>
+<table><thead><tr><th>Change</th><th>Check together</th></tr></thead><tbody>
+<tr><td>Navigation height or rail width</td><td>Route space, body and modal offsets</td></tr>
+<tr><td>Sidebar or inspector fraction</td><td>Minimum and maximum widths, dividers and remaining content width</td></tr>
+<tr><td>Command row or drawer</td><td><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/components/Panes.studio.html">Pane slots</a>, input suspension and focus return</td></tr>
+<tr><td>Filmstrip, image or plot dimensions</td><td>Bounds, selection mapping and the available center area</td></tr>
+</tbody></table>
+<p>The <a href="/api/src/frontend/iced/studio-compiler/src/layout/exports.rs.html">export definitions</a>
+and <a href="/api/src/frontend/iced/studio-compiler/src/layout.rs.html">layout reader</a>
+validate the catalog.</p>
+<h3 id="train-chart-sizing">Train chart sizing</h3>
+<p>The <a href="/api/src/frontend/iced/src/view/metrics.rs.html">dashboard</a> uses the available
+frame, plot minima, column limit and gap to decide how many plots fit.
+The frame ratio can change the row count. Compare an ordinary page, an
+incomplete last page and an expanded tile. Verify the chart's hit area
+after resizing and <a href="/docs/gui-interaction.html#reading-and-navigating-the-plots">check the readings</a>.</p>
+<h2 id="previewable-values">Previewable values</h2>
+<p>Try changing an existing pixel gap in <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/theme.scss">theme.scss</a>
+or a hex color in the affected component. Keep the property, selector,
+token references, unit and shorthand shape intact. A change from pixels
+to percentages changes layout behavior and needs a rebuild in a compiled
+sheet. For layout-only overrides, follow the <a href="/docs/studio.html#add-a-workspace-layout">catalog procedure</a>.</p>
+<h2 id="a-responsive-group">A responsive group</h2>
+<p>Measure against the local container. A wide browser can still have a
+narrow inspector. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/layouts/common.scss">common layout</a>
+stacks a property caption and its editor until there is room for two tracks.</p>
+<pre><code><span class="source css"><span class="meta selector css"><span class="entity other attribute-name class css"><span class="punctuation definition entity css">.</span>property-row</span> </span><span class="meta property-list css"><span class="punctuation section property-list css">{</span>
+  <span class="meta property-name css"><span class="support type property-name css">display</span></span><span class="punctuation separator key-value css">:</span><span class="meta property-value css"> </span><span class="meta property-value css"><span class="support constant property-value css">grid</span></span><span class="punctuation terminator rule css">;</span>
+  <span class="meta property-name css"><span class="support type property-name css">grid-template-columns</span></span><span class="punctuation separator key-value css">:</span><span class="meta property-value css"> </span><span class="meta property-value css"><span class="constant numeric css">1<span class="keyword other unit css">fr</span></span></span><span class="punctuation terminator rule css">;</span>
+  <span class="meta property-name css"><span class="support type property-name css">align-items</span></span><span class="punctuation separator key-value css">:</span><span class="meta property-value css"> </span><span class="meta property-value css"><span class="support constant property-value css">center</span></span><span class="punctuation terminator rule css">;</span>
+  <span class="meta property-name css">gap</span><span class="punctuation separator key-value css">:</span><span class="meta property-value css"> </span><span class="meta property-value css"><span class="constant numeric css">3<span class="keyword other unit css">px</span></span> <span class="constant numeric css">8<span class="keyword other unit css">px</span></span></span><span class="punctuation terminator rule css">;</span>
+</span><span class="punctuation section property-list css">}</span>
+@<span class="meta selector css">container (<span class="entity name tag custom css">min-width</span>: 206px</span>) <span class="meta property-list css"><span class="punctuation section property-list css">{</span>
+  .<span class="meta property-name css">property-row</span> { <span class="meta property-name css"><span class="support type property-name css">grid-template-columns</span></span><span class="punctuation separator key-value css">:</span><span class="meta property-value css"> </span><span class="meta property-value css"><span class="constant numeric css">1<span class="keyword other unit css">fr</span></span> <span class="constant numeric css">1<span class="keyword other unit css">fr</span></span></span><span class="punctuation terminator rule css">;</span></span> <span class="punctuation section property-list css">}</span>
+}
+</span></code></pre>
+<h3 id="responsive-forms">Responsive forms</h3>
+<p>Size the box participating in the track and let the editor fill that box.
+Keep captions outside the scrolling text field. Use matching tracks so
+the last field in an incomplete row stays aligned with earlier rows.</p>
+<ul>
+<li>Use <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/components/LabeledField.studio.html">LabeledField</a>
+for stacked and inline labels.</li>
+<li>Share limits and gaps through <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/components/controls.scss">control styles</a>.
+For a group of related edits see <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/pages/Train/AugmentationGroup.studio.html">augmentation</a>.</li>
+<li>Check both sides of a wrap threshold, the longest caption, keyboard
+focus and the largest UI scale. Inspect the parent if a taller child
+overlaps its neighbor.</li>
+</ul>
+<h2 id="scope-and-cascade">Scope and cascade</h2>
+<p>Follow a rule from the component outward.</p>
+<ol>
+<li>Find the element that creates the node. Its embedded styles are local.
+Slotted content keeps its caller's scope. A forwarded part class resolves
+in the receiving component.</li>
+<li>Check shared imports and state predicates. Selectors operate on classes
+and supported states. Nested <code>&amp;__label</code> on <code>.card</code> selects
+<code>.card__label</code>. It does not traverse children.</li>
+<li>Compare specificity, then source order. Reordering names inside a
+class attribute will not resolve a conflict. Inspect the selected
+layout's overrides after compiled styles.</li>
+</ol>
+<p>See the <a href="/api/src/frontend/iced/studio-compiler/src/layout/sheet.rs.html">sheet reader</a>
+and <a href="/api/src/frontend/iced/studio-compiler/src/style.rs.html">style compiler</a>.</p>
+<h3 id="tokens-units-and-bounds">Tokens, units and bounds</h3>
+<p>Use nonnegative logical pixels for lengths. Give a percentage a definite
+parent size. Use a unitless number for a flex factor and a whole number
+of milliseconds for duration. Resolve tokens in both themes. Vary paint
+between themes and keep geometry consistent. Prefer a shared role for
+a common appearance and paired hex colors for custom paint.</p>
+<h2 id="defaults-and-inheritance">Defaults and inheritance</h2>
+<p>Check the <a href="/api/src/frontend/iced/src/studio/style.rs.html">Iced defaults</a> and
+the nearest styled parent. A child can inherit text behavior without
+inheriting the parent's box. If a label wraps differently after extraction,
+compare font, size, line height, available width and the scope of its
+shared classes.</p>
+<h2 id="layout-reference">Layout reference</h2>
+<table><thead><tr><th>Goal</th><th>Approach</th></tr></thead><tbody>
+<tr><td>Keep a toolbar visible</td><td>Give the scrolling body the remaining finite space</td></tr>
+<tr><td>Let a child shrink beside a fixed action</td><td>Set the flexible child's minimum size on the constrained axis</td></tr>
+<tr><td>Keep equal editors</td><td>Use grid tracks and a bounded parent</td></tr>
+<tr><td>Place a drawer above work</td><td>Use a relative stack with a normal-flow base and an absolute layer</td></tr>
+<tr><td>Preserve a measured footprint during a visual change</td><td>Check visibility and input state separately</td></tr>
+</tbody></table>
+<h3 id="flex-and-grid">Flex and grid</h3>
+<p>Use flex when siblings share remaining space and grid for aligned tracks.
+Include borders, padding and gaps in the available extent. Use
+<code>box-sizing: border-box</code> when authored dimensions must include insets.
+A field whose width comes from a typed measurement must have one sizing
+owner. Check <a href="/api/src/frontend/iced/studio-compiler/src/layout/values.rs.html">typed assignments</a>
+before adding another constraint.</p>
+<h3 id="layers-and-scrolling">Layers and scrolling</h3>
+<p>Follow <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/layouts/stage.studio.html">Stage</a>.
+A relative base sets the size. An absolute layer uses <code>inset: 0</code> and
+does not contribute to the base measurement. Group its children and
+suspend covered input. Verify keyboard traversal and dismissal.</p>
+<p>Choose the scroll axis explicitly. A scroller gives its child unbounded
+space on that axis. Introduce a finite inner box before using fill,
+percentages or fractional tracks there. Check clipping with input as well
+as paint. Plain <code>overflow: auto</code> requests vertical scrolling.</p>
+<h2 id="text-and-paint-reference">Text and paint reference</h2>
+<p>Use wrapping for instructions, ellipsis for bounded one-line labels and
+selectable text where users need a path or diagnostic. Test actual font
+metrics in both themes. Keep a way to read shortened values.</p>
+<p>Use a paint role or <code>#RRGGBB</code> with optional trailing alpha. Compare idle,
+hover, focus, selected and disabled states. Keep visible keyboard focus.
+See <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/components/Navigation.studio.html">navigation</a>
+for a focus border that preserves button geometry.</p>
+<h3 id="which-elements-accept-a-declaration">Which elements accept a declaration</h3>
+<p>Check the <a href="/api/src/frontend/iced/studio-compiler/src/layout/target.rs.html">target rules</a>
+when the compiler rejects a declaration. Apply sizing to the containing
+group, text treatment to the relevant text node and tooltip styling to a
+titled element. Narrow a shared selector if only one target needs a rule.</p>
+<h2 id="motion-and-disclosure">Motion and disclosure</h2>
+<p>Reuse <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/components/motion.scss">shared motion</a> for
+a busy <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/components/RunAction.studio.html">run action</a>.
+Tie the active class to the operation. Keep keyframes ordered from start
+to finish and animate one supported property. Verify that reversing a
+disclosure preserves focus and that the settled state stops requesting
+unnecessary frames.</p>
+<h2 id="common-build-errors">Common build errors</h2>
+<table><thead><tr><th>Symptom</th><th>Inspect first</th></tr></thead><tbody>
+<tr><td>Unknown class in a layout</td><td>The sheets listed for that choice and each wrapper's literal classes</td></tr>
+<tr><td>Conflicting token</td><td>Duplicate definitions in compiled imports or a missing theme value</td></tr>
+<tr><td>Indefinite size</td><td>The nearest scroller, grid or conditional parent on that axis</td></tr>
+<tr><td>Unsupported property or unit</td><td>The installed <a href="/docs/studio.html">compiler reference</a> and target element</td></tr>
+<tr><td>Works in one layout only</td><td>Export names and units, layer order, local container width and <a href="/docs/validation.html#studio-parity">parity captures</a></td></tr>
+</tbody></table>
+</div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/studio-css.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#layout-stylesheets">Layout stylesheets</a><small><a href="#layout-exports">Layout exports</a></small><small><a href="#train-chart-sizing">Train chart sizing</a></small><a href="#previewable-values">Previewable values</a><a href="#a-responsive-group">A responsive group</a><small><a href="#responsive-forms">Responsive forms</a></small><a href="#scope-and-cascade">Scope and cascade</a><small><a href="#tokens-units-and-bounds">Tokens, units and bounds</a></small><a href="#defaults-and-inheritance">Defaults and inheritance</a><a href="#layout-reference">Layout reference</a><small><a href="#flex-and-grid">Flex and grid</a></small><small><a href="#layers-and-scrolling">Layers and scrolling</a></small><a href="#text-and-paint-reference">Text and paint reference</a><small><a href="#which-elements-accept-a-declaration">Which elements accept a declaration</a></small><a href="#motion-and-disclosure">Motion and disclosure</a><a href="#common-build-errors">Common build errors</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

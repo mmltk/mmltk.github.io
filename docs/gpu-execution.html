@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU-local execution and image loading · MMLTK</title>
+<meta name="description" content="Follow GPU work from dataset loading through inference and presentation. Inspect device placement, camera input, timing and CUDA operations.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/gpu-execution.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="GPU-local execution and image loading · MMLTK">
+<meta property="og:description" content="Follow GPU work from dataset loading through inference and presentation. Inspect device placement, camera input, timing and CUDA operations.">
+<meta property="og:url" content="https://mmltk.github.io/docs/gpu-execution.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GPU-local execution and image loading · MMLTK">
+<meta name="twitter:description" content="Follow GPU work from dataset loading through inference and presentation. Inspect device placement, camera input, timing and CUDA operations.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/gpu-execution.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/gpu-execution.html#breadcrumbs"},"description":"Follow GPU work from dataset loading through inference and presentation. Inspect device placement, camera input, timing and CUDA operations.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/gpu-execution.html#article"},"name":"GPU-local execution and image loading · MMLTK","url":"https://mmltk.github.io/docs/gpu-execution.html"},{"@id":"https://mmltk.github.io/docs/gpu-execution.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Architecture","description":"Follow GPU work from dataset loading through inference and presentation. Inspect device placement, camera input, timing and CUDA operations.","headline":"GPU-local execution and image loading","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/gpu-execution.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/gpu-execution.html"},{"@id":"https://mmltk.github.io/docs/gpu-execution.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/gpu-execution.html","name":"GPU execution","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html" aria-current="page">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / GPU execution<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="gpu-local-execution-and-image-loading">GPU-local execution and image loading</h1>
+<p>Trace work from the selected physical GPU to its last reader. The compute
+device, capture route and Wayland display can differ.</p>
+<pre><code><span class="text plain">disk, camera or monitor → source storage → model → paired pixels and metadata
+                                ↓                            ↓
+                       release after reads         presentation → Wayland
+</span></code></pre>
+<h2 id="workflow-device-selection">Workflow device selection</h2>
+<p>Choose each workflow's GPU in <a href="/docs/gui-interaction.html#gpu-selection">Settings</a>.
+Match UUID and PCI address across CUDA and NVML. A missing saved GPU blocks
+that workflow. Desktop <code>--gpu</code> selects the native visual device. Live keeps
+capture, preparation and inference on its selected GPU. Firefox follows
+Wayland. Inspect TensorRT engines again after a device change.</p>
+<h2 id="device-and-numa-placement">Device and NUMA placement</h2>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gui</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gpu</span> 0<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>numa-node</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> -</span>1</span></span>
+</span></code></pre>
+<p>Use <code>-1</code> for automatic PCI locality. If locality is unknown on a multi-node
+host, specify a node. A known mismatch fails. For distributed training,
+supply one node per GPU in device order, for example
+<code>--device-ids 0,1 --numa-nodes 0,3</code>. Paired workers on one GPU share its node.</p>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/system/execution_policy.cpp">Worker placement</a> applies before
+libraries create their own threads. <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/system/numa_memory.cpp">Host backing</a>
+is prefaulted and checked for residency. On admission failure check eligible
+CPUs, node availability, memory binding, scheduler and I/O priorities,
+capabilities and memlock limits.</p>
+<h2 id="h2d-and-gdrcopy">H2D and GDRCopy</h2>
+<p>H2D transfers pinned host batches with CUDA. GDRCopy writes GPU mappings
+from CPU workers. Compare <a href="/docs/datasets.html#why-compiled-loading-is-fast">equivalent workloads</a>
+on the same node. Check the <a href="/docs/gpu-dma.html#select-a-reader">actual transfer</a>
+before interpreting timing. Separate mapping setup from sustained writes.</p>
+<h2 id="add-a-cuda-operation">Add a CUDA operation</h2>
+<p>Follow the raster scaler from <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/images/image_operations.cpp">host operation</a>
+to <a href="/api/src/backend/imaging/raster/detail/raster_cuda_abi.h.html">launch record</a>
+and <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/raster_cuda.cu">kernel</a>.</p>
+<ol>
+<li>Keep the launch record usable by CUDA C++23. Supply borrowed surfaces,
+byte pitches, dimensions, options and the caller's stream. Keep reflection
+in host code.</li>
+<li>Declare the launcher beside its record. Derive the CUDA definition from
+that declaration. Validate format, dimensions and pitch before submission.</li>
+<li>Use the <a href="/api/src/frameworks/gpu/cuda/cuda_launch.cuh.html">shared grid and bounds helpers</a>.
+Check products and apply grid limits before narrowing counts.</li>
+<li>Submit on the supplied stream. Check launch status and retain storage,
+context and stream until completion.</li>
+<li>Register sources in <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/CMakeLists.txt">CMake</a>.
+Compare independent edge pixels, odd pitches and invalid extents in
+the <a href="/docs/validation.html#native-and-browser-suites">raster suite</a>.</li>
+</ol>
+<h2 id="workflow-runtime-retirement">Workflow runtime retirement</h2>
+<p>Stop new work, cancel pending inputs, join workers and prove the final
+device reads complete before returning a slot. Keep the first failure.
+A failed settlement can leave a pool closed with backing retained. Reusing
+the pointer after a failed wait risks overwriting a live consumer.</p>
+<h3 id="local-training-workers">Local training workers</h3>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/services/training/train_process_client.cpp">desktop</a>
+sends Stop over the source-memory channel. Distributed workers still meet
+at required count and gradient boundaries. Each borrower acknowledges
+import and final release. A nested launcher settles ranks before returning
+its own mappings. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/memory/device_dma_session.cpp">parent</a>
+waits for process exit and verified release. After a refusal to start
+another run, check the <a href="/docs/logging.html#local-training-failures">first release error</a>.</p>
+<h2 id="inference-lanes-and-borrowed-inputs">Inference lanes and borrowed inputs</h2>
+<p><a href="/api/src/backend/models/rfdetr/core/inference_lanes.h.html">Forward lanes</a>
+run independently but deliver results in source order. Each owns a stream
+and mutable execution state. Lanes may share immutable weights. Source
+copies have a separate completion point so loader slots can return before
+the forward pass ends. When capacity fills, the oldest result gates reuse.</p>
+<h2 id="evaluation-readback-and-matching">Evaluation readback and matching</h2>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/evaluation/evaluation_runtime.cpp">Evaluation</a>
+overlaps forward passes, readback and per-image matching. Keep host slots
+until transfer and CPU use both finish. Merge matches in image order so
+concurrency preserves <a href="/docs/rfdetr-workflows.html#evaluation-metrics-and-retained-samples">metric meaning</a>.
+Before validating new weights, settle outstanding readers.</p>
+<h2 id="prediction-preview-storage">Prediction preview storage</h2>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/system/prediction/detail/prediction_preview.cpp">preview pool</a>
+converts RGB8 or planar floats to display pixels. It keeps each image paired
+with its detections across decode-buffer reuse. Preview replacement must
+leave a completed image available while the next one is in flight.</p>
+<h2 id="live-camera-input">Live camera input</h2>
+<p>Select a source and check the <strong>negotiated</strong> size, format, stride and rate.
+The <a href="/docs/phone-camera.html">iPhone path</a> feeds H.264 to NVDEC independently of
+USB and screen transport choices.</p>
+<h3 id="v4l2">V4L2</h3>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/capture/session/capture_session_preview.cpp">camera worker</a>
+prefers an exact size, then a supported smaller size within both bounds.
+It can receive BGR3, NV12 or MJPEG into registered host pages. MJPEG
+requires decode before upload. Confirm actual cadence after applying a cap.</p>
+<h3 id="supervised-usb-transports">Supervised USB transports</h3>
+<p>Use <a href="/docs/commands.html#supervised-camera-capture">supervision</a> and check
+<a href="/docs/gpu-dma.html#camera-and-desktop-admission">admission</a>. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/capture/usb_video.cpp">mode selector</a>
+requires a supported device, suitable link and uncompressed BGR3 or even-sized
+NV12 for direct transfer. Verify active HDMI and complete frames.</p>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/capture/usb/usb_vram_session.cpp">VRAM receiver</a>
+continues receiving when readers hold every output. Count valid dropped
+arrivals separately from corrupt packets and replaced waiting input.
+Keep buffers until USB, conversion and all downstream reads settle.</p>
+<h2 id="live-timing">Live timing</h2>
+<p>Measure within one session on the common monotonic clock. Use
+<a href="/docs/gui-interaction.html#reading-live-ttd">Frame timing</a> and
+<a href="/docs/logging.html#live-measurement-records">measurement records</a>.</p>
+<table><thead><tr><th>Input</th><th>Start of measured interval</th></tr></thead><tbody>
+<tr><td>Direct USB</td><td>First observed participating request completion</td></tr>
+<tr><td>V4L2</td><td>Driver monotonic timestamp</td></tr>
+<tr><td>Monitor</td><td>PipeWire producer timestamp</td></tr>
+<tr><td>Phone</td><td>Local WebRTC media arrival</td></tr>
+</tbody></table>
+<p>Earlier capture buffering and phone network transit fall outside those
+measurements. Compare completed GPU input, first crop start to last crop
+completion, first policy decision and native publication. A submitted graph
+alone proves no detector call. For screen latency require matching Wayland
+presentation feedback. Missing feedback leaves the interval unconfirmed.</p>
+<h2 id="live-screen-input">Live screen input</h2>
+<p>Authorize the monitor in the desktop prompt. <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/capture/screen/pipewire_stream.cpp">PipeWire</a>
+negotiates rate and pixel layout. Live keeps the producer allocation through
+the last GPU read and returns it on the original stream. If Auto downgrades,
+check System Info for the failed step and current route. Losing monitor
+permission ends capture.</p>
+<h2 id="live-inference-and-retained-results">Live inference and retained results</h2>
+<p>A single complete source generation supplies every crop. Different model
+slots may overlap. Crops sharing a slot must have disjoint interiors. Live
+joins detections in source coordinates. Healthy models can continue through
+a slot failure. Automatic collection needs complete analysis.</p>
+<h3 id="pipeline-and-provider-lifetime">Pipeline and provider lifetime</h3>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/live/analysis/live_analyzer_worker.cpp">worker</a>
+selects the newest ready input, preserving borrowed images while capture
+replaces waiting inputs. Fixed-shape providers can warm their actual
+bindings and replay work on subsequent images. Keep mutable contexts
+separate across crops. Check completion before reusing a provider or
+releasing its weights.</p>
+<h3 id="paced-playback">Paced playback</h3>
+<p>Live normally shows the latest completed analysis. Initial admission allows
+up to ten newer usable source frames. Optional pacing adds intentional delay
+while tracked detections are visible, then removes it gradually. Smoothing
+uses observations of the same object around the selected frame. Track
+display delay separately from source freshness. <a href="/docs/live-samples.html#collect-keep-or-review">Training review</a>
+keeps original decisions and geometry.</p>
+<h2 id="image-assistance">Image assistance</h2>
+<p><a href="/docs/live-samples.html#live-assists-and-selections">Assist layers</a> reevaluate
+selection and mask edits on each frame. Keep source pixels and model scores
+intact. Class stacking removes lower coverage while preserving holes.
+Inspect the selected pixels before the final overlay when debugging a
+selection. Preview visibility and edit enablement are independent.</p>
+<h2 id="checkpoint-and-export-readbacks">Checkpoint and export readbacks</h2>
+<p>Drain admitted work and freeze the selected weights. Complete CUDA copies
+to device-local pinned host memory before serialization. Release CPU views
+before reusing buffers. Keep <a href="/docs/model-merging.html#artifact-layout-and-formats">session and candidate identities</a>
+separate so a failed export leaves Resume available.</p>
+<h2 id="shared-workspace-interoperability">Shared-workspace interoperability</h2>
+<pre><code><span class="text plain">native producer → completed image + metadata → browser sample → Wayland
+       ↑                                            │
+       └────────── final GPU read and reuse signal ─┘
+</span></code></pre>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/image/image_product_pool.cpp">product pool</a>
+keeps writes separate from selected readable revisions. Presentation
+publishes completed pairs in two mailboxes independent of physical source
+slots. Firefox owns display storage and can sample compatible source ranges
+read-only. A bounded GPU copy supplies sampling storage where required.
+Retain the previous product while growing capacity or reconnecting.</p>
+<h3 id="explore-atlas-sampling">Explore atlas sampling</h3>
+<p>Each atlas update must preserve <a href="/docs/datasets.html#explore-thumbnails-and-atlas-residency">thumbnail identity</a>
+and matching metadata. Route selection, pan and crop through the displayed
+revision. A newly requested viewport can precede its ready tiles.</p>
+<h3 id="browser-canvas-descriptors-and-submission-custody">Browser canvas descriptors and submission custody</h3>
+<p>The browser's compositor canvas has separate backing from sampled native
+images. Match the Vulkan device, full image description and supported
+modifier before reuse. Keep synchronization objects alive through accepted
+submissions, even after a later error. Check <a href="/docs/logging.html#physical-presentation-evidence">presentation evidence</a>
+when an image reaches the browser but fails to appear.</p>
+<h3 id="display-transfer-coverage">Display transfer coverage</h3>
+<p><a href="/api/src/frameworks/gpu/image/image_workspace.h.html">Damage tracking</a> allows a
+partial fill only against a known matching baseline. Changed ownership,
+allocation, initialized extent, revision gaps or lost history require a
+full fill. Preserve per-plane coordinates and pitch across device transfers.</p>
+<h2 id="upscale-input-preparation">Upscale input preparation</h2>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/upscale/upscale_system.cpp">Upscale</a> copies
+clean and semantic planes before releasing the source. A complete Stretch
+image with known source dimensions can expand one axis to recover aspect.
+Letterbox retains its canvas and padding. Partial or unknown geometry keeps
+native dimensions. All methods scale the prepared extent fourfold.</p>
+<p>A 432 × 432 Stretch image from 16:9 prepares at 768 × 432 and outputs
+3072 × 1728. Check device limits against those dimensions. Keep categorical
+planes aligned with the result by nearest sampling.</p>
+<h2 id="model-backend-precision">Model backend precision</h2>
+<p>Check <a href="/docs/rfdetr-training.html#execution-precision">native precision</a> against
+device capability. TensorRT uses the <a href="/docs/rfdetr-workflows.html#deployment-precision">verified deployment graph</a>.
+For the engine's actual arithmetic use <a href="/docs/validation.html#deployment-conformance">deployment conformance</a>.
+Measure latency and held-out quality on the saved artifact.</p>
+<h2 id="onnx-capture-and-verification-storage">ONNX capture and verification storage</h2>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/runtime/onnx/onnx_cuda_session.cpp">CUDA session</a>
+binds the device and caller stream. A domain opts into graph replay.
+Keep the pinned allocator through binding release, session destruction
+and stream settlement. Preserve the original capture error if installation
+fails and keep uncertain backing out of reuse.</p>
+<h2 id="model-artifact-inspection">Model artifact inspection</h2>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> rfdetr info<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>onnx</span> model.onnx<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>log-level</span> info</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> rfdetr info<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>tensorrt</span> model.engine<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gpu</span> 0</span>
+<span class="meta function-call shell"><span class="variable function shell">mkdir</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> -</span>p</span> build/validation</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>diagnose-gpu-program</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>torch</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>onnx</span> <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>input</span> ./model.onnx<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>input</span> ./weights.pt <span class="punctuation separator continuation line shell">\
+</span>  tools/diagnostics/model_inspect.cpp <span class="punctuation separator continuation line shell">\
+</span>  /diagnostic/input/0 /diagnostic/input/1 <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>match</span> class_embed<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>match</span> bbox_embed<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>match</span> segmentation_head<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>channels</span> <span class="punctuation separator continuation line shell">\
+</span>  <span class="keyword operator assignment redirection shell">&gt;</span> build/validation/model-inspection.json</span>
+</span></code></pre>
+<p>Use the admitted paths and digests. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/diagnostics/model_inspect.cpp">inspector</a>
+reads stored ONNX data and native LibTorch archives without a forward pass.
+It reports external tensor references without loading them. Python pickle
+checkpoints are unsupported. Treat missing deployment provenance as unknown.</p>
+<h2 id="read-only-capability-inspection">Read-only capability inspection</h2>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>diagnose-io</span> ./compiled/train.bin</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>diagnose-gpu-environment</span> runtime</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>diagnose-gpu-environment</span> wayland-validation</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>diagnose-gpu-environment</span> development</span>
+</span></code></pre>
+<p>These commands need the selected images already available. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/diagnostics/diagnose_dataset_io.cpp">I/O check</a>
+reports topology, capacity and prerequisites without reading payloads.
+Inspect Tensor13 shards individually because the split link resolves to the
+coordinator. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/diagnostics/diagnose_gpu_environment.cpp">environment check</a>
+reports driver and library inventory. Confirm the route with a real workload.</p>
+<h2 id="functional-gdr-checks">Functional GDR checks</h2>
+<p>Run the software cases and the matching hardware backend on an eligible GPU.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> application-systems<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>executable</span> mmltk_frameworks_gpu_tests<span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>[gdr]~[hardware]<span class="punctuation definition string end shell">&#39;</span></span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> application-systems<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>executable</span> mmltk_frameworks_gpu_tests <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>env</span> GDRCOPY_USE_DMABUF_MMAP=0<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>env</span> MMLTK_GDR_TEST_BACKEND=gdrdrv <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>env</span> MMLTK_GDR_TEST_DEVICE=0<span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>[gdr][hardware]<span class="punctuation definition string end shell">&#39;</span></span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> application-systems<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>executable</span> mmltk_frameworks_gpu_tests <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>env</span> GDRCOPY_USE_DMABUF_MMAP=1<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>env</span> MMLTK_GDR_TEST_BACKEND=dmabuf <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>env</span> MMLTK_GDR_TEST_DEVICE=0<span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>[gdr][hardware]<span class="punctuation definition string end shell">&#39;</span></span></span>
+</span></code></pre>
+<p>Check whether the hardware case actually ran. For throughput, use a
+separate <a href="/docs/validation.html#timing-benchmarks">timing benchmark</a>.</p>
+<h2>API reference</h2><ul><li><a href="/api/imaging/">Imaging and upscaling</a></li><li><a href="/api/gpu/">GPU execution</a></li></ul></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/gpu-execution.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#workflow-device-selection">Workflow device selection</a><a href="#device-and-numa-placement">Device and NUMA placement</a><a href="#h2d-and-gdrcopy">H2D and GDRCopy</a><a href="#add-a-cuda-operation">Add a CUDA operation</a><a href="#workflow-runtime-retirement">Workflow runtime retirement</a><small><a href="#local-training-workers">Local training workers</a></small><a href="#inference-lanes-and-borrowed-inputs">Inference lanes and borrowed inputs</a><a href="#evaluation-readback-and-matching">Evaluation readback and matching</a><a href="#prediction-preview-storage">Prediction preview storage</a><a href="#live-camera-input">Live camera input</a><small><a href="#v4l2">V4L2</a></small><small><a href="#supervised-usb-transports">Supervised USB transports</a></small><a href="#live-timing">Live timing</a><a href="#live-screen-input">Live screen input</a><a href="#live-inference-and-retained-results">Live inference and retained results</a><small><a href="#pipeline-and-provider-lifetime">Pipeline and provider lifetime</a></small><small><a href="#paced-playback">Paced playback</a></small><a href="#image-assistance">Image assistance</a><a href="#checkpoint-and-export-readbacks">Checkpoint and export readbacks</a><a href="#shared-workspace-interoperability">Shared-workspace interoperability</a><small><a href="#explore-atlas-sampling">Explore atlas sampling</a></small><small><a href="#browser-canvas-descriptors-and-submission-custody">Browser canvas descriptors and submission custody</a></small><small><a href="#display-transfer-coverage">Display transfer coverage</a></small><a href="#upscale-input-preparation">Upscale input preparation</a><a href="#model-backend-precision">Model backend precision</a><a href="#onnx-capture-and-verification-storage">ONNX capture and verification storage</a><a href="#model-artifact-inspection">Model artifact inspection</a><a href="#read-only-capability-inspection">Read-only capability inspection</a><a href="#functional-gdr-checks">Functional GDR checks</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

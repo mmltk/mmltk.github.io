@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation · MMLTK API</title>
+<meta name="description" content="Evaluate a checkpoint against labeled data and inspect predictions alongside the expected annotations.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/validation/">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Validation · MMLTK API">
+<meta property="og:description" content="Evaluate a checkpoint against labeled data and inspect predictions alongside the expected annotations.">
+<meta property="og:url" content="https://mmltk.github.io/api/validation/">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Validation · MMLTK API">
+<meta name="twitter:description" content="Evaluate a checkpoint against labeled data and inspect predictions alongside the expected annotations.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/validation/","@type":"CollectionPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/validation/#breadcrumbs"},"description":"Evaluate a checkpoint against labeled data and inspect predictions alongside the expected annotations.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"name":"Validation · MMLTK API","url":"https://mmltk.github.io/api/validation/"},{"@id":"https://mmltk.github.io/api/validation/#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/validation/","name":"Validation","position":3}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/" aria-current="location">Validation</a><div class="topics"><a href="/api/validation/evaluation/">Evaluation</a></div><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / Validation<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>Validation</h1><p class="lead">Evaluate a checkpoint against labeled data and inspect predictions alongside the expected annotations.</p><h2 id="workflow">Workflow</h2><figure class="flow" aria-label="Workflow" data-pagefind-ignore><svg width="159pt" height="194pt"
+ viewBox="0.00 0.00 159.20 194.20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(3.6 190.6)">
+<title>%3</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="lightgrey" stroke="black" d="M128.67,-187C128.67,-187 23.33,-187 23.33,-187 18.17,-187 13,-181.83 13,-176.67 13,-176.67 13,-166.33 13,-166.33 13,-161.17 18.17,-156 23.33,-156 23.33,-156 128.67,-156 128.67,-156 133.83,-156 139,-161.17 139,-166.33 139,-166.33 139,-176.67 139,-176.67 139,-181.83 133.83,-187 128.67,-187"/>
+<text text-anchor="middle" x="76" y="-168.1" font-family="DejaVu Sans" font-size="13.00">Model and split</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<g id="a_node2"><a href="/api/validation/validationsystem.html" aria-label="ValidationSystem">
+<path fill="lightgrey" stroke="black" d="M135.17,-135C135.17,-135 16.83,-135 16.83,-135 11.67,-135 6.5,-129.83 6.5,-124.67 6.5,-124.67 6.5,-114.33 6.5,-114.33 6.5,-109.17 11.67,-104 16.83,-104 16.83,-104 135.17,-104 135.17,-104 140.33,-104 145.5,-109.17 145.5,-114.33 145.5,-114.33 145.5,-124.67 145.5,-124.67 145.5,-129.83 140.33,-135 135.17,-135"/>
+<text text-anchor="middle" x="76" y="-116.1" font-family="DejaVu Sans" font-size="13.00">ValidationSystem</text>
+</a>
+</g>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M76,-155.77C76,-151.33 76,-146.37 76,-141.61"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="78.17,-141.5 76,-135.3 73.83,-141.5 78.17,-141.5"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<g id="a_node3"><a href="/api/validation/validationsnapshot-s-f68c1a98add04be6.html" aria-label="ValidationSnapshot">
+<path fill="lightgrey" stroke="black" d="M141.67,-83C141.67,-83 10.33,-83 10.33,-83 5.17,-83 0,-77.83 0,-72.67 0,-72.67 0,-62.33 0,-62.33 0,-57.17 5.17,-52 10.33,-52 10.33,-52 141.67,-52 141.67,-52 146.83,-52 152,-57.17 152,-62.33 152,-62.33 152,-72.67 152,-72.67 152,-77.83 146.83,-83 141.67,-83"/>
+<text text-anchor="middle" x="76" y="-64.1" font-family="DejaVu Sans" font-size="13.00">ValidationSnapshot</text>
+</a>
+</g>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M76,-103.77C76,-99.33 76,-94.37 76,-89.61"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="78.17,-89.5 76,-83.3 73.83,-89.5 78.17,-89.5"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="lightgrey" stroke="black" d="M123.67,-31C123.67,-31 28.33,-31 28.33,-31 23.17,-31 18,-25.83 18,-20.67 18,-20.67 18,-10.33 18,-10.33 18,-5.17 23.17,0 28.33,0 28.33,0 123.67,0 123.67,0 128.83,0 134,-5.17 134,-10.33 134,-10.33 134,-20.67 134,-20.67 134,-25.83 128.83,-31 123.67,-31"/>
+<text text-anchor="middle" x="76" y="-12.1" font-family="DejaVu Sans" font-size="13.00">Sample detail</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M76,-51.77C76,-47.33 76,-42.37 76,-37.61"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="78.17,-37.5 76,-31.3 73.83,-37.5 78.17,-37.5"/>
+</g>
+</g>
+</svg>
+</figure><h2 id="entry-points">Entry points</h2><table class="catalog"><thead><tr><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/validation/validationsystem.html">ValidationSystem</a></td><td>Controls validation, metric queries and interactive inspection of sampled results.</td></tr><tr><td><a href="/api/validation/validationsnapshot-s-f68c1a98add04be6.html">ValidationSnapshot</a></td><td>Combines validation controls with the published frame and document identity.</td></tr></tbody></table><h2 id="topics">Topics</h2><ul><li><a href="/api/validation/evaluation/">Evaluation</a> <small>(17)</small></li></ul></div>
+    <footer><a href="/docs/rfdetr-workflows.html">Handbook · RF-DETR workflows</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#workflow">Workflow</a><a href="#entry-points">Entry points</a><a href="#topics">Topics</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

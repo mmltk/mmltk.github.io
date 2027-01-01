@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/backend/media/live/detail/live_output_callback_lifetime.h · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/backend/media/live/detail/live_output_callback_lifetime.h.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/backend/media/live/detail/live_output_callback_lifetime.h.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/backend/media/live/detail/live_output_callback_lifetime.h · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/backend/media/live/detail/live_output_callback_lifetime.h.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/backend/media/live/detail/live_output_callback_lifetime.h.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/backend/media/live/detail/live_output_callback_lifetime.h · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/backend/media/live/detail/live_output_callback_lifetime.h.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/backend/media/live/detail/live_output_callback_lifetime.h.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/backend/media/live/detail/live_output_callback_lifetime.h.html#breadcrumbs"},"description":"Declarations and implementations in src/backend/media/live/detail/live_output_callback_lifetime.h.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/backend/media/live/detail/live_output_callback_lifetime.h.html#article"},"name":"src/backend/media/live/detail/live_output_callback_lifetime.h · MMLTK API","url":"https://mmltk.github.io/api/src/backend/media/live/detail/live_output_callback_lifetime.h.html"},{"@id":"https://mmltk.github.io/api/src/backend/media/live/detail/live_output_callback_lifetime.h.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/backend/media/live/detail/live_output_callback_lifetime.h.","headline":"src/backend/media/live/detail/live_output_callback_lifetime.h","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/backend/media/live/detail/live_output_callback_lifetime.h.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/backend/media/live/detail/live_output_callback_lifetime.h.html"},{"@id":"https://mmltk.github.io/api/src/backend/media/live/detail/live_output_callback_lifetime.h.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/backend/media/","name":"src/backend/media","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/backend/media/live/detail/live_output_callback_lifetime.h.html","name":"live_output_callback_lifetime.h","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/backend/media/">src/backend/media</a> / live_output_callback_lifetime.h<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>live_output_callback_lifetime.h</h1><div class="source-entry" id="s-db8d4c2dccb74e78" data-pagefind-ignore><a href="/api/live/internal/liveoutputcallbacklifetime.html#s-5d0a8d9dcd2b2876">mmltk::backend::media::live::LiveOutputCallbackLifetime</a> <small>· class · line 7</small></div><div class="source-entry" id="s-5c52a43c28d1813d" data-pagefind-ignore><a href="/api/live/internal/liveoutputcallbacklifetime/wake.html#s-1236cde6a5b36bc1">mmltk::backend::media::live::LiveOutputCallbackLifetime::Wake</a> <small>· type alias · line 10</small></div><div class="source-entry" id="s-76218e0c03544344" data-pagefind-ignore><a href="/api/live/internal/liveoutputcallbacklifetime.html#s-7d55b227b1c73027">mmltk::backend::media::live::LiveOutputCallbackLifetime::LiveOutputCallbackLifetime</a> <small>· function · line 13</small></div><div class="source-entry" id="s-882266bcc4885b83" data-pagefind-ignore><a href="/api/live/internal/liveoutputcallbacklifetime.html#s-12e14e6a9088aaba">mmltk::backend::media::live::LiveOutputCallbackLifetime::acquire</a> <small>· function · line 17</small></div><div class="source-entry" id="s-8ce1be03683755b4" data-pagefind-ignore><a href="/api/live/internal/liveoutputcallbacklifetime.html#s-2e43986336f49d59">mmltk::backend::media::live::LiveOutputCallbackLifetime::release</a> <small>· function · line 28</small></div><div class="source-entry" id="s-1028880dcd9c6714" data-pagefind-ignore><a href="/api/live/internal/liveoutputcallbacklifetime.html#s-81e195400dc8e5c1">mmltk::backend::media::live::LiveOutputCallbackLifetime::idle</a> <small>· function · line 43</small></div><div class="source-entry" id="s-d50a8074895b0770" data-pagefind-ignore><a href="/api/live/internal/liveoutputcallbacklifetime.html#s-5c52322274078ada">mmltk::backend::media::live::LiveOutputCallbackLifetime::capacity_</a> <small>· field · line 47</small></div><div class="source-entry" id="s-99ebaf83b4d81bf4" data-pagefind-ignore><a href="/api/live/internal/liveoutputcallbacklifetime.html#s-b5795d6e01f0c271">mmltk::backend::media::live::LiveOutputCallbackLifetime::owner_</a> <small>· field · line 49</small></div><div class="source-entry" id="s-5f0fcbb1a029fa76" data-pagefind-ignore><a href="/api/live/internal/liveoutputcallbacklifetime.html#s-8a6e0f83c1f9e107">mmltk::backend::media::live::LiveOutputCallbackLifetime::wake_</a> <small>· field · line 51</small></div><div class="source-entry" id="s-c8db74276f41ca93" data-pagefind-ignore><a href="/api/live/internal/liveoutputcallbacklifetime.html#s-91885834935b32d3">mmltk::backend::media::live::LiveOutputCallbackLifetime::active_</a> <small>· field · line 53</small></div><div class="source-entry" id="s-6e4ba2bacb028ce9" data-pagefind-ignore><a href="/api/live/internal/liveoutputcallbackguard.html#s-edaa3eea9114fb3c">mmltk::backend::media::live::LiveOutputCallbackGuard</a> <small>· class · line 57</small></div><div class="source-entry" id="s-9aaeee1d2dc887ae" data-pagefind-ignore><a href="/api/live/internal/liveoutputcallbackguard.html#s-661194c68adc480f">mmltk::backend::media::live::LiveOutputCallbackGuard::LiveOutputCallbackGuard</a> <small>· function · line 60</small></div><div class="source-entry" id="s-77b4aeba3e5f0e84" data-pagefind-ignore><a href="/api/live/internal/liveoutputcallbackguard.html#s-901080b3691c48cf">mmltk::backend::media::live::LiveOutputCallbackGuard::~LiveOutputCallbackGuard</a> <small>· function · line 64</small></div><div class="source-entry" id="s-ebd29269af3c768b" data-pagefind-ignore><a href="/api/live/internal/liveoutputcallbackguard.html#s-a3cc1666c105a852">mmltk::backend::media::live::LiveOutputCallbackGuard::LiveOutputCallbackGuard</a> <small>· function · line 67</small></div><div class="source-entry" id="s-3c83c8bbab6cd18f" data-pagefind-ignore><a href="/api/live/internal/liveoutputcallbackguard.html#s-393ebd84148dfaad">mmltk::backend::media::live::LiveOutputCallbackGuard::operator=</a> <small>· function · line 69</small></div><div class="source-entry" id="s-18b2148273488041" data-pagefind-ignore><a href="/api/live/internal/liveoutputcallbackguard.html#s-9907cd45e02e68ea">mmltk::backend::media::live::LiveOutputCallbackGuard::lifetime_</a> <small>· field · line 73</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/live/detail/live_output_callback_lifetime.h">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

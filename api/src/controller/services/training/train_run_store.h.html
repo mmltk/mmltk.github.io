@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/controller/services/training/train_run_store.h · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/controller/services/training/train_run_store.h.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/controller/services/training/train_run_store.h.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/controller/services/training/train_run_store.h · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/controller/services/training/train_run_store.h.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/controller/services/training/train_run_store.h.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/controller/services/training/train_run_store.h · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/controller/services/training/train_run_store.h.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/controller/services/training/train_run_store.h.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/controller/services/training/train_run_store.h.html#breadcrumbs"},"description":"Declarations and implementations in src/controller/services/training/train_run_store.h.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/controller/services/training/train_run_store.h.html#article"},"name":"src/controller/services/training/train_run_store.h · MMLTK API","url":"https://mmltk.github.io/api/src/controller/services/training/train_run_store.h.html"},{"@id":"https://mmltk.github.io/api/src/controller/services/training/train_run_store.h.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/controller/services/training/train_run_store.h.","headline":"src/controller/services/training/train_run_store.h","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/controller/services/training/train_run_store.h.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/controller/services/training/train_run_store.h.html"},{"@id":"https://mmltk.github.io/api/src/controller/services/training/train_run_store.h.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/controller/services/","name":"src/controller/services","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/controller/services/training/train_run_store.h.html","name":"train_run_store.h","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/controller/services/">src/controller/services</a> / train_run_store.h<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>train_run_store.h</h1><div class="source-entry" id="s-36481ee9bad12da9" data-pagefind-ignore><a href="/api/application/trainrunstore.html#s-f718e452cf5a704e">mmltk::controller::services::TrainRunStore</a> <small>· class · line 14</small></div><div class="source-entry" id="s-6435f140f7a48d01" data-pagefind-ignore><a href="/api/application/trainrunstore/open.html#s-4a5bb62a5efcfa06">mmltk::controller::services::TrainRunStore::Open</a> <small>· function · line 18</small></div><div class="source-entry" id="s-d2d8d0bf7370236f" data-pagefind-ignore><a href="/api/application/trainrunstore/read.html#s-c1fa885f82870d56">mmltk::controller::services::TrainRunStore::Read</a> <small>· function · line 22</small></div><div class="source-entry" id="s-6a9e91fc94b1d2ae" data-pagefind-ignore><a href="/api/application/trainrunstore/generation.html#s-bd79c761eec83dac">mmltk::controller::services::TrainRunStore::generation</a> <small>· function · line 26</small></div><div class="source-entry" id="s-fbadfd8b6ff6eae3" data-pagefind-ignore><a href="/api/application/trainrunstore/directory.html#s-55e4667abae29fb0">mmltk::controller::services::TrainRunStore::directory</a> <small>· function · line 29</small></div><div class="source-entry" id="s-53b605835c93b2a3" data-pagefind-ignore><a href="/api/application/trainrunstore/run.html#s-23eb226fa6f5fbf1">mmltk::controller::services::TrainRunStore::run</a> <small>· function · line 32</small></div><div class="source-entry" id="s-7028655b5c878f42" data-pagefind-ignore><a href="/api/application/trainrunstore/profilesession.html#s-2d99dd129dc9e659">mmltk::controller::services::TrainRunStore::ProfileSession</a> <small>· struct · line 38</small></div><div class="source-entry" id="s-f3477df74422ae80" data-pagefind-ignore><a href="/api/application/trainrunstore/profilesession.html#s-b22e5083c41ae776">mmltk::controller::services::TrainRunStore::ProfileSession::checkpoint</a> <small>· field · line 40</small></div><div class="source-entry" id="s-b6774e17b5e37b60" data-pagefind-ignore><a href="/api/application/trainrunstore/profilesession.html#s-5f1dfaea1f1656af">mmltk::controller::services::TrainRunStore::ProfileSession::request</a> <small>· field · line 42</small></div><div class="source-entry" id="s-4fe867a79cb3833d" data-pagefind-ignore><a href="/api/application/trainrunstore/latestprofile.html#s-2592a4bcd07bcbc4">mmltk::controller::services::TrainRunStore::LatestProfile</a> <small>· function · line 47</small></div><div class="source-entry" id="s-fb785dcd6cbc0f29" data-pagefind-ignore><a href="/api/application/trainrunstore/resolveoutput.html#s-866e4b54c5eb805a">mmltk::controller::services::TrainRunStore::ResolveOutput</a> <small>· function · line 53</small></div><div class="source-entry" id="s-0dc822e1b744b5d4" data-pagefind-ignore><a href="/api/application/trainrunstore.html#s-2369306247d5ba15">mmltk::controller::services::TrainRunStore::directory_</a> <small>· field · line 60</small></div><div class="source-entry" id="s-e8df38adf174ffec" data-pagefind-ignore><a href="/api/application/trainrunstore.html#s-a72f819291eb0700">mmltk::controller::services::TrainRunStore::run_</a> <small>· field · line 62</small></div><div class="source-entry" id="s-2be1414e3e421377" data-pagefind-ignore><a href="/api/application/trainrunstore.html#s-e0e351d5e1413e2a">mmltk::controller::services::TrainRunStore::metrics_</a> <small>· field · line 64</small></div><div class="source-entry" id="s-e78b289e63a634b4" data-pagefind-ignore><a href="/api/application/trainrunstore.html#s-522fc0dbbe51da64">mmltk::controller::services::TrainRunStore::metrics_identity_</a> <small>· field · line 66</small></div><div class="source-entry" id="s-982cc89eb32d2df6" data-pagefind-ignore><a href="/api/application/trainrunstore.html#s-1c49d2f644b22c41">mmltk::controller::services::TrainRunStore::generation_</a> <small>· field · line 68</small></div><div class="source-entry" id="s-d7ce5c377dbba15e" data-pagefind-ignore><a href="/api/application/trainrunstore.html#s-ecc47ebeebb085b0">mmltk::controller::services::TrainRunStore::line_</a> <small>· field · line 70</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/services/training/train_run_store.h">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

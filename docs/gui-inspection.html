@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspect a running workspace · MMLTK</title>
+<meta name="description" content="Attach to the packaged MMLTK desktop, inspect controls and their bounds, send input and capture screenshots for visual review.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/gui-inspection.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Inspect a running workspace · MMLTK">
+<meta property="og:description" content="Attach to the packaged MMLTK desktop, inspect controls and their bounds, send input and capture screenshots for visual review.">
+<meta property="og:url" content="https://mmltk.github.io/docs/gui-inspection.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Inspect a running workspace · MMLTK">
+<meta name="twitter:description" content="Attach to the packaged MMLTK desktop, inspect controls and their bounds, send input and capture screenshots for visual review.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/gui-inspection.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/gui-inspection.html#breadcrumbs"},"description":"Attach to the packaged MMLTK desktop, inspect controls and their bounds, send input and capture screenshots for visual review.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/gui-inspection.html#article"},"name":"Inspect a running workspace · MMLTK","url":"https://mmltk.github.io/docs/gui-inspection.html"},{"@id":"https://mmltk.github.io/docs/gui-inspection.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Engineering","description":"Attach to the packaged MMLTK desktop, inspect controls and their bounds, send input and capture screenshots for visual review.","headline":"Inspect a running workspace","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/gui-inspection.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/gui-inspection.html"},{"@id":"https://mmltk.github.io/docs/gui-inspection.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/gui-inspection.html","name":"GUI inspection","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html" aria-current="page">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / GUI inspection<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="inspect-a-running-workspace">Inspect a running workspace</h1>
+<p><a href="/docs/README.html">Handbook</a> · <a href="/docs/layout.html">Workspace atlas</a> · <a href="https://github.com/rlewkowicz/mmltk/blob/main/.agents/skills/mmltk-gui-debug/SKILL.md">GUI debugging skill</a></p>
+<p>Try attaching to the current browser first.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gui-inspect</span> layout</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gui-inspect</span> snapshot<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>out</span> build/validation/gui/live</span>
+</span></code></pre>
+<p>If the endpoint is off, <strong>a new GUI launch replaces this checkout's running
+application</strong>. Start <code>MMLTK_GUI_INSPECT_PORT=2828 ./mmltk --gui</code> and attach
+from another terminal. Append <code>--port N</code> for another loopback port. For missing
+tools run <code>./mmltk --build-tools</code>. See <code>./mmltk --gui-inspect --help</code>.</p>
+<p>Open <code>live.html</code> to match controls to <code>live.png</code>. In <code>live.layout.json</code>,
+<code>captureStable</code> compares the viewport, nodes and interaction revision on
+either side of the screenshot. Live pixels can still change. Use
+<code>snapshot --device-pixels</code> to compare complete layouts including product
+observations and capture at native resolution.</p>
+<h2 id="inspect-a-studio-state">Inspect a Studio state</h2>
+<p>In an idle workspace, freeze animation at 0–60000 ms. Use <code>live</code> for a
+populated catalog or <code>preparing</code>, <code>busy</code> or <code>interrupted</code> for Train.</p>
+<pre><code><span class="source shell bash"><span class="variable other readwrite assignment shell">MMLTK_GUI_INSPECT_PORT</span><span class="keyword operator assignment shell">=</span><span class="string unquoted shell">2828</span> <span class="variable other readwrite assignment shell">MMLTK_STUDIO_ELAPSED_MS</span><span class="keyword operator assignment shell">=</span><span class="string unquoted shell">600</span> <span class="variable other readwrite assignment shell">MMLTK_STUDIO_FIXTURE</span><span class="keyword operator assignment shell">=</span><span class="string unquoted shell">busy</span> <span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gui</span></span>
+</span></code></pre>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/gui_inspector/parity/fixture.rs">Fixtures</a> supply
+presentation data. Interactions can still trigger real work. Omit the
+fixture and time override for ordinary inspection. Use <a href="/docs/validation.html#studio-parity">Studio parity</a>
+to repeat a scene across builds.</p>
+<h2 id="layout-and-input">Layout and input</h2>
+<p>The inspector sees Iced's widget operation tree. The canvas also paints
+text, icons and graphics outside that tree. Compare the screenshot with
+the <a href="/docs/studio.html">template</a> and <a href="/docs/studio-css.html">styles</a>.</p>
+<table><thead><tr><th>To check</th><th>Use</th></tr></thead><tbody>
+<tr><td>Logical layout</td><td><code>bounds</code> after scroll offsets</td></tr>
+<tr><td>Pointer position</td><td><code>css</code> for viewport coordinates, <code>visible</code> for scroller clipping</td></tr>
+<tr><td>Target by ID</td><td>Center of the visible area intersected with the viewport</td></tr>
+<tr><td>Actual foreground</td><td>Screenshot, modal state and focus. Covered controls can still report bounds.</td></tr>
+</tbody></table>
+<p>Open the owning pane and recheck layout after changing it. In Stage, use
+<code>workspace.setup.toggle</code> to reveal setup. These commands scroll to the top
+and <strong>replace</strong> the Live profile name.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gui-inspect</span> click<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>id</span> navigation.live</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gui-inspect</span> scroll<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>id</span> workflow.setup.scroll<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>dy</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> -</span>50000</span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gui-inspect</span> type<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>id</span> live.profile.name<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>text</span> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>Scope capture<span class="punctuation definition string end shell">&#39;</span></span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gui-inspect</span> highlight<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>id</span> live.profile.name</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gui-inspect</span> highlight<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>id</span> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span><span class="punctuation definition string end shell">&#39;</span></span></span>
+</span></code></pre>
+<p>Use <code>--x X --y Y</code> in CSS pixels for unnamed targets. Layout omits input
+values. <code>copy-fields --ids '["live.profile.name"]'</code> focuses and copies each
+visible field through the clipboard. Exclude sensitive fields.</p>
+<h3 id="gestures-and-scripts">Gestures and scripts</h3>
+<p>Pass a JSON object with a WebDriver-style <code>actions</code> array to
+<code>actions --actions FILE</code>. Use <code>snapshot --actions FILE</code> to hold input during
+capture. For one wheel event, set <code>verifyWheel</code> to the expected Ctrl state
+and include key presses and releases. Inspect pixels or scroll position
+separately to verify the effect.</p>
+<p><code>script --script FILE</code> executes a JavaScript function body in the page.
+Use a trusted file and return JSON-compatible data or a promise. For
+example, <code>return window.mmltkInspector.layout({products: true})</code> includes
+<a href="/api/src/frontend/iced/src/integration_control/probe.rs.html">drawn products</a>.</p>
+<h3 id="match-controls-to-images">Match controls to images</h3>
+<p>In Explore, check dataset, viewport, ready slots and selected index.
+Filmstrip hover can change the featured preview independently. In Live
+and Annotation match the drawn identity to the intended source. Keep
+64-bit identities as decimal strings. A canvas submission shows what the
+browser drew. <a href="/docs/logging.html#physical-presentation-evidence">Compositor feedback</a>
+establishes physical presentation.</p>
+<h2 id="preserving-an-operation-tree">Preserving an operation tree</h2>
+<p>Keep PNG, JSON and HTML together under a unique prefix in ignored
+<code>build/validation/</code>. These files can expose paths, devices and pairing
+codes. Record viewport, theme, scale, scroll and foreground. Label captures
+with <code>captureStable: false</code> or <code>truncated: true</code> as incomplete.</p>
+<p>For a <a href="/docs/layout.html#reading-the-evidence">nested tree</a>, retain each array
+index, append children to indexed parents in order and keep all null-parent
+roots. Reject cycles and invalid indices. Round-trip to original order and
+compare every field, including anonymous nodes and unclipped geometry.</p>
+<h2 id="visual-review">Visual review</h2>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gui-inspect</span> resize<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>width</span> 1020<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>height</span> 800</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gui-inspect</span> snapshot<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>out</span> build/validation/gui/desktop-minimum</span>
+</span></code></pre>
+<p>Record and restore the original size. Compare the <strong>measured</strong> viewport
+after paint at minimum and wide widths. Hold layout, theme, scale and
+scroll constant. Check clipping, overflow, focus, contrast, spacing,
+busy states and error messages. Preview <a href="/docs/studio.html#add-a-workspace-layout">layout edits</a>
+with <code>MMLTK_STUDIO_SITE</code>. Rebuild typed changes with <code>./mmltk --build</code>.</p>
+<h3 id="train-charts-and-readings">Train charts and readings</h3>
+<p>Select <code>train.profile.&lt;key&gt;</code> and check source, session path and saved
+readings before starting work. Compare a chart and its matching readings
+at the same completed epoch. Recheck <a href="/docs/gui-interaction.html#plot-settings-and-history">visibility and history</a>
+after changing pages, expanding a chart or hiding a series.</p>
+<h3 id="inspection-components">Inspection components</h3>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/diagnostics/gui_inspect.cpp">CLI</a> → <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/gui_inspector_host.sys.mjs">loopback host</a>
+→ <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/gui_inspector_actor.sys.mjs">content actor</a>
+→ <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/gui_inspector.mjs">bridge</a>
+→ <a href="/api/src/frontend/iced/src/gui_inspector.rs.html">Iced traversal</a>.
+Use <code>./mmltk --test browser-app</code> for the bridge and
+<a href="/docs/validation.html#packaged-wayland-acceptance">packaged Wayland checks</a> for rendering.</p>
+</div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/gui-inspection.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#inspect-a-studio-state">Inspect a Studio state</a><a href="#layout-and-input">Layout and input</a><small><a href="#gestures-and-scripts">Gestures and scripts</a></small><small><a href="#match-controls-to-images">Match controls to images</a></small><a href="#preserving-an-operation-tree">Preserving an operation tree</a><a href="#visual-review">Visual review</a><small><a href="#train-charts-and-readings">Train charts and readings</a></small><small><a href="#inspection-components">Inspection components</a></small></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

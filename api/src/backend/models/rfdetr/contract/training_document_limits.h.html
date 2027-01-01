@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/backend/models/rfdetr/contract/training_document_limits.h · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/backend/models/rfdetr/contract/training_document_limits.h.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/backend/models/rfdetr/contract/training_document_limits.h.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/backend/models/rfdetr/contract/training_document_limits.h · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/backend/models/rfdetr/contract/training_document_limits.h.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/backend/models/rfdetr/contract/training_document_limits.h.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/backend/models/rfdetr/contract/training_document_limits.h · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/backend/models/rfdetr/contract/training_document_limits.h.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/contract/training_document_limits.h.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/contract/training_document_limits.h.html#breadcrumbs"},"description":"Declarations and implementations in src/backend/models/rfdetr/contract/training_document_limits.h.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/contract/training_document_limits.h.html#article"},"name":"src/backend/models/rfdetr/contract/training_document_limits.h · MMLTK API","url":"https://mmltk.github.io/api/src/backend/models/rfdetr/contract/training_document_limits.h.html"},{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/contract/training_document_limits.h.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/backend/models/rfdetr/contract/training_document_limits.h.","headline":"src/backend/models/rfdetr/contract/training_document_limits.h","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/contract/training_document_limits.h.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/backend/models/rfdetr/contract/training_document_limits.h.html"},{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/contract/training_document_limits.h.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/backend/models/","name":"src/backend/models","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/backend/models/rfdetr/contract/training_document_limits.h.html","name":"training_document_limits.h","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/backend/models/">src/backend/models</a> / training_document_limits.h<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>training_document_limits.h</h1><span id="s-7d23980fdbe713b1"></span><details class="member"><summary><code>kTrainingManifestLimits</code> Manifest decoding budget with 65,536 items and 32 nesting levels.</summary><article id="s-b00871aad712f4ad" data-symbol-id="native-e9ddaf0b5b1f45eaa1c6bdb0716bf2f5"><h2><a href="#s-b00871aad712f4ad">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>kTrainingManifestLimits</a></h2><p class="brief">Manifest decoding budget with 65,536 items and 32 nesting levels.</p><pre class="signature"><code>inline constexpr <a href="/api/shared/limits.html">frameworks::serialization::wire::Limits</a> kTrainingManifestLimits{
+  .max_bytes = kTrainingManifestBytes, .max_items = 65536, .max_depth = 32};</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/contract/training_document_limits.h#L8">src/backend/models/rfdetr/contract/training_document_limits.h:8</a></p></article></details><span id="s-5fec3fb01824c3bf"></span><details class="member"><summary><code>kTrainingRecordLimits</code> Bound a training record to 8,192 items and depth 32.</summary><article id="s-cc6afdc18a1b385e" data-symbol-id="native-86868dc7ff770426c5b369c7be9d0d5a"><h2><a href="#s-cc6afdc18a1b385e">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>kTrainingRecordLimits</a></h2><p class="brief">Bound a training record to 8,192 items and depth 32.</p><pre class="signature"><code>inline constexpr <a href="/api/shared/limits.html">frameworks::serialization::wire::Limits</a> kTrainingRecordLimits{
+  .max_bytes = kTrainingRecordBytes, .max_items = 8192, .max_depth = 32};</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/contract/training_document_limits.h#L11">src/backend/models/rfdetr/contract/training_document_limits.h:11</a></p></article></details><span id="s-3ea85e1ecc91d47c"></span><details class="member"><summary><code>kTrainingProgressDocumentLimits</code> Allow 131,072 items at depth 32 for retained training progress.</summary><article id="s-fbaf8eef8b2f9391" data-symbol-id="native-c599559e447a6da957cb6b3f5c63ab70"><h2><a href="#s-fbaf8eef8b2f9391">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>kTrainingProgressDocumentLimits</a></h2><p class="brief">Allow 131,072 items at depth 32 for retained training progress.</p><pre class="signature"><code>inline constexpr <a href="/api/shared/limits.html">frameworks::serialization::wire::Limits</a> kTrainingProgressDocumentLimits{
+  .max_bytes = kTrainingProgressDocumentBytes, .max_items = 131072, .max_depth = 32};</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/contract/training_document_limits.h#L14">src/backend/models/rfdetr/contract/training_document_limits.h:14</a></p></article></details><span id="s-8a8a535d1bb6a698"></span><details class="member"><summary><code>kTrainingPreparationLimits</code> Restrict preparation metadata to 1,024 bytes, sixteen items and depth four.</summary><article id="s-ea6e2904d4aa71da" data-symbol-id="native-ec111a2381740aae06bfc7bcc1db6930"><h2><a href="#s-ea6e2904d4aa71da">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>kTrainingPreparationLimits</a></h2><p class="brief">Restrict preparation metadata to 1,024 bytes, sixteen items and depth four.</p><pre class="signature"><code>inline constexpr <a href="/api/shared/limits.html">frameworks::serialization::wire::Limits</a> kTrainingPreparationLimits{
+  .max_bytes = 1024, .max_items = 16, .max_depth = 4};</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/contract/training_document_limits.h#L17">src/backend/models/rfdetr/contract/training_document_limits.h:17</a></p></article></details><span id="s-0a8a03debe8999ac"></span><details class="member"><summary><code>kTrainingSelectionLimits</code> Limit published and admitted selections to 4,096 items at depth 32.</summary><article id="s-367010a628bae508" data-symbol-id="native-b4d67bce9252ae377992a992b20a4d36"><h2><a href="#s-367010a628bae508">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>kTrainingSelectionLimits</a></h2><p class="brief">Limit published and admitted selections to 4,096 items at depth 32.</p><pre class="signature"><code>inline constexpr <a href="/api/shared/limits.html">frameworks::serialization::wire::Limits</a> kTrainingSelectionLimits{
+  .max_bytes = kTrainingSelectionBytes, .max_items = 4096, .max_depth = 32};</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/contract/training_document_limits.h#L20">src/backend/models/rfdetr/contract/training_document_limits.h:20</a></p></article></details><span id="s-4095a9694d5ef670"></span><details class="member"><summary><code>kTrainingSelectionObserverLimits</code> Permit observers to read up to 65,536 selection items under the same byte limit.</summary><article id="s-ad9d35e1925f0894" data-symbol-id="native-5c544e697ad23a87375a8ff766b8c6c8"><h2><a href="#s-ad9d35e1925f0894">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>kTrainingSelectionObserverLimits</a></h2><p class="brief">Permit observers to read up to 65,536 selection items under the same byte limit.</p><pre class="signature"><code>inline constexpr <a href="/api/shared/limits.html">frameworks::serialization::wire::Limits</a> kTrainingSelectionObserverLimits{
+  .max_bytes = kTrainingSelectionBytes, .max_items = 65536, .max_depth = 32};</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/contract/training_document_limits.h#L23">src/backend/models/rfdetr/contract/training_document_limits.h:23</a></p></article></details></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/contract/training_document_limits.h">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

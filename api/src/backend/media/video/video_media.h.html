@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/backend/media/video/video_media.h · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/backend/media/video/video_media.h.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/backend/media/video/video_media.h.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/backend/media/video/video_media.h · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/backend/media/video/video_media.h.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/backend/media/video/video_media.h.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/backend/media/video/video_media.h · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/backend/media/video/video_media.h.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/backend/media/video/video_media.h.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/backend/media/video/video_media.h.html#breadcrumbs"},"description":"Declarations and implementations in src/backend/media/video/video_media.h.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/backend/media/video/video_media.h.html#article"},"name":"src/backend/media/video/video_media.h · MMLTK API","url":"https://mmltk.github.io/api/src/backend/media/video/video_media.h.html"},{"@id":"https://mmltk.github.io/api/src/backend/media/video/video_media.h.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/backend/media/video/video_media.h.","headline":"src/backend/media/video/video_media.h","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/backend/media/video/video_media.h.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/backend/media/video/video_media.h.html"},{"@id":"https://mmltk.github.io/api/src/backend/media/video/video_media.h.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/backend/media/","name":"src/backend/media","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/backend/media/video/video_media.h.html","name":"video_media.h","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/backend/media/">src/backend/media</a> / video_media.h<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>video_media.h</h1><div class="source-entry" id="s-0cabd63ee4a0a1c0" data-pagefind-ignore><a href="/api/prediction/videotiming.html#s-5b3dffdf8588a80e">mmltk::backend::media::video::VideoTiming</a> <small>· struct · line 8</small></div><div class="source-entry" id="s-7c5c6211522c79b6" data-pagefind-ignore><a href="/api/prediction/videotiming.html#s-bca4422c570d3c94">mmltk::backend::media::video::VideoTiming::pts</a> <small>· field · line 10</small></div><div class="source-entry" id="s-8119dada38a2b22d" data-pagefind-ignore><a href="/api/prediction/videotiming.html#s-9ce56a729b5d83fe">mmltk::backend::media::video::VideoTiming::duration</a> <small>· field · line 12</small></div><div class="source-entry" id="s-d5671bc8fdcc9dc2" data-pagefind-ignore><a href="/api/prediction/videotiming.html#s-d233d71743d4a7a8">mmltk::backend::media::video::VideoTiming::time_base_numerator</a> <small>· field · line 14</small></div><div class="source-entry" id="s-8c2a8953c2d1f69c" data-pagefind-ignore><a href="/api/prediction/videotiming.html#s-351272bab91ca171">mmltk::backend::media::video::VideoTiming::time_base_denominator</a> <small>· field · line 16</small></div><div class="source-entry" id="s-fffc84a6db1ef49e" data-pagefind-ignore><a href="/api/prediction/videomediainfo.html#s-222afba60e4cd1c1">mmltk::backend::media::video::VideoMediaInfo</a> <small>· class · line 21</small></div><div class="source-entry" id="s-d42cd2753b589509" data-pagefind-ignore><a href="/api/prediction/videomediainfo.html#s-42bc0f3547cb233a">mmltk::backend::media::video::VideoMediaInfo::width</a> <small>· field · line 25</small></div><div class="source-entry" id="s-0368a163b0e5c646" data-pagefind-ignore><a href="/api/prediction/videomediainfo.html#s-35d09b1085acd19a">mmltk::backend::media::video::VideoMediaInfo::height</a> <small>· field · line 27</small></div><div class="source-entry" id="s-d6a543ece7b05a30" data-pagefind-ignore><a href="/api/prediction/videomediainfo.html#s-04582891d99b38fa">mmltk::backend::media::video::VideoMediaInfo::rate_numerator</a> <small>· field · line 29</small></div><div class="source-entry" id="s-fcd4313eafa6a548" data-pagefind-ignore><a href="/api/prediction/videomediainfo.html#s-b5d222903dbc35d1">mmltk::backend::media::video::VideoMediaInfo::rate_denominator</a> <small>· field · line 31</small></div><div class="source-entry" id="s-1457e060927e336e" data-pagefind-ignore><a href="/api/prediction/videomediainfo.html#s-5ed2fbe808708faf">mmltk::backend::media::video::VideoMediaInfo::state_</a> <small>· field · line 35</small></div><div class="source-entry" id="s-e6327ddd8a6b33dc" data-pagefind-ignore><a href="/api/prediction/videoaudiopacket.html#s-f817830d546385fd">mmltk::backend::media::video::VideoAudioPacket</a> <small>· class · line 41</small></div><div class="source-entry" id="s-65d0186721c30509" data-pagefind-ignore><a href="/api/prediction/videoaudiopacket.html#s-29138ba72f4fa599">mmltk::backend::media::video::VideoAudioPacket::state_</a> <small>· field · line 47</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/video/video_media.h">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

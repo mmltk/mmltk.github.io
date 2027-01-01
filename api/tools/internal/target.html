@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Target · struct · Developer tooling · MMLTK API</title>
+<meta name="description" content="Accumulate one consolidated duplication and its unique source locations.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/tools/internal/target.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Target · struct · Developer tooling · MMLTK API">
+<meta property="og:description" content="Accumulate one consolidated duplication and its unique source locations.">
+<meta property="og:url" content="https://mmltk.github.io/api/tools/internal/target.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Target · struct · Developer tooling · MMLTK API">
+<meta name="twitter:description" content="Accumulate one consolidated duplication and its unique source locations.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/tools/internal/target.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/tools/internal/target.html#breadcrumbs"},"description":"Accumulate one consolidated duplication and its unique source locations.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/tools/internal/target.html#article"},"name":"Target · struct · Developer tooling · MMLTK API","url":"https://mmltk.github.io/api/tools/internal/target.html"},{"@id":"https://mmltk.github.io/api/tools/internal/target.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Accumulate one consolidated duplication and its unique source locations.","headline":"Target · struct · Developer tooling","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/tools/internal/target.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/tools/internal/target.html"},{"@id":"https://mmltk.github.io/api/tools/internal/target.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/tools/","name":"Developer tooling","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/tools/build-and-maintenance/","name":"Build and maintenance","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/tools/internal/target.html","name":"Target","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><div class="topics"><a href="/api/tools/testing/">Testing</a><a href="/api/tools/diagnostics/">Diagnostics</a><a href="/api/tools/documentation/">Documentation</a><a href="/api/tools/build-and-maintenance/" aria-current="location">Build and maintenance</a></div><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/tools/">Developer tooling</a> / <a href="/api/tools/build-and-maintenance/">Build and maintenance</a> / Target<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">Target</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Developer tooling · Implementation detail</div><article id="s-04afde1d7a941707" data-symbol-id="native-6b31149790448d6d449dd23a531b841d"><h2><a href="#s-04afde1d7a941707">mmltk::<wbr>tools::<wbr>cpd::<wbr>filterCpdCandidates()::<wbr>Target</a></h2><p class="brief">Accumulate one consolidated duplication and its unique source locations.</p><pre class="signature"><code><span class="keyword">struct</span> Target</code></pre><p class="meta" data-pagefind-ignore>C++ · record · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/cleanup/cpd_patterns.cpp#L1608">tools/cleanup/cpd_patterns.cpp:1608</a></p></article><h2 id="fields">Fields</h2><details class="member"><summary><code>duplication</code> Preserve the chosen match metadata while rebuilding its location list.</summary><article id="s-dccd55351cd7fce5" data-symbol-id="native-9d5ec69ca2117e5034235fba16472a1d"><h2><a href="#s-dccd55351cd7fce5">mmltk::<wbr>tools::<wbr>cpd::<wbr>filterCpdCandidates()::<wbr>Target::<wbr>duplication</a></h2><p class="brief">Preserve the chosen match metadata while rebuilding its location list.</p><pre class="signature"><code><a href="/api/tools/internal/json-s-fefe7743ea5b9259.html">Json</a> duplication;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/cleanup/cpd_patterns.cpp#L1610">tools/cleanup/cpd_patterns.cpp:1610</a></p></article></details><details class="member"><summary><code>occurrences</code> Deduplicate locations by identity in first-seen order.</summary><article id="s-9a3340c386b5d1e0" data-symbol-id="native-8c79840993b81883df6a956eb7c8c0e1"><h2><a href="#s-9a3340c386b5d1e0">mmltk::<wbr>tools::<wbr>cpd::<wbr>filterCpdCandidates()::<wbr>Target::<wbr>occurrences</a></h2><p class="brief">Deduplicate locations by identity in first-seen order.</p><pre class="signature"><code>OrderedMap&lt;<a href="/api/tools/internal/json-s-fefe7743ea5b9259.html">Json</a>&gt; occurrences;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/cleanup/cpd_patterns.cpp#L1612">tools/cleanup/cpd_patterns.cpp:1612</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/commands.html">Handbook · Command reference</a></li><li><a href="/api/tools/cleanup/cpd_patterns.cpp.html">tools/cleanup/cpd_patterns.cpp</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-04afde1d7a941707">Declaration</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

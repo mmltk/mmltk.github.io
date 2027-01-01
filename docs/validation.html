@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation and focused tests · MMLTK</title>
+<meta name="description" content="Select MMLTK tests, read completion receipts, retry failed cases and check GPU, Wayland and numerical results with the native wrapper.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/validation.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Validation and focused tests · MMLTK">
+<meta property="og:description" content="Select MMLTK tests, read completion receipts, retry failed cases and check GPU, Wayland and numerical results with the native wrapper.">
+<meta property="og:url" content="https://mmltk.github.io/docs/validation.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Validation and focused tests · MMLTK">
+<meta name="twitter:description" content="Select MMLTK tests, read completion receipts, retry failed cases and check GPU, Wayland and numerical results with the native wrapper.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/validation.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/validation.html#breadcrumbs"},"description":"Select MMLTK tests, read completion receipts, retry failed cases and check GPU, Wayland and numerical results with the native wrapper.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/validation.html#article"},"name":"Validation and focused tests · MMLTK","url":"https://mmltk.github.io/docs/validation.html"},{"@id":"https://mmltk.github.io/docs/validation.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Engineering","description":"Select MMLTK tests, read completion receipts, retry failed cases and check GPU, Wayland and numerical results with the native wrapper.","headline":"Validation and focused tests","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/validation.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/validation.html"},{"@id":"https://mmltk.github.io/docs/validation.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/validation.html","name":"Validation","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html" aria-current="page">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Validation<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="validation-and-focused-tests">Validation and focused tests</h1>
+<p><a href="/docs/README.html">Handbook</a> · <a href="https://github.com/rlewkowicz/mmltk/blob/main/README.md#build">Quick start</a> · <a href="/docs/logging.html">Logging</a> · <a href="/docs/headless-wayland.html">Headless Wayland</a></p>
+<p>For a focused change, <a href="#native-and-browser-suites">choose a suite</a> and
+<a href="#selection-environment-deadlines-and-debugging">filter by executable or case</a>.
+<strong>Even filtered <code>--test all</code> <a href="#replacing-an-active-test-run">replaces active tests</a>
+in this checkout.</strong></p>
+<p>For <a href="https://github.com/rlewkowicz/mmltk/blob/main/AGENTS.md#final-validation-workflow">Final Validation</a>, check
+<a href="#shiftlut-reference-images">ShiftLUT images</a>, <a href="#device-and-storage-selection">devices and storage</a>
+and <a href="#live-camera-capture">camera inputs</a> before the two post-build runs.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> all</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> workspace-wayland<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>headless-compositor</span></span>
+</span></code></pre>
+<p>Keep passing cases. After fixing product code, run <code>./mmltk --build</code> and
+<a href="#native-test-execution">resume failed, affected and unexecuted checks</a>.</p>
+<table><thead><tr><th>Optional evidence</th><th>Selection</th></tr></thead><tbody>
+<tr><td><a href="#timing-benchmarks">Timing</a></td><td>Explicit case or tag</td></tr>
+<tr><td><a href="#independent-upstream-diagnostic">Detector tensors and baseline session</a></td><td><code>--with-upstream</code>. Tensors alone can exceed 1 TiB.</td></tr>
+<tr><td><a href="#encoder-pretraining-evidence">Encoder only</a></td><td><code>--with-upstream=encoder-pretraining</code></td></tr>
+<tr><td><a href="#deployment-conformance">Deployment only</a></td><td><code>--with-upstream=quantization</code></td></tr>
+</tbody></table>
+<p>Choose one preparation mode with <code>all</code> or <code>rfdetr</code>. Only the detector
+mode prepares a missing baseline session. Ordinary runs skip external
+cases lacking evidence. To reuse existing inputs without preparing missing ones,
+pass <code>--env NAME=PATH</code> for <code>MMLTK_RFDETR_UPSTREAM_ORACLE_DIR</code>,
+<code>MMLTK_RFDETR_BASELINE_SESSION</code>, <code>MMLTK_RFDETR_QUANTIZATION_DIR</code> or
+<code>MMLTK_RFDETR_ENCODER_PRETRAINING_DIR</code>. The last also enables an optional
+Wayland lifecycle. New-model numerical acceptance requires passing comparisons.</p>
+<h2 id="documentation-coverage">Documentation coverage</h2>
+<p>To review a <a href="/docs/build.html#documentation-site">local render</a>, run
+<code>./mmltk --docs inspect</code>. Look under <code>build/validation/docs/</code> for desktop
+and mobile captures. The full preview exercises the dataset workflow,
+type and overload navigation, source links and qualified-name search.
+Check the workflow against the application and inspect a long signature
+and a private member.</p>
+<p>Write the contract once at the owning declaration. For a reflected field
+that supplies a generated Rust binding, describe its units, limits and
+meaning on the native member. The generated binding needs no second copy.
+Keep workflow steps and cross-system handoffs in the handbook.</p>
+<p>Use <code>///</code> immediately above a C++ declaration. State what the caller needs
+to know, including borrowed lifetimes, cancellation and failure behavior.
+Use <code>@param name</code> for argument details and <code>@return</code> for results. See the
+<a href="/api/src/common/concurrency/worker_pool.h.html">worker pool</a> for examples. Rust
+uses doc comments on ordinary declarations. Inside a Rust macro invocation,
+put <code>////</code> directly above each variant or payload field on its own line.
+This gives the reference a description without adding an attribute to the
+macro input. Python accepts docstrings or leading <code>##</code> comments. Use
+<code>##</code> above declarations in CMake and shell scripts.</p>
+<p>The <a href="/docs/build.html#dma-package">DMA package</a> pins its source files by content.
+Keep its API descriptions in the tracked <a href="https://github.com/rlewkowicz/mmltk/blob/main/website/dma.json">website/dma.json</a>
+so documentation edits preserve the package. The collector matches each entry
+by file, line and declaration name and rejects stale entries.</p>
+<p>For a source audit, run <code>./mmltk --docs adapter</code> and then
+<code>./mmltk --docs inventory</code>. The inventory counts source locations. A
+forward declaration and a definition contribute two locations to one
+reference entry. Reopening a named namespace also shares its contract
+across files. A clean inventory alone says nothing about missing prose.</p>
+<p>Two kinds of articles can rely on documentation at the source.</p>
+<table><thead><tr><th>Article</th><th>Where to check its contract</th></tr></thead><tbody>
+<tr><td>Rust re-export resolved by rustdoc</td><td>Follow <strong>Original declaration</strong> to the definition.</td></tr>
+<tr><td>C++ <code>MMLTK_REFLECT_FIELDS</code> or <code>MMLTK_REFLECT_ENUM</code> invocation</td><td>Follow <strong>Registered type and macro</strong>. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/docs/native/project.py">native projection</a> must identify a unique record or enum and a unique macro definition. Document both owners.</td></tr>
+</tbody></table>
+<p>Use <code>./mmltk --docs check</code> for a fresh extraction, render and coverage check.
+Read the evidence in <code>build/docs/</code> in this order.</p>
+<table><thead><tr><th>Evidence</th><th>What to check</th></tr></thead><tbody>
+<tr><td><code>inventory.jsonl</code></td><td>Source names, locations and original declarations</td></tr>
+<tr><td><code>native/unresolved.json</code> and <code>collect.json</code></td><td>Compiler observations and source sites that could not be matched</td></tr>
+<tr><td><code>symbols.jsonl</code></td><td>Merged declarations, visibility and authored contracts</td></tr>
+<tr><td><code>audit.json</code></td><td>Reachable pages, missing assets, broken anchors and site size</td></tr>
+<tr><td><code>coverage.json</code></td><td>Missing or duplicate declarations, absent prose and rendering errors</td></tr>
+</tbody></table>
+<p>In <code>coverage.json</code>, compare <code>matched</code> to <code>declarations</code> for source locations,
+and <code>rendered</code> to <code>records</code> for articles. Use <code>contracts.files</code> to find where
+to write missing prose. <code>documented</code> and <code>missing</code> count owning articles.
+<code>linked</code> and <code>unresolved</code> count both re-exports and reflection registrations
+that rely on verified links for their prose. An unresolved article has at
+least one owner missing a usable contract. Follow the links and fix the owner.</p>
+<p>After a source edit, regenerate before judging coverage. On a current build,
+<code>./mmltk --docs coverage</code> repeats the comparison. Review contracts against
+callers and implementations for lifetime, failure and concurrency details.
+Documentation coverage measures reference completeness separately from runtime
+test coverage.</p>
+<h2 id="formatting-and-static-analysis">Formatting and static analysis</h2>
+<p>Run <code>./mmltk --tidy</code> for all first-party native graphs and Rust formatting
+(Iced, Studio and Phone). Supported translation units go through clang-tidy.
+GCC builds the objects for reflection and module checks. Review the entire
+<a href="/docs/logging.html#wrapper-build-test-and-tidy-transcripts">transcript</a> and group
+failures by cause before retrying.</p>
+<table><thead><tr><th>Task</th><th>Add to <code>./mmltk --tidy</code></th></tr></thead><tbody>
+<tr><td>Retry changed units and blocked importers together</td><td><code>--file PATH...</code> skips package-wide Rust formatting</td></tr>
+<tr><td>Resume an interrupted run</td><td><code>--start-at PATH</code> retains Rust formatting</td></tr>
+<tr><td>Format native files</td><td><code>--format-only</code> and optionally <code>--file PATH...</code></td></tr>
+<tr><td>Format Rust</td><td><code>--rust-only</code></td></tr>
+</tbody></table>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/.clang-format">Native formatting</a> uses two spaces per level, four for
+continuations and 100 columns. Align access labels with the class. Leave
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/.clang-format-ignore">pinned sources</a> untouched. Keep analysis settings
+in <a href="https://github.com/rlewkowicz/mmltk/blob/main/.clang-tidy">clang-tidy</a>.</p>
+<h3 id="native-tool-analysis">Native tool analysis</h3>
+<p>Use <code>./mmltk --tidy-tools</code> for the <a href="/docs/build.html#standalone-tools-module-graph">standalone graph</a>.
+For a focused retry, use <code>./mmltk --tidy-tools --file tools/mmltk.cpp</code>.
+Include changed modules and their direct importers in the same invocation.</p>
+<h2 id="pch-include-audit">PCH include audit</h2>
+<p>Use <code>./mmltk --audit-includes report</code> on the Release graph. Review
+<code>output/include-audit.{json,md}</code>, then run <code>./mmltk --audit-includes preview</code>
+to see proposed edits. Use <code>fix</code> only after checking the matching compiler
+contexts. A header can rely on a precompiled include in one target and
+require a direct include in another. See the <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/cleanup/audit_includes.cpp">auditor</a>
+and <a href="/docs/build.html#target-declarations-and-precompiled-headers">target declarations</a>.</p>
+<h2 id="deduplication-reports">Deduplication reports</h2>
+<p>Run <code>./mmltk --cleanup-report all</code>. To narrow a retry, replace <code>all</code> with
+<code>cpp</code>, <code>frontend</code> or <code>tools</code>. Check each output's freshness after a failure.
+The wrapper stops at the first failed profile.</p>
+<ol>
+<li>Read <code>hits</code> and <code>structural_hits</code> in <code>cleanup/&lt;profile&gt;-code-deduplication.json</code>.
+Start with behavior repeated across files. Include both <code>cpp</code> and
+<code>frontend</code> for Rust work and check the Studio findings in the latter.</li>
+<li>Compare the full matching regions and their callers. Move a shared rule
+to its owner. Derive projections from <a href="/docs/reflection.html">canonical declarations</a>.</li>
+<li>Inspect <code>cleanup/rejected.json</code> for filtering and suppression evidence.
+Apply <a href="https://github.com/rlewkowicz/mmltk/blob/main/AGENTS.md#deduplication-rules">narrow suppressions</a> only for
+verified false positives. Rerun the affected profiles.</li>
+</ol>
+<h2 id="raw-cpd-and-declaration-formatting">Raw CPD and declaration formatting</h2>
+<p>Use <code>./mmltk --raw-cpd</code> for exact token matches from 12 tokens, including
+those hidden by normal report filters. Add <code>--tools</code> for standalone tools.
+Read the original text and coordinates in <code>cleanup/declarations-raw.json</code>
+or <code>cleanup/tools-raw.json</code>. Use <code>--output PATH.json</code> to retain another run.</p>
+<h3 id="native-source-audit">Native source audit</h3>
+<p>Compare two passes over unchanged <code>src/</code>. The first matches exact spelling.
+The second normalizes identifiers for CPD. Both default to 49 CPD tokens
+and four Duplo lines.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>raw-cpd</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>src</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>output</span> build/validation/raw.json</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>raw-cpd</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>src</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>ignore-identifiers</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>output</span> build/validation/renamed.json</span>
+</span></code></pre>
+<h3 id="review-candidates-and-the-large-file-queue">Review candidates and the large-file queue</h3>
+<p>Run <code>./mmltk --raw-cpd --review</code>. Start with <code>cleanup/declarations-review.md</code>.
+Open the sibling JSON for complete spans. Review files over 500 lines and
+each candidate family. Size alone says little about whether two operations
+belong together. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/cleanup/review_patterns.cpp">review</a> leaves
+the extraction decision to the maintainer.</p>
+<h3 id="annotation-formatter">Annotation formatter</h3>
+<p>Run <code>./mmltk --format-declarations check</code>. Exit 1 means safe edits are pending,
+2 means an error. Check <code>cleanup/declarations-format.json</code> for manual findings
+even on success. Replace <code>check</code> with <code>preview</code>, then <code>fix</code> to apply safe
+<a href="/docs/reflection.html#short-annotation-syntax">annotation</a> and include edits. Repeat
+<code>--file PATH</code> for a focused pass. Macro checks still span the inventory.</p>
+<h2 id="native-and-browser-suites">Native and browser suites</h2>
+<p>Start with <code>./mmltk --test list</code>. Native suites build their selected targets
+in the cached graph before execution. Use the <a href="/api/tools/driver/native_test_program.h.html">suite inventory</a>
+to find an executable's owner.</p>
+<table><thead><tr><th>Change</th><th>Start with <code>./mmltk --test</code></th></tr></thead><tbody>
+<tr><td>Data, system, CLI, model catalog</td><td><code>core</code></td></tr>
+<tr><td>Controller, GPU, presentation or Live</td><td><code>application-systems</code></td></tr>
+<tr><td>Shared contracts and serialization</td><td><code>application-contracts</code></td></tr>
+<tr><td>Browser transport or process lifetime</td><td><code>transport</code> or <code>browser-runtime</code></td></tr>
+<tr><td>Training, inference or export</td><td><code>rfdetr</code></td></tr>
+<tr><td>Iced, Studio, Phone and browser adapters</td><td><code>browser-app</code></td></tr>
+<tr><td>Rendered workflows</td><td><a href="#packaged-wayland-acceptance"><code>workspace-wayland</code></a></td></tr>
+</tbody></table>
+<p>An unfiltered <code>all</code> runs ordinary native tests, <a href="#live-camera-capture">physical cases</a>,
+<code>browser-app</code> and the <a href="#native-tool-fixtures">three tool suites</a>. It builds
+the packaged Wayland target for a separate run. Request <a href="#timing-benchmarks">timing</a>,
+profiles and <a href="#standalone-cudavulkan-diagnostic">CUDA/Vulkan</a> explicitly.</p>
+<h3 id="shiftlut-reference-images">ShiftLUT reference images</h3>
+<p>Before unfiltered CUDA tests, build <a href="/docs/build.html#release-builds">Release</a> and
+run <code>./mmltk --export-shiftlut --source ../ShiftLUT --verify-only</code> against an
+independent <a href="/docs/commands.html#shiftlut-model-tooling">ShiftLUT checkout</a>. Keep both
+source and expected RGBA images in <code>build/validation/atlas-viewer-residency/shiftlut/</code>.
+Regenerate when the model or tables change. Missing references fail the
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/upscale/tests/shiftlut_lookup.test.cpp">resident comparison</a>.</p>
+<h3 id="native-test-execution">Native test execution</h3>
+<p>Use <a href="/docs/commands.html#process-snapshots">process snapshots</a> for a quiet run and
+<a href="/docs/logging.html#catch-selection-and-terminal-evidence">Catch records</a> for its verdict.
+<code>[ RUN ]</code> starts a case. Section times show progress. Check the case terminal
+status, skip reason and process exit even if a later executable starts.</p>
+<p>By default the wrapper runs one native executable or
+<a href="/docs/headless-wayland.html#parallel-sessions">private Wayland session</a> at a time.
+Rust uses up to four test threads. Set <code>MMLTK_TEST_JOBS</code> to a positive
+integer to override these defaults. The wrapper caps the count at the
+number of online CPUs.</p>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/native_test_batch.cpp">batch scheduler</a> writes a receipt
+for a native batch even with one worker. With multiple workers and executables,
+it splits RF-DETR core into two shards unless you pass runner arguments or
+forward <code>BAZEL_TEST</code>. To opt in, use <code>MMLTK_TEST_JOBS=2 ./mmltk --test rfdetr</code>.</p>
+<pre><code><span class="text plain">build/validation/native-&lt;pid&gt;-&lt;start&gt;.tsv
+  during run    job, exit, start and end in completion order
+  after run     one row per executable in selection order
+  .logs/        completed.tsv and individual job logs
+</span></code></pre>
+<p>Look for missing jobs and failed shards in <code>completed.tsv</code> after interruption.
+The final receipt combines shards and the wrapper returns the first failure
+in selection order. Standalone and supplemental cases report separately.
+Retry partial jobs by case name. For a wholly unstarted shard on the same
+build, retain its order and index.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> rfdetr<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>executable</span> mmltk_backend_models_rfdetr_core_tests<span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> <span class="punctuation separator continuation line shell">\
+</span>  --order decl --shard-count 2 --shard-index 1</span>
+</span></code></pre>
+<h4 id="device-and-storage-selection">Device and storage selection</h4>
+<p>Use container-visible decimal GPU ordinals. Set <code>--env MMLTK_CUDA_TEST_DEVICE=0</code>
+for shared CUDA fixtures or <code>--env MMLTK_GDR_TEST_DEVICE=0</code> for GDR. Paired
+training defaults to 0 and 1 and skips if a second GPU is absent. An explicit
+<code>--env MMLTK_TRAINING_TEST_DEVICE_IDS=0,1</code> requires two distinct usable GPUs.
+Record hardware skips as coverage gaps.</p>
+<p>For file DMA configure <a href="/docs/gpu-dma.html#storage-and-tensor-layout">one to four volumes</a>
+in <code>/etc/mmltk-dma/storage-layout.json</code>. The directory and regular file must
+be root-owned with no group or other writes. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/runtime/prepare_dma_dataset.cpp">wrapper</a>
+projects the file read-only into eligible containers. Fixtures may skip
+without a profile. A supplied profile must pass device, filesystem and space
+checks. For distributed training confirm both GPUs admit a common file route.</p>
+<p><strong>Raw tests can write a dedicated partition.</strong> Complete <a href="/docs/gpu-dma.html#storage-and-tensor-layout">storage enrollment</a>
+and the protected serial and PARTUUID inventory first. Only then supply
+<code>MMLTK_DMA_RAW_TARGETS</code> as colon-separated <code>/dev/mmltk-nvme-&lt;PARTUUID&gt;</code>
+endpoints. Check <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/host/admit-raw-target">admission</a> and
+actual case outcomes. A file profile grants no raw access.</p>
+<h4 id="dma-package-checks">DMA package checks</h4>
+<p>Run <code>./mmltk --test core --executable mmltk_entrypoints_tools_tests -- '[dma_package]'</code>
+for <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/tools/tests/gpu_dma_package.test.cpp">package inventory, simulated installation and recovery</a>.
+Use the <a href="/docs/gpu-dma.html#package-selection">host procedure</a> for real installation.</p>
+<h4 id="local-benchmark-inputs">Local benchmark inputs</h4>
+<p>Check <code>build/validation/gpu-dma-execution/</code> before running a paired workload.
+The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/tests/optimization/training_quality.test.cpp">training quality case</a>
+uses <code>training-benchmark-recipe.json</code>, <code>dataset/categories.json</code>, cached Atto
+weights and file DMA. <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/acceptance/tests/wayland/session.cpp">Seg Nano comparisons</a>
+need <code>live-benchmark-input.json</code> and its matching weights. Preserve the
+original inputs and their hashes.</p>
+<h3 id="timing-benchmarks">Timing benchmarks</h3>
+<p>Select hidden benchmarks explicitly. Check <a href="#device-and-storage-selection">storage</a>
+and <a href="#live-camera-capture">camera access</a> first.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> core<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>executable</span> mmltk_backend_data_tests<span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>[dma_throughput]<span class="punctuation definition string end shell">&#39;</span></span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> rfdetr<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>executable</span> mmltk_backend_models_rfdetr_training_tests<span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>[dma_p2p]<span class="punctuation definition string end shell">&#39;</span></span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> application-systems<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>executable</span> mmltk_backend_media_live_tests <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>env</span> MMLTK_LIVE_CAMERA_PATH=/dev/video0<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>capture-usb</span><span class="keyword operator assignment option shell">=</span>UsbVramDma<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>qualify-capture</span><span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>[usb_acquisition]<span class="punctuation definition string end shell">&#39;</span></span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> workspace-wayland<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>headless-compositor</span><span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> workspace_wayland_performance -c <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>dma-buf 120/1<span class="punctuation definition string end shell">&#39;</span></span></span>
+</span></code></pre>
+<p>The first two measure completed reads and peer publication. USB acquisition
+excludes inference and presentation. Use <a href="#packaged-performance-comparisons">packaged comparisons</a>
+for the full path.</p>
+<h3 id="native-tool-fixtures">Native tool fixtures</h3>
+<p>Rebuild with <code>./mmltk --build-tools</code> after a tool edit. Use runner arguments
+after <code>--</code>. Omit native executable and environment selectors.</p>
+<table><thead><tr><th>Command</th><th>Narrow the selection</th></tr></thead><tbody>
+<tr><td><code>./mmltk --test cleanup-tool</code></td><td><code>-- --test-name-pattern PATTERN</code> applies to four commands. Check counts since an empty selection can succeed.</td></tr>
+<tr><td><code>./mmltk --test log-query-tool -- --list-tests</code></td><td>Replace <code>--list-tests</code> with exact <code>Class.test_method</code> names as separate arguments.</td></tr>
+<tr><td><code>./mmltk --test headless-compositor-tool -- --list-tests</code></td><td>Supply one exact compositor name or a capture test substring. Check both summaries.</td></tr>
+</tbody></table>
+<p>The cold-bootstrap ownership case requires the explicit
+<code>./mmltk --test log-query-tool --tools-ownership</code> invocation. Only that
+mode grants container root and the capabilities needed for ownership changes.</p>
+<h3 id="rf-detr-inference-profiles">RF-DETR inference profiles</h3>
+<p>Choose one checkpoint, ONNX graph or engine alongside a compiled split.
+Use the same artifact and companion for timing and accuracy.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> rfdetr-profile<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>executable</span> mmltk_rfdetr_profile_runner<span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> <span class="punctuation separator continuation line shell">\
+</span>  --compiled-path /workspace/compiled/val.bin --engine-path /workspace/output/model.engine <span class="punctuation separator continuation line shell">\
+</span>  --batch-size 1 --device-id 0 --warmup-runs 20 --repetitions 1 --model-frames 200 <span class="punctuation separator continuation line shell">\
+</span>  --report-path /workspace/build/validation/model-timing.json</span>
+</span></code></pre>
+<p>Use <code>--model-frames N</code> to isolate forward execution on preloaded GPU inputs,
+<code>--analysis-frames N --source-size S</code> for batch-one Live analysis through
+settled annotations, or omit both for <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/inference/tests/rfdetr_profile_runner.cpp">validation</a>.
+Record the GPU, artifact hash, geometry, warmup and scope alongside the report.</p>
+<h3 id="data-compilation-and-resampling-profiles">Data compilation and resampling profiles</h3>
+<p>Use a fresh output directory for each run. Hold geometry, input order,
+worker count and CPU affinity fixed across comparisons.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> data-profile<span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> --mode Compile --encoding Jpeg <span class="punctuation separator continuation line shell">\
+</span>  --test-dir /workspace/build/validation/data-profile-compile <span class="punctuation separator continuation line shell">\
+</span>  --width 384 --height 384 --perceptual --mixed-geometry --shuffle-geometry <span class="punctuation separator continuation line shell">\
+</span>  --num-images 256 --compile-workers 4 --warmup-runs 1 --repetitions 3</span>
+</span></code></pre>
+<p>Use <code>Resample</code> for decoded RGB, <code>Pipeline</code> for local benchmark publication,
+<code>Coconut</code> for the full recipe and <code>Loader</code> for compilation followed by CUDA
+reads. Keep setup costs separate from repeated work.</p>
+<h3 id="replacing-an-active-test-run">Replacing an active test run</h3>
+<p>Choose a named suite to preserve other runs. A valid <code>--test all</code>, even
+filtered, asks earlier tests in the checkout to stop and retires their
+containers before proceeding. Failed retirement blocks admission. Check
+<a href="/docs/commands.html#process-snapshots">processes</a> and <a href="/docs/logging.html#wrapper-build-test-and-tidy-transcripts">transcripts</a>.
+Help and suite listing leave active tests alone.</p>
+<h2 id="selection-environment-deadlines-and-debugging">Selection, environment, deadlines, and debugging</h2>
+<p>Put wrapper options before <code>--</code> and runner arguments after it. Use one quoted
+comma-separated Catch filter for a union. Verify the selected count and
+treat unmatched filters or <strong>No tests ran</strong> as failed selection.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> core<span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> --list-tests</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> application-systems<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>executable</span> mmltk_frameworks_gpu_tests <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>env</span> MMLTK_GDR_TEST_DEVICE=0<span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>[gdr][hardware]<span class="punctuation definition string end shell">&#39;</span></span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> browser-app<span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> --js-test-name-pattern <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>probe<span class="punctuation definition string end shell">&#39;</span></span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> browser-app<span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> --rust-package mmltk-browser-app view::workflow::gpu::tests</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> browser-app<span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> --rust-package mmltk-studio-compiler --features compile-fail-tests</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> core<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>executable</span> mmltk_common_system_tests<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>config</span> dev <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>gdb-command</span> run<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gdb-command</span> bt</span>
+</span></code></pre>
+<p>Repeat <code>--env NAME</code> or <code>--env NAME=VALUE</code> for native tests. Select one native
+executable for <code>--gdb</code> or ordered <code>--gdb-command</code> arguments. Packaged Wayland
+debugging requires a private compositor. Native Catch has no whole-executable
+deadline. Check <a href="#native-test-execution">progress</a> before interrupting a run.
+The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/acceptance/tests/wayland/session.cpp">Wayland harness</a> allows
+20 seconds for startup, six for ordinary interaction and 15 for native
+progress. Advancing model work can earn 90 seconds in its current phase.
+Inspect the phase before diagnosing a timeout.</p>
+<h2 id="native-symbol-and-link-diagnostics">Native symbol and link diagnostics</h2>
+<p>Inspect artifacts from the failing build in the existing development image.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>diagnose-native-symbols</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>match</span> RgbImageResizer<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>limit</span> 30 <span class="punctuation separator continuation line shell">\
+</span>  .cache/cmake/release/src/backend/data/libmmltk_backend_data.a</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>diagnose-native-symbols</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>elf-layout</span> .cache/firefox/obj-minimal-opt/dist/firefox/libxul.so</span>
+</span></code></pre>
+<p>For a <a href="/docs/logging.html#firefox-sigsegv-recovery">Firefox fault</a>, add the instruction
+offset within its mapping to the mapping's file offset. Locate the executable
+segment and add the offset within it to the segment virtual address. Pass
+that value to <code>--address</code> on the matching <a href="/docs/build.html#release-builds">debug file</a>.
+Confirm the defect with a test or gated diagnostics.</p>
+<p><code>./mmltk --diagnose-native-link mmltk</code> repeats the Release link in
+<code>build/diagnostics/native-link.*</code>. Use it when builds are permitted.
+Inspect <code>command.json</code> and <code>link.map</code> and trace a mangled name with
+<code>--trace-symbol SYMBOL</code>. The diagnostic leaves the packaged binary untouched.</p>
+<h2 id="standalone-cudavulkan-diagnostic">Standalone CUDA/Vulkan diagnostic</h2>
+<p>Run <code>./mmltk --test cuda-vulkan -- --help</code> to build the Release probe and see
+its arguments. Use <code>./mmltk --test cuda-vulkan -- 894 512 2 2 1 2 0 0</code> to
+isolate interop from Firefox and the compositor. Check allocation, descriptor
+ownership, timeline progress and pixels. The probe has a 120-second limit.
+See <a href="/docs/logging.html#vulkan-diagnostics-and-descriptor-provenance">descriptor evidence</a>.</p>
+<p>For a standalone C++ probe run <code>./mmltk --diagnose-gpu-program ./probe.cpp</code>.
+Put <code>--torch</code>, <code>--onnx</code> and any <code>--input PATH</code> options before the source.
+Pass program arguments afterward. Inputs appear read-only at
+<code>/diagnostic/input/0</code>, <code>/diagnostic/input/1</code> and so on. See
+<a href="/docs/gpu-execution.html#model-artifact-inspection">model inspection</a>.</p>
+<h2 id="packaged-wayland-acceptance">Packaged Wayland acceptance</h2>
+<p>Build with <code>./mmltk --build</code>. Run <code>./mmltk --test workspace-wayland --headless-compositor</code>
+for <a href="/docs/headless-wayland.html">private Weston sessions</a>. Omit <code>--headless-compositor</code>
+to use the visible desktop. Match package, viewport, fonts, theme, scale,
+scroll and frame state before comparing pixels.</p>
+<p>Read the <a href="/docs/headless-wayland.html#parallel-sessions">session output</a>, captures and
+<a href="/docs/logging.html#rendered-ui-acceptance-evidence">presentation evidence</a> together.</p>
+<h3 id="controller-and-process-lifetime">Controller and process lifetime</h3>
+<p>Expect browser readiness, input settlement, native progress, a fresh draw
+and a complete drain at shutdown. On a timeout read <code>workflow-stalled-&lt;profile&gt;</code>
+and the log tails. Check host exit, Firefox terminal status, released readers
+and <a href="/docs/headless-wayland.html#output-readiness-and-shutdown">Weston teardown</a>
+independently. <a href="/docs/logging.html#firefox-sigsegv-recovery">Recovery</a> must show one
+host and two browser identities across the fault.</p>
+<h3 id="responsive-workspace-captures">Responsive workspace captures</h3>
+<p>Select <code>workspace_wayland_workflows -c live-screen-masks</code>. Compare
+<code>ui-redesign/</code> and <code>studio-redesign/</code> captures against the <a href="/docs/layout.html">layout atlas</a>
+at the granted sizes. Check clipped labels, independent scroll regions,
+fixed footers and focus after a resize. Pair each PNG with the corresponding
+<a href="/docs/gui-inspection.html#preserving-an-operation-tree">operation tree</a>.</p>
+<h3 id="keypoint-and-continuation-workflows">Keypoint and continuation workflows</h3>
+<p>Choose <code>keypoints</code> for joint editing, OKS, export and Live. Check saved paths
+against the refreshed camera inventory. Verify the current draw and document
+revision before importing a frame. Use <code>scratch</code> with <a href="#encoder-pretraining-evidence">encoder evidence</a>
+to check publication and Resume against the session saved by this attempt.</p>
+<h3 id="focused-wayland-sections">Focused Wayland sections</h3>
+<p>Put <code>--list-tests</code> first after <code>--</code> to list cases without starting Weston.
+Use one case and repeat <code>-c</code> to descend into nested sections. For independent
+top-level workflows, pass distinct comma-separated names without spaces.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> workspace-wayland<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>headless-compositor</span><span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> --list-tests</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> workspace-wayland<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>headless-compositor</span><span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> workspace_wayland_retained -c direct</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> workspace-wayland<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>headless-compositor</span><span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> workspace_wayland_workflows -c live-screen-masks,live-screen-refused</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> workspace-wayland<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>headless-compositor</span><span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> workspace_wayland_workflows -c live-screen -c dma-buf</span>
+</span></code></pre>
+<p>See the <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/acceptance/tests/wayland/scenarios.cpp">scenarios</a> for available
+sections. Use <code>workspace_wayland_quiet -c recover</code> for browser recovery and
+<code>workspace_wayland_workflows -c workflows-oom</code> for canvas allocation recovery.</p>
+<h3 id="training-chart-captures">Training chart captures</h3>
+<p>Select <code>workspace_wayland_workflows -c workflows</code>. Open the PNG, layout
+and HTML siblings under <code>ui-redesign/training-charts-*</code>. Compare <a href="/docs/layout.html#train">tile order,
+aspect and spacing</a>, then page and expand <strong>Latest readings</strong>.
+Check resize, zoom, series visibility and the <a href="/docs/logging.html#rendered-ui-acceptance-evidence">rendered plot</a>.</p>
+<h3 id="studio-parity">Studio parity</h3>
+<p>Choose a fresh, symlink-free reference under <code>build/validation/</code>. Check
+repeatability on the same immutable Release package before comparing a second.</p>
+<pre><code><span class="source shell bash"><span class="variable other readwrite assignment shell">IMAGE</span><span class="keyword operator assignment shell">=</span><span class="string unquoted shell"><span class="meta group expansion command parens shell"><span class="punctuation definition variable shell">$</span><span class="punctuation section parens begin shell">(</span><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>runtime-id</span></span><span class="punctuation section parens end shell">)</span></span></span>
+<span class="variable other readwrite assignment shell">REFERENCE</span><span class="keyword operator assignment shell">=</span><span class="string unquoted shell">build/validation/studio-parity/local</span>
+<span class="variable other readwrite assignment shell">MMLTK_IMAGE</span><span class="keyword operator assignment shell">=</span><span class="string unquoted shell"><span class="string quoted double shell"><span class="punctuation definition string begin shell">&quot;</span><span class="meta group expansion parameter shell"><span class="punctuation definition variable shell">$</span><span class="variable other readwrite shell">IMAGE</span></span><span class="punctuation definition string end shell">&quot;</span></span></span> <span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> workspace-wayland<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>headless-compositor</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>studio-reference</span> <span class="string quoted double shell"><span class="punctuation definition string begin shell">&quot;</span><span class="meta group expansion parameter shell"><span class="punctuation definition variable shell">$</span><span class="variable other readwrite shell">REFERENCE</span></span><span class="punctuation definition string end shell">&quot;</span></span></span>
+<span class="variable other readwrite assignment shell">MMLTK_IMAGE</span><span class="keyword operator assignment shell">=</span><span class="string unquoted shell"><span class="string quoted double shell"><span class="punctuation definition string begin shell">&quot;</span><span class="meta group expansion parameter shell"><span class="punctuation definition variable shell">$</span><span class="variable other readwrite shell">IMAGE</span></span><span class="punctuation definition string end shell">&quot;</span></span></span> <span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> workspace-wayland<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>headless-compositor</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>studio-compare</span> <span class="string quoted double shell"><span class="punctuation definition string begin shell">&quot;</span><span class="meta group expansion parameter shell"><span class="punctuation definition variable shell">$</span><span class="variable other readwrite shell">REFERENCE</span></span><span class="punctuation definition string end shell">&quot;</span></span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> workspace-wayland<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>headless-compositor</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>studio-compare</span> <span class="string quoted double shell"><span class="punctuation definition string begin shell">&quot;</span><span class="meta group expansion parameter shell"><span class="punctuation definition variable shell">$</span><span class="variable other readwrite shell">REFERENCE</span></span><span class="punctuation definition string end shell">&quot;</span></span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>studio-case</span> train-chooser-keyboard</span>
+</span></code></pre>
+<p>Keep the sealed reference and its manifest intact. Match fonts, compositor,
+driver and GPU. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/acceptance/tests/wayland/capture/studio_parity.cpp">replay</a>
+owns the launch environment and case. Omit Catch filters, <code>--env</code> and GDB.
+Use <code>--studio-smoke</code> only when capturing a small reference. Repeat
+<code>--studio-case</code> with manifest IDs on focused comparisons.</p>
+<p>Open the sibling <code>.result-&lt;pid&gt;-&lt;start&gt;</code> directory. Under <code>cases/&lt;id&gt;/</code>,
+match the first change in <code>diff.png</code> to <code>tree.json</code>, <code>inputs.json</code> and
+<code>comparison.json</code>. A full pass requires a passing manifest and <code>full_matrix: true</code>.
+Verify live workflows separately.</p>
+<h3 id="packaged-performance-comparisons">Packaged performance comparisons</h3>
+<p>Use <code>workspace_wayland_performance</code> with a <a href="#focused-wayland-sections">section filter</a>.
+Choose <code>shared-memory</code>, <code>dma-buf 60000/1001</code>, <code>dma-buf 120/1</code>, <code>dma-buf 240/1</code>
+or <code>external HDMI</code>. Inspect <code>build/validation/capture-&lt;desktop|camera&gt;-&lt;pid&gt;-&lt;start&gt;.json</code>
+against the <a href="/docs/gpu-dma.html#throughput-targets">throughput targets</a>.</p>
+<h4 id="setup-and-sampling">Setup and sampling</h4>
+<p>Keep readiness, warmup and inspection outside the sampled interval.
+<a href="/api/src/backend/media/live/analysis_duration.h.html">Analysis</a> uses 20 completed
+warmups and three five-second windows. Check complete windows, actual source
+rate, measured GPU work and <a href="/docs/logging.html#live-measurement-records">observer effects</a>.</p>
+<h4 id="capture-and-display-qualification">Capture and display qualification</h4>
+<p>For 1080p120 require a stable 1920 × 1080 source, at least 600 distinct
+arrivals per window and complete loss and settlement accounting. Verify
+camera input and USB timing independently. <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/acceptance/tests/wayland/performance/performance_audit.cpp">The audit</a>
+separates physical <code>capture_targets.met</code> from <code>capture_targets.headless_observed</code>.
+A virtual pass leaves physical latency unverified. Check the read budget
+and estimated display lag separately.</p>
+<h4 id="matched-host-and-device-dispatch">Matched Host and Device dispatch</h4>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> workspace-wayland<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>headless-compositor</span> <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>env</span> MMLTK_WAYLAND_SELECTION_CROPS=3<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>env</span> MMLTK_WAYLAND_SELECTION_RESOLUTION=384 <span class="punctuation separator continuation line shell">\
+</span><span class="keyword operator end-of-options shell">  --</span></span><span class="meta function-call arguments shell"> workspace_wayland_performance -c <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>1080p120 Seg Nano matched dispatch<span class="punctuation definition string end shell">&#39;</span></span></span>
+</span></code></pre>
+<p>Match <a href="#local-benchmark-inputs">inputs</a>, GPU, engine, precision, ordered
+regions and intervals. Each selected cell keeps both methods. Require
+parity and actual device dispatch. Report device-minus-host percentiles
+only for <code>comparison_qualified: true</code>. Retain fallback observations separately.</p>
+<h4 id="paired-runtime-comparisons">Paired runtime comparisons</h4>
+<p>Set <code>BASELINE</code> to the full local image ID from <code>./mmltk --runtime-id</code>.
+Run <code>./mmltk --test workspace-wayland --headless-compositor --compare-runtime "$BASELINE"</code>
+against a distinct candidate image. To isolate selection instead, use
+<code>MMLTK_IMAGE="$BASELINE"</code> for the candidate and add <code>--compare-rfdetr-selection=1</code>
+or <code>=3</code>. Omit case filters and debugger options.</p>
+<p>The wrapper alternates which image runs first across five pairs. Read
+<code>build/validation/capture-performance-&lt;pid&gt;/comparison.json</code> for qualified
+pairs and candidate deltas. If interrupted after one to four qualified
+pairs, repeat the command with <code>--resume-comparison DIR</code> pointing to that
+run directory. Keep both images, the model, selector and treatment options
+unchanged. Preserve the earlier directory and its reports.</p>
+<h3 id="live-camera-capture">Live camera capture</h3>
+<p><strong>A private display leaves physical inputs exposed.</strong> Review the <a href="/docs/commands.html#supervised-camera-capture">host
+effects</a> before an unfiltered <code>all</code>
+or a supervised retry. Select an idle camera. The wrapper can open the
+device and change host settings temporarily.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> application-systems<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>executable</span> mmltk_backend_media_live_tests <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>env</span> MMLTK_LIVE_CAMERA_PATH=/dev/video0<span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>[camera_restart_physical]<span class="punctuation definition string end shell">&#39;</span></span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> application-systems<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>executable</span> mmltk_backend_media_live_tests <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>env</span> MMLTK_LIVE_CAMERA_PATH=/dev/video0<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>capture-usb</span><span class="keyword operator assignment option shell">=</span>UsbVramDma<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>qualify-capture</span><span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>[usb_vram_physical]<span class="punctuation definition string end shell">&#39;</span></span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> application-systems<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>executable</span> mmltk_controller_live_tests <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>capture-desktop</span><span class="keyword operator assignment option shell">=</span>DesktopVramDma<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>qualify-capture</span><span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>[live_retained_physical]<span class="punctuation definition string end shell">&#39;</span></span></span>
+</span></code></pre>
+<p>Verify negotiated mode and completed GPU frames across V4L2 restart. Direct
+USB needs an active signal and device mapping. Confirm <a href="/docs/logging.html#capture-supervisor-custody">restoration</a>
+before reopening. Only positive evidence of absence or missing HDMI signal
+can excuse unavailable hardware. Keep physical qualification false in that
+case and require passing data and media Live suites. Permissions, setup
+errors and restoration failures require investigation.</p>
+<h3 id="live-screen-capture">Live screen capture</h3>
+<p>Use <code>workspace_wayland_workflows -c live-screen</code> with the private compositor.
+The fixture supplies its own bus, portal and patterned PipeWire monitor.
+<a href="/docs/headless-wayland.html#live-monitor-consent">Real monitor consent</a> is opt-in.</p>
+<table><thead><tr><th>Section</th><th>Check</th></tr></thead><tbody>
+<tr><td><code>live-screen</code></td><td>Crop and scale, source changes, fresh draw after restart, native and exported providers</td></tr>
+<tr><td><code>live-screen-masks</code></td><td>Known overlay pixels, review, clean frame after disabling masks</td></tr>
+<tr><td><code>live-screen-permission</code></td><td>Stop during consent closes the request before publication</td></tr>
+<tr><td><code>live-screen-refused</code></td><td>Invalid crops leave committed history intact</td></tr>
+<tr><td><code>live-screen-dma</code></td><td>Actual DMA-BUF ingress on supported hardware</td></tr>
+</tbody></table>
+<p>Match each draw to the <a href="/docs/logging.html#live-screen-capture-evidence">completed transfer</a>.
+Check fallback warnings against the actual Auto route. Use <code>[typed_desktop]</code>
+for strict direct admission.</p>
+<h4 id="continuous-dma-buf-capture">Continuous DMA-BUF capture</h4>
+<p>Compare fitted preview, a centered crop and the three analysis providers at
+<code>60000/1001</code> and <code>120/1</code>. Separate first import from continuous ingress.
+Check input age at the next tick. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/acceptance/tests/wayland/capture/screen_audit.cpp">audit</a>
+matches provider calls to GPU inputs and checks serial execution even when
+receipts arrive late. These times exclude physical scanout.</p>
+<h4 id="focused-native-checks">Focused native checks</h4>
+<p>Use <code>application-systems</code> with <code>mmltk_backend_media_live_tests</code> to check
+capture and with <code>mmltk_controller_live_tests</code> for retained readers. List cases
+first and preserve the original device and transport during a retry.</p>
+<h3 id="dataset-presentation-and-lifecycle">Dataset presentation and lifecycle</h3>
+<p>Choose <code>workspace_wayland_retained</code> for real compilation, cancellation and
+restart and <code>workspace_wayland_dpi</code> for scaled layouts. Check active progress
+at each resize against <a href="/docs/logging.html#dataset-presentation-evidence">native and rendered evidence</a>.
+Verify a fresh generation on restart. Local progress fixtures establish
+layout and caption behavior independently of actual compiler throughput.</p>
+<h3 id="packaged-clipboard-access">Packaged clipboard access</h3>
+<p>Select <code>workspace_wayland_workflows -c status-clipboard</code>. Copy a real error
+using mouse and keyboard, then paste into an independent field. Check title,
+two newlines and detail, including retry feedback. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/third_party/firefox/dom/base/nsContentUtils.cpp">packaged browser</a>
+uses the exact running application origin for content access.</p>
+<h2 id="gui-behavior-and-evidence-ownership">GUI behavior and evidence ownership</h2>
+<pre><code><span class="text plain">input -&gt; Iced intent -&gt; native operation -&gt; product -&gt; draw -&gt; presentation
+</span></code></pre>
+<p>Locate the first missing handoff. Check local state and focus with
+<a href="#iced-input-and-rendering">widget tests</a>, admission and lifecycle in the
+owning native suite, then <a href="/docs/gui-inspection.html">inspect</a> and exercise the
+packaged application. Correlate operation, frame and draw identities.
+A valid control tree alone leaves the pixels unverified.</p>
+<h2 id="training-mathematics-and-compilation-evidence">Training mathematics and compilation evidence</h2>
+<p>Use <code>rfdetr</code> for <a href="/docs/rfdetr-training.html">training equations</a>, eager and compiled
+paths, optimizer state and Resume. Use the <a href="/docs/logging.html#catch-selection-and-terminal-evidence">case results</a>
+to distinguish assertions, external comparisons and hardware skips.</p>
+<h3 id="independent-upstream-diagnostic">Independent upstream diagnostic</h3>
+<p>Use <code>./mmltk --test rfdetr --with-upstream</code> to prepare detector references
+and a missing baseline session. Budget space before generation. For a separate
+diagnostic, choose a fresh destination and clean <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/oracle/rfdetr_sources.json">pinned sources</a>.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>diagnose-rfdetr-upstream</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>output</span> build/validation/rfdetr-math/upstream</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> rfdetr<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>executable</span> mmltk_backend_models_rfdetr_core_tests <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>env</span> MMLTK_RFDETR_UPSTREAM_ORACLE_DIR=/workspace/build/validation/rfdetr-math/upstream <span class="punctuation separator continuation line shell">\
+</span><span class="keyword operator end-of-options shell">  --</span></span><span class="meta function-call arguments shell"> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>[upstream_oracle]<span class="punctuation definition string end shell">&#39;</span></span></span>
+</span></code></pre>
+<p>Use <code>--inventory-only</code> for asset checks or <code>--case ID</code> for one reference.
+A generated manifest awaits comparison. Full numerical acceptance requires
+the core, training, inference and export stages and <code>passed_required_checks</code>
+in <code>verdict.json</code>. Preserve <a href="/docs/logging.html#upstream-numerical-comparisons">comparison reports</a>,
+indexes and manifests. Remove tensor payloads after the last required
+consumer, including optimizer and trained export. Prepare missing cases in a
+fresh directory. Partially retained inputs cannot certify a new full run.</p>
+<h3 id="deployment-conformance">Deployment conformance</h3>
+<p>Run <code>./mmltk --test rfdetr --with-upstream=quantization</code>. For a focused
+retry use <code>mmltk_backend_models_rfdetr_export_tests</code> with the existing
+<code>MMLTK_RFDETR_QUANTIZATION_DIR</code> and <code>-- '[quantization_oracle]'</code>. Match
+<a href="/docs/rfdetr-workflows.html#deployment-precision">deployment precision</a>, calibration
+inputs, graph and engine identities before comparing output.</p>
+<h3 id="encoder-pretraining-evidence">Encoder pretraining evidence</h3>
+<p>Run <code>./mmltk --test rfdetr --with-upstream=encoder-pretraining</code>. Retry
+<code>mmltk_backend_models_rfdetr_core_tests</code> with <code>-- '[encoder_pretraining_oracle]'</code>.
+Supply <code>MMLTK_RFDETR_ENCODER_PRETRAINING_DIR</code> to reuse the manifest and all
+three original assets for training and Wayland lifecycles. Invalid explicit
+inputs fail without repair.</p>
+<h3 id="numerical-gates-and-trajectory-observations">Numerical gates and trajectory observations</h3>
+<p>Check exact identities and shapes before numerical values. <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/core/tests/checkpoint_fixture_support/upstream_oracle_fixture.cpp">The comparator</a>
+checks forward values elementwise and complete derivative vectors by maximum
+and L2 error. Match weights for gradient checks and clipped gradients for
+optimizer checks. Keep independent trajectories separate. They cannot
+establish equal convergence, accuracy or throughput.</p>
+<h2 id="benchmark-compilation-evidence">Benchmark compilation evidence</h2>
+<p>Start with <code>./mmltk --test core --executable mmltk_backend_data_tests -- --list-tests</code>.
+Use <a href="https://github.com/rlewkowicz/mmltk/tree/main/src/backend/data/tests/benchmark">bounded benchmark fixtures</a>
+for acquisition, conversion, publication and recovery. Hold one resource
+and require independent work to advance. Check cancellation and repair
+against the prior published output. Trace <a href="/docs/logging.html#benchmark-compilation-traces">compiler progress</a>
+through the controller before comparing the <a href="#dataset-presentation-and-lifecycle">rendered status</a>.</p>
+<h3 id="compiled-explore-opening-measurements">Compiled Explore opening measurements</h3>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>diagnose-benchmark-image</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>compiled</span> compiled/train.bin<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>sample</span> 0 <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>profile-compiled</span> 8<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>cold-compiled</span></span>
+</span></code></pre>
+<p>Match input, affinity, NUMA and cache conditions. <a href="/docs/datasets.html#loading-a-compiled-file">Opening</a>
+measures metadata copy and aggregation. Keep verification, label summaries
+and drawing separate. File-local eviction can leave other caches warm.</p>
+<h2 id="shared-fixtures-and-evidence">Shared fixtures and evidence</h2>
+<p>Put reusable neutral setup in <a href="https://github.com/rlewkowicz/mmltk/tree/main/src/test_support">test support</a> and domain
+fixtures with their owners. Keep the input, action, independent expectation
+and failure boundary visible in each test. Register child executables with
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/cmake/MmltkComponent.cmake">component CMake</a>. Keep production interfaces
+intact. Save build or image identity, target, filters, terminal results and
+skips under ignored <code>build/validation/</code>.</p>
+<h3 id="iced-input-and-rendering">Iced input and rendering</h3>
+<p>Use the <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/test_support/widgets.rs">widget harness</a>
+for messages and invalidation and the <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/app/surface_input_tests.rs">application shell</a>
+for focus and deferred operations. Target observed bounds, check emitted
+intents and confirm rendered behavior in the <a href="#packaged-wayland-acceptance">package</a>.</p>
+<h3 id="asynchronous-fixture-lifetime">Asynchronous fixture lifetime</h3>
+<ol>
+<li>Choose a <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/test_support/async/async_test_utils.hpp">notification</a>
+for a changing predicate, a gate for a deliberate hold and a future for
+the result or worker exception. Declare borrowed data and gates before
+workers so callbacks finish before their storage disappears.</li>
+<li>Declare future slots, install <code>release_on_exit</code> and only then launch work.
+A later launch failure must release blocked workers before joining them.
+Check pending work, release explicitly and collect results on the Catch
+thread. A timeout fails the case.</li>
+<li>Return worker errors to the test thread for <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/test_support/async/async_test_assertions.hpp">assertions</a>.
+Acquire and release GPU locks on their owning thread. Settle every reader
+before teardown and skip missing devices only for optional cases.</li>
+</ol>
+</div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/validation.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#documentation-coverage">Documentation coverage</a><a href="#formatting-and-static-analysis">Formatting and static analysis</a><small><a href="#native-tool-analysis">Native tool analysis</a></small><a href="#pch-include-audit">PCH include audit</a><a href="#deduplication-reports">Deduplication reports</a><a href="#raw-cpd-and-declaration-formatting">Raw CPD and declaration formatting</a><small><a href="#native-source-audit">Native source audit</a></small><small><a href="#review-candidates-and-the-large-file-queue">Review candidates and the large-file queue</a></small><small><a href="#annotation-formatter">Annotation formatter</a></small><a href="#native-and-browser-suites">Native and browser suites</a><small><a href="#shiftlut-reference-images">ShiftLUT reference images</a></small><small><a href="#native-test-execution">Native test execution</a></small><small><a href="#timing-benchmarks">Timing benchmarks</a></small><small><a href="#native-tool-fixtures">Native tool fixtures</a></small><small><a href="#rf-detr-inference-profiles">RF-DETR inference profiles</a></small><small><a href="#data-compilation-and-resampling-profiles">Data compilation and resampling profiles</a></small><small><a href="#replacing-an-active-test-run">Replacing an active test run</a></small><a href="#selection-environment-deadlines-and-debugging">Selection, environment, deadlines, and debugging</a><a href="#native-symbol-and-link-diagnostics">Native symbol and link diagnostics</a><a href="#standalone-cudavulkan-diagnostic">Standalone CUDA/Vulkan diagnostic</a><a href="#packaged-wayland-acceptance">Packaged Wayland acceptance</a><small><a href="#controller-and-process-lifetime">Controller and process lifetime</a></small><small><a href="#responsive-workspace-captures">Responsive workspace captures</a></small><small><a href="#keypoint-and-continuation-workflows">Keypoint and continuation workflows</a></small><small><a href="#focused-wayland-sections">Focused Wayland sections</a></small><small><a href="#training-chart-captures">Training chart captures</a></small><small><a href="#studio-parity">Studio parity</a></small><small><a href="#packaged-performance-comparisons">Packaged performance comparisons</a></small><small><a href="#live-camera-capture">Live camera capture</a></small><small><a href="#live-screen-capture">Live screen capture</a></small><small><a href="#dataset-presentation-and-lifecycle">Dataset presentation and lifecycle</a></small><small><a href="#packaged-clipboard-access">Packaged clipboard access</a></small><a href="#gui-behavior-and-evidence-ownership">GUI behavior and evidence ownership</a><a href="#training-mathematics-and-compilation-evidence">Training mathematics and compilation evidence</a><small><a href="#independent-upstream-diagnostic">Independent upstream diagnostic</a></small><small><a href="#deployment-conformance">Deployment conformance</a></small><small><a href="#encoder-pretraining-evidence">Encoder pretraining evidence</a></small><small><a href="#numerical-gates-and-trajectory-observations">Numerical gates and trajectory observations</a></small><a href="#benchmark-compilation-evidence">Benchmark compilation evidence</a><small><a href="#compiled-explore-opening-measurements">Compiled Explore opening measurements</a></small><a href="#shared-fixtures-and-evidence">Shared fixtures and evidence</a><small><a href="#iced-input-and-rendering">Iced input and rendering</a></small><small><a href="#asynchronous-fixture-lifetime">Asynchronous fixture lifetime</a></small></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

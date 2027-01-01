@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/backend/data/benchmark/benchmark_catalog.cpp · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/backend/data/benchmark/benchmark_catalog.cpp.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/backend/data/benchmark/benchmark_catalog.cpp.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/backend/data/benchmark/benchmark_catalog.cpp · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/backend/data/benchmark/benchmark_catalog.cpp.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/backend/data/benchmark/benchmark_catalog.cpp.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/backend/data/benchmark/benchmark_catalog.cpp · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/backend/data/benchmark/benchmark_catalog.cpp.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/backend/data/benchmark/benchmark_catalog.cpp.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/backend/data/benchmark/benchmark_catalog.cpp.html#breadcrumbs"},"description":"Declarations and implementations in src/backend/data/benchmark/benchmark_catalog.cpp.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/backend/data/benchmark/benchmark_catalog.cpp.html#article"},"name":"src/backend/data/benchmark/benchmark_catalog.cpp · MMLTK API","url":"https://mmltk.github.io/api/src/backend/data/benchmark/benchmark_catalog.cpp.html"},{"@id":"https://mmltk.github.io/api/src/backend/data/benchmark/benchmark_catalog.cpp.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/backend/data/benchmark/benchmark_catalog.cpp.","headline":"src/backend/data/benchmark/benchmark_catalog.cpp","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/backend/data/benchmark/benchmark_catalog.cpp.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/backend/data/benchmark/benchmark_catalog.cpp.html"},{"@id":"https://mmltk.github.io/api/src/backend/data/benchmark/benchmark_catalog.cpp.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/backend/data/","name":"src/backend/data","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/backend/data/benchmark/benchmark_catalog.cpp.html","name":"benchmark_catalog.cpp","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/backend/data/">src/backend/data</a> / benchmark_catalog.cpp<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>benchmark_catalog.cpp</h1><span id="s-b703a8d97eed4683"></span><details class="member"><summary><code>kCocoMappings</code> Projects COCO category numbers and names into contiguous target classes.</summary><article id="s-9ca172c5de00b531" data-symbol-id="native-25e738146a5279591f587a5579889b77"><h2><a href="#s-9ca172c5de00b531">mmltk::<wbr>backend::<wbr>data::<wbr>benchmark_internal::<wbr>(anonymous namespace)::<wbr>kCocoMappings</a></h2><p class="brief">Projects COCO category numbers and names into contiguous target classes.</p><pre class="signature"><code>constexpr <span class="keyword">auto</span> kCocoMappings = [] {
+  std::array&lt;<a href="/api/datasets/internal/numericcategorymapping.html">NumericCategoryMapping</a>, catalog::kCocoCategories.size()&gt; mappings{};
+  for (std::size_t index = 0; index &lt; mappings.size(); ++index) {
+    <span class="keyword">const</span> <span class="keyword">auto</span>&amp; category = catalog::kCocoCategories[index];
+    mappings[index] = {category.source_id, static_cast&lt;std::uint8_t&gt;(index), category.name};
+  }
+  return mappings;
+}();</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/benchmark_catalog.cpp#L9">src/backend/data/benchmark/benchmark_catalog.cpp:9</a></p></article></details><span id="s-b1819559fbf206e9"></span><details class="member"><summary><code>kObjects365Mappings</code> Defines 102 name-checked mappings from Objects365 to COCO classes.</summary><article id="s-8ee233d929c58d5b" data-symbol-id="native-fc93376e5f54ae9b7780a9d821b9d13a"><h2><a href="#s-8ee233d929c58d5b">mmltk::<wbr>backend::<wbr>data::<wbr>benchmark_internal::<wbr>(anonymous namespace)::<wbr>kObjects365Mappings</a></h2><p class="brief">Defines 102 name-checked mappings from Objects365 to COCO classes.</p><pre class="signature"><code>constexpr std::array&lt;<a href="/api/datasets/internal/numericcategorymapping.html">NumericCategoryMapping</a>, 102&gt; kObjects365Mappings{{
+  {1, 0, "Person"},
+  {3, 56, "Chair"},
+  {6, 2, "Car"},
+  {9, 39, "Bottle"},
+  {11, 41, "Cup"},
+  {14, 26, "Handbag/Satchel"},
+  {19, 73, "Book"},
+  {22, 8, "Boat"},
+  {25, 13, "Bench"},
+  {26, 58, "Potted Plant"},
+  {27, 45, "Bowl/Basin"},
+  {31, 75, "Vase"},
+  {35, 2, "SUV"},
+  {36, 40, "Wine Glass"},
+  {38, 62, "Moniter/TV"},
+  {39, 24, "Backpack"},
+  {40, 25, "Umbrella"},
+  {41, 9, "Traffic Light"},
+  {44, 27, "Tie"},
+  {47, 1, "Bicycle"},
+  {48, 56, "Stool"},
+  {50, 2, "Van"},
+  {51, 57, "Couch"},
+  {56, 5, "Bus"},
+  {57, 14, "Wild Bird"},
+  {59, 3, "Motorcycle"},
+  {62, 67, "Cell Phone"},
+  {66, 7, "Truck"},
+  {73, 8, "Sailboat"},
+  {74, 63, "Laptop"},
+  {76, 59, "Bed"},
+  {79, 17, "Horse"},
+  {82, 71, "<a href="/api/frontend/applicationeventpublisher/sink.html">Sink</a>"},
+  {83, 47, "Apple"},
+  {85, 43, "Knife"},
+  {88, 7, "Pickup Truck"},
+  {89, 42, "Fork"},
+  {93, 16, "Dog"},
+  {94, 44, "Spoon"},
+  {95, 74, "<a href="/api/datasets/internal/clock-s-da87239128af12fd.html">Clock</a>"},
+  {97, 19, "Cow"},
+  {98, 55, "Cake"},
+  {99, 60, "Dinning Table"},
+  {100, 18, "Sheep"},
+  {105, 49, "Orange/Tangerine"},
+  {107, 66, "Keyboard"},
+  {113, 46, "Banana"},
+  {114, 35, "Baseball Glove"},
+  {115, 4, "Airplane"},
+  {116, 64, "Mouse"},
+  {117, 6, "Train"},
+  {119, 32, "Soccer"},
+  {120, 30, "Skiboard"},
+  {121, 28, "Luggage"},
+  {127, 2, "Sports Car"},
+  {128, 11, "Stop Sign"},
+  {133, 65, "Remote"},
+  {134, 72, "Refrigerator"},
+  {135, 69, "Oven"},
+  {137, 14, "Duck"},
+  {138, 34, "Baseball Bat"},
+  {140, 15, "Cat"},
+  {142, 50, "Broccoli"},
+  {144, 53, "Pizza"},
+  {145, 20, "Elephant"},
+  {146, 36, "Skateboard"},
+  {147, 37, "Surfboard"},
+  {151, 54, "Donut"},
+  {152, 27, "Bow Tie"},
+  {153, 51, "Carrot"},
+  {154, 61, "Toilet"},
+  {155, 33, "Kite"},
+  {164, 68, "Microwave"},
+  {165, 14, "Pigeon"},
+  {166, 32, "Baseball"},
+  {170, 76, "Scissors"},
+  {174, 31, "Snowboard"},
+  {177, 10, "Fire Hydrant"},
+  {178, 32, "Basketball"},
+  {179, 22, "Zebra"},
+  {181, 23, "Giraffe"},
+  {189, 7, "Fire Truck"},
+  {193, 56, "Wheelchair"},
+  {200, 7, "Heavy Truck"},
+  {205, 38, "Tennis Racket"},
+  {207, 32, "American Football"},
+  {211, 32, "Tennis"},
+  {212, 8, "Ship"},
+  {220, 29, "Frisbee"},
+  {222, 14, "Chicken"},
+  {227, 79, "Toothbrush"},
+  {240, 32, "Volleyball"},
+  {242, 14, "Goose"},
+  {248, 32, "Golf Ball"},
+  {250, 12, "Parking meter"},
+  {263, 14, "Swan"},
+  {266, 48, "Sandwich"},
+  {278, 70, "Toaster"},
+  {296, 21, "Bear"},
+  {309, 2, "Formula 1 "},
+  {320, 14, "Parrot"},
+  {329, 78, "Hair Dryer"},
+}};</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/benchmark_catalog.cpp#L18">src/backend/data/benchmark/benchmark_catalog.cpp:18</a></p></article></details><span id="s-fe90dcd7eb777d09"></span><details class="member"><summary><code>kOpenImagesMappings</code> Defines 132 Open Images class identifiers and expected names for target mapping.</summary><article id="s-80e47aa715c82fbd" data-symbol-id="native-5e304ab375dcde6000c997efb4ac3db3"><h2><a href="#s-80e47aa715c82fbd">mmltk::<wbr>backend::<wbr>data::<wbr>benchmark_internal::<wbr>(anonymous namespace)::<wbr>kOpenImagesMappings</a></h2><p class="brief">Defines 132 Open Images class identifiers and expected names for target mapping.</p><pre class="signature"><code>constexpr std::array&lt;<a href="/api/datasets/internal/stringcategorymapping.html">StringCategoryMapping</a>, 132&gt; kOpenImagesMappings{{
+  {"/m/01g317", 0, "Person"},
+  {"/m/01bl7v", 0, "Boy"},
+  {"/m/05r655", 0, "Girl"},
+  {"/m/04yx4", 0, "Man"},
+  {"/m/03bt1vf", 0, "Woman"},
+  {"/m/0199g", 1, "Bicycle"},
+  {"/m/0k4j", 2, "Car"},
+  {"/m/01lcw4", 2, "Limousine"},
+  {"/m/0pg52", 2, "Taxi"},
+  {"/m/0h2r6", 2, "Van"},
+  {"/m/04_sv", 3, "Motorcycle"},
+  {"/m/0cmf2", 4, "Fixed-wing aircraft"},
+  {"/m/01bjv", 5, "Bus"},
+  {"/m/07jdr", 6, "Train"},
+  {"/m/07r04", 7, "Truck"},
+  {"/m/019jd", 8, "Boat"},
+  {"/m/01btn", 8, "Barge"},
+  {"/m/0ph39", 8, "Canoe"},
+  {"/m/02068x", 8, "Gondola"},
+  {"/m/015qff", 9, "Traffic light"},
+  {"/m/01pns0", 10, "Fire hydrant"},
+  {"/m/02pv19", 11, "Stop sign"},
+  {"/m/015qbp", 12, "Parking meter"},
+  {"/m/0cvnqh", 13, "Bench"},
+  {"/m/015p6", 14, "Bird"},
+  {"/m/01f8m5", 14, "Blue jay"},
+  {"/m/0ccs93", 14, "Canary"},
+  {"/m/09b5t", 14, "Chicken"},
+  {"/m/09ddx", 14, "Duck"},
+  {"/m/09csl", 14, "Eagle"},
+  {"/m/0f6wt", 14, "Falcon"},
+  {"/m/0dbvp", 14, "Goose"},
+  {"/m/012074", 14, "Magpie"},
+  {"/m/05n4y", 14, "Ostrich"},
+  {"/m/09d5_", 14, "Owl"},
+  {"/m/0gv1x", 14, "Parrot"},
+  {"/m/05z6w", 14, "Penguin"},
+  {"/m/06j2d", 14, "Raven"},
+  {"/m/0h23m", 14, "Sparrow"},
+  {"/m/0dftk", 14, "Swan"},
+  {"/m/0jly1", 14, "Turkey"},
+  {"/m/01dy8n", 14, "Woodpecker"},
+  {"/m/01yrx", 15, "Cat"},
+  {"/m/0bt9lr", 16, "Dog"},
+  {"/m/03k3r", 17, "Horse"},
+  {"/m/07bgp", 18, "Sheep"},
+  {"/m/01xq0k1", 19, "Cattle"},
+  {"/m/0bwd_0j", 20, "Elephant"},
+  {"/m/01dws", 21, "Bear"},
+  {"/m/01dxs", 21, "Brown bear"},
+  {"/m/03bj1", 21, "Panda"},
+  {"/m/0633h", 21, "Polar bear"},
+  {"/m/06l9r", 21, "Red panda"},
+  {"/m/0898b", 22, "Zebra"},
+  {"/m/03bk1", 23, "Giraffe"},
+  {"/m/01940j", 24, "Backpack"},
+  {"/m/0hnnb", 25, "Umbrella"},
+  {"/m/080hkjn", 26, "Handbag"},
+  {"/m/01rkbr", 27, "Tie"},
+  {"/m/01s55n", 28, "Suitcase"},
+  {"/m/02wmf", 29, "Flying disc"},
+  {"/m/071p9", 30, "Ski"},
+  {"/m/06__v", 31, "Snowboard"},
+  {"/m/018xm", 32, "Ball (Object)"},
+  {"/m/02ctlc", 32, "Cricket ball"},
+  {"/m/01226z", 32, "Football"},
+  {"/m/044r5d", 32, "Golf ball"},
+  {"/m/0wdt60w", 32, "Rugby ball"},
+  {"/m/05ctyq", 32, "Tennis ball"},
+  {"/m/02rgn06", 32, "Volleyball (Ball)"},
+  {"/m/02zt3", 33, "Kite"},
+  {"/m/03g8mr", 34, "Baseball bat"},
+  {"/m/03grzl", 35, "Baseball glove"},
+  {"/m/06_fw", 36, "Skateboard"},
+  {"/m/019w40", 37, "Surfboard"},
+  {"/m/0h8my_4", 38, "Tennis racket"},
+  {"/m/04dr76w", 39, "Bottle"},
+  {"/m/09tvcd", 40, "Wine glass"},
+  {"/m/02p5f1q", 41, "Coffee cup"},
+  {"/m/02jvh9", 41, "Mug"},
+  {"/m/0dt3t", 42, "Fork"},
+  {"/m/04ctx", 43, "Knife"},
+  {"/m/058qzx", 43, "Kitchen knife"},
+  {"/m/0cmx8", 44, "Spoon"},
+  {"/m/04kkgm", 45, "Bowl"},
+  {"/m/03hj559", 45, "Mixing bowl"},
+  {"/m/09qck", 46, "Banana"},
+  {"/m/014j1m", 47, "Apple"},
+  {"/m/0l515", 48, "Sandwich"},
+  {"/m/0cdn1", 48, "Hamburger"},
+  {"/m/06pcq", 48, "Submarine sandwich"},
+  {"/m/0cyhj_", 49, "Orange (fruit)"},
+  {"/m/0hkxq", 50, "Broccoli"},
+  {"/m/0fj52s", 51, "Carrot"},
+  {"/m/01b9xk", 52, "Hot dog"},
+  {"/m/0663v", 53, "Pizza"},
+  {"/m/0jy4k", 54, "Doughnut"},
+  {"/m/0fszt", 55, "Cake"},
+  {"/m/01mzpv", 56, "Chair"},
+  {"/m/0fqt361", 56, "Stool"},
+  {"/m/0qmmr", 56, "Wheelchair"},
+  {"/m/02crq1", 57, "Couch"},
+  {"/m/0703r8", 57, "Loveseat"},
+  {"/m/03m3pdh", 57, "Sofa bed"},
+  {"/m/026qbn5", 57, "Studio couch"},
+  {"/m/03fp41", 58, "Houseplant"},
+  {"/m/03ssj5", 59, "Bed"},
+  {"/m/061hd_", 59, "Infant bed"},
+  {"/m/0h8n5zk", 60, "Kitchen &amp; dining room table"},
+  {"/m/09g1w", 61, "Toilet"},
+  {"/m/07c52", 62, "Television"},
+  {"/m/02522", 62, "Computer monitor"},
+  {"/m/01c648", 63, "Laptop"},
+  {"/m/020lf", 64, "Computer mouse"},
+  {"/m/0qjjc", 65, "Remote control"},
+  {"/m/01m2v", 66, "Computer keyboard"},
+  {"/m/050k8", 67, "Mobile phone"},
+  {"/m/0fx9l", 68, "Microwave oven"},
+  {"/m/029bxz", 69, "Oven"},
+  {"/m/01k6s3", 70, "Toaster"},
+  {"/m/0130jx", 71, "<a href="/api/frontend/applicationeventpublisher/sink.html">Sink</a>"},
+  {"/m/040b_t", 72, "Refrigerator"},
+  {"/m/0bt_c3", 73, "Book"},
+  {"/m/01x3z", 74, "<a href="/api/datasets/internal/clock-s-da87239128af12fd.html">Clock</a>"},
+  {"/m/046dlr", 74, "Alarm clock"},
+  {"/m/06_72j", 74, "Digital clock"},
+  {"/m/0h8mzrc", 74, "Wall clock"},
+  {"/m/02s195", 75, "Vase"},
+  {"/m/01lsmm", 76, "Scissors"},
+  {"/m/0kmg4", 77, "Teddy bear"},
+  {"/m/03wvsk", 78, "Hair dryer"},
+  {"/m/012xff", 79, "Toothbrush"},
+}};</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/benchmark_catalog.cpp#L123">src/backend/data/benchmark/benchmark_catalog.cpp:123</a></p></article></details><span id="s-a9be82e37fb8dc2c"></span><details class="member"><summary><code>kObjects365TrainShardSizes</code> Provides download sizes in bytes for the 51 Objects365 training patches.</summary><article id="s-246d23ebdb8bf769" data-symbol-id="native-6220da66475ce34fbd7cec3d41911a8e"><h2><a href="#s-246d23ebdb8bf769">mmltk::<wbr>backend::<wbr>data::<wbr>benchmark_internal::<wbr>(anonymous namespace)::<wbr>kObjects365TrainShardSizes</a></h2><p class="brief">Provides download sizes in bytes for the 51 Objects365 training patches.</p><pre class="signature"><code>constexpr std::array&lt;std::uint64_t, 51&gt; kObjects365TrainShardSizes{
+  3850237397ULL, 3835218513ULL, 3851635927ULL, 3698690868ULL, 3706974043ULL, 3668334883ULL,
+  3683660250ULL, 3668268422ULL, 3686130235ULL, 3726836684ULL, 3665281260ULL, 3781111049ULL,
+  4193078792ULL, 4139575052ULL, 4166963795ULL, 3471483977ULL, 8305870133ULL, 8196642348ULL,
+  8239012244ULL, 8158257134ULL, 8354168935ULL, 8393306544ULL, 8371666904ULL, 8403369737ULL,
+  8191360061ULL, 8211621520ULL, 8088005702ULL, 8149828852ULL, 7948184422ULL, 8423120986ULL,
+  8200847460ULL, 8230494213ULL, 8219769302ULL, 8225131209ULL, 8355559259ULL, 8266860867ULL,
+  8304567926ULL, 8140732124ULL, 8318395028ULL, 8342761395ULL, 8209327654ULL, 8253861700ULL,
+  8287788214ULL, 8497016986ULL, 8460489730ULL, 4656815126ULL, 9579677223ULL, 8857804362ULL,
+  9075419050ULL, 9239286405ULL, 8766215730ULL,
+};</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/benchmark_catalog.cpp#L258">src/backend/data/benchmark/benchmark_catalog.cpp:258</a></p></article></details><span id="s-c1c97dd38064707f"></span><details class="member"><summary><code>kCocoAnnotations</code> Retains a process-lifetime descriptor for the shared COCO train and validation annotation archive.</summary><article id="s-b927aac3ffa7531e" data-symbol-id="native-b19552175ab48352cdc92e0ba7d78999"><h2><a href="#s-b927aac3ffa7531e">mmltk::<wbr>backend::<wbr>data::<wbr>benchmark_internal::<wbr>(anonymous namespace)::<wbr>kCocoAnnotations</a></h2><p class="brief">Retains a process-lifetime descriptor for the shared COCO train and validation annotation
+archive.</p><pre class="signature"><code><span class="keyword">const</span> <a href="/api/datasets/internal/catalogartifact.html">CatalogArtifact</a> kCocoAnnotations{
+  "coco-2017-annotations",
+  "http://images.cocodataset.org/annotations/annotations_trainval2017.zip",
+  "annotations_trainval2017.zip",
+  252907541U,
+  "",
+};</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/benchmark_catalog.cpp#L274">src/backend/data/benchmark/benchmark_catalog.cpp:274</a></p></article></details><span id="s-03459965434c0374"></span><details class="member"><summary><code>kCocoTrain</code> Retains immutable download metadata for COCO training images.</summary><article id="s-9225955abdf870c3" data-symbol-id="native-7567f6d7952f4ce6b1e2cc1848b5bb56"><h2><a href="#s-9225955abdf870c3">mmltk::<wbr>backend::<wbr>data::<wbr>benchmark_internal::<wbr>(anonymous namespace)::<wbr>kCocoTrain</a></h2><p class="brief">Retains immutable download metadata for COCO training images.</p><pre class="signature"><code><span class="keyword">const</span> <a href="/api/datasets/internal/catalogartifact.html">CatalogArtifact</a> kCocoTrain{
+  "coco-2017-train-images",
+  "http://images.cocodataset.org/zips/train2017.zip",
+  "train2017.zip",
+  19336861798ULL,
+  "",
+};</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/benchmark_catalog.cpp#L282">src/backend/data/benchmark/benchmark_catalog.cpp:282</a></p></article></details><span id="s-38f30d06dde4def4"></span><details class="member"><summary><code>kCocoVal</code> Retains immutable download metadata for COCO validation images.</summary><article id="s-f0c2157e28fece1f" data-symbol-id="native-455a184d27613db47ba88259749c93d3"><h2><a href="#s-f0c2157e28fece1f">mmltk::<wbr>backend::<wbr>data::<wbr>benchmark_internal::<wbr>(anonymous namespace)::<wbr>kCocoVal</a></h2><p class="brief">Retains immutable download metadata for COCO validation images.</p><pre class="signature"><code><span class="keyword">const</span> <a href="/api/datasets/internal/catalogartifact.html">CatalogArtifact</a> kCocoVal{
+  "coco-2017-val-images",
+  "http://images.cocodataset.org/zips/val2017.zip",
+  "val2017.zip",
+  815585330U,
+  "",
+};</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/benchmark_catalog.cpp#L290">src/backend/data/benchmark/benchmark_catalog.cpp:290</a></p></article></details><span id="s-ad70b01481577bb2"></span><details class="member"><summary><code>kObjectsAnnotations</code> Identifies the Objects365 training annotation archive for process-lifetime borrowing.</summary><article id="s-0c782c35b32f2d73" data-symbol-id="native-040dd5b7cc0b1aeb55b7fdc81d47f246"><h2><a href="#s-0c782c35b32f2d73">mmltk::<wbr>backend::<wbr>data::<wbr>benchmark_internal::<wbr>(anonymous namespace)::<wbr>kObjectsAnnotations</a></h2><p class="brief">Identifies the Objects365 training annotation archive for process-lifetime borrowing.</p><pre class="signature"><code><span class="keyword">const</span> <a href="/api/datasets/internal/catalogartifact.html">CatalogArtifact</a> kObjectsAnnotations{
+  "objects365-v2-train-annotations",
+  "https://dorc.ks3-cn-beijing.ksyun.com/data-set/2020Objects365%E6%95%B0%E6%8D%AE%E9%9B%86/train/"
+  "zhiyuan_objv2_train.tar.gz",
+  "zhiyuan_objv2_train.tar.gz",
+  1336483164U,
+  "",
+  BenchmarkDatasetSource::kObjects365V2,
+};</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/benchmark_catalog.cpp#L298">src/backend/data/benchmark/benchmark_catalog.cpp:298</a></p></article></details><span id="s-61882296e8b32334"></span><details class="member"><summary><code>kOpenImagesBoxes</code> Identifies the version-six training box CSV used with Open Images version seven.</summary><article id="s-8680f5cd4e975265" data-symbol-id="native-7ab3a87849e8b5205022c64224198975"><h2><a href="#s-8680f5cd4e975265">mmltk::<wbr>backend::<wbr>data::<wbr>benchmark_internal::<wbr>(anonymous namespace)::<wbr>kOpenImagesBoxes</a></h2><p class="brief">Identifies the version-six training box CSV used with Open Images version seven.</p><pre class="signature"><code><span class="keyword">const</span> <a href="/api/datasets/internal/catalogartifact.html">CatalogArtifact</a> kOpenImagesBoxes{
+  "open-images-v7-train-boxes",
+  "https://storage.googleapis.com/openimages/v6/oidv6-train-annotations-bbox.csv",
+  "oidv6-train-annotations-bbox.csv",
+  2258447590U,
+  "",
+  BenchmarkDatasetSource::kOpenImagesV7,
+};</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/benchmark_catalog.cpp#L308">src/backend/data/benchmark/benchmark_catalog.cpp:308</a></p></article></details><span id="s-20b1f2d10b4408f5"></span><details class="member"><summary><code>kOpenImagesClasses</code> Identifies the version-seven boxable class descriptions used to check Open Images mappings.</summary><article id="s-cc0090a0f4ce50d3" data-symbol-id="native-a2f6b549525c7e95b767c3365d981b00"><h2><a href="#s-cc0090a0f4ce50d3">mmltk::<wbr>backend::<wbr>data::<wbr>benchmark_internal::<wbr>(anonymous namespace)::<wbr>kOpenImagesClasses</a></h2><p class="brief">Identifies the version-seven boxable class descriptions used to check Open Images mappings.</p><pre class="signature"><code><span class="keyword">const</span> <a href="/api/datasets/internal/catalogartifact.html">CatalogArtifact</a> kOpenImagesClasses{
+  "open-images-v7-boxable-classes",
+  "https://storage.googleapis.com/openimages/v7/oidv7-<span class="keyword">class</span>-descriptions-boxable.csv",
+  "oidv7-<span class="keyword">class</span>-descriptions-boxable.csv",
+  12064U,
+  "",
+  BenchmarkDatasetSource::kOpenImagesV7,
+};</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/benchmark_catalog.cpp#L317">src/backend/data/benchmark/benchmark_catalog.cpp:317</a></p></article></details><span id="s-a20f628e6fadf637"></span><details class="member"><summary><code>kOpenImagesTrainImageUrlTemplate</code> Locates individual training JPEGs by hexadecimal image identifier.</summary><article id="s-4ae57b3acfa2495c" data-symbol-id="native-f9b62febc8ab61d86156384eb02d75b7"><h2><a href="#s-4ae57b3acfa2495c">mmltk::<wbr>backend::<wbr>data::<wbr>benchmark_internal::<wbr>(anonymous namespace)::<wbr>kOpenImagesTrainImageUrlTemplate</a></h2><p class="brief">Locates individual training JPEGs by hexadecimal image identifier.</p><pre class="signature"><code>constexpr std::string_view kOpenImagesTrainImageUrlTemplate =
+    "https://open-images-dataset.s3.amazonaws.com/train/{image_id_hex}.jpg";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/benchmark_catalog.cpp#L327">src/backend/data/benchmark/benchmark_catalog.cpp:327</a></p></article></details><div class="source-entry" id="s-2eda09c04c208191" data-pagefind-ignore><a href="/api/datasets/internal/benchmarksourcedescriptor.html#s-d9b5568cd73e8e54">mmltk::backend::data::benchmark_internal::BenchmarkSourceDescriptor</a> <small>· struct · line 404</small></div><div class="source-entry" id="s-a17649053208d25f" data-pagefind-ignore><a href="/api/datasets/internal/benchmarksourcedescriptor.html#s-ff7bea54f9948584">mmltk::backend::data::benchmark_internal::BenchmarkSourceDescriptor::name</a> <small>· field · line 406</small></div><div class="source-entry" id="s-1ddc917a54297215" data-pagefind-ignore><a href="/api/datasets/internal/benchmarksourcedescriptor.html#s-145ed83c40c9fa40">mmltk::backend::data::benchmark_internal::BenchmarkSourceDescriptor::version</a> <small>· field · line 408</small></div><span id="s-92d61f35dae7f2ca"></span><details class="member"><summary><code>kBenchmarkSourceDescriptors</code> Orders process-lifetime name and release pairs by dataset enumeration value.</summary><article id="s-6f3010a565a5ca06" data-symbol-id="native-b5454d575ed19205fe4aadac6f55ca61"><h2><a href="#s-6f3010a565a5ca06">mmltk::<wbr>backend::<wbr>data::<wbr>benchmark_internal::<wbr>kBenchmarkSourceDescriptors</a></h2><p class="brief">Orders process-lifetime name and release pairs by dataset enumeration value.</p><pre class="signature"><code>inline constexpr std::array kBenchmarkSourceDescriptors{
+  <a href="/api/datasets/internal/benchmarksourcedescriptor.html">BenchmarkSourceDescriptor</a>{"coco", "2017"},
+  <a href="/api/datasets/internal/benchmarksourcedescriptor.html">BenchmarkSourceDescriptor</a>{"objects365", "v2-2020"},
+  <a href="/api/datasets/internal/benchmarksourcedescriptor.html">BenchmarkSourceDescriptor</a>{"open-images", "v7-bboxes-v6"},
+  <a href="/api/datasets/internal/benchmarksourcedescriptor.html">BenchmarkSourceDescriptor</a>{"coconut", "cvpr2024"},
+  <a href="/api/datasets/internal/benchmarksourcedescriptor.html">BenchmarkSourceDescriptor</a>{"objects365-v1", "v1"},
+};</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/benchmark_catalog.cpp#L412">src/backend/data/benchmark/benchmark_catalog.cpp:412</a></p></article></details><span id="s-4f21e5986039f095"></span><details class="member"><summary><code>benchmark_source_descriptor</code> Borrows a catalog descriptor or returns null for an unknown source.</summary><article id="s-7b5913fc846987a8" data-symbol-id="native-c64732b0b387b64046c8cff439badd73"><h2><a href="#s-7b5913fc846987a8">mmltk::<wbr>backend::<wbr>data::<wbr>benchmark_internal::<wbr>benchmark_source_descriptor</a></h2><p class="brief">Borrows a catalog descriptor or returns null for an unknown source.</p><pre class="signature"><code>[[nodiscard]] <span class="keyword">const</span> <a href="/api/datasets/internal/benchmarksourcedescriptor.html">BenchmarkSourceDescriptor</a>* benchmark_source_descriptor(
+    <span class="keyword">const</span> <a href="/api/datasets/benchmarkdatasetsource.html">BenchmarkDatasetSource</a> source) <span class="keyword">noexcept</span></code></pre><h3>Parameters</h3><dl><dt data-argument="source"><code><span class="keyword">const</span> <a href="/api/datasets/benchmarkdatasetsource.html">BenchmarkDatasetSource</a> source</code></dt></dl><h3>Returns</h3><code class="result"><span class="keyword">const</span> <a href="/api/datasets/internal/benchmarksourcedescriptor.html">BenchmarkSourceDescriptor</a>*</code><p class="meta" data-pagefind-ignore>C++ · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/benchmark_catalog.cpp#L421">src/backend/data/benchmark/benchmark_catalog.cpp:421</a></p></article></details></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/benchmark_catalog.cpp">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

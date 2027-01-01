@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>docker/nvidia_payload.py · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in docker/nvidia_payload.py.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/docker/nvidia_payload.py.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="docker/nvidia_payload.py · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in docker/nvidia_payload.py.">
+<meta property="og:url" content="https://mmltk.github.io/api/docker/nvidia_payload.py.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="docker/nvidia_payload.py · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in docker/nvidia_payload.py.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/docker/nvidia_payload.py.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/docker/nvidia_payload.py.html#breadcrumbs"},"description":"Declarations and implementations in docker/nvidia_payload.py.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/docker/nvidia_payload.py.html#article"},"name":"docker/nvidia_payload.py · MMLTK API","url":"https://mmltk.github.io/api/docker/nvidia_payload.py.html"},{"@id":"https://mmltk.github.io/api/docker/nvidia_payload.py.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in docker/nvidia_payload.py.","headline":"docker/nvidia_payload.py","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/docker/nvidia_payload.py.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/docker/nvidia_payload.py.html"},{"@id":"https://mmltk.github.io/api/docker/nvidia_payload.py.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/docker/","name":"docker","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/docker/nvidia_payload.py.html","name":"nvidia_payload.py","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/docker/">docker</a> / nvidia_payload.py<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>nvidia_payload.py</h1><div class="source-entry" id="s-4fbd9e782e82246d" data-pagefind-ignore><a href="/api/tools/require.html#s-eb070aa2b89a2ab9">docker/nvidia_payload.py::require</a> <small>· function · line 10</small></div><span id="s-a0a8a80d9acdf59c"></span><details class="member"><summary><code>_resolved_root</code> Cache the canonical path of a configured component root.</summary><article id="s-83d462744fa191cc" data-symbol-id="source-ad04b13a402600156175cc796026c306"><h2><a href="#s-83d462744fa191cc">docker/nvidia_payload.py::<wbr>_resolved_root</a></h2><p class="brief">Cache the canonical path of a configured component root.</p><pre class="signature"><code>def _resolved_root(path):</code></pre><p class="meta" data-pagefind-ignore>Python · function · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/docker/nvidia_payload.py#L17">docker/nvidia_payload.py:17</a></p></article></details><span id="s-7bb5292d42872033"></span><details class="member"><summary><code>_excluded_name_pattern</code> Compile a reusable component-prefix matcher that recognizes shared library naming conventions.</summary><article id="s-e44288e22d927fa3" data-symbol-id="source-38d4eb5faa79004bfab9c70e347a3213"><h2><a href="#s-e44288e22d927fa3">docker/nvidia_payload.py::<wbr>_excluded_name_pattern</a></h2><p class="brief">Compile a reusable component-prefix matcher that recognizes shared library naming conventions.</p><pre class="signature"><code>def _excluded_name_pattern(names):</code></pre><p class="meta" data-pagefind-ignore>Python · function · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/docker/nvidia_payload.py#L23">docker/nvidia_payload.py:23</a></p></article></details><div class="source-entry" id="s-da3cff58771aaa05" data-pagefind-ignore><a href="/api/tools/excluded_components.html#s-8a4ee40684cc39e7">docker/nvidia_payload.py::excluded_components</a> <small>· function · line 29</small></div><div class="source-entry" id="s-a91332af92832852" data-pagefind-ignore><a href="/api/tools/file_sha256.html#s-cf0b01c7a8a7882a">docker/nvidia_payload.py::file_sha256</a> <small>· function · line 37</small></div><div class="source-entry" id="s-94601d842127aa5f" data-pagefind-ignore><a href="/api/tools/load_manifest.html#s-62a02d9d729412c6">docker/nvidia_payload.py::load_manifest</a> <small>· function · line 43</small></div><div class="source-entry" id="s-be6b218d21b9cb88" data-pagefind-ignore><a href="/api/tools/payload_file.html#s-5f6f73e83be824b8">docker/nvidia_payload.py::payload_file</a> <small>· function · line 67</small></div><div class="source-entry" id="s-58f6494b124d6623" data-pagefind-ignore><a href="/api/tools/library_directories.html#s-efc4def5202e6084">docker/nvidia_payload.py::library_directories</a> <small>· function · line 115</small></div><div class="source-entry" id="s-21d7215e2a4e7129" data-pagefind-ignore><a href="/api/tools/elf_environment.html#s-1c9b631d7724c022">docker/nvidia_payload.py::elf_environment</a> <small>· function · line 120</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docker/nvidia_payload.py">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

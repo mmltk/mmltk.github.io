@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotation and exploration · MMLTK API</title>
+<meta name="description" content="Browse a compiled dataset, edit labels and save reviewed images with their annotations.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/annotation/">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Annotation and exploration · MMLTK API">
+<meta property="og:description" content="Browse a compiled dataset, edit labels and save reviewed images with their annotations.">
+<meta property="og:url" content="https://mmltk.github.io/api/annotation/">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Annotation and exploration · MMLTK API">
+<meta name="twitter:description" content="Browse a compiled dataset, edit labels and save reviewed images with their annotations.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/annotation/","@type":"CollectionPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/annotation/#breadcrumbs"},"description":"Browse a compiled dataset, edit labels and save reviewed images with their annotations.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"name":"Annotation and exploration · MMLTK API","url":"https://mmltk.github.io/api/annotation/"},{"@id":"https://mmltk.github.io/api/annotation/#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/annotation/","name":"Annotation and exploration","position":3}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/" aria-current="location">Annotation and exploration</a><div class="topics"><a href="/api/annotation/annotation/">Annotation</a><a href="/api/annotation/exploration/">Exploration</a></div><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / Annotation and exploration<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>Annotation and exploration</h1><p class="lead">Browse a compiled dataset, edit labels and save reviewed images with their annotations.</p><h2 id="workflow">Workflow</h2><figure class="flow" aria-label="Workflow" data-pagefind-ignore><svg width="299pt" height="194pt"
+ viewBox="0.00 0.00 298.70 194.20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(3.6 190.6)">
+<title>%3</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<g id="a_node1"><a href="/api/datasets/compileddataset.html" aria-label="CompiledDataset">
+<path fill="lightgrey" stroke="black" d="M128.67,-187C128.67,-187 10.33,-187 10.33,-187 5.17,-187 0,-181.83 0,-176.67 0,-176.67 0,-166.33 0,-166.33 0,-161.17 5.17,-156 10.33,-156 10.33,-156 128.67,-156 128.67,-156 133.83,-156 139,-161.17 139,-166.33 139,-166.33 139,-176.67 139,-176.67 139,-181.83 133.83,-187 128.67,-187"/>
+<text text-anchor="middle" x="69.5" y="-168.1" font-family="DejaVu Sans" font-size="13.00">CompiledDataset</text>
+</a>
+</g>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<g id="a_node2"><a href="/api/annotation/exploresystem.html" aria-label="ExploreSystem">
+<path fill="lightgrey" stroke="black" d="M120.67,-135C120.67,-135 18.33,-135 18.33,-135 13.17,-135 8,-129.83 8,-124.67 8,-124.67 8,-114.33 8,-114.33 8,-109.17 13.17,-104 18.33,-104 18.33,-104 120.67,-104 120.67,-104 125.83,-104 131,-109.17 131,-114.33 131,-114.33 131,-124.67 131,-124.67 131,-129.83 125.83,-135 120.67,-135"/>
+<text text-anchor="middle" x="69.5" y="-116.1" font-family="DejaVu Sans" font-size="13.00">ExploreSystem</text>
+</a>
+</g>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M69.5,-155.77C69.5,-151.33 69.5,-146.37 69.5,-141.61"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="71.67,-141.5 69.5,-135.3 67.33,-141.5 71.67,-141.5"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="lightgrey" stroke="black" d="M94.67,-83C94.67,-83 44.33,-83 44.33,-83 39.17,-83 34,-77.83 34,-72.67 34,-72.67 34,-62.33 34,-62.33 34,-57.17 39.17,-52 44.33,-52 44.33,-52 94.67,-52 94.67,-52 99.83,-52 105,-57.17 105,-62.33 105,-62.33 105,-72.67 105,-72.67 105,-77.83 99.83,-83 94.67,-83"/>
+<text text-anchor="middle" x="69.5" y="-64.1" font-family="DejaVu Sans" font-size="13.00">Gallery</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M69.5,-103.77C69.5,-99.33 69.5,-94.37 69.5,-89.61"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="71.67,-89.5 69.5,-83.3 67.33,-89.5 71.67,-89.5"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="lightgrey" stroke="black" d="M258.17,-187C258.17,-187 178.83,-187 178.83,-187 173.67,-187 168.5,-181.83 168.5,-176.67 168.5,-176.67 168.5,-166.33 168.5,-166.33 168.5,-161.17 173.67,-156 178.83,-156 178.83,-156 258.17,-156 258.17,-156 263.33,-156 268.5,-161.17 268.5,-166.33 268.5,-166.33 268.5,-176.67 268.5,-176.67 268.5,-181.83 263.33,-187 258.17,-187"/>
+<text text-anchor="middle" x="218.5" y="-168.1" font-family="DejaVu Sans" font-size="13.00">Held image</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<g id="a_node5"><a href="/api/annotation/annotationsystem.html" aria-label="AnnotationSystem">
+<path fill="lightgrey" stroke="black" d="M281.17,-135C281.17,-135 155.83,-135 155.83,-135 150.67,-135 145.5,-129.83 145.5,-124.67 145.5,-124.67 145.5,-114.33 145.5,-114.33 145.5,-109.17 150.67,-104 155.83,-104 155.83,-104 281.17,-104 281.17,-104 286.33,-104 291.5,-109.17 291.5,-114.33 291.5,-114.33 291.5,-124.67 291.5,-124.67 291.5,-129.83 286.33,-135 281.17,-135"/>
+<text text-anchor="middle" x="218.5" y="-116.1" font-family="DejaVu Sans" font-size="13.00">AnnotationSystem</text>
+</a>
+</g>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge3" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M218.5,-155.77C218.5,-151.33 218.5,-146.37 218.5,-141.61"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="220.67,-141.5 218.5,-135.3 216.33,-141.5 220.67,-141.5"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="lightgrey" stroke="black" d="M272.67,-83C272.67,-83 164.33,-83 164.33,-83 159.17,-83 154,-77.83 154,-72.67 154,-72.67 154,-62.33 154,-62.33 154,-57.17 159.17,-52 164.33,-52 164.33,-52 272.67,-52 272.67,-52 277.83,-52 283,-57.17 283,-62.33 283,-62.33 283,-72.67 283,-72.67 283,-77.83 277.83,-83 272.67,-83"/>
+<text text-anchor="middle" x="218.5" y="-64.1" font-family="DejaVu Sans" font-size="13.00">Training sample</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge4" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M218.5,-103.77C218.5,-99.33 218.5,-94.37 218.5,-89.61"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="220.67,-89.5 218.5,-83.3 216.33,-89.5 220.67,-89.5"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<g id="a_node7"><a href="/api/datasets/" aria-label="Datasets">
+<path fill="lightgrey" stroke="black" d="M249.67,-31C249.67,-31 187.33,-31 187.33,-31 182.17,-31 177,-25.83 177,-20.67 177,-20.67 177,-10.33 177,-10.33 177,-5.17 182.17,0 187.33,0 187.33,0 249.67,0 249.67,0 254.83,0 260,-5.17 260,-10.33 260,-10.33 260,-20.67 260,-20.67 260,-25.83 254.83,-31 249.67,-31"/>
+<text text-anchor="middle" x="218.5" y="-12.1" font-family="DejaVu Sans" font-size="13.00">Datasets</text>
+</a>
+</g>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M218.5,-51.77C218.5,-47.33 218.5,-42.37 218.5,-37.61"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="220.67,-37.5 218.5,-31.3 216.33,-37.5 220.67,-37.5"/>
+</g>
+</g>
+</svg>
+</figure><h2 id="entry-points">Entry points</h2><table class="catalog"><thead><tr><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/datasets/compileddataset.html">CompiledDataset</a></td><td>Retains compiled metadata, the resident image index and the sources needed for demand reads.</td></tr><tr><td><a href="/api/annotation/exploresystem.html">ExploreSystem</a></td><td>Coordinates dataset browsing, progressive image rendering and independent selection export.</td></tr><tr><td><a href="/api/annotation/annotationsystem.html">AnnotationSystem</a></td><td>Coordinates ordered document editing, GPU previews and independent reviewed publication.</td></tr></tbody></table><h2 id="topics">Topics</h2><ul><li><a href="/api/annotation/annotation/">Annotation</a> <small>(141)</small></li><li><a href="/api/annotation/exploration/">Exploration</a> <small>(99)</small></li></ul></div>
+    <footer><a href="/docs/gui-interaction.html">Handbook · Desktop controls</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#workflow">Workflow</a><a href="#entry-points">Entry points</a><a href="#topics">Topics</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SettingsUpdateRequest · struct · Application and presentation · MMLTK API</title>
+<meta name="description" content="Cross-workflow update combining field edits with optional training and live targeting information.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/application/settingsupdaterequest.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="SettingsUpdateRequest · struct · Application and presentation · MMLTK API">
+<meta property="og:description" content="Cross-workflow update combining field edits with optional training and live targeting information.">
+<meta property="og:url" content="https://mmltk.github.io/api/application/settingsupdaterequest.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SettingsUpdateRequest · struct · Application and presentation · MMLTK API">
+<meta name="twitter:description" content="Cross-workflow update combining field edits with optional training and live targeting information.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/application/settingsupdaterequest.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/application/settingsupdaterequest.html#breadcrumbs"},"description":"Cross-workflow update combining field edits with optional training and live targeting information.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/application/settingsupdaterequest.html#article"},"name":"SettingsUpdateRequest · struct · Application and presentation · MMLTK API","url":"https://mmltk.github.io/api/application/settingsupdaterequest.html"},{"@id":"https://mmltk.github.io/api/application/settingsupdaterequest.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Cross-workflow update combining field edits with optional training and live targeting information.","headline":"SettingsUpdateRequest · struct · Application and presentation","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/application/settingsupdaterequest.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/application/settingsupdaterequest.html"},{"@id":"https://mmltk.github.io/api/application/settingsupdaterequest.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/application/","name":"Application and presentation","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/application/settings/","name":"Settings","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/application/settingsupdaterequest.html","name":"SettingsUpdateRequest","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><div class="topics"><a href="/api/application/composition/">Composition</a><a href="/api/application/presentation/">Presentation</a><a href="/api/application/services/">Services</a><a href="/api/application/settings/" aria-current="location">Settings</a><a href="/api/application/workflow-contracts/">Workflow contracts</a><a href="/api/application/requests-and-state/">Requests and state</a></div><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/application/">Application and presentation</a> / <a href="/api/application/settings/">Settings</a> / SettingsUpdateRequest<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">SettingsUpdateRequest</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Application and presentation</div><article id="s-242590c9d4752db2" data-symbol-id="native-6f397a488581d8cc36fea406049978e0"><h2><a href="#s-242590c9d4752db2">mmltk::<wbr>controller::<wbr>contracts::<wbr>SettingsUpdateRequest</a></h2><p class="brief">Cross-workflow update combining field edits with optional training and live targeting
+information.</p><pre class="signature"><code><span class="keyword">struct</span>[[= reflection::all_feature_scope()]] SettingsUpdateRequest <span class="keyword">final</span></code></pre><p class="meta" data-pagefind-ignore>C++ · record · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/contracts/settings/settings_commands.h#L39">src/controller/contracts/settings/settings_commands.h:39</a></p></article><h2 id="fields">Fields</h2><details class="member"><summary><code>live_slot</code> Zero-based live model slot addressed by the edits, defaulting to the primary slot.</summary><article id="s-2ed5a19f5843a20f" data-symbol-id="native-4e7f290d3f457bd5d7af2213c4829f02"><h2><a href="#s-2ed5a19f5843a20f">mmltk::<wbr>controller::<wbr>contracts::<wbr>SettingsUpdateRequest::<wbr>live_slot</a></h2><p class="brief">Zero-based live model slot addressed by the edits, defaulting to the primary slot.</p><pre class="signature"><code>MMLTK_MAXIMUM(std::uint32_t, backend::media::live::kLiveModelSlots - 1)
+  std::optional&lt;std::uint32_t&gt; live_slot;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/contracts/settings/settings_commands.h#L41">src/controller/contracts/settings/settings_commands.h:41</a></p></article></details><details class="member"><summary><code>live_membership_version</code> Membership version observed when preparing live edits.</summary><article id="s-416ff83a3d233cb2" data-symbol-id="native-301ae463e7b4cfe6a497ca6fe7dd36d1"><h2><a href="#s-416ff83a3d233cb2">mmltk::<wbr>controller::<wbr>contracts::<wbr>SettingsUpdateRequest::<wbr>live_membership_version</a></h2><p class="brief">Membership version observed when preparing live edits.</p><pre class="signature"><code>std::uint64_t live_membership_version{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/contracts/settings/settings_commands.h#L44">src/controller/contracts/settings/settings_commands.h:44</a></p></article></details><details class="member"><summary><code>lane_configuration</code> Optional explicit training lane configuration submitted alongside scalar settings.</summary><article id="s-f501e814c16eac27" data-symbol-id="native-86b4f9d48f0908be1255135c7f722418"><h2><a href="#s-f501e814c16eac27">mmltk::<wbr>controller::<wbr>contracts::<wbr>SettingsUpdateRequest::<wbr>lane_configuration</a></h2><p class="brief">Optional explicit training lane configuration submitted alongside scalar settings.</p><pre class="signature"><code>std::optional&lt;<a href="/api/models/trainlaneconfiguration.html">mmltk::backend::models::rfdetr::TrainLaneConfiguration</a>&gt; lane_configuration;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/contracts/settings/settings_commands.h#L46">src/controller/contracts/settings/settings_commands.h:46</a></p></article></details><details class="member"><summary><code>training_model_count</code> Requested number of training models, from one through the supported maximum.</summary><article id="s-8f04826a63a591f8" data-symbol-id="native-b11c08bd863a4b57507104fcb07a8433"><h2><a href="#s-8f04826a63a591f8">mmltk::<wbr>controller::<wbr>contracts::<wbr>SettingsUpdateRequest::<wbr>training_model_count</a></h2><p class="brief">Requested number of training models, from one through the supported maximum.</p><pre class="signature"><code>MMLTK_MINIMUM(std::uint32_t, 1)
+  MMLTK_MAXIMUM(std::uint32_t, mmltk::backend::models::rfdetr::kMaximumTrainingModels)
+  std::optional&lt;std::uint32_t&gt; training_model_count;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/contracts/settings/settings_commands.h#L48">src/controller/contracts/settings/settings_commands.h:48</a></p></article></details><details class="member"><summary><code>updates</code> Ordered batch of at most 64 reflected field edits.</summary><article id="s-16afe443200292c9" data-symbol-id="native-96fe5ad06a599e7eeab3e89a7707993a"><h2><a href="#s-16afe443200292c9">mmltk::<wbr>controller::<wbr>contracts::<wbr>SettingsUpdateRequest::<wbr>updates</a></h2><p class="brief">Ordered batch of at most 64 reflected field edits.</p><pre class="signature"><code>MMLTK_MAX_ITEMS(kMaxSettingsUpdates)
+  [[= <a href="/api/application/internal/settingsupdatevalues.html">reflection::direct::SettingsUpdateValues</a>{}]] std::inplace_vector&lt;<a href="/api/application/settingsvalueupdate.html">SettingsValueUpdate</a>,
+                                                                       kMaxSettingsUpdates&gt;
+      updates;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/contracts/settings/settings_commands.h#L52">src/controller/contracts/settings/settings_commands.h:52</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/architecture.html">Handbook · Source guide</a></li><li><a href="/api/src/controller/contracts/settings/settings_commands.h.html">src/controller/contracts/settings/settings_commands.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-242590c9d4752db2">Declaration</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

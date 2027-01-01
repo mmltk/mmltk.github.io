@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/backend/ml/runtime/backend_factory.cpp · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/backend/ml/runtime/backend_factory.cpp.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/backend/ml/runtime/backend_factory.cpp.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/backend/ml/runtime/backend_factory.cpp · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/backend/ml/runtime/backend_factory.cpp.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/backend/ml/runtime/backend_factory.cpp.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/backend/ml/runtime/backend_factory.cpp · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/backend/ml/runtime/backend_factory.cpp.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/backend/ml/runtime/backend_factory.cpp.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/backend/ml/runtime/backend_factory.cpp.html#breadcrumbs"},"description":"Declarations and implementations in src/backend/ml/runtime/backend_factory.cpp.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/backend/ml/runtime/backend_factory.cpp.html#article"},"name":"src/backend/ml/runtime/backend_factory.cpp · MMLTK API","url":"https://mmltk.github.io/api/src/backend/ml/runtime/backend_factory.cpp.html"},{"@id":"https://mmltk.github.io/api/src/backend/ml/runtime/backend_factory.cpp.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/backend/ml/runtime/backend_factory.cpp.","headline":"src/backend/ml/runtime/backend_factory.cpp","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/backend/ml/runtime/backend_factory.cpp.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/backend/ml/runtime/backend_factory.cpp.html"},{"@id":"https://mmltk.github.io/api/src/backend/ml/runtime/backend_factory.cpp.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/backend/ml/","name":"src/backend/ml","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/backend/ml/runtime/backend_factory.cpp.html","name":"backend_factory.cpp","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/backend/ml/">src/backend/ml</a> / backend_factory.cpp<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>backend_factory.cpp</h1><div class="source-entry" id="s-d99c8eefe89cda4a" data-pagefind-ignore><a href="/api/models/internal/runtimebackend/terminalcustody.html#s-c9f0b82c64a60bce">mmltk::backend::ml::runtime::RuntimeBackend::TerminalCustody</a> <small>· struct · line 81</small></div><div class="source-entry" id="s-d2edbf036858a7e2" data-pagefind-ignore><a href="/api/models/internal/runtimebackend/terminalcustody.html#s-f8a88162f592a305">mmltk::backend::ml::runtime::RuntimeBackend::TerminalCustody::retirement</a> <small>· field · line 83</small></div><div class="source-entry" id="s-81cf04e6776baa2d" data-pagefind-ignore><a href="/api/models/internal/runtimebackend/terminalcustody.html#s-6e2bac52e073b461">mmltk::backend::ml::runtime::RuntimeBackend::TerminalCustody::native</a> <small>· field · line 85</small></div><div class="source-entry" id="s-d8fd9ac238685395" data-pagefind-ignore><a href="/api/models/internal/runtimebackend/laneaccess.html#s-2b50f87f78412597">mmltk::backend::ml::runtime::RuntimeBackend::LaneAccess</a> <small>· class · line 122</small></div><div class="source-entry" id="s-c971662ec4b8219a" data-pagefind-ignore><a href="/api/models/internal/runtimebackend/laneaccess.html#s-545515ca75fdb7e2">mmltk::backend::ml::runtime::RuntimeBackend::LaneAccess::LaneAccess</a> <small>· function · line 125</small></div><div class="source-entry" id="s-92e49688ddf8b7bb" data-pagefind-ignore><a href="/api/models/internal/runtimebackend/laneaccess.html#s-022c43d732c24a87">mmltk::backend::ml::runtime::RuntimeBackend::LaneAccess::~LaneAccess</a> <small>· function · line 139</small></div><div class="source-entry" id="s-04e28f7931cf274b" data-pagefind-ignore><a href="/api/models/internal/runtimebackend/laneaccess.html#s-0bd78cfe5e55fe42">mmltk::backend::ml::runtime::RuntimeBackend::LaneAccess::operator bool</a> <small>· function · line 147</small></div><div class="source-entry" id="s-41ece2f9dc293ce7" data-pagefind-ignore><a href="/api/models/internal/runtimebackend/laneaccess.html#s-a21887ba5074efef">mmltk::backend::ml::runtime::RuntimeBackend::LaneAccess::LaneAccess</a> <small>· function · line 150</small></div><div class="source-entry" id="s-d123e63deae491fc" data-pagefind-ignore><a href="/api/models/internal/runtimebackend/laneaccess.html#s-660ffbe808c30c59">mmltk::backend::ml::runtime::RuntimeBackend::LaneAccess::operator=</a> <small>· function · line 152</small></div><div class="source-entry" id="s-8ea3e7158fe0a491" data-pagefind-ignore><a href="/api/models/internal/runtimebackend/laneaccess.html#s-aa9e4a5a41683839">mmltk::backend::ml::runtime::RuntimeBackend::LaneAccess::thread_</a> <small>· field · line 156</small></div><div class="source-entry" id="s-f56c3891a5330865" data-pagefind-ignore><a href="/api/models/internal/runtimebackend/laneaccess.html#s-d2d32edd25fd593f">mmltk::backend::ml::runtime::RuntimeBackend::LaneAccess::acquired_</a> <small>· field · line 158</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/runtime/backend_factory.cpp">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

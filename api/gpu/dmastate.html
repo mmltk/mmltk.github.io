@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DmaState · enum · GPU execution · MMLTK API</title>
+<meta name="description" content="Reports how far the current route has progressed through admission or revocation.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/gpu/dmastate.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="DmaState · enum · GPU execution · MMLTK API">
+<meta property="og:description" content="Reports how far the current route has progressed through admission or revocation.">
+<meta property="og:url" content="https://mmltk.github.io/api/gpu/dmastate.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DmaState · enum · GPU execution · MMLTK API">
+<meta name="twitter:description" content="Reports how far the current route has progressed through admission or revocation.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/gpu/dmastate.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/gpu/dmastate.html#breadcrumbs"},"description":"Reports how far the current route has progressed through admission or revocation.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/gpu/dmastate.html#article"},"name":"DmaState · enum · GPU execution · MMLTK API","url":"https://mmltk.github.io/api/gpu/dmastate.html"},{"@id":"https://mmltk.github.io/api/gpu/dmastate.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Reports how far the current route has progressed through admission or revocation.","headline":"DmaState · enum · GPU execution","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/gpu/dmastate.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/gpu/dmastate.html"},{"@id":"https://mmltk.github.io/api/gpu/dmastate.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/gpu/","name":"GPU execution","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/gpu/memory-and-transfers/","name":"Memory and transfers","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/gpu/dmastate.html","name":"DmaState","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><div class="topics"><a href="/api/gpu/device-placement/">Device placement</a><a href="/api/gpu/memory-and-transfers/" aria-current="location">Memory and transfers</a><a href="/api/gpu/graphics-and-images/">Graphics and images</a></div><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/gpu/">GPU execution</a> / <a href="/api/gpu/memory-and-transfers/">Memory and transfers</a> / DmaState<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">DmaState</h1><div class="kind" data-pagefind-meta="kind">C++ · enum · GPU execution</div><article id="s-bd13cf0bb9ece67e" data-symbol-id="native-68b1d75487abcde2eaa6c2abc502bf8f"><h2><a href="#s-bd13cf0bb9ece67e">mmltk::<wbr>frameworks::<wbr>gpu::<wbr>DmaState</a></h2><p class="brief">Reports how far the current route has progressed through admission or revocation.</p><pre class="signature"><code><span class="keyword">enum</span> <span class="keyword">class</span> DmaState : std::uint8_t</code></pre><p class="meta" data-pagefind-ignore>C++ · enum · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/memory/dma_facts.h#L24">src/frameworks/gpu/memory/dma_facts.h:24</a></p></article><h2 id="implementation-details">Implementation details</h2><details><summary>Show 6 members</summary><details class="member"><summary><code>Unavailable</code> The required transfer path could not be found.</summary><article id="s-3284aabf7f3fa659" data-symbol-id="native-50734fcc686bf490d235062a900552a8"><h2><a href="#s-3284aabf7f3fa659">mmltk::<wbr>frameworks::<wbr>gpu::<wbr>DmaState::<wbr>Unavailable</a></h2><p class="brief">The required transfer path could not be found.</p><pre class="signature"><code>Unavailable</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/memory/dma_facts.h#L26">src/frameworks/gpu/memory/dma_facts.h:26</a></p></article></details><details class="member"><summary><code>Installed</code> The selected components are present without a completed qualification.</summary><article id="s-ed483f1412ab531d" data-symbol-id="native-82f36eb2ccbaa90e0c10d5cecedddde8"><h2><a href="#s-ed483f1412ab531d">mmltk::<wbr>frameworks::<wbr>gpu::<wbr>DmaState::<wbr>Installed</a></h2><p class="brief">The selected components are present without a completed qualification.</p><pre class="signature"><code>Installed</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/memory/dma_facts.h#L28">src/frameworks/gpu/memory/dma_facts.h:28</a></p></article></details><details class="member"><summary><code>CheckPending</code> The exporter still requires physical validation for the selected route.</summary><article id="s-c463704dab907177" data-symbol-id="native-30f5103e9bbe95dae2ade0bb07b28b22"><h2><a href="#s-c463704dab907177">mmltk::<wbr>frameworks::<wbr>gpu::<wbr>DmaState::<wbr>CheckPending</a></h2><p class="brief">The exporter still requires physical validation for the selected route.</p><pre class="signature"><code>CheckPending</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/memory/dma_facts.h#L30">src/frameworks/gpu/memory/dma_facts.h:30</a></p></article></details><details class="member"><summary><code>Refused</code> Admission failed before the requested route could be established.</summary><article id="s-497d5bf855f14091" data-symbol-id="native-829dfc6b30ac5528a5dcbba509dbb743"><h2><a href="#s-497d5bf855f14091">mmltk::<wbr>frameworks::<wbr>gpu::<wbr>DmaState::<wbr>Refused</a></h2><p class="brief">Admission failed before the requested route could be established.</p><pre class="signature"><code>Refused</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/memory/dma_facts.h#L32">src/frameworks/gpu/memory/dma_facts.h:32</a></p></article></details><details class="member"><summary><code>Qualified</code> Complete transfer evidence matches the live route and source capacity.</summary><article id="s-899f2ac9d316e489" data-symbol-id="native-a8b6a5ca4662862d359de195078e93bd"><h2><a href="#s-899f2ac9d316e489">mmltk::<wbr>frameworks::<wbr>gpu::<wbr>DmaState::<wbr>Qualified</a></h2><p class="brief">Complete transfer evidence matches the live route and source capacity.</p><pre class="signature"><code>Qualified</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/memory/dma_facts.h#L34">src/frameworks/gpu/memory/dma_facts.h:34</a></p></article></details><details class="member"><summary><code>Revoked</code> Prior or active authorization no longer matches the available evidence.</summary><article id="s-740a93b7d8ebff95" data-symbol-id="native-cd213d55099b7d39d91da6587b23edbc"><h2><a href="#s-740a93b7d8ebff95">mmltk::<wbr>frameworks::<wbr>gpu::<wbr>DmaState::<wbr>Revoked</a></h2><p class="brief">Prior or active authorization no longer matches the available evidence.</p><pre class="signature"><code>Revoked</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/memory/dma_facts.h#L36">src/frameworks/gpu/memory/dma_facts.h:36</a></p></article></details></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/gpu-execution.html">Handbook · GPU execution</a></li><li><a href="/api/src/frameworks/gpu/memory/dma_facts.h.html">src/frameworks/gpu/memory/dma_facts.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-bd13cf0bb9ece67e">Declaration</a><a href="#implementation-details">Implementation details</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

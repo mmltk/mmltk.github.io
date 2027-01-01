@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retained · struct · Developer tooling · MMLTK API</title>
+<meta name="description" content="Carry a selected record, its inclusion reason and the ordering information used for bounded retention.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/tools/internal/retained.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Retained · struct · Developer tooling · MMLTK API">
+<meta property="og:description" content="Carry a selected record, its inclusion reason and the ordering information used for bounded retention.">
+<meta property="og:url" content="https://mmltk.github.io/api/tools/internal/retained.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Retained · struct · Developer tooling · MMLTK API">
+<meta name="twitter:description" content="Carry a selected record, its inclusion reason and the ordering information used for bounded retention.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/tools/internal/retained.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/tools/internal/retained.html#breadcrumbs"},"description":"Carry a selected record, its inclusion reason and the ordering information used for bounded retention.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/tools/internal/retained.html#article"},"name":"Retained · struct · Developer tooling · MMLTK API","url":"https://mmltk.github.io/api/tools/internal/retained.html"},{"@id":"https://mmltk.github.io/api/tools/internal/retained.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Carry a selected record, its inclusion reason and the ordering information used for bounded retention.","headline":"Retained · struct · Developer tooling","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/tools/internal/retained.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/tools/internal/retained.html"},{"@id":"https://mmltk.github.io/api/tools/internal/retained.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/tools/","name":"Developer tooling","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/tools/diagnostics/","name":"Diagnostics","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/tools/internal/retained.html","name":"Retained","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><div class="topics"><a href="/api/tools/testing/">Testing</a><a href="/api/tools/diagnostics/" aria-current="location">Diagnostics</a><a href="/api/tools/documentation/">Documentation</a><a href="/api/tools/build-and-maintenance/">Build and maintenance</a></div><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/tools/">Developer tooling</a> / <a href="/api/tools/diagnostics/">Diagnostics</a> / Retained<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">Retained</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Developer tooling · Implementation detail</div><article id="s-8c71ca97bdc7c1a0" data-symbol-id="native-b4c0c60d046186acea39324d74755a80"><h2><a href="#s-8c71ca97bdc7c1a0">mmltk::<wbr>log_query::<wbr>Retained</a></h2><p class="brief">Carry a selected record, its inclusion reason and the ordering information used for bounded
+retention.</p><pre class="signature"><code><span class="keyword">struct</span> Retained</code></pre><p class="meta" data-pagefind-ignore>C++ · record · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/logging/log_query.cpp#L364">tools/logging/log_query.cpp:364</a></p></article><h2 id="fields">Fields</h2><details class="member"><summary><code>key</code> Sort tuple chosen for the requested display order.</summary><article id="s-01662deb57c619ec" data-symbol-id="native-06808c43fc7094724023f265914257a3"><h2><a href="#s-01662deb57c619ec">mmltk::<wbr>log_query::<wbr>Retained::<wbr>key</a></h2><p class="brief">Sort tuple chosen for the requested display order.</p><pre class="signature"><code><a href="/api/tools/internal/json-s-d0641c2d2b4934e3.html">Json</a> key = Json::array();</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/logging/log_query.cpp#L366">tools/logging/log_query.cpp:366</a></p></article></details><details class="member"><summary><code>record</code> Owned copy of the selected entry, valid after its input pass ends.</summary><article id="s-35ad8095ec049f28" data-symbol-id="native-9c7acd9dd34674a2732daa851904a8fb"><h2><a href="#s-35ad8095ec049f28">mmltk::<wbr>log_query::<wbr>Retained::<wbr>record</a></h2><p class="brief">Owned copy of the selected entry, valid after its input pass ends.</p><pre class="signature"><code><a href="/api/tools/internal/record-s-b3d71e3ff2f18e4a.html">Record</a> record;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/logging/log_query.cpp#L368">tools/logging/log_query.cpp:368</a></p></article></details><details class="member"><summary><code>reason</code> Display label explaining how the row entered the result.</summary><article id="s-525488a8016e0a49" data-symbol-id="native-18305a7505f29a7d917b8421538d2ba3"><h2><a href="#s-525488a8016e0a49">mmltk::<wbr>log_query::<wbr>Retained::<wbr>reason</a></h2><p class="brief">Display label explaining how the row entered the result.</p><pre class="signature"><code>std::string reason;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/logging/log_query.cpp#L370">tools/logging/log_query.cpp:370</a></p></article></details><details class="member"><summary><code>tail</code> Prefer later keys when priority and distance tie.</summary><article id="s-d998b88ba3b0bd2d" data-symbol-id="native-dc9f729a734ededca237e2f52026ef57"><h2><a href="#s-d998b88ba3b0bd2d">mmltk::<wbr>log_query::<wbr>Retained::<wbr>tail</a></h2><p class="brief">Prefer later keys when priority and distance tie.</p><pre class="signature"><code><span class="keyword">bool</span> tail = false;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/logging/log_query.cpp#L372">tools/logging/log_query.cpp:372</a></p></article></details><details class="member"><summary><code>priority</code> Lower ranks survive first during error lookup, with a penalty for transcript copies.</summary><article id="s-78983368b5cc2121" data-symbol-id="native-209e2530c8ce8ab7fcf85f1b5cff1a48"><h2><a href="#s-78983368b5cc2121">mmltk::<wbr>log_query::<wbr>Retained::<wbr>priority</a></h2><p class="brief">Lower ranks survive first during error lookup, with a penalty for transcript copies.</p><pre class="signature"><code><span class="keyword">int</span> priority = 0;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/logging/log_query.cpp#L374">tools/logging/log_query.cpp:374</a></p></article></details><details class="member"><summary><code>distance</code> Absolute proximity in nanoseconds for breaking error-lookup priority ties.</summary><article id="s-4bd35abceb2e5648" data-symbol-id="native-ba1fb45912c6bc0b42813a30c3ff0d70"><h2><a href="#s-4bd35abceb2e5648">mmltk::<wbr>log_query::<wbr>Retained::<wbr>distance</a></h2><p class="brief">Absolute proximity in nanoseconds for breaking error-lookup priority ties.</p><pre class="signature"><code><a href="/api/tools/internal/big.html">Big</a> distance = 0;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/logging/log_query.cpp#L376">tools/logging/log_query.cpp:376</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/commands.html">Handbook · Command reference</a></li><li><a href="/api/tools/logging/log_query.cpp.html">tools/logging/log_query.cpp</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-8c71ca97bdc7c1a0">Declaration</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

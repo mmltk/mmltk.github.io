@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Format · enum · Datasets · MMLTK API</title>
+<meta name="description" content="Selects the reader from the compiled file's leading bytes.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/datasets/internal/format.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Format · enum · Datasets · MMLTK API">
+<meta property="og:description" content="Selects the reader from the compiled file's leading bytes.">
+<meta property="og:url" content="https://mmltk.github.io/api/datasets/internal/format.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Format · enum · Datasets · MMLTK API">
+<meta name="twitter:description" content="Selects the reader from the compiled file's leading bytes.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/datasets/internal/format.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/datasets/internal/format.html#breadcrumbs"},"description":"Selects the reader from the compiled file's leading bytes.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/datasets/internal/format.html#article"},"name":"Format · enum · Datasets · MMLTK API","url":"https://mmltk.github.io/api/datasets/internal/format.html"},{"@id":"https://mmltk.github.io/api/datasets/internal/format.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Selects the reader from the compiled file's leading bytes.","headline":"Format · enum · Datasets","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/datasets/internal/format.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/datasets/internal/format.html"},{"@id":"https://mmltk.github.io/api/datasets/internal/format.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/datasets/","name":"Datasets","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/datasets/compiled-storage/","name":"Compiled storage","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/datasets/internal/format.html","name":"Format","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><div class="topics"><a href="/api/datasets/compilation/">Compilation</a><a href="/api/datasets/compiled-storage/" aria-current="location">Compiled storage</a><a href="/api/datasets/loading/">Loading</a><a href="/api/datasets/formats-and-labels/">Formats and labels</a></div><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/datasets/">Datasets</a> / <a href="/api/datasets/compiled-storage/">Compiled storage</a> / Format<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">Format</h1><div class="kind" data-pagefind-meta="kind">C++ · enum · Datasets · Implementation detail</div><article id="s-7c19167fd1d8ebf8" data-symbol-id="native-8038d6bfcaf79df97bf04f663fa9ae3f"><h2><a href="#s-7c19167fd1d8ebf8">mmltk::<wbr>backend::<wbr>data::<wbr>(anonymous namespace)::<wbr>Format</a></h2><p class="brief">Selects the reader from the compiled file's leading bytes.</p><pre class="signature"><code><span class="keyword">enum</span> <span class="keyword">class</span> Format</code></pre><p class="meta" data-pagefind-ignore>C++ · enum · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiled/compiled_dataset.cpp#L22">src/backend/data/compiled/compiled_dataset.cpp:22</a></p></article><h2 id="values">Values</h2><details class="member"><summary><code>Local</code> Uses a conventional dataset file with locally stored sections.</summary><article id="s-fd43c715cf2e0cf7" data-symbol-id="native-8ec19bf87da83f37f04aa4f24beb71b7"><h2><a href="#s-fd43c715cf2e0cf7">mmltk::<wbr>backend::<wbr>data::<wbr>(anonymous namespace)::<wbr>Format::<wbr>Local</a></h2><p class="brief">Uses a conventional dataset file with locally stored sections.</p><pre class="signature"><code>Local</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiled/compiled_dataset.cpp#L24">src/backend/data/compiled/compiled_dataset.cpp:24</a></p></article></details><details class="member"><summary><code>Projection</code> Resolves image pixels through a projection while retaining local metadata.</summary><article id="s-8189bbb6f96c0e91" data-symbol-id="native-43fa83f3af182b87ad5bf4aca726f59e"><h2><a href="#s-8189bbb6f96c0e91">mmltk::<wbr>backend::<wbr>data::<wbr>(anonymous namespace)::<wbr>Format::<wbr>Projection</a></h2><p class="brief">Resolves image pixels through a projection while retaining local metadata.</p><pre class="signature"><code><a href="/api/live/livetrainingsample/projection.html">Projection</a></code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiled/compiled_dataset.cpp#L26">src/backend/data/compiled/compiled_dataset.cpp:26</a></p></article></details><details class="member"><summary><code>Tensor</code> Uses a tensor coordinator and its referenced members.</summary><article id="s-90c72db4abff31a9" data-symbol-id="native-127f91289182e2c802eab6da195af0f8"><h2><a href="#s-90c72db4abff31a9">mmltk::<wbr>backend::<wbr>data::<wbr>(anonymous namespace)::<wbr>Format::<wbr>Tensor</a></h2><p class="brief">Uses a tensor coordinator and its referenced members.</p><pre class="signature"><code>Tensor</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiled/compiled_dataset.cpp#L28">src/backend/data/compiled/compiled_dataset.cpp:28</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/datasets.html">Handbook · Dataset formats</a></li><li><a href="/api/src/backend/data/compiled/compiled_dataset.cpp.html">src/backend/data/compiled/compiled_dataset.cpp</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-7c19167fd1d8ebf8">Declaration</a><a href="#values">Values</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

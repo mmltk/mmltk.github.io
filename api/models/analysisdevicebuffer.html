@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnalysisDeviceBuffer · struct · Models · MMLTK API</title>
+<meta name="description" content="Describes a non-owning device allocation with explicit scalar and dimensional constraints.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/models/analysisdevicebuffer.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="AnalysisDeviceBuffer · struct · Models · MMLTK API">
+<meta property="og:description" content="Describes a non-owning device allocation with explicit scalar and dimensional constraints.">
+<meta property="og:url" content="https://mmltk.github.io/api/models/analysisdevicebuffer.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AnalysisDeviceBuffer · struct · Models · MMLTK API">
+<meta name="twitter:description" content="Describes a non-owning device allocation with explicit scalar and dimensional constraints.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/models/analysisdevicebuffer.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/models/analysisdevicebuffer.html#breadcrumbs"},"description":"Describes a non-owning device allocation with explicit scalar and dimensional constraints.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/models/analysisdevicebuffer.html#article"},"name":"AnalysisDeviceBuffer · struct · Models · MMLTK API","url":"https://mmltk.github.io/api/models/analysisdevicebuffer.html"},{"@id":"https://mmltk.github.io/api/models/analysisdevicebuffer.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Describes a non-owning device allocation with explicit scalar and dimensional constraints.","headline":"AnalysisDeviceBuffer · struct · Models","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/models/analysisdevicebuffer.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/models/analysisdevicebuffer.html"},{"@id":"https://mmltk.github.io/api/models/analysisdevicebuffer.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/","name":"Models","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/neural-network-layers/","name":"Neural network layers","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/analysisdevicebuffer.html","name":"AnalysisDeviceBuffer","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><div class="topics"><a href="/api/models/selection/">Selection</a><a href="/api/models/rf-detr/">RF-DETR</a><a href="/api/models/configuration-and-presets/">Configuration and presets</a><a href="/api/models/checkpoints-and-weights/">Checkpoints and weights</a><a href="/api/models/neural-network-layers/" aria-current="location">Neural network layers</a></div><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/models/">Models</a> / <a href="/api/models/neural-network-layers/">Neural network layers</a> / AnalysisDeviceBuffer<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">AnalysisDeviceBuffer</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Models</div><article id="s-72c4df0f6f1dfdfe" data-symbol-id="native-69c8c201adbc1c7df507dfc1df22ee8f"><h2><a href="#s-72c4df0f6f1dfdfe">mmltk::<wbr>backend::<wbr>ml::<wbr>runtime::<wbr>AnalysisDeviceBuffer</a></h2><p class="brief">Describes a non-owning device allocation with explicit scalar and dimensional constraints.</p><pre class="signature"><code><span class="keyword">struct</span> AnalysisDeviceBuffer <span class="keyword">final</span></code></pre><p class="meta" data-pagefind-ignore>C++ · record · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/runtime/analysis_storage.h#L42">src/backend/ml/runtime/analysis_storage.h:42</a></p></article><h2 id="methods">Methods</h2><table class="catalog"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/models/analysisdevicebuffer/describe.html">describe</a></td><td>Construct a descriptor from the full shape and scalar type, optionally attaching a device address.</td></tr><tr><td><a href="/api/models/analysisdevicebuffer/covers.html">covers</a></td><td>Check address range, byte capacity, element type and axes under exact or leading-prefix matching.</td></tr></tbody></table><h2 id="fields">Fields</h2><details class="member"><summary><code>address</code> Carries the native address of the first accessible device byte.</summary><article id="s-966f8f0afa864283" data-symbol-id="native-6a5cd9f1490720849c3934133a857e7b"><h2><a href="#s-966f8f0afa864283">mmltk::<wbr>backend::<wbr>ml::<wbr>runtime::<wbr>AnalysisDeviceBuffer::<wbr>address</a></h2><p class="brief">Carries the native address of the first accessible device byte.</p><pre class="signature"><code>std::uintptr_t address = 0U;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/runtime/analysis_storage.h#L44">src/backend/ml/runtime/analysis_storage.h:44</a></p></article></details><details class="member"><summary><code>capacity_bytes</code> Bounds the byte interval available from the starting address.</summary><article id="s-40350de2a6f7b6fc" data-symbol-id="native-60d7dd01cf409dde2b2c635be51dbb16"><h2><a href="#s-40350de2a6f7b6fc">mmltk::<wbr>backend::<wbr>ml::<wbr>runtime::<wbr>AnalysisDeviceBuffer::<wbr>capacity_bytes</a></h2><p class="brief">Bounds the byte interval available from the starting address.</p><pre class="signature"><code>std::size_t capacity_bytes = 0U;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/runtime/analysis_storage.h#L46">src/backend/ml/runtime/analysis_storage.h:46</a></p></article></details><details class="member"><summary><code>shape</code> Describes the logical tensor represented by the buffer.</summary><article id="s-e2fff66255c0a28a" data-symbol-id="native-97201d6bde71058b2ee69b8aba9cf183"><h2><a href="#s-e2fff66255c0a28a">mmltk::<wbr>backend::<wbr>ml::<wbr>runtime::<wbr>AnalysisDeviceBuffer::<wbr>shape</a></h2><p class="brief">Describes the logical tensor represented by the buffer.</p><pre class="signature"><code><a href="/api/models/analysisshape.html">AnalysisShape</a> shape{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/runtime/analysis_storage.h#L48">src/backend/ml/runtime/analysis_storage.h:48</a></p></article></details><details class="member"><summary><code>element_type</code> Determines scalar width and type compatibility with consumers.</summary><article id="s-1eff9273e868be83" data-symbol-id="native-47cb763aa09dcfe9b38a99f0cf50c026"><h2><a href="#s-1eff9273e868be83">mmltk::<wbr>backend::<wbr>ml::<wbr>runtime::<wbr>AnalysisDeviceBuffer::<wbr>element_type</a></h2><p class="brief">Determines scalar width and type compatibility with consumers.</p><pre class="signature"><code><a href="/api/models/analysiselementtype.html">AnalysisElementType</a> element_type = AnalysisElementType::Float32;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/runtime/analysis_storage.h#L50">src/backend/ml/runtime/analysis_storage.h:50</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/rfdetr-workflows.html">Handbook · RF-DETR workflows</a></li><li><a href="/api/src/backend/ml/runtime/analysis_storage.h.html">src/backend/ml/runtime/analysis_storage.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-72c4df0f6f1dfdfe">Declaration</a><a href="#methods">Methods</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training model merging and continuation · MMLTK</title>
+<meta name="description" content="Choose between Resume and Transfer, inspect saved training sessions and see how MMLTK averages weights and selects a model for deployment.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/model-merging.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Training model merging and continuation · MMLTK">
+<meta property="og:description" content="Choose between Resume and Transfer, inspect saved training sessions and see how MMLTK averages weights and selects a model for deployment.">
+<meta property="og:url" content="https://mmltk.github.io/docs/model-merging.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Training model merging and continuation · MMLTK">
+<meta name="twitter:description" content="Choose between Resume and Transfer, inspect saved training sessions and see how MMLTK averages weights and selects a model for deployment.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/model-merging.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/model-merging.html#breadcrumbs"},"description":"Choose between Resume and Transfer, inspect saved training sessions and see how MMLTK averages weights and selects a model for deployment.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/model-merging.html#article"},"name":"Training model merging and continuation · MMLTK","url":"https://mmltk.github.io/docs/model-merging.html"},{"@id":"https://mmltk.github.io/docs/model-merging.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Data and training","description":"Choose between Resume and Transfer, inspect saved training sessions and see how MMLTK averages weights and selects a model for deployment.","headline":"Training model merging and continuation","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/model-merging.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/model-merging.html"},{"@id":"https://mmltk.github.io/docs/model-merging.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/model-merging.html","name":"Model merging","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html" aria-current="page">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Model merging<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="training-model-merging-and-continuation">Training model merging and continuation</h1>
+<p>Keep the entire run directory for Resume. Pick an individual or selected
+weight file for Transfer. Use the frozen selection for final testing and
+<a href="/docs/rfdetr-training.html#deploying-the-selected-model">deployment</a>.</p>
+<pre><code><span class="text plain">working models and optimizers → complete session → Resume
+             │
+             └→ validation candidates → selection → test, Export or Transfer
+</span></code></pre>
+<h2 id="whole-session-resume">Whole-session Resume</h2>
+<p>In Train, <a href="/docs/rfdetr-workflows.html#checkpoints-and-continuation">open a run or choose its manifest</a>.
+On the CLI, pass <code>session.json</code> even for one model. This example assumes
+the saved recipe and policy match the command defaults.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> rfdetr train<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>resume</span> ./output/train/run-0001/session.json <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>train-compiled</span> ./compiled/train.bin<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>val-compiled</span> ./compiled/val.bin <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>output-dir</span> ./output/train/resumed</span>
+</span></code></pre>
+<p>Supply the <a href="/docs/commands.html#training-request-selection">saved inputs and settings</a>.
+The worker checks the class and joint layout, model configuration, data
+plan, precision, policies and every model file before installing state.
+Use a fresh session after changing dataset contents. The identity check
+uses metadata and cannot detect every change to pixels.</p>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/checkpoint/training_session_checkpoint.cpp">publisher</a>
+waits for readers, verifies and syncs one immutable generation, then replaces
+the top-level manifest. An interruption leaves the last complete generation
+usable. Keep leased generations and lock files in place.</p>
+<h2 id="artifact-layout-and-formats">Artifact layout and formats</h2>
+<table><thead><tr><th>Need</th><th>Inspect</th></tr></thead><tbody>
+<tr><td>Continue training</td><td><code>session.json</code> and its referenced <code>generations/&lt;generation&gt;/</code> directory with manifest, <code>plan.cbor</code> and all per-model state</td></tr>
+<tr><td>Transfer a specific model</td><td>The desired Ordinary or EMA candidate file</td></tr>
+<tr><td>Deploy the selected result</td><td><code>selected.json</code> and the artifact it identifies, individual or averaged</td></tr>
+<tr><td>Reopen charts</td><td><a href="/docs/rfdetr-workflows.html#saved-history-and-plots">Run metadata and metrics</a></td></tr>
+</tbody></table>
+<p>Only session model files carry continuation state. A history file or partial
+set of weights cannot restore the draw cursor, optimizer, scaler, schedule,
+normalization banks and EMA together. See the <a href="/api/src/backend/models/rfdetr/contract/training_artifacts.h.html">artifact declarations</a>
+for the persisted identities.</p>
+<h3 id="encoder-provenance">Encoder provenance</h3>
+<p><a href="/docs/rfdetr-training.html#pretrained-encoder-initialization">Scratch</a> records the
+pretrained encoder's source and adaptation when available. Transfer and
+Resume read saved tensors. An average retains provenance only when all
+positive-weight inputs have the same origin. Missing provenance alone
+cannot rule out a compatible session.</p>
+<h2 id="periodic-averaging">Periodic averaging</h2>
+<p>A complete round attempts an update for each active model in stable order.
+Use epoch boundaries or a configured number of rounds. Remaining work
+merges at epoch end. A cancelled partial round cannot trigger a merge.</p>
+<ol>
+<li>Settle loader, model, reducer and evaluation readers.</li>
+<li>Weight each model by global images in successful updates since the
+previous merge. An interval without successful images leaves weights
+unchanged.</li>
+<li><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/checkpoint/model_merging.cpp">Average compatible named tensors</a>.
+Validate shapes, types, finite values and agreement of nonfloating
+buffers before installing any result.</li>
+<li>Broadcast learned weights to every model and rank. Keep optimizer state,
+scaler, schedule, normalization banks and EMA per model.</li>
+</ol>
+<p>Validation evaluates synchronized Ordinary weights once and each enabled
+EMA separately. Compare the same source across epochs.</p>
+<h2 id="final-deployment-selection">Final deployment selection</h2>
+<p>Each model contributes its best scheduled validation candidate. Rank by
+box AP, mask AP or keypoint OKS AP for the task. Check that every model
+has a finite measurement on the same validation data. Reserve test data
+for the frozen selection.</p>
+<table><thead><tr><th>Goal</th><th>Selection policy</th></tr></thead><tbody>
+<tr><td>Keep the best individual</td><td>Off. Break ties by earlier epoch, then lower model ID.</td></tr>
+<tr><td>Give every candidate equal influence</td><td>Uniform</td></tr>
+<tr><td>Supply relative weights</td><td>Explicit. Use finite nonnegative coefficients with a positive total.</td></tr>
+<tr><td>Accept additions only when validation improves</td><td>Validation-greedy. Start with the best and try distinct candidates in ranked order.</td></tr>
+</tbody></table>
+<p>Independent models default to validation-greedy. Shared and periodic modes
+default to Off. Deployment averages omit training-only tensors and recalibrate
+active BatchNorm buffers. If selection fails, inspect the individual candidates
+and previous selection before retrying.</p>
+</div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/model-merging.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#whole-session-resume">Whole-session Resume</a><a href="#artifact-layout-and-formats">Artifact layout and formats</a><small><a href="#encoder-provenance">Encoder provenance</a></small><a href="#periodic-averaging">Periodic averaging</a><a href="#final-deployment-selection">Final deployment selection</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

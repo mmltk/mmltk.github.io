@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/backend/ml/ops/box_iou.cu · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/backend/ml/ops/box_iou.cu.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/backend/ml/ops/box_iou.cu.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/backend/ml/ops/box_iou.cu · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/backend/ml/ops/box_iou.cu.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/backend/ml/ops/box_iou.cu.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/backend/ml/ops/box_iou.cu · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/backend/ml/ops/box_iou.cu.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/backend/ml/ops/box_iou.cu.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/backend/ml/ops/box_iou.cu.html#breadcrumbs"},"description":"Declarations and implementations in src/backend/ml/ops/box_iou.cu.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/backend/ml/ops/box_iou.cu.html#article"},"name":"src/backend/ml/ops/box_iou.cu · MMLTK API","url":"https://mmltk.github.io/api/src/backend/ml/ops/box_iou.cu.html"},{"@id":"https://mmltk.github.io/api/src/backend/ml/ops/box_iou.cu.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/backend/ml/ops/box_iou.cu.","headline":"src/backend/ml/ops/box_iou.cu","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/backend/ml/ops/box_iou.cu.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/backend/ml/ops/box_iou.cu.html"},{"@id":"https://mmltk.github.io/api/src/backend/ml/ops/box_iou.cu.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/backend/ml/","name":"src/backend/ml","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/backend/ml/ops/box_iou.cu.html","name":"box_iou.cu","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/backend/ml/">src/backend/ml</a> / box_iou.cu<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>box_iou.cu</h1><span id="s-095f8186a573ced0"></span><details class="member"><summary><code>box_iou_kernel</code> Score one row-major pair of corner boxes per thread with the selected overlap metric.</summary><article id="s-89937c365048c48a" data-symbol-id="native-18bc3eb41a6baa04e9154c24892d212d"><h2><a href="#s-89937c365048c48a">mmltk::<wbr>backend::<wbr>ml::<wbr>ops::<wbr>(anonymous namespace)::<wbr>box_iou_kernel</a></h2><p class="brief">Score one row-major pair of corner boxes per thread with the selected overlap metric.</p><pre class="signature"><code><span class="keyword">template</span> &lt;<span class="keyword">bool</span> Generalized, <span class="keyword">typename</span> T&gt;
+__global__ <span class="keyword">void</span> box_iou_kernel(<span class="keyword">const</span> T* boxes1, <span class="keyword">const</span> T* boxes2, T* output, <span class="keyword">const</span> <span class="keyword">int</span> pair_count,
+                               <span class="keyword">const</span> <span class="keyword">int</span> second_count)</code></pre><h3>Parameters</h3><dl><dt data-argument="boxes1"><code><span class="keyword">const</span> T* boxes1</code></dt><dt data-argument="boxes2"><code><span class="keyword">const</span> T* boxes2</code></dt><dt data-argument="output"><code>T* output</code></dt><dt data-argument="pair_count"><code><span class="keyword">const</span> <span class="keyword">int</span> pair_count</code></dt><dt data-argument="second_count"><code><span class="keyword">const</span> <span class="keyword">int</span> second_count</code></dt></dl><p class="meta" data-pagefind-ignore>CUDA · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/ops/box_iou.cu#L16">src/backend/ml/ops/box_iou.cu:16</a></p></article></details><div class="source-entry" id="s-b1b0048fc580b2ce" data-pagefind-ignore><a href="/api/models/internal/boxioukind.html#s-477312c1fe8825db">mmltk::backend::ml::ops::(anonymous namespace)::BoxIouKind</a> <small>· enum · line 30</small></div><div class="source-entry" id="s-38596be91b4341d4" data-pagefind-ignore><a href="/api/models/internal/boxioukind.html#s-9c2793cb27d58b9d">mmltk::backend::ml::ops::(anonymous namespace)::BoxIouKind::Standard</a> <small>· value · line 32</small></div><div class="source-entry" id="s-dde387e7122325ec" data-pagefind-ignore><a href="/api/models/internal/boxioukind.html#s-ae78b9711fdcdf2b">mmltk::backend::ml::ops::(anonymous namespace)::BoxIouKind::Generalized</a> <small>· value · line 34</small></div><span id="s-9836a42217ffb33d"></span><details class="member"><summary><code>validate_box_tensor</code> Require a contiguous four-column float or double CUDA tensor with an indexable row count.</summary><article id="s-2aeb9c8181174ba1" data-symbol-id="native-2f0d232445f0de98ac75e823ff7785fa"><h2><a href="#s-2aeb9c8181174ba1">mmltk::<wbr>backend::<wbr>ml::<wbr>ops::<wbr>(anonymous namespace)::<wbr>validate_box_tensor</a></h2><p class="brief">Require a contiguous four-column float or double CUDA tensor with an indexable row count.</p><pre class="signature"><code><span class="keyword">void</span> validate_box_tensor(<span class="keyword">const</span> torch::Tensor&amp; tensor, <span class="keyword">const</span> char* name)</code></pre><h3>Parameters</h3><dl><dt data-argument="tensor"><code><span class="keyword">const</span> torch::Tensor&amp; tensor</code></dt><dt data-argument="name"><code><span class="keyword">const</span> char* name</code></dt></dl><p class="meta" data-pagefind-ignore>CUDA · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/ops/box_iou.cu#L38">src/backend/ml/ops/box_iou.cu:38</a></p></article></details><span id="s-e7df994d70d7d3f3"></span><details class="member"><summary><code>pairwise_box_iou_cuda</code> Require matching devices and dtypes and a bounded pair count, returning an empty matrix directly when either side is empty.</summary><article id="s-682303473d74384b" data-symbol-id="native-0866ac061ec26d5c8cf9fbedc170c2cc"><h2><a href="#s-682303473d74384b">mmltk::<wbr>backend::<wbr>ml::<wbr>ops::<wbr>(anonymous namespace)::<wbr>pairwise_box_iou_cuda</a></h2><p class="brief">Require matching devices and dtypes and a bounded pair count, returning an empty matrix directly
+when either side is empty.</p><pre class="signature"><code>torch::Tensor pairwise_box_iou_cuda(<span class="keyword">const</span> torch::Tensor&amp; boxes1, <span class="keyword">const</span> torch::Tensor&amp; boxes2,
+                                    <span class="keyword">const</span> <a href="/api/models/internal/boxioukind.html">BoxIouKind</a> kind)</code></pre><h3>Parameters</h3><dl><dt data-argument="boxes1"><code><span class="keyword">const</span> torch::Tensor&amp; boxes1</code></dt><dt data-argument="boxes2"><code><span class="keyword">const</span> torch::Tensor&amp; boxes2</code></dt><dt data-argument="kind"><code><span class="keyword">const</span> <a href="/api/models/internal/boxioukind.html">BoxIouKind</a> kind</code></dt></dl><h3>Returns</h3><code class="result">torch::Tensor</code><p class="meta" data-pagefind-ignore>CUDA · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/ops/box_iou.cu#L50">src/backend/ml/ops/box_iou.cu:50</a></p></article></details></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/ops/box_iou.cu">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

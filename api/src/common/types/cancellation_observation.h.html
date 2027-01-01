@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/common/types/cancellation_observation.h · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/common/types/cancellation_observation.h.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/common/types/cancellation_observation.h.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/common/types/cancellation_observation.h · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/common/types/cancellation_observation.h.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/common/types/cancellation_observation.h.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/common/types/cancellation_observation.h · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/common/types/cancellation_observation.h.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/common/types/cancellation_observation.h.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/common/types/cancellation_observation.h.html#breadcrumbs"},"description":"Declarations and implementations in src/common/types/cancellation_observation.h.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/common/types/cancellation_observation.h.html#article"},"name":"src/common/types/cancellation_observation.h · MMLTK API","url":"https://mmltk.github.io/api/src/common/types/cancellation_observation.h.html"},{"@id":"https://mmltk.github.io/api/src/common/types/cancellation_observation.h.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/common/types/cancellation_observation.h.","headline":"src/common/types/cancellation_observation.h","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/common/types/cancellation_observation.h.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/common/types/cancellation_observation.h.html"},{"@id":"https://mmltk.github.io/api/src/common/types/cancellation_observation.h.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/common/types/","name":"src/common/types","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/common/types/cancellation_observation.h.html","name":"cancellation_observation.h","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/common/types/">src/common/types</a> / cancellation_observation.h<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>cancellation_observation.h</h1><div class="source-entry" id="s-d69735c7b285706b" data-pagefind-ignore><a href="/api/shared/cancellationobservation.html#s-0b703bd7b8af02aa">mmltk::common::concurrency::CancellationObservation</a> <small>· class · line 8</small></div><div class="source-entry" id="s-89b53d84c29e0fac" data-pagefind-ignore><a href="/api/shared/cancellationobservation/cancellationobservation.html#s-fa28a4aa6833e48a">mmltk::common::concurrency::CancellationObservation::CancellationObservation</a> <small>· function · line 11</small></div><div class="source-entry" id="s-e770dda7122ea149" data-pagefind-ignore><a href="/api/shared/cancellationobservation/descriptor.html#s-ec0d5949ff5dafae">mmltk::common::concurrency::CancellationObservation::descriptor</a> <small>· function · line 15</small></div><div class="source-entry" id="s-3d29ec8b0c46b121" data-pagefind-ignore><a href="/api/shared/cancellationobservation/requested.html#s-2bc958363e0570d1">mmltk::common::concurrency::CancellationObservation::requested</a> <small>· function · line 18</small></div><div class="source-entry" id="s-566c58aca62a645d" data-pagefind-ignore><a href="/api/shared/cancellationobservation/atomic.html#s-1b25f3a6d1192911">mmltk::common::concurrency::CancellationObservation::Atomic</a> <small>· function · line 22</small></div><div class="source-entry" id="s-b01eaba0fd20a8e9" data-pagefind-ignore><a href="/api/shared/cancellationobservation/atomic.html#s-d53bdf7bfc089eb2">mmltk::common::concurrency::CancellationObservation::Atomic</a> <small>· function · line 29</small></div><div class="source-entry" id="s-dd60df8d0d22bcf2" data-pagefind-ignore><a href="/api/shared/cancellationobservation/borrow.html#s-7281681cde888a5b">mmltk::common::concurrency::CancellationObservation::Borrow</a> <small>· function · line 33</small></div><div class="source-entry" id="s-31ebc12039e2cd1d" data-pagefind-ignore><a href="/api/shared/cancellationobservation/borrow.html#s-e9c182c9a2100c32">mmltk::common::concurrency::CancellationObservation::Borrow</a> <small>· function · line 47</small></div><div class="source-entry" id="s-90e2e9b17097c523" data-pagefind-ignore><a href="/api/shared/internal/cancellationobservation/observer.html#s-d8263537b4643b64">mmltk::common::concurrency::CancellationObservation::Observer</a> <small>· type alias · line 52</small></div><div class="source-entry" id="s-adea7dd0b575fa2d" data-pagefind-ignore><a href="/api/shared/internal/cancellationobservation/descriptor.html#s-8c23aabaccbdc799">mmltk::common::concurrency::CancellationObservation::Descriptor</a> <small>· type alias · line 54</small></div><div class="source-entry" id="s-6d1b2a61640c1e82" data-pagefind-ignore><a href="/api/shared/cancellationobservation.html#s-078bd85522ef645f">mmltk::common::concurrency::CancellationObservation::CancellationObservation</a> <small>· function · line 58</small></div><div class="source-entry" id="s-213205555c4f7906" data-pagefind-ignore><a href="/api/shared/cancellationobservation.html#s-6b736e1e208a5b36">mmltk::common::concurrency::CancellationObservation::source_</a> <small>· field · line 63</small></div><div class="source-entry" id="s-c28e7a80ae9c7a9b" data-pagefind-ignore><a href="/api/shared/cancellationobservation.html#s-6153d650bd35a4f1">mmltk::common::concurrency::CancellationObservation::observe_</a> <small>· field · line 65</small></div><div class="source-entry" id="s-08a2731d75fba1f1" data-pagefind-ignore><a href="/api/shared/cancellationobservation.html#s-4fb8621272aa5228">mmltk::common::concurrency::CancellationObservation::descriptor_</a> <small>· field · line 67</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/types/cancellation_observation.h">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

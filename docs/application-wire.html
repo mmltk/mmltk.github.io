@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generated Rust and application CBOR · MMLTK</title>
+<meta name="description" content="Trace C++ declarations into generated Rust bindings, CBOR requests and replies. Check schema compatibility and what happens when a connection fails.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/application-wire.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Generated Rust and application CBOR · MMLTK">
+<meta property="og:description" content="Trace C++ declarations into generated Rust bindings, CBOR requests and replies. Check schema compatibility and what happens when a connection fails.">
+<meta property="og:url" content="https://mmltk.github.io/docs/application-wire.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Generated Rust and application CBOR · MMLTK">
+<meta name="twitter:description" content="Trace C++ declarations into generated Rust bindings, CBOR requests and replies. Check schema compatibility and what happens when a connection fails.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/application-wire.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/application-wire.html#breadcrumbs"},"description":"Trace C++ declarations into generated Rust bindings, CBOR requests and replies. Check schema compatibility and what happens when a connection fails.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/application-wire.html#article"},"name":"Generated Rust and application CBOR · MMLTK","url":"https://mmltk.github.io/docs/application-wire.html"},{"@id":"https://mmltk.github.io/docs/application-wire.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Architecture","description":"Trace C++ declarations into generated Rust bindings, CBOR requests and replies. Check schema compatibility and what happens when a connection fails.","headline":"Generated Rust and application CBOR","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/application-wire.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/application-wire.html"},{"@id":"https://mmltk.github.io/docs/application-wire.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/application-wire.html","name":"Application protocol","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html" aria-current="page">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Application protocol<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="generated-rust-and-application-cbor">Generated Rust and application CBOR</h1>
+<p>Follow a control from a native declaration to a browser action. For a
+missing image, start with <a href="#hand-off-a-completed-image">graphics delivery</a>.
+The two connections can progress independently.</p>
+<pre><code><span class="text plain">native declarations → schema → generated Rust
+
+Iced → request → CBOR → native admission → system
+  ↑                                         │
+  └─ reducer ← reply, event or snapshot ────┘
+
+Iced ← paired image and metadata ← Presentation ← retained product
+</span></code></pre>
+<h2 id="canonical-declarations-and-generator-ownership">Canonical declarations and generator ownership</h2>
+<p>Edit the <a href="/api/src/controller/application_systems.h.html">system</a> that owns the
+operation. Method signatures define payloads and results. Native members
+define defaults, budgets and bounds. <a href="/api/src/controller/browser/schema/system_members.h.html">Composition</a>
+gives a system its identity. The <a href="/api/src/controller/browser/application_materializer.h.html">materializer</a>
+checks requests and calls the matching method.</p>
+<table><thead><tr><th>Change</th><th>Follow</th></tr></thead><tbody>
+<tr><td>Accept another edit</td><td><a href="/docs/reflection.html#add-a-bounded-setting">Field policy and settings</a></td></tr>
+<tr><td>Publish a request or state change</td><td><a href="/docs/reflection.html#add-an-endpoint-and-event">System boundary</a></td></tr>
+<tr><td>Change a projection for all systems</td><td><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/browser/bindings/application_bindings.cpp">Binding generator</a></td></tr>
+<tr><td>Change local state, labels or arrangement</td><td><a href="https://github.com/rlewkowicz/mmltk/tree/main/src/frontend/iced/src/view_model">Presentation model</a> and <a href="/docs/studio.html">Studio</a></td></tr>
+</tbody></table>
+<h3 id="generated-replies-and-constraints">Generated replies and constraints</h3>
+<p>The <a href="/api/src/frontend/iced/src/view_model/pending.rs.html">pending map</a> records the
+operation under its correlation. The <a href="/api/src/frontend/iced/src/app/transport.rs.html">reply handler</a>
+uses that context to decode the result. A system event can update the same
+state first. Only the correlated reply settles the request.</p>
+<p>For a changed limit, trace the native member through the
+<a href="/api/src/controller/browser/bindings/binding_writer.h.html">binding writer</a> and
+<a href="/api/src/controller/browser/bindings/projections/settings_emitter.h.html">settings projection</a>.
+Check absent and explicit zero bounds separately. Check units at both ends
+before changing the UI.</p>
+<h3 id="selection-and-training-identity">Selection and training identity</h3>
+<p><a href="/api/src/controller/contracts/model/model_selection.h.html">Model selection</a>
+relates settings to the complete request key. If a prepared artifact is
+unexpectedly discarded, compare that key, the source and the inspection
+device. A matching display name cannot establish that two runs have the
+same weights.</p>
+<p>A delayed action must still target the original <a href="/api/src/controller/contracts/workflow/live_slot_target.h.html">Live slot</a>
+and its membership version. For <a href="/docs/reflection.html#extend-a-system-following-train-resume">Train Resume</a>,
+check inspection generation and the admitted session. Transferable weights
+alone do not restore optimizer state or history.</p>
+<h3 id="generated-controls">Generated controls</h3>
+<p>Use the generated setting or request type in the
+<a href="https://github.com/rlewkowicz/mmltk/tree/main/src/frontend/iced/src/app">controller</a>. The native owner decides
+editability and catalog membership. The component decides how to display
+the choice, keep a draft and show validation. Use <a href="/docs/studio.html">Studio</a> to
+change presentation.</p>
+<h3 id="schema-admission">Schema admission</h3>
+<p>The <a href="/api/src/controller/browser/schema/application_schema.h.html">schema</a> checks
+endpoint signatures, reachable values, snapshot budgets, event delivery
+and identity collisions. Inspect the declaring owner first when generation
+fails. For mismatched peers check the
+<a href="/api/src/controller/browser/schema/schema_fingerprint.h.html">fingerprint inputs</a>.
+A matching protocol version alone does not establish compatible schemas.</p>
+<h2 id="generation-and-consumption">Generation and consumption</h2>
+<p>Run <code>./mmltk --generate-application-bindings</code>. The
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/browser/application_binding_generator.cpp">generator</a>
+produces Rust, the protocol marker and graphics declarations. The
+<a href="/api/src/frontend/iced/src/generated.rs.html">Rust module</a> includes the build
+output. Correct a wrong value in the native declaration or a wrong
+projection in the emitter, then regenerate.
+<a href="/docs/build.html#generated-bindings-and-dependency-maintenance">Build paths and dependencies</a></p>
+<h2 id="record-shapes">Record shapes</h2>
+<p>Choose the delivery path by the guarantee the caller needs. The
+<a href="/api/src/controller/browser/client_record.h.html">record declarations</a> own the
+payloads, directions and bounds. <a href="/api/src/frontend/iced/src/protocol/records.rs.html">Rust decoding</a>
+checks received values before the model applies them.</p>
+<table><thead><tr><th>Need</th><th>Path</th></tr></thead><tbody>
+<tr><td>Establish current state on connect</td><td>Install a complete set of validated snapshots</td></tr>
+<tr><td>Start work or obtain a result</td><td>Send an intent and track its reply</td></tr>
+<tr><td>Deliver a frequent pointer update</td><td>Send compact input and preserve required ordering</td></tr>
+<tr><td>Report a change independently of a caller</td><td>Publish an event with the appropriate delivery policy</td></tr>
+<tr><td>Render pixels</td><td>Publish an image paired with its own metadata</td></tr>
+</tbody></table>
+<h3 id="choose-the-projection">Choose the projection</h3>
+<p><a href="/api/src/frameworks/serialization/reflected_cbor.h.html">Serialization</a> supports
+named data for persistence and intent values, positional data for
+snapshots, events and results, and a compact projection for bounded
+interactions. Named maps can omit an absent optional. Positional records
+retain the slot so later values cannot shift.</p>
+<p>For a decode failure, identify the projection first. Compare the source
+members, order and optional handling against the generated decoder. Keep
+saved-file evolution separate from transport changes.</p>
+<h2 id="file-dialog-observations">File-dialog observations</h2>
+<ol>
+<li>A <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/services/file_dialog/file_dialog_system.cpp">native picker</a>
+resolves the target and validates the selected path within launch scope.</li>
+<li>Browsing uses the displayed generation and revision. Stop can settle
+that generation while a directory load is pending.</li>
+<li>The <a href="/api/src/frontend/iced/src/view_model/file_dialog.rs.html">reducer</a>
+rejects conflicting observations and ignores stale ones. Check the
+original target when a result arrives after focus changes. Cancellation
+leaves the path intact.</li>
+</ol>
+<p>See <a href="/docs/gui-interaction.html#file-and-folder-selection">file and folder selection</a>
+for local drafts, overwrite confirmation and navigation.</p>
+<h2 id="live-capture-and-frame-geometry">Live capture and frame geometry</h2>
+<h3 id="start-and-inventory">Start and inventory</h3>
+<p>Check the admitted device and source dimensions. Available modes describe
+possibilities. The running session establishes the coordinate system for
+<a href="/docs/gui-interaction.html#models-and-crops">crops</a>.</p>
+<h3 id="capture-and-routing">Capture and routing</h3>
+<p>Follow the <a href="https://github.com/rlewkowicz/mmltk/tree/main/src/controller/subsystems/live">Live owner</a> from source
+admission to the joined analysis. Each crop refers to the same input
+generation. Keep source identity through rescaling and map results back
+before merging or editing.</p>
+<h3 id="paired-image-and-timing">Paired image and timing</h3>
+<p>Read displayed geometry and labels from the metadata attached to that
+image. A newer logical snapshot may already describe another frame.
+Separate <a href="/docs/gui-interaction.html#reading-live-ttd">capture, inference and display timing</a>
+when investigating a stale view.</p>
+<h3 id="hold-and-collection">Hold and collection</h3>
+<p>Holding a result pins a selection while capture continues. Track the
+selected source, proposal decisions and saved geometry through
+<a href="/docs/live-samples.html">review and sample publication</a>.</p>
+<h2 id="dataset-operation-snapshots">Dataset operation snapshots</h2>
+<p><a href="/api/src/controller/subsystems/system/dataset_system.h.html">Compilation progress</a>
+can refresh counters without replacing a retained inspection. A full
+snapshot can refresh inspection at the same compile revision. In the
+<a href="/api/src/frontend/iced/src/view_model/reduction.rs.html">reducer</a>, check generation
+before revision. A late update cannot undo Stop or revive a finished run.
+Explore export and the displayed preview advance independently.</p>
+<p>For totals that look wrong, compare the reported unit and whether the
+total is known. A diagnostic sequence number cannot order product state.</p>
+<h2 id="cbor-encoding-limits-and-decoding">CBOR encoding, limits and decoding</h2>
+<p>Check both the <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/browser/client_record.cpp">record codec</a>
+and <a href="/api/src/frontend/iced/src/protocol/cbor.rs.html">browser framing</a>. A valid
+frame still needs a known endpoint, unique fields, admissible values
+and a supported payload shape. For compact input, consume borrowed bytes
+during the receive callback or decode an owned record for later use.</p>
+<h2 id="connection-compatibility-and-failure-behavior">Connection, compatibility and failure behavior</h2>
+<h3 id="admit-a-peer">Admit a peer</h3>
+<ol>
+<li>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/transport/browser_server.cpp">loopback server</a>
+checks the session and Origin. Replacing a peer retires the old one.</li>
+<li>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/browser/application_browser_host.cpp">browser host</a>
+sends current snapshots and a fresh input epoch.</li>
+<li>The <a href="/api/src/frontend/iced/src/transport_connection.rs.html">connection</a>
+holds outbound work until the bootstrap passes validation. Workspace
+input uses the admitted epoch. Stale callbacks cannot act for a new peer.</li>
+</ol>
+<h3 id="handle-failure-and-backpressure">Handle failure and backpressure</h3>
+<table><thead><tr><th>Symptom</th><th>Inspect</th></tr></thead><tbody>
+<tr><td>A request fails while the connection stays healthy</td><td>The correlated application error and typed result decoder</td></tr>
+<tr><td>Progress skips values</td><td>Transient updates can drop. Newer revisions can replace queued state.</td></tr>
+<tr><td>The peer reconnects</td><td>Invalid framing, rejected essential input or an undeliverable required event can break continuity. Install current snapshots on reconnect.</td></tr>
+<tr><td>Input applies to the wrong image</td><td>Check source, peer and document identity against <a href="/docs/gui-interaction.html#shared-immediate-workspace-input">workspace input</a>.</td></tr>
+</tbody></table>
+<p>Follow <a href="/api/src/controller/browser/application_event_publisher.h.html">event publication</a>,
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/browser/visual_control_delivery.cpp">visual delivery</a> and
+the <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/transport/browser_record_ring.cpp">transport queue</a>
+to locate where a pending update was superseded.</p>
+<h3 id="hand-off-a-completed-image">Hand off a completed image</h3>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/presentation/native_presentation_writer.cpp">Presentation</a>
+retains the source while the graphics connection exchanges storage and
+synchronization. Firefox samples a completed image. Iced interprets
+the attached metadata. Wait for the last GPU reader before reusing
+storage, including during browser replacement.
+<a href="/docs/gpu-execution.html">Graphics ownership</a></p>
+<h2 id="boundary-coverage">Boundary coverage</h2>
+<p>Exercise a valid request and a rejected one, a stale observation after
+reconnect and pressure on required output. Check
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/browser/tests/client_record.test.cpp">record framing</a>,
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/browser/tests/application_browser_contract.test.cpp">dispatch</a>
+and <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/browser/tests/application_browser_host.test.cpp">peer handling</a>.
+For a UI change also run <code>./mmltk --test browser-app</code> and verify the
+<a href="/docs/validation.html">packaged workspace</a>.</p>
+<h2>API reference</h2><ul><li><a href="/api/frontend/">Browser and frontend</a></li></ul></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/application-wire.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#canonical-declarations-and-generator-ownership">Canonical declarations and generator ownership</a><small><a href="#generated-replies-and-constraints">Generated replies and constraints</a></small><small><a href="#selection-and-training-identity">Selection and training identity</a></small><small><a href="#generated-controls">Generated controls</a></small><small><a href="#schema-admission">Schema admission</a></small><a href="#generation-and-consumption">Generation and consumption</a><a href="#record-shapes">Record shapes</a><small><a href="#choose-the-projection">Choose the projection</a></small><a href="#file-dialog-observations">File-dialog observations</a><a href="#live-capture-and-frame-geometry">Live capture and frame geometry</a><small><a href="#start-and-inventory">Start and inventory</a></small><small><a href="#capture-and-routing">Capture and routing</a></small><small><a href="#paired-image-and-timing">Paired image and timing</a></small><small><a href="#hold-and-collection">Hold and collection</a></small><a href="#dataset-operation-snapshots">Dataset operation snapshots</a><a href="#cbor-encoding-limits-and-decoding">CBOR encoding, limits and decoding</a><a href="#connection-compatibility-and-failure-behavior">Connection, compatibility and failure behavior</a><small><a href="#admit-a-peer">Admit a peer</a></small><small><a href="#handle-failure-and-backpressure">Handle failure and backpressure</a></small><small><a href="#hand-off-a-completed-image">Hand off a completed image</a></small><a href="#boundary-coverage">Boundary coverage</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

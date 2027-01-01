@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EventCancellationToken · class · Shared infrastructure · MMLTK API</title>
+<meta name="description" content="Own a pollable observation handle for the domain selected by Tag.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/shared/eventcancellationtoken.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="EventCancellationToken · class · Shared infrastructure · MMLTK API">
+<meta property="og:description" content="Own a pollable observation handle for the domain selected by Tag.">
+<meta property="og:url" content="https://mmltk.github.io/api/shared/eventcancellationtoken.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="EventCancellationToken · class · Shared infrastructure · MMLTK API">
+<meta name="twitter:description" content="Own a pollable observation handle for the domain selected by Tag.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/shared/eventcancellationtoken.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/shared/eventcancellationtoken.html#breadcrumbs"},"description":"Own a pollable observation handle for the domain selected by Tag.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/shared/eventcancellationtoken.html#article"},"name":"EventCancellationToken · class · Shared infrastructure · MMLTK API","url":"https://mmltk.github.io/api/shared/eventcancellationtoken.html"},{"@id":"https://mmltk.github.io/api/shared/eventcancellationtoken.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Own a pollable observation handle for the domain selected by Tag.","headline":"EventCancellationToken · class · Shared infrastructure","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/shared/eventcancellationtoken.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/shared/eventcancellationtoken.html"},{"@id":"https://mmltk.github.io/api/shared/eventcancellationtoken.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/shared/","name":"Shared infrastructure","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/shared/concurrency/","name":"Concurrency","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/shared/eventcancellationtoken.html","name":"EventCancellationToken","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><div class="topics"><a href="/api/shared/concurrency/" aria-current="location">Concurrency</a><a href="/api/shared/reflection/">Reflection</a><a href="/api/shared/serialization/">Serialization</a><a href="/api/shared/system-facilities/">System facilities</a></div><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/shared/">Shared infrastructure</a> / <a href="/api/shared/concurrency/">Concurrency</a> / EventCancellationToken<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">EventCancellationToken</h1><div class="kind" data-pagefind-meta="kind">C++ · class · Shared infrastructure</div><article id="s-31d8ee1491953b80" data-symbol-id="native-49827eac6e09e19e418d351e4d4c8052"><h2><a href="#s-31d8ee1491953b80">mmltk::<wbr>common::<wbr>concurrency::<wbr>EventCancellationToken</a></h2><p class="brief">Own a pollable observation handle for the domain selected by Tag.
+Cancellation stays visible to every observer while the event counter remains unread.</p><pre class="signature"><code><span class="keyword">template</span> &lt;<span class="keyword">class</span> Tag&gt;
+<span class="keyword">class</span> EventCancellationToken <span class="keyword">final</span></code></pre><p class="meta" data-pagefind-ignore>C++ · record · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/concurrency/event_cancellation.h#L104">src/common/concurrency/event_cancellation.h:104</a></p></article><h2 id="construction-and-destruction">Construction and destruction</h2><table class="catalog"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/shared/eventcancellationtoken/eventcancellationtoken.html">EventCancellationToken</a></td><td>Create an empty token.</td></tr></tbody></table><h2 id="methods">Methods</h2><table class="catalog"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/shared/eventcancellationtoken/valid.html">valid</a></td><td>Check for an owned descriptor after construction, move or release.</td></tr><tr><td><a href="/api/shared/eventcancellationtoken/cancelled.html">cancelled</a></td><td>Observe cancellation without consuming the wakeup.</td></tr><tr><td><a href="/api/shared/eventcancellationtoken/descriptor.html">descriptor</a></td><td>Borrow the descriptor for polling while this token owns it.</td></tr><tr><td><a href="/api/shared/eventcancellationtoken/release.html">release</a></td><td>Transfer the descriptor and its close responsibility to the caller.</td></tr></tbody></table><h2 id="implementation-details">Implementation details</h2><details><summary>Show 2 members</summary><details class="member"><summary><code>EventCancellationToken</code> Adopt the observer descriptor created alongside the source.</summary><article id="s-14f772359f568cc7" data-symbol-id="native-7cc63e1d36e8023d3c5828b4c0b7cfb3"><h2><a href="#s-14f772359f568cc7">mmltk::<wbr>common::<wbr>concurrency::<wbr>EventCancellationToken::<wbr>EventCancellationToken</a></h2><p class="brief">Adopt the observer descriptor created alongside the source.</p><pre class="signature"><code><span class="keyword">explicit</span> <a href="/api/shared/eventcancellationtoken/eventcancellationtoken.html">EventCancellationToken</a>(<span class="keyword">const</span> <span class="keyword">int</span> descriptor) <span class="keyword">noexcept</span> : descriptor_(descriptor)</code></pre><h3>Parameters</h3><dl><dt data-argument="descriptor"><code><span class="keyword">const</span> <span class="keyword">int</span> descriptor</code></dt></dl><p class="meta" data-pagefind-ignore>C++ · function · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/concurrency/event_cancellation.h#L132">src/common/concurrency/event_cancellation.h:132</a></p></article></details><details class="member"><summary><code>descriptor_</code> Keep the event counter alive independently of the source's lifetime.</summary><article id="s-851837b8ad5ecd10" data-symbol-id="native-4050af1d5f870ebb8976ea5bb1a39f2e"><h2><a href="#s-851837b8ad5ecd10">mmltk::<wbr>common::<wbr>concurrency::<wbr>EventCancellationToken::<wbr>descriptor_</a></h2><p class="brief">Keep the event counter alive independently of the source's lifetime.</p><pre class="signature"><code><a href="/api/shared/scopedfd.html">mmltk::common::io::ScopedFd</a> descriptor_;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/concurrency/event_cancellation.h#L135">src/common/concurrency/event_cancellation.h:135</a></p></article></details></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/architecture.html">Handbook · Source guide</a></li><li><a href="/api/src/common/concurrency/event_cancellation.h.html">src/common/concurrency/event_cancellation.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-31d8ee1491953b80">Declaration</a><a href="#construction-and-destruction">Construction and destruction</a><a href="#methods">Methods</a><a href="#implementation-details">Implementation details</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

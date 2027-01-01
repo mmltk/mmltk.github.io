@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application Architecture · MMLTK</title>
+<meta name="description" content="See who owns each system in MMLTK, how data and GPU resources cross boundaries and which guarantees apply to failure and shutdown.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/CONTRACT.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Application Architecture · MMLTK">
+<meta property="og:description" content="See who owns each system in MMLTK, how data and GPU resources cross boundaries and which guarantees apply to failure and shutdown.">
+<meta property="og:url" content="https://mmltk.github.io/docs/CONTRACT.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Application Architecture · MMLTK">
+<meta name="twitter:description" content="See who owns each system in MMLTK, how data and GPU resources cross boundaries and which guarantees apply to failure and shutdown.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/CONTRACT.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/CONTRACT.html#breadcrumbs"},"description":"See who owns each system in MMLTK, how data and GPU resources cross boundaries and which guarantees apply to failure and shutdown.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/CONTRACT.html#article"},"name":"Application Architecture · MMLTK","url":"https://mmltk.github.io/docs/CONTRACT.html"},{"@id":"https://mmltk.github.io/docs/CONTRACT.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Architecture","description":"See who owns each system in MMLTK, how data and GPU resources cross boundaries and which guarantees apply to failure and shutdown.","headline":"Application Architecture","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/CONTRACT.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/CONTRACT.html"},{"@id":"https://mmltk.github.io/docs/CONTRACT.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/CONTRACT.html","name":"System boundaries","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html" aria-current="page">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / System boundaries<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="application-architecture">Application Architecture</h1>
+<p>This contract defines system boundaries, resource ownership and product
+guarantees for the Linux, CUDA and Wayland application. Implementation and
+plans converge toward it. The <a href="/docs/architecture.html">source guide</a> explains how
+the systems fit together and why each boundary exists. The <a href="/docs/README.html">handbook</a>
+describes how to operate, change and validate them. Each declaration owns
+its API contract. The <a href="/docs/build.html#documentation-site">generated reference</a>
+publishes that contract once for all consumers, including generated bindings.</p>
+<h2 id="ownership">Ownership</h2>
+<p>The shell constructs independent ordinary C++ systems with narrow dependencies
+and an application event sink. Each system owns mutable domain state, execution
+and mutation. Consumers use its direct typed API, minimal reflected snapshots,
+typed UI events or borrowed reads. Generated bindings project native facts.</p>
+<table><thead><tr><th>Concept</th><th>Sole mutable owner</th></tr></thead><tbody>
+<tr><td>Application construction, connections, and shutdown request</td><td>Application shell</td></tr>
+<tr><td>Local HTTP/WebSocket listener, active peer, transport queues, and backpressure</td><td>Browser server</td></tr>
+<tr><td>Application settings, edit admission, persistence, DMA setup progress and read-only system facts</td><td>Settings system</td></tr>
+<tr><td>Scoped directory browsing, path validation and file selection settlement</td><td>File-dialog system</td></tr>
+<tr><td>Dataset compilation and artifact inspection</td><td>Dataset system</td></tr>
+<tr><td>Model selection, weight acquisition, and admission</td><td>Model system</td></tr>
+<tr><td>Local and remote training runs, saved history, and continuation inspection</td><td>Training system</td></tr>
+<tr><td>Validation runs, metrics, and retained sample products</td><td>Validation system</td></tr>
+<tr><td>Deployment graph preparation and model export</td><td>Export system</td></tr>
+<tr><td>Prediction runs, saved media, and latest image products</td><td>Prediction system</td></tr>
+<tr><td>Dataset exploration, preview products, and filtered dataset export</td><td>Exploration system</td></tr>
+<tr><td>Editable annotation documents, editing history and reviewed training samples</td><td>Annotation system</td></tr>
+<tr><td>Upscale work and derived image products</td><td>Upscale system</td></tr>
+<tr><td>Live capture, inference policy, sample collection, and image products</td><td>Live system</td></tr>
+<tr><td>Foreground source routing, workspace admission, and graphics connection lifetime</td><td>Presentation system</td></tr>
+<tr><td>Navigation, drafts, modal visibility, scroll, selection, and typed event reduction</td><td>Rust presentation model and the component owning each UI fact</td></tr>
+<tr><td>Widgets, view transforms, styling, image metadata interpretation, and retained redraw images</td><td>Owning Rust/Iced components</td></tr>
+<tr><td>Host authorization, package and boot integrity, and protected storage access</td><td>Scoped host helper</td></tr>
+<tr><td>Firefox process lifetime and Linux process registrations</td><td>Firefox process owner</td></tr>
+<tr><td>Persistent source storage per physical GPU, disjoint grants, clean cache and physical retirement across local workers</td><td>Native application or standalone CLI parent</td></tr>
+<tr><td>Final Vulkan display images, independent backing allocations, views, external timelines, browser sample storage, graphics queues, swapchain, compositor cadence, and Wayland presentation</td><td>Firefox graphics integration</td></tr>
+</tbody></table>
+<p>All workspace sources share input and rendering. Product systems own domain
+interaction and content. Presentation routes the foreground and admits
+graphics. The common renderer draws retained content independently of input
+and computation.</p>
+<h2 id="model-presentation-model-and-views">Model, presentation model, and views</h2>
+<pre><code><span class="text plain">  C++ systems (model)
+    reflected types, snapshots, events, operations,
+    defaults, validation, catalogs, domain display facts
+                      │
+            generated typed Rust module
+                      │
+          CBOR over bidirectional WebSockets
+                      │
+                      ▼
+  Rust presentation model (controller/view-model)
+    navigation, drafts, modal visibility, scroll, selection,
+    typed event reduction, typed intent submission
+                      │
+                      ▼
+  Iced views  ◀─────────────────────────  compiled Studio site
+    widgets, layout, input and drawing     pages, slots, styles and actions
+</span></code></pre>
+<p>C++26 reflection derives validation, exhaustive dispatch, schema identity
+and bindings from canonical domain declarations. Settings edits, CLI options
+and persisted projections share native constraints. Each external format
+owns its names and migrations. Ordinary systems own behavior, private state
+and event delivery decisions. Typed results update the Rust presentation
+model. UI actions reach the owning C++ system.</p>
+<ul>
+<li><strong>Composition.</strong> Studio compiles routes, components, visible copy, styles
+and local behavior into the Iced application. Packaged and local
+layouts use one validated language to arrange, size and style the same
+control groups. A local launch can replace approved display literals before
+Iced starts. The compiled graph fixes behavior, data access, asset identity,
+routing and actions. Firefox hosts the canvas. The application owns layout
+and interaction.</li>
+<li><strong>Interaction.</strong> Rust controllers supply state and available actions.
+Components receive explicit inputs, children and action capabilities.
+Rebuilding a view observes state without submitting actions. Stable keys
+preserve local interaction across reordering. Unmount releases transient
+state. Explicitly retained choices can live as long as their owner. Native work and
+retained products have independent lifetimes.</li>
+<li><strong>Connections.</strong> Bounded local transport carries validated input, operations
+and logical state. Schema agreement precedes snapshot installation.
+Essential continuity loss triggers reconnection to current snapshots.
+Destination pages select foreground sources. A separate FD connection
+carries completed images, paired metadata and GPU ownership. Application
+state and display readiness progress independently.</li>
+</ul>
+<h2 id="product-interface">Product interface</h2>
+<h3 id="workflows-and-artifacts">Workflows and artifacts</h3>
+<p>Train, Validate, Predict, Live and Export admit detection, segmentation and
+keypoint models and produce task-specific outputs. Train, Validate, Predict
+and Export share model preparation, artifact selection and output presentation.
+Each admits and runs its own operations. Start captures validated settings,
+inputs, destinations and compute devices. Active work supports cancellation.
+Completed artifacts and previews survive interruption or failure. Required
+writes settle before success.</p>
+<table><thead><tr><th>Workflow</th><th>Outcome</th></tr></thead><tbody>
+<tr><td>Export</td><td>Prepare a floating-point or calibrated mixed-precision graph. Publish the same graph as ONNX and compile it for TensorRT. Preserve model and class meaning, verified precision and calibration provenance.</td></tr>
+<tr><td>Validate, Predict and Live</td><td>Run a supplied artifact or request preparation.</td></tr>
+<tr><td>Train and Resume</td><td>Publish the native selection for explicit desktop Export. CLI training can also request deployment after settlement. Training results, published artifacts and recorded deployment outcomes remain independently available.</td></tr>
+<tr><td>Validate and Explore</td><td>Share viewers while retaining independent results and display policies.</td></tr>
+<tr><td>Explore</td><td>Export committed filtered order as a Directory dataset of clean compiled-resolution images. Retain only objects of visible classes with every requested annotation type. Preserve geometry and annotation meaning while browsing continues. Stop closes the dataset and previews and releases resources after active work and readers settle.</td></tr>
+<tr><td>Predict</td><td>Process images and video incrementally and own output policy. Desktop batch size is one. CLI batches are configurable. Native media preserves source timing, audio and interrupted output.</td></tr>
+<tr><td>Annotation</td><td>Import atomically, order edits, support undo/redo and save explicitly.</td></tr>
+<tr><td>Upscale</td><td>Consume the selected native source.</td></tr>
+</tbody></table>
+<p>Display filtering preserves inference, evaluation and annotation meaning.</p>
+<h3 id="live-capture-and-transport">Live capture and transport</h3>
+<p>Live requests permission for one monitor by default. Start admits the saved
+GPU and, for video input, the camera. Capture and inference share that GPU
+for the run. Live selects models independently of Predict and Export. Capture
+continues through model preparation, inference, sample writes and presentation
+backpressure. At known cadence, continuous monitor capture targets usable GPU
+input within one source period. Raw preview gives way to an immutable analysis
+paired with its exact source, original confidence and decisions.</p>
+<p>Camera and monitor choose transport independently. Automatic selection checks
+current hardware, presentation session and negotiated mode.</p>
+<table><thead><tr><th>Route</th><th>Admission and retirement</th></tr></thead><tbody>
+<tr><td>Automatic monitor</td><td>Prefer direct DMA. After recoverable refusal or route loss, safely retire direct access and continue on the authorized monitor. Prefer a GPU copy to a shared-memory upload. Report downgrade, cause and active transfer. Permission loss, device loss or uncertain retirement ends capture.</td></tr>
+<tr><td>Direct USB</td><td>Explicit requests check the presentation session at Start and keep receiving through browser replacement. Automatic direct capture remains bound to the admitting presentation session. Loss of the admitted route ends the run.</td></tr>
+<tr><td>Strict capture</td><td>Report the failing step and release the device for retry. End the run on loss of the admitted route.</td></tr>
+</tbody></table>
+<p>USB publishes complete, validated, device-visible frames only. With all outputs
+held by readers, it keeps receiving and counts valid dropped arrivals without
+overwriting images in use. Monitor capture retains the producer allocation through
+the last GPU read and returns it via the original stream. Same-device conversion
+writes the destination once. Cross-device direct capture requires verified
+write-only publication and return.</p>
+<p>At startup the native parent selects source storage from live capabilities.
+Automatic readers prefer direct transfer and may fall back before submission.
+Explicit transfer choices remain binding. Dedicated raw storage requires
+separate authorization. The producer owns evidence of actual transfer and
+physical completion through the last consumer. Status inspection observes existing ownership.</p>
+<h3 id="live-regions-and-analysis">Live regions and analysis</h3>
+<ul>
+<li><strong>Regions.</strong> Screen and camera default to the full admitted source. Regions
+fit the source and receiver, select a model and may restrict its classes.
+Regions assigned to different models may overlap or nest. Regions sharing
+a model slot have disjoint interiors.</li>
+<li><strong>Editing.</strong> Preview the full source and pause inference. Invalid saved
+layouts remain editable with original offsets and sizes. Applying an empty
+layout restores full-source processing. Applying or cancelling a valid edit
+resumes on the same session with compatible engines.</li>
+<li><strong>Models.</strong> Live keeps up to four models ready on one capture GPU. Prewarmed
+crops use independent contexts and share immutable weights for the same
+model. An unavailable model leaves its regions without inference. Healthy
+models continue. Automatic collection requires complete analysis.</li>
+<li><strong>Execution.</strong> One complete source generation supplies all crops. Each
+execution selects the newest ready input. Capture may replace waiting input
+and advances independently of inference, decisions and presentation.
+Persistent execution prepares each final input directly and joins results
+in source coordinates with duplicate suppression. Compatible named classes
+retain one meaning. GPU-triggered detection requires verified source
+visibility, complete inference and independent capture progress.</li>
+<li><strong>Freshness.</strong> Source order and elapsed freshness are independent of display
+cadence. Live admits completed analyses within ten newer source frames.
+Publication preserves that limit except for intentional pacing. Pixels,
+decisions and labels travel together. Completed sample work is independent
+of presentation.</li>
+<li><strong>Tracking.</strong> Optional tracking retains identity across frames and crop
+boundaries. Smoothing aligns boxes and masks using observations of stitched
+objects. Live defaults to the latest completed analysis. Optional pacing
+gradually adds delay while smoothed detections are visible and removes it
+when they disappear. The selected image uses centered observations of the
+same object. Training and review retain original geometry and confidence.</li>
+</ul>
+<h3 id="review-samples-and-learning-profiles">Review, samples and learning profiles</h3>
+<p>Live can hold the drawn result or next completed analysis while capture
+continues. Ordinary Annotation import takes visible detections and authored
+masks from the selected image. Training review keeps the held selection and
+proposal decisions. Stop clears preview, labels and image interaction. Live
+retains the last processed image for explicit review, annotation and
+upscaling. Hiding the image or leaving Live ends review. New capture waits
+for its own frames. Readers retain images across capture GPU changes.</p>
+<p>Settings persists ordered class, region and assist preferences. Live owns
+effective decisions and previews. Class rules retain catalog meaning. Spatial
+rules apply to their admitted capture mapping. Live and Annotation share
+color, edge and connected-selection semantics.</p>
+<ul>
+<li>Ordered assist layers refine current masks and fitted boxes independently
+of overlay visibility. Review retains original model geometry and confidence.
+Class regions can build masks from image selections without a qualifying
+detection. Each frame reevaluates the recipe. Confidence remains a model fact.
+Annotation and saved samples receive all edited and authored masks.</li>
+<li>Class stacking removes front-mask coverage from lower classes in the
+workspace and training samples, preserving holes and equal-level overlap.
+All classes remain at the back until the user changes their order.</li>
+<li>Live collects qualifying backgrounds or a user-kept sample. Whole inference
+crops can be designated as background and individually enabled for automatic
+collection. Each qualifying crop publishes a clean resized image with empty
+labels. Annotation owns reviewed edits, history and explicit publication
+of a reviewed revision. Both writers publish clean whole-crop pixels with
+corresponding Directory training labels. Dataset provides validated compiled
+geometry on request. Capture, model input and saved dimensions are independent.</li>
+</ul>
+<p>A shared native catalog loads learning profiles from JSON. Each profile binds
+an ordered annotation catalog, training preset and native capture size.
+Selecting a profile in Train restores its latest compatible checkpoint and
+history when available. Training starts only on explicit request.
+Profiled samples keep the selected crop's clean pixels and local annotation
+geometry. Training and inference transform those pixels to model input size.
+A compiled class subset owns its labels and identifies immutable source images.
+Profiles can share pixels while retaining independent class order and
+training identity.</p>
+<h3 id="desktop-interaction">Desktop interaction</h3>
+<ul>
+<li>Rust/Iced scales themed workspaces and surrounding controls together across
+desktop widths. Layout and theme are independent preferences. All layouts
+expose the same destinations and actions. Related editors share bounded
+sizes within groups. Groups reflow within their panes, keeping actions near
+settings. Each workflow retains drafts and contextual editors and shows
+progress alongside the operation.</li>
+<li>Live and Annotation use a stable source canvas with independently scrolling
+controls. Native viewers preserve geometry and input mapping as controls
+reflow. Train shows the active training or evaluation pass independently of
+dashboard source and chart choices. Charts use the selected run's measurements,
+preserve gaps and retain each view across layout changes.</li>
+<li>Iced file and folder dialogs page through bounded native entries. The native
+file-dialog system enforces launch scope and settles selections. The
+foreground surface owns input and restores focus on close.</li>
+<li>Navigation exposes System Info, Settings and Status. System Info separates
+observations of resources and routes from explicit host actions. Status
+remains reachable over dialogs and retains a bounded in-memory warning and
+error history across reconnects. Notices identify their source and report
+the outcome of copying details through the packaged clipboard. Browser
+recovery remains available if Iced cannot render.</li>
+</ul>
+<p>See <a href="/docs/rfdetr-workflows.html">workflow behavior and artifacts</a> and
+<a href="/docs/gui-interaction.html">GUI interaction</a>.</p>
+<h2 id="training-lanes-and-handoffs">Training lanes and handoffs</h2>
+<p>Native training separates logical lanes from physical execution capacity. The
+session owns data planning and distributed communication order. Each logical
+model owns its optimizer and training state, with an AdamW, Muon, or SGD recipe.</p>
+<pre><code><span class="text plain">SHARED GRADIENTS                    INDEPENDENT / PERIODIC
+┌─────────────────────────────┐    ┌─────────────────────────────────┐
+│ Logical lanes               │    │ Lane A → Model A + optimizer A  │
+│       ↓ gradients           │    │ Lane B → Model B + optimizer B  │
+│ One model + one optimizer   │    │   …                             │
+└─────────────────────────────┘    └─────────────────────────────────┘
+
+EVERY MODEL • distributed data parallel (DDP) across all selected GPUs
+Global microbatches → GPU slices → gradient SUM → agreed optimizer update
+
+PERIODIC ONLY • after admitted work settles
+Model weights → native average → every model on every GPU
+                Optimizers and other training state stay per model
+</span></code></pre>
+<ul>
+<li><strong>Initialization.</strong> Fresh task models can pair a pretrained base encoder
+with new detector weights. Models share verified initialization and retain
+independent trajectories.</li>
+<li><strong>Placement.</strong> Automatic placement measures full training turns with isolated
+state. All workers agree on counts and joint device budgets before the
+session persists them and releases the first draw.</li>
+<li><strong>Execution.</strong> The session shares each model's admitted epoch schedule across
+consumers. Workers may prepare the next input during committed work.
+Execution respects draw order, parameter version and distributed dependencies.
+Each draw has one global sample order. Workers own contiguous, possibly empty
+shares and use the same global supervision counts. Logical batches and
+training semantics survive changes in physical concurrency.</li>
+<li><strong>Normalization.</strong> Layers own normalization math and running buffers.
+Training orders statistics and derivatives within each draw. Trainable
+BatchNorm defaults to global statistics. Experimental alternating scope
+retains separate card and global banks across epochs and Resume. After
+card-local training, representative draws recalibrate evaluation and export
+buffers. Gradients stay global in both scopes.</li>
+<li><strong>Selection.</strong> Periodic averaging weights each model by images in successful
+updates. Validation and final selection share an evaluation context
+independently of merge cadence. Each validation pass runs inference and
+computes metrics from final predictions and dataset annotations. Individual
+artifacts survive selection or export failure.</li>
+</ul>
+<pre><code><span class="text plain">TRAINING PRODUCTS
+Complete immutable session ───────────────────────→ exact Resume
+
+Retained model candidates → native selection / weight averaging
+                                             │
+                                             ▼
+                                  frozen native artifact
+                                             ├─ final test
+                                             ├─ export
+                                             └─ Transfer
+</span></code></pre>
+<p>Resume restores a complete session regardless of initialization source.
+Transfer maps deployment weights by class meaning. Final test uses the frozen
+selection. Metrics and persistence progress independently of browser rendering.
+Selecting a training output selects its saved session for Resume. Saved run
+weights offer Transfer from those weights or Resume from the latest complete
+session, with the continuation source visible.</p>
+<p>Inference uses bounded parallel lanes with ordered delivery. Lanes own mutable
+execution and storage and may share immutable weights from one admitted
+artifact. Compatible fixed-shape GPU lanes can warm bindings before the
+first Live image and replay execution on later inputs. Evaluation overlaps
+forward execution, prediction transfers and per-image matching. The
+evaluator indexes ground truth and merges matches in source order. Each
+stage retains borrowed storage through last physical use. Readers settle
+before weights change or pools retire.</p>
+<h2 id="data-and-model-meaning">Data and model meaning</h2>
+<ul>
+<li><strong>Catalog.</strong> Immutable class and keypoint meaning is independent of model
+execution. Each class defines named joints, skeleton connections, horizontal
+flip correspondence and evaluation meaning. Source-visible, occluded and unannotated
+joints stay distinct through preparation, training, evaluation, prediction,
+presentation and editing.</li>
+<li><strong>Identity.</strong> Keep dataset categories, catalog references, model output slots
+and external identities distinct. Admission validates artifact identity and
+class meaning. Unresolved external identities stay raw and outside semantic
+evaluation. Products retain the declared catalog and reference domain.</li>
+<li><strong>Compilation.</strong> Recipes share acquisition, retained source caches and atomic
+publication. Ready sources advance independently. Image and annotation
+production join by source identity. Readers retain consistent generations
+through completion and repair. After bounded repair, retain healthy partial
+labels and valid backgrounds, report omissions and exclude unreadable
+samples. Publish required outputs together only when both have healthy
+samples.</li>
+<li><strong>Provenance.</strong> Preserve source identity, annotation meaning, explicit
+provenance completeness and source-to-derived geometry through compilation,
+preview, augmentation, upscaling and editing. Keep clean pixels and semantic
+planes separate until final display composition.</li>
+<li><strong>Reading.</strong> Compiled readers trust compiler metadata. Open from the recorded
+index without rescanning payloads or revalidating per-sample metadata. Read
+images and annotations on demand.</li>
+<li><strong>Display.</strong> Iced transforms completed pixels and metadata together,
+independently of native dimensions. Annotation imports preserve displayed
+geometry. Derived products retain source correspondence. Visibility changes
+preserve objects. Explore draws and selects against the displayed atlas and
+paired metadata, reusing them across supported GPU presentation routes.</li>
+</ul>
+<p>See <a href="/docs/datasets.html">dataset formats and compilation</a>.</p>
+<h2 id="gpu-buffer-flow">GPU buffer flow</h2>
+<pre><code><span class="text plain">Shared native source storage → independent products and display workspaces
+                      │ completed image, attached metadata, ready semaphore
+                      ▼
+FD graphics connection: Vulkan allocations and CUDA/Vulkan handoffs
+                      │ latest completed image with GPU read custody
+                      ▼
+Iced workspace drawing → Firefox swapchain/compositor → Wayland
+                      │ final GPU read and reuse semaphore
+                      └──────────────────────→ producer back-buffer reuse
+</span></code></pre><table><thead><tr><th>Boundary</th><th>Storage and release</th></tr></thead><tbody>
+<tr><td>Native parent</td><td>Retain ten source slots of 11,059,200 bytes each per physical GPU for the application lifetime. Local jobs, nested workers, preloads and caches share capacity across context and browser replacement. Each grant fits one slot. Admitted producers write directly to device memory. Readers hold completed generations through physical completion. Uncertain retirement closes admission and retains backing.</td></tr>
+<tr><td>Product systems</td><td>Retain independent products and reusable display resources. Explore owns preview sizing, progressive cache and independent final display allocation. Capture, inference, held images, samples and editing share checked views of one clean generation. Input and logical work progress independently of browser availability.</td></tr>
+<tr><td>Native editing</td><td>Preserve bounded GPU preimages before exclusive edits. Restore after the last edited read. Documents and journals retain immutable meaning and edit identity. Concurrent clean readers keep their generation. Native rendering combines layers once into the required display allocation.</td></tr>
+<tr><td>Firefox and CUDA</td><td>Firefox allocates and exports final RGBA storage and can directly sample compatible native ranges through read-only buffer bindings. Native CUDA owns imported access and producer completion. Persistent front and back buffers swap after completed writes. GPU semaphores order access.</td></tr>
+<tr><td>Publication</td><td>Two presentation mailboxes refer to completed publications independently of physical source slots. Metadata travels with its exact image. Firefox checks the graphics range and transports opaque metadata. Rust interprets generated native types.</td></tr>
+<tr><td>Sampling</td><td>Firefox samples shared storage directly where supported, otherwise through a bounded reusable GPU copy. The last completed image stays drawable during new work, capacity growth and presentation failure.</td></tr>
+</tbody></table>
+<p>Producers, readers and draws retain borrowed reads, storage, backing, devices
+and contexts through physical completion, including browser replacement and
+process exit. Wayland GPU presentation is the sole display path. The display
+device follows the Wayland session independently of compute devices. Producers
+own required transfers. Same-device display stays on the GPU. Firefox controls
+presentation cadence independently of capture. See <a href="/docs/gpu-execution.html">GPU execution</a>.</p>
+<h2 id="execution-failure-and-shutdown">Execution, failure, and shutdown</h2>
+<p>Each long-running system owns its workers, cancellation, GPU context, and
+bounded working storage. Device-local CPU and memory placement and required
+execution policies are verified before work is admitted. Event-driven execution
+allows independent systems to progress concurrently.</p>
+<p>Discrete jobs report busy while occupied. Accepted input and document commands
+retain their required order independently of rendering. Failures become typed
+outcomes at the owning boundary, preserve useful causes and valid state, and
+retire failed resources safely. Recovery stays within the affected system while
+independent systems continue.</p>
+<p>Browser crash recovery replaces the UI while native jobs, committed documents,
+and retained products continue. Replacement preserves physical GPU custody.
+Unsafe retirement or repeated crashes stop recovery to prevent a loop.</p>
+<p>The shell coordinates shutdown. Each system settles its own work.</p>
+<pre><code><span class="text plain">Stop browser ingress → request system stops → return from browser loop
+    → stop and join Firefox → join system workers → release resources
+</span></code></pre>
+<p>Capture settles before graphics withdrawal. Presentation releases its borrowed
+images before Live retires its runtime. The application releases shared GPU
+storage after its consumers finish and while the driver is available.</p>
+<p>RAII protects partial construction, borrowed data, asynchronous work, and external
+consumers. Release follows physical GPU completion and consumer lifetime through
+cancellation, dependency loss, and shutdown.</p>
+<h2 id="performance-and-observability">Performance and observability</h2>
+<p>Work follows product changes, demand, and completion notifications. Independent
+input, computation, publication, and redraw paths reuse completed products and
+retained capacity. Incremental rendering updates affected content. Idle,
+hidden and unchanged display work stays quiet. Resource growth and outstanding work
+stay bounded.</p>
+<p>Live reports source arrival through detection, publication and confirmed
+display. Capture and processing provide their own measurements. Firefox and
+Wayland identify the displayed image. The interface distinguishes measured,
+estimated and unavailable timing. It reports intentional playback delay
+separately from total display age and the number of newer source frames.</p>
+<p>Capture scheduling and graphics ownership progress independently of timing
+observations. Inference measurements distinguish submitted work from
+confirmed provider calls. Live may replace unread sources while protecting
+acquired reads and pairing each analysis with its input. Validation separates
+replacement from capture loss and virtual estimates from confirmed physical
+presentation.</p>
+<p>Opt-in diagnostics provide system and failure context. Disabled routine
+diagnostics do no work. Product ordering, validity and resource lifetime
+remain independent of diagnostic identities. Crashes and fatal operation
+or process failures always report a concise cause on stderr. Healthy
+shutdown stays quiet.
+<a href="/docs/logging.html">Logging</a> owns operational details.</p>
+</div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/CONTRACT.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#ownership">Ownership</a><a href="#model-presentation-model-and-views">Model, presentation model, and views</a><a href="#product-interface">Product interface</a><small><a href="#workflows-and-artifacts">Workflows and artifacts</a></small><small><a href="#live-capture-and-transport">Live capture and transport</a></small><small><a href="#live-regions-and-analysis">Live regions and analysis</a></small><small><a href="#review-samples-and-learning-profiles">Review, samples and learning profiles</a></small><small><a href="#desktop-interaction">Desktop interaction</a></small><a href="#training-lanes-and-handoffs">Training lanes and handoffs</a><a href="#data-and-model-meaning">Data and model meaning</a><a href="#gpu-buffer-flow">GPU buffer flow</a><a href="#execution-failure-and-shutdown">Execution, failure, and shutdown</a><a href="#performance-and-observability">Performance and observability</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

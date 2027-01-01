@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScreenCaptureSession · class · Live capture · MMLTK API</title>
+<meta name="description" content="Asynchronously authorizes and captures one monitor on a dedicated owner thread.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/live/screencapturesession.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="ScreenCaptureSession · class · Live capture · MMLTK API">
+<meta property="og:description" content="Asynchronously authorizes and captures one monitor on a dedicated owner thread.">
+<meta property="og:url" content="https://mmltk.github.io/api/live/screencapturesession.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ScreenCaptureSession · class · Live capture · MMLTK API">
+<meta name="twitter:description" content="Asynchronously authorizes and captures one monitor on a dedicated owner thread.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/live/screencapturesession.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/live/screencapturesession.html#breadcrumbs"},"description":"Asynchronously authorizes and captures one monitor on a dedicated owner thread.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/live/screencapturesession.html#article"},"name":"ScreenCaptureSession · class · Live capture · MMLTK API","url":"https://mmltk.github.io/api/live/screencapturesession.html"},{"@id":"https://mmltk.github.io/api/live/screencapturesession.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Asynchronously authorizes and captures one monitor on a dedicated owner thread.","headline":"ScreenCaptureSession · class · Live capture","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/live/screencapturesession.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/live/screencapturesession.html"},{"@id":"https://mmltk.github.io/api/live/screencapturesession.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/live/","name":"Live capture","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/live/capture/","name":"Capture","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/live/screencapturesession.html","name":"ScreenCaptureSession","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><div class="topics"><a href="/api/live/session-control/">Session control</a><a href="/api/live/capture/" aria-current="location">Capture</a><a href="/api/live/analysis-and-samples/">Analysis and samples</a><a href="/api/live/phone-camera/">Phone camera</a></div><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/live/">Live capture</a> / <a href="/api/live/capture/">Capture</a> / ScreenCaptureSession<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">ScreenCaptureSession</h1><div class="kind" data-pagefind-meta="kind">C++ · class · Live capture</div><article id="s-2f7acf5a9b40b248" data-symbol-id="native-5be47e25cb7c4181bb8470c79d00cfd1"><h2><a href="#s-2f7acf5a9b40b248">mmltk::<wbr>backend::<wbr>media::<wbr>capture::<wbr>ScreenCaptureSession</a></h2><p class="brief">Asynchronously authorizes and captures one monitor on a dedicated owner thread. The listener may
+only signal its consumer. A zero sequence reacquires the retained image for an updated crop or
+preview on a stationary desktop.</p><pre class="signature"><code><span class="keyword">class</span> ScreenCaptureSession <span class="keyword">final</span></code></pre><p class="meta" data-pagefind-ignore>C++ · record · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/capture/screen_capture_session.h#L185">src/backend/media/capture/screen_capture_session.h:185</a></p></article><h2 id="construction-and-destruction">Construction and destruction</h2><table class="catalog"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/live/screencapturesession/screencapturesession.html">ScreenCaptureSession</a> <small>2 overloads</small></td><td>Begin authorization immediately and connect the optional stop token to shutdown.</td></tr><tr><td><a href="/api/live/screencapturesession/destroy-screencapturesession.html">~ScreenCaptureSession</a></td><td>Signals shutdown and joins the worker, which requires every borrowed frame to be released.</td></tr></tbody></table><h2 id="methods">Methods</h2><table class="catalog"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/live/screencapturesession/operator.html">operator=</a></td><td>Disallow assignment of a running screen session.</td></tr><tr><td><a href="/api/live/screencapturesession/identity.html">identity</a></td><td>Read the stable stream identity shared across monitor format changes.</td></tr><tr><td><a href="/api/live/screencapturesession/authorized.html">authorized</a></td><td>Check whether permission was granted, independently of remote readiness.</td></tr><tr><td><a href="/api/live/screencapturesession/set_rate_cap.html">set_rate_cap</a></td><td>Request an updated frame ceiling through the owner’s event loop.</td></tr><tr><td><a href="/api/live/screencapturesession/rates.html">rates</a></td><td>Read the most recently inspected source and negotiated rates.</td></tr><tr><td><a href="/api/live/screencapturesession/geometry.html">geometry</a></td><td>Copy delivered geometry when available, including the source generation and crop.</td></tr><tr><td><a href="/api/live/screencapturesession/acquire.html">acquire</a></td><td>Borrows an available newer image unless stopping, with zero allowing another read of the retained stationary frame.</td></tr><tr><td><a href="/api/live/screencapturesession/stopping.html">stopping</a></td><td>Check whether shutdown has begun before physical retirement completes.</td></tr><tr><td><a href="/api/live/screencapturesession/operation_status.html">operation_status</a></td><td>Report the first source fault while readers settle, treating locally induced cancellation as success.</td></tr><tr><td><a href="/api/live/screencapturesession/request_stop.html">request_stop</a></td><td>Signal shutdown without waiting for frame release or portal closure.</td></tr><tr><td><a href="/api/live/screencapturesession/terminal.html">terminal</a></td><td>Return the final result only after all leases have settled and sharing has closed.</td></tr></tbody></table><h2 id="implementation-details">Implementation details</h2><details><summary>Show 2 members</summary><table class="catalog"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/live/internal/screencapturesession/impl.html">Impl</a></td><td>Coordinates portal permission, monitor streaming and final settlement on one worker.</td></tr></tbody></table><details class="member"><summary><code>impl_</code> Owns the worker, stream, cancellation hooks and synchronized operation results.</summary><article id="s-c9a72bf442afeb5d" data-symbol-id="native-0b23e53e0a6d5d8d81e62dde605b99de"><h2><a href="#s-c9a72bf442afeb5d">mmltk::<wbr>backend::<wbr>media::<wbr>capture::<wbr>ScreenCaptureSession::<wbr>impl_</a></h2><p class="brief">Owns the worker, stream, cancellation hooks and synchronized operation results.</p><pre class="signature"><code>std::unique_ptr&lt;<a href="/api/live/internal/screencapturesession/impl.html">Impl</a>&gt; impl_;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/capture/screen_capture_session.h#L221">src/backend/media/capture/screen_capture_session.h:221</a></p></article></details></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/live-samples.html">Handbook · Collect Live samples</a></li><li><a href="/api/src/backend/media/capture/screen_capture_session.h.html">src/backend/media/capture/screen_capture_session.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-2f7acf5a9b40b248">Declaration</a><a href="#construction-and-destruction">Construction and destruction</a><a href="#methods">Methods</a><a href="#implementation-details">Implementation details</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

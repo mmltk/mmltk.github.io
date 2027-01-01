@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SourceElement · enum · GPU execution · MMLTK API</title>
+<meta name="description" content="Specify the numeric encoding of each stored source component.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/gpu/sourceelement.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="SourceElement · enum · GPU execution · MMLTK API">
+<meta property="og:description" content="Specify the numeric encoding of each stored source component.">
+<meta property="og:url" content="https://mmltk.github.io/api/gpu/sourceelement.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SourceElement · enum · GPU execution · MMLTK API">
+<meta name="twitter:description" content="Specify the numeric encoding of each stored source component.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/gpu/sourceelement.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/gpu/sourceelement.html#breadcrumbs"},"description":"Specify the numeric encoding of each stored source component.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/gpu/sourceelement.html#article"},"name":"SourceElement · enum · GPU execution · MMLTK API","url":"https://mmltk.github.io/api/gpu/sourceelement.html"},{"@id":"https://mmltk.github.io/api/gpu/sourceelement.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Specify the numeric encoding of each stored source component.","headline":"SourceElement · enum · GPU execution","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/gpu/sourceelement.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/gpu/sourceelement.html"},{"@id":"https://mmltk.github.io/api/gpu/sourceelement.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/gpu/","name":"GPU execution","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/gpu/graphics-and-images/","name":"Graphics and images","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/gpu/sourceelement.html","name":"SourceElement","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><div class="topics"><a href="/api/gpu/device-placement/">Device placement</a><a href="/api/gpu/memory-and-transfers/">Memory and transfers</a><a href="/api/gpu/graphics-and-images/" aria-current="location">Graphics and images</a></div><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/gpu/">GPU execution</a> / <a href="/api/gpu/graphics-and-images/">Graphics and images</a> / SourceElement<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">SourceElement</h1><div class="kind" data-pagefind-meta="kind">C++ · enum · GPU execution</div><article id="s-58e37ea99cf8d962" data-symbol-id="native-c9a833b5a4082da4bea7aee396d13df6"><h2><a href="#s-58e37ea99cf8d962">mmltk::<wbr>frameworks::<wbr>gpu::<wbr>SourceElement</a></h2><p class="brief">Specify the numeric encoding of each stored source component.</p><pre class="signature"><code><span class="keyword">enum</span> <span class="keyword">class</span> SourceElement : std::uint8_t</code></pre><p class="meta" data-pagefind-ignore>C++ · enum · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/image/image_geometry.h#L59">src/frameworks/gpu/image/image_geometry.h:59</a></p></article><h2 id="implementation-details">Implementation details</h2><details><summary>Show 6 members</summary><details class="member"><summary><code>U8</code> One unsigned byte per sample.</summary><article id="s-ad6044eb1bea038f" data-symbol-id="native-824b48033d751f29fff3762f078a3b45"><h2><a href="#s-ad6044eb1bea038f">mmltk::<wbr>frameworks::<wbr>gpu::<wbr>SourceElement::<wbr>U8</a></h2><p class="brief">One unsigned byte per sample.</p><pre class="signature"><code>U8 = 1</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/image/image_geometry.h#L61">src/frameworks/gpu/image/image_geometry.h:61</a></p></article></details><details class="member"><summary><code>U16</code> Two-byte unsigned integer sample.</summary><article id="s-cba85c658547dda8" data-symbol-id="native-e29b6fbee5e511ff9ce035c573013746"><h2><a href="#s-cba85c658547dda8">mmltk::<wbr>frameworks::<wbr>gpu::<wbr>SourceElement::<wbr>U16</a></h2><p class="brief">Two-byte unsigned integer sample.</p><pre class="signature"><code>U16 = 2</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/image/image_geometry.h#L63">src/frameworks/gpu/image/image_geometry.h:63</a></p></article></details><details class="member"><summary><code>F32</code> Four-byte floating-point sample.</summary><article id="s-55a640ace28bb4f2" data-symbol-id="native-9f6d0cd05dadc3abdbe26759344a73c9"><h2><a href="#s-55a640ace28bb4f2">mmltk::<wbr>frameworks::<wbr>gpu::<wbr>SourceElement::<wbr>F32</a></h2><p class="brief">Four-byte floating-point sample.</p><pre class="signature"><code>F32 = 4</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/image/image_geometry.h#L65">src/frameworks/gpu/image/image_geometry.h:65</a></p></article></details><details class="member"><summary><code>F64</code> Eight-byte floating-point sample.</summary><article id="s-61d1f356207a3c5e" data-symbol-id="native-b649195a3bbfdb1e518f2906ad11e1e7"><h2><a href="#s-61d1f356207a3c5e">mmltk::<wbr>frameworks::<wbr>gpu::<wbr>SourceElement::<wbr>F64</a></h2><p class="brief">Eight-byte floating-point sample.</p><pre class="signature"><code>F64 = 8</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/image/image_geometry.h#L67">src/frameworks/gpu/image/image_geometry.h:67</a></p></article></details><details class="member"><summary><code>I32</code> Four-byte signed integer sample.</summary><article id="s-ed0de07d8eaeb2fd" data-symbol-id="native-b364a2fcea52d0af621433bff87c712d"><h2><a href="#s-ed0de07d8eaeb2fd">mmltk::<wbr>frameworks::<wbr>gpu::<wbr>SourceElement::<wbr>I32</a></h2><p class="brief">Four-byte signed integer sample.</p><pre class="signature"><code>I32 = 12</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/image/image_geometry.h#L69">src/frameworks/gpu/image/image_geometry.h:69</a></p></article></details><details class="member"><summary><code>I64</code> Eight-byte signed integer sample.</summary><article id="s-db073bd926ddb771" data-symbol-id="native-f36618afc445cf36629fa90e0a47dfb4"><h2><a href="#s-db073bd926ddb771">mmltk::<wbr>frameworks::<wbr>gpu::<wbr>SourceElement::<wbr>I64</a></h2><p class="brief">Eight-byte signed integer sample.</p><pre class="signature"><code>I64 = 16</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/image/image_geometry.h#L71">src/frameworks/gpu/image/image_geometry.h:71</a></p></article></details></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/gpu-execution.html">Handbook · GPU execution</a></li><li><a href="/api/src/frameworks/gpu/image/image_geometry.h.html">src/frameworks/gpu/image/image_geometry.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-58e37ea99cf8d962">Declaration</a><a href="#implementation-details">Implementation details</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

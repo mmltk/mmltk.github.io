@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capture and query diagnostics · MMLTK</title>
+<meta name="description" content="Capture an MMLTK failure, query diagnostic records and follow a frame from screen capture through GPU inference to Wayland presentation.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/logging.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Capture and query diagnostics · MMLTK">
+<meta property="og:description" content="Capture an MMLTK failure, query diagnostic records and follow a frame from screen capture through GPU inference to Wayland presentation.">
+<meta property="og:url" content="https://mmltk.github.io/docs/logging.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Capture and query diagnostics · MMLTK">
+<meta name="twitter:description" content="Capture an MMLTK failure, query diagnostic records and follow a frame from screen capture through GPU inference to Wayland presentation.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/logging.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/logging.html#breadcrumbs"},"description":"Capture an MMLTK failure, query diagnostic records and follow a frame from screen capture through GPU inference to Wayland presentation.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/logging.html#article"},"name":"Capture and query diagnostics · MMLTK","url":"https://mmltk.github.io/docs/logging.html"},{"@id":"https://mmltk.github.io/docs/logging.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Engineering","description":"Capture an MMLTK failure, query diagnostic records and follow a frame from screen capture through GPU inference to Wayland presentation.","headline":"Capture and query diagnostics","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/logging.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/logging.html"},{"@id":"https://mmltk.github.io/docs/logging.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/logging.html","name":"Logging","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html" aria-current="page">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Logging<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="capture-and-query-diagnostics">Capture and query diagnostics</h1>
+<p><a href="/docs/README.html">Handbook</a> · <a href="/docs/commands.html">Commands</a> · <a href="/docs/validation.html">Validation</a></p>
+<p>Start with <code>./mmltk --logs --help</code>. Query existing evidence before collecting
+more. Use the matching <a href="#wrapper-build-test-and-tidy-transcripts">wrapper transcript</a>
+for command outcomes and the <a href="#capture-one-reproduction">application trace</a>
+for a specific interaction.</p>
+<h2 id="activation-and-quiet-execution">Activation and quiet execution</h2>
+<table><thead><tr><th>Need</th><th>Enable</th></tr></thead><tbody>
+<tr><td>Native messages</td><td><code>MMLTK_LOG_LEVEL</code> and optionally <code>MMLTK_LOG_FILE</code> or <code>MMLTK_LOG_DIR</code></td></tr>
+<tr><td>Application events</td><td><code>MMLTK_GUI_TRACE_FILE</code></td></tr>
+<tr><td>Pixel samples</td><td><code>MMLTK_GUI_PIXEL_TRACE=1</code> with the GUI trace</td></tr>
+<tr><td>Separate Firefox stdout and stderr</td><td><code>MMLTK_FIREFOX_LOG_FILE</code></td></tr>
+</tbody></table>
+<p>The desktop reads the environment. CLI flags override the matching settings.
+For example, <code>./mmltk rfdetr info --onnx ./model.onnx --log-level info</code>
+enables model metadata. Native level <code>off</code> disables native logging even with
+a destination. Explicit GUI tracing, fatal stderr and <a href="/docs/rfdetr-workflows.html#saved-history-and-plots">saved training history</a>
+are independent.</p>
+<h2 id="capture-one-reproduction">Capture one reproduction</h2>
+<p>Choose fresh paths in a writable directory. <strong>GUI tracing truncates its
+file. A new GUI replaces the previous runtime session.</strong></p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">mkdir</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> -</span>p</span> .mmltk-data/logs</span>
+<span class="variable other readwrite assignment shell">MMLTK_GUI_TRACE_FILE</span><span class="keyword operator assignment shell">=</span><span class="string unquoted shell">.mmltk-data/logs/gui-trace.jsonl</span> <span class="punctuation separator continuation line shell">\
+</span><span class="meta function-call shell"><span class="variable function shell">MMLTK_FIREFOX_LOG_FILE</span></span><span class="meta function-call arguments shell">=.mmltk-data/logs/firefox.log <span class="punctuation separator continuation line shell">\
+</span>./mmltk<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gui</span></span>
+</span></code></pre>
+<p>Repeat the smallest failing interaction once. Record the selected workflow,
+source and device. Add pixel sampling only for a rendering question. Keep
+an uninstrumented control for timing. Treat traces and screenshots as private.</p>
+<h2 id="start-with-a-bounded-investigation">Start with a bounded investigation</h2>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span> .mmltk-data/logs<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>triage</span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>family</span> latest-wayland-test<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>triage</span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>family</span> latest-wayland-test<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>errors</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>format</span> timeline<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>limit</span> 40</span>
+</span></code></pre>
+<ol>
+<li>For a visible error, paste its exact title and detail into <code>--error 'TEXT'</code>.
+Check whether the match used a phrase or fallback words.</li>
+<li>Use <code>--triage</code> for ranked failures, terminals and incomplete work.
+Check which sibling files the tool discovered.</li>
+<li>Select the correct run and locate the first failing owner. Use
+<code>--where</code> to constrain the whole investigation and <code>-q</code> to select starting
+records. Compare the terminal status and expected outcome.</li>
+<li>If progress stops, take a <a href="/docs/commands.html#process-snapshots">process snapshot</a>.</li>
+</ol>
+<h2 id="select-captures-and-histories">Select captures and histories</h2>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>family</span> latest-wayland-test<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>history</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>list-runs</span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>family</span> latest-wayland-test<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>run</span> current<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>errors</span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>family</span> latest-wayland-test<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>run</span> ARCHIVE_ID<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>triage</span></span>
+</span></code></pre>
+<p>Replace <code>ARCHIVE_ID</code> with a listed ID. <strong>Latest means one logged browser
+lifetime.</strong> A successful case can rotate the failure into history. Check
+test name, physical source and terminal. For <a href="/docs/headless-wayland.html#parallel-sessions">grouped runs</a>
+start in the selected group's evidence directory.</p>
+<p>Without paths the tool reads <code>build/validation/</code>. Use explicit paths for
+other files, quoted globs for a set, <code>--recursive</code> for nested captures or
+<code>--family STEM</code> for siblings. Keep one reproduction together. Counters
+can repeat across restarts and inferred rotation groups need corroboration.</p>
+<h2 id="query-expressions">Query expressions</h2>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> -</span>q</span> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>onnx OR &quot;CUDA error&quot;<span class="punctuation definition string end shell">&#39;</span></span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>context</span> 2</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> -</span>q</span> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>@event:shutdown AND NOT @event:started<span class="punctuation definition string end shell">&#39;</span></span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>format</span> timeline</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> -</span>q</span> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>duration_ns&gt;=1000000<span class="punctuation definition string end shell">&#39;</span></span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>fields</span> @event,duration_ns,trace_id</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>where</span> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>@file:&quot;latest-wayland-test&quot;<span class="punctuation definition string end shell">&#39;</span></span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>group-by</span> @event</span>
+</span></code></pre>
+<p>Quote expressions for the shell. Use <code>:</code> for case-insensitive substrings,
+<code>=</code> for typed equality and <code>~</code> for a regular expression. Adjacent terms
+imply AND. Group alternatives with parentheses. Missing values fail
+comparisons, even <code>!=</code>. Use <code>has(field)</code> to distinguish absence from zero
+or null. <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/logging/log_query_internal.cpp">Query help</a> owns the grammar.</p>
+<h2 id="fields-and-correlation">Fields and correlation</h2>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> -</span>q</span> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>trace_id=42<span class="punctuation definition string end shell">&#39;</span></span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>correlate</span> trace_id<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>format</span> timeline</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> -</span>q</span> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>source_session=42<span class="punctuation definition string end shell">&#39;</span></span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>correlate</span> source_session+source_instance</span>
+</span></code></pre>
+<p>Use dotted paths for nested JSON. Include <code>@file</code>, <code>@line</code>, <code>@event</code> and
+<code>@run</code> when sharing findings. Check <code>@context_copy</code> before counting a Catch
+excerpt. Use <code>--correlate</code> for direct matches, <code>+</code> for a composite identity
+and repeated options for alternatives. Join <code>@intent_request</code> only within
+one peer lifetime. Distinguish producer <code>@workspace_source</code> from sample
+arena <code>@surface</code>.</p>
+<h2 id="automatic-timeline-context">Automatic timeline context</h2>
+<p>Timeline queries with <code>-q</code> or <code>--errors</code> can add nearby publication, frame
+and lifecycle records. Use <code>--no-auto-correlate</code> for just the selected
+evidence or <code>--auto-correlate</code> to request it in summary or JSONL output.
+Check shared identities. A nearby timestamp or reused slot cannot establish
+which image a consumer read.</p>
+<h2 id="triage-conventions-and-limits">Triage conventions and limits</h2>
+<p>Check for missing terminals, parse warnings and truncation. Narrow by
+run or owner before increasing <code>--limit</code>. For a noisy validation layer
+use <code>--group-by validation_id --representatives</code> separately from triage.
+Use <code>--strict</code> to require intact input. It does not verify the scenario.</p>
+<h2 id="time-output-and-exit-status">Time, output, and exit status</h2>
+<table><thead><tr><th>Question</th><th>Selection</th></tr></thead><tbody>
+<tr><td>What happened last?</td><td><code>--tail --limit 20</code> retains the last matches in ascending order</td></tr>
+<tr><td>How can I inspect an active file?</td><td><code>--last-lines 1000</code> restricts all evidence, counts and joins to that suffix</td></tr>
+<tr><td>Which stage dominates?</td><td><code>--group-by kind,split --stats duration_ns</code> measures exact matches independently of displayed rows</td></tr>
+<tr><td>How does the rate change?</td><td><code>--bucket-ms 1000</code> uses separate clock domains and full-width buckets</td></tr>
+<tr><td>How do I export data?</td><td><code>--format jsonl</code> sends records to stdout and statistics to stderr</td></tr>
+</tbody></table>
+<p>File order, capture modification times and event clocks answer different
+questions. Preserve <code>@clock</code> and flag estimated proximity. Exit 0 means
+output, 1 means no matches and 2 means an invalid query, input failure
+or strict parsing failure. Query a settled copy for multipass analysis.</p>
+<h2 id="wrapper-build-test-and-tidy-transcripts">Wrapper build, test, and tidy transcripts</h2>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/mmltk.cpp">wrapper</a> prints a path under <code>build/logs/</code> for
+explicit builds, tests and tidy. Test listing and help skip capture.
+Override with <code>MMLTK_BUILD_LOG_FILE</code>, <code>MMLTK_TEST_LOG_FILE</code> or
+<code>MMLTK_TIDY_LOG_FILE</code>. Relative paths start at the invocation directory
+and append, so choose a fresh file.</p>
+<pre><code><span class="source shell bash"><span class="variable other readwrite assignment shell">MMLTK_TEST_LOG_FILE</span><span class="keyword operator assignment shell">=</span><span class="string unquoted shell">build/logs/test-investigation.log</span> <span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> core</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span> build/logs/test-investigation.log<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>errors</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>format</span> timeline</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span> build/logs/test-investigation.log <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  -</span>q</span> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>@event=process.terminal<span class="punctuation definition string end shell">&#39;</span></span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>fields</span> @event,@exit_code,@terminal</span>
+</span></code></pre>
+<p>Merged stdout and stderr order is approximate. Verify the terminal status
+and any <a href="/docs/validation.html#native-test-execution">batch receipt</a>. End of file
+alone cannot prove success. A <a href="/docs/validation.html#replacing-an-active-test-run">replacement run</a>
+can explain cancellation.</p>
+<h2 id="catch-selection-and-terminal-evidence">Catch selection and terminal evidence</h2>
+<p>Check requested names, execution counts and the first assertion's source
+location. <code>No test cases matched</code> or <code>No tests ran</code> means the requested
+coverage is absent. Use a <a href="/docs/validation.html#selection-environment-deadlines-and-debugging">comma-separated union</a>
+to select alternatives. Check <code>@test</code> on delayed stderr.</p>
+<h3 id="javascript-and-rust-outcomes">JavaScript and Rust outcomes</h3>
+<p>Query a browser-app transcript with <code>--errors --format timeline</code>. Compare
+TAP and Rust summaries with the named test's assertion or panic. Keep
+skipped, cancelled and passing cases distinct.</p>
+<h2 id="fatal-stderr-reports">Fatal stderr reports</h2>
+<p>A crash or fatal operation failure reports its component, cause and
+available status even when routine diagnostics are off. Preserve the
+original stderr. A Status notice can summarize an earlier failure.
+Separate requested shutdown and inspector command failure from application
+termination.</p>
+<h3 id="firefox-fatal-causes-and-process-identity">Firefox fatal causes and process identity</h3>
+<p>Within the selected run, query
+<code>-q '@event=fatal.report OR @owner=firefox_process'</code>. Match the executable,
+root process, parent and process group. A signalled child alone cannot
+establish why the root exited.</p>
+<h3 id="firefox-sigsegv-recovery">Firefox SIGSEGV recovery</h3>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span> .mmltk-data/firefox-crash.jsonl<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> -</span>q</span> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>@event=firefox.crash<span class="punctuation definition string end shell">&#39;</span></span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>format</span> jsonl</span>
+</span></code></pre>
+<p>Preserve this file before the next crash replaces it. Check the faulting
+process and mapping completeness. Resolve addresses against the
+<a href="/docs/validation.html#native-symbol-and-link-diagnostics">matching binary and debug sidecar</a>.
+The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/desktop/browser_runtime_entry.cpp">desktop</a> can
+replace Firefox once after safe graphics retirement. Native jobs and
+committed state continue. Unsent drafts can reset. Unsafe retirement or
+a second crash stops recovery.</p>
+<h2 id="local-training-failures">Local training failures</h2>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span> output/train/RUN/metrics.jsonl<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>triage</span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span> output/train/RUN/metrics.jsonl <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  -</span>q</span> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>@model=2 AND (@phase=Merge OR @role=Terminal)<span class="punctuation definition string end shell">&#39;</span></span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>format</span> timeline</span>
+</span></code></pre>
+<p>Replace <code>RUN</code> and the model ID. Check preparation and progress files if
+metrics have yet to start. Match session, model, rank, phase and first
+cause. Compare acquisition, device admission, worker startup and the
+last settled checkpoint before retrying. Distinguish job failure from
+failure to persist history or remember the selected session.</p>
+<h3 id="training-session-comparison">Training session comparison</h3>
+<p>For <a href="/docs/validation.html#training-mathematics-and-compilation-evidence">continuation checks</a>
+add <code>--env MMLTK_TEST_SESSION_CONTINUATION_TRACE=1</code>. Locate the first
+<code>test.training_session_difference</code> and compare tensor error with the
+family's bound.</p>
+<h2 id="training-session-evaluation-profiles">Training-session evaluation profiles</h2>
+<p>Use <code>rfdetr train --validation-profile</code>. Read <code>validation_profile.jsonl</code>
+in the pass directory. Compare stage waits and matching costs with
+<code>phases.total_wall_seconds</code>. Worker intervals overlap.</p>
+<h2 id="native-selective-compilation">Native selective compilation</h2>
+<p>Enable native <code>debug</code> and query <code>-q '"rfdetr compilation"'</code>. Compare region,
+signature and preparation reason. A recorded graph and execution reuse are
+different observations. See <a href="/docs/rfdetr-training.html#native-selective-compilation">compilation policy</a>.</p>
+<h2 id="onnx-session-release">ONNX session release</h2>
+<p>Enable native <code>trace</code>. Match <code>onnx.runtime.release</code> before and after session
+retirement on the same stream. Use the <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/runtime/onnx/backend_onnx.cpp">backend's</a>
+returned close status for the outcome.</p>
+<h2 id="upstream-numerical-comparisons">Upstream numerical comparisons</h2>
+<p>Read the <a href="/docs/validation.html#independent-upstream-diagnostic">comparison evidence</a>
+with <code>-q 'first_difference=true'</code>. Check case, input identity, tensor name,
+boundary and precision before comparing downstream errors.</p>
+<h2 id="benchmark-compilation-traces">Benchmark compilation traces</h2>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span> .mmltk-data/logs/gui-trace.jsonl <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  -</span>q</span> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>@event=artifact.compile.failed OR @event=benchmark.compile.paths<span class="punctuation definition string end shell">&#39;</span></span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>format</span> jsonl</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span> .mmltk-data/logs/gui-trace.jsonl <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  -</span>q</span> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>@event=benchmark.cost.completed<span class="punctuation definition string end shell">&#39;</span></span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>group-by</span> kind,split<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>stats</span> duration_ns</span>
+</span></code></pre>
+<p>Trace one <a href="/docs/benchmark-datasets.html">recipe</a> and split through cache selection,
+download, verification, normalization, image and label production, then
+publication. Check resource waits against active workers and available
+memory. An idle downstream stage can be waiting on its source. Verify
+omissions and published output separately from progress.</p>
+<h2 id="gallery-drawing">Gallery drawing</h2>
+<p>Compare requested viewport and columns with visible slot identities.
+Use pixel probes only after matching the dataset and frame. Compare clean
+image, semantic overlay and drawn output separately.</p>
+<h2 id="compiled-explore-opening">Compiled Explore opening</h2>
+<p>Query <code>-q '@event:explore.dataset OR @event:shutdown.explore_join'</code>.
+Separate index opening from first ready preview, drawing and retirement.</p>
+<h2 id="compiled-batch-reads">Compiled batch reads</h2>
+<p>With native <code>debug</code>, query <code>-q '@event:compiled.stream'</code>. Match source,
+stream, active image count and slot through read, transfer and last consumer.
+Check the short tail separately from full batches.</p>
+<h2 id="delivery-and-acceptance-ownership">Delivery and acceptance ownership</h2>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/services/diagnostics/runtime_diagnostics.cpp">Runtime diagnostics</a>
+can drop events under contention. Explicit logged acceptance requires
+complete delivery and a clean drain. Follow production, encoding, retention
+and delivery separately. A missing diagnostic alone cannot prove a missing
+product event.</p>
+<h2 id="live-measurement-records">Live measurement records</h2>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/acceptance/tests/wayland/performance/performance_audit.cpp">performance harness</a>
+owns temporary measurement files. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/live/timing/live_measurement.cpp">Live process</a>
+attaches once per type. An unavailable base disables the group. A rejected
+companion can leave gaps in otherwise useful results.</p>
+<p>Read <a href="/docs/validation.html#packaged-performance-comparisons">packaged reports</a>.
+Match offers, replacements, acquisition, analysis, GPU retirement and
+physical presentation by exact identity. Missing records or overflow
+preclude complete timing. For USB, first observed completion leaves any
+earlier arrival unmeasured.</p>
+<h2 id="capture-supervisor-custody">Capture supervisor custody</h2>
+<p>On <a href="/docs/commands.html#supervised-camera-capture">supervision</a> failure preserve stderr
+and surviving <code>.cache/locks/capture-*.lease</code> files. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/runtime/capture_run.cpp">run owner</a>
+coordinates cancellation and restoration through one locked inode. Investigate
+IRQ ownership, device identity and external changes before retrying.
+Verify host restoration independently of worker success.</p>
+<h2 id="vulkan-diagnostics-and-descriptor-provenance">Vulkan diagnostics and descriptor provenance</h2>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>family</span> latest-wayland-test<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> -</span>q</span> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>@event=vulkan.validation<span class="punctuation definition string end shell">&#39;</span></span> <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>group-by</span> validation_id<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>representatives</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>format</span> timeline</span>
+</span></code></pre>
+<p>Narrow to one run and allocation. Use <code>--descriptor-lineage</code> with a seed
+query to follow export and import. Match device, process and allocation
+before relating handles or reuse signals.</p>
+<h2 id="physical-presentation-evidence">Physical presentation evidence</h2>
+<pre><code><span class="text plain">Source → GPU publication → browser sample → canvas submission
+  → compositor feedback → confirmed physical display
+</span></code></pre>
+<p>Compare <code>presentation.frame.edge</code>, <code>iced.surface.draw_submitted</code> and
+<code>acceptance.physical_inventory</code>. Require matching source and publication,
+completion and qualified display feedback. Keep <a href="/docs/headless-wayland.html">virtual estimates</a>
+separate. Missing feedback leaves physical timing unknown.</p>
+<h3 id="graphics-metadata-evidence">Graphics metadata evidence</h3>
+<p>Match <code>iced.frame.metadata_receive</code> to <code>iced.frame.metadata_decode</code>
+for the same publication. Check delivery, decoding and view selection
+before attributing incorrect overlays to the renderer.</p>
+<h2 id="live-pipeline-timing-evidence">Live pipeline timing evidence</h2>
+<p>Enable native <code>trace</code> and query <code>-q '@event:live.performance'</code>.
+Compare source cadence, accepted work, provider calls, completed analysis
+and display age. Keep intentional pacing separate from processing time
+and <a href="/docs/gpu-execution.html#live-timing">capture loss</a> separate from replacement.</p>
+<h2 id="wayland-publication-timing">Wayland publication timing</h2>
+<p>For a focused diagnostic add <code>--env MMLTK_WAYLAND_TRACE_PUBLICATIONS=1</code>
+before the <a href="/docs/validation.html#focused-wayland-sections">Wayland case selector</a>.
+Inspect the report's browser publication trace, checking overflow and
+adjacent windows for events from the same publication. Page timestamps
+include delivery delay. Keep an untraced comparison.</p>
+<h2 id="live-screen-capture-evidence">Live screen capture evidence</h2>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>logs</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>family</span> latest-wayland-test<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>history</span> <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  -</span>q</span> <span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>@event=acceptance.screen.session OR @event=acceptance.screen.capability<span class="punctuation definition string end shell">&#39;</span></span></span>
+</span></code></pre>
+<p>Choose the archive and check authorization, negotiated transport, source
+geometry, frame identity and closure on Stop. Separate <a href="/docs/headless-wayland.html#live-monitor-consent">fixture consent</a>
+from a user-approved desktop session.</p>
+<h2 id="workflow-gpu-evidence">Workflow GPU evidence</h2>
+<p>Match <code>workflow.gpu_execution</code> to the admitted operation. Compare requested
+device, actual GPU, worker placement and retirement. The graphics device
+can differ from the <a href="/docs/gpu-execution.html#workflow-device-selection">compute device</a>.</p>
+<h2 id="rendered-ui-acceptance-evidence">Rendered UI acceptance evidence</h2>
+<p>Pair <a href="/docs/gui-inspection.html">inspection</a> with <a href="/docs/headless-wayland.html#parallel-sessions">session evidence</a>
+and a timeline filtered by case. Verify the input reached its target, the
+owning system settled and the expected state was drawn. Check visible content and
+focus separately from the operation tree.</p>
+<h3 id="canvas-allocation-and-recovery">Canvas allocation and recovery</h3>
+<p>Query <code>-q '@event:firefox.canvas.allocation OR @event:integration.graphics.recovery'</code>.
+Compare allocation pressure and last draw with recovery, browser replacement
+and the next completed frame.</p>
+<h3 id="prediction-media-acceptance">Prediction media acceptance</h3>
+<p>Follow one input through decode, prediction, display and saved output.
+Check source timing, annotations and playable interrupted media against
+<a href="/docs/rfdetr-workflows.html#incremental-prediction">workflow expectations</a>.</p>
+<h3 id="dataset-presentation-evidence">Dataset presentation evidence</h3>
+<p>Query <code>-q '@event:integration.dataset_ OR @event:integration.compile_'</code>.
+Match source selection and progress to the retained result and published
+files. Check cancellation, resizing and ownership through the final reader.</p>
+</div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/logging.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#activation-and-quiet-execution">Activation and quiet execution</a><a href="#capture-one-reproduction">Capture one reproduction</a><a href="#start-with-a-bounded-investigation">Start with a bounded investigation</a><a href="#select-captures-and-histories">Select captures and histories</a><a href="#query-expressions">Query expressions</a><a href="#fields-and-correlation">Fields and correlation</a><a href="#automatic-timeline-context">Automatic timeline context</a><a href="#triage-conventions-and-limits">Triage conventions and limits</a><a href="#time-output-and-exit-status">Time, output, and exit status</a><a href="#wrapper-build-test-and-tidy-transcripts">Wrapper build, test, and tidy transcripts</a><a href="#catch-selection-and-terminal-evidence">Catch selection and terminal evidence</a><small><a href="#javascript-and-rust-outcomes">JavaScript and Rust outcomes</a></small><a href="#fatal-stderr-reports">Fatal stderr reports</a><small><a href="#firefox-fatal-causes-and-process-identity">Firefox fatal causes and process identity</a></small><small><a href="#firefox-sigsegv-recovery">Firefox SIGSEGV recovery</a></small><a href="#local-training-failures">Local training failures</a><small><a href="#training-session-comparison">Training session comparison</a></small><a href="#training-session-evaluation-profiles">Training-session evaluation profiles</a><a href="#native-selective-compilation">Native selective compilation</a><a href="#onnx-session-release">ONNX session release</a><a href="#upstream-numerical-comparisons">Upstream numerical comparisons</a><a href="#benchmark-compilation-traces">Benchmark compilation traces</a><a href="#gallery-drawing">Gallery drawing</a><a href="#compiled-explore-opening">Compiled Explore opening</a><a href="#compiled-batch-reads">Compiled batch reads</a><a href="#delivery-and-acceptance-ownership">Delivery and acceptance ownership</a><a href="#live-measurement-records">Live measurement records</a><a href="#capture-supervisor-custody">Capture supervisor custody</a><a href="#vulkan-diagnostics-and-descriptor-provenance">Vulkan diagnostics and descriptor provenance</a><a href="#physical-presentation-evidence">Physical presentation evidence</a><small><a href="#graphics-metadata-evidence">Graphics metadata evidence</a></small><a href="#live-pipeline-timing-evidence">Live pipeline timing evidence</a><a href="#wayland-publication-timing">Wayland publication timing</a><a href="#live-screen-capture-evidence">Live screen capture evidence</a><a href="#workflow-gpu-evidence">Workflow GPU evidence</a><a href="#rendered-ui-acceptance-evidence">Rendered UI acceptance evidence</a><small><a href="#canvas-allocation-and-recovery">Canvas allocation and recovery</a></small><small><a href="#prediction-media-acceptance">Prediction media acceptance</a></small><small><a href="#dataset-presentation-evidence">Dataset presentation evidence</a></small></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

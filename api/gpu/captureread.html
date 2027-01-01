@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaptureRead · class · GPU execution · MMLTK API</title>
+<meta name="description" content="Connects one selected capture candidate to its eventual commit and physical release.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/gpu/captureread.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="CaptureRead · class · GPU execution · MMLTK API">
+<meta property="og:description" content="Connects one selected capture candidate to its eventual commit and physical release.">
+<meta property="og:url" content="https://mmltk.github.io/api/gpu/captureread.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CaptureRead · class · GPU execution · MMLTK API">
+<meta name="twitter:description" content="Connects one selected capture candidate to its eventual commit and physical release.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/gpu/captureread.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/gpu/captureread.html#breadcrumbs"},"description":"Connects one selected capture candidate to its eventual commit and physical release.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/gpu/captureread.html#article"},"name":"CaptureRead · class · GPU execution · MMLTK API","url":"https://mmltk.github.io/api/gpu/captureread.html"},{"@id":"https://mmltk.github.io/api/gpu/captureread.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Connects one selected capture candidate to its eventual commit and physical release.","headline":"CaptureRead · class · GPU execution","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/gpu/captureread.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/gpu/captureread.html"},{"@id":"https://mmltk.github.io/api/gpu/captureread.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/gpu/","name":"GPU execution","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/gpu/memory-and-transfers/","name":"Memory and transfers","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/gpu/captureread.html","name":"CaptureRead","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><div class="topics"><a href="/api/gpu/device-placement/">Device placement</a><a href="/api/gpu/memory-and-transfers/" aria-current="location">Memory and transfers</a><a href="/api/gpu/graphics-and-images/">Graphics and images</a></div><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/gpu/">GPU execution</a> / <a href="/api/gpu/memory-and-transfers/">Memory and transfers</a> / CaptureRead<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">CaptureRead</h1><div class="kind" data-pagefind-meta="kind">C++ · class · GPU execution</div><article id="s-6427b70b93f756d5" data-symbol-id="native-5ea4599da6402ac19711f219791a2e80"><h2><a href="#s-6427b70b93f756d5">mmltk::<wbr>frameworks::<wbr>gpu::<wbr>CaptureRead</a></h2><p class="brief">Connects one selected capture candidate to its eventual commit and physical release.</p><pre class="signature"><code><span class="keyword">class</span> CaptureRead <span class="keyword">final</span></code></pre><p class="meta" data-pagefind-ignore>C++ · record · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/memory/dma_capability.h#L179">src/frameworks/gpu/memory/dma_capability.h:179</a></p></article><h2 id="construction-and-destruction">Construction and destruction</h2><table class="catalog"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/gpu/captureread/captureread.html">CaptureRead</a></td><td>Captures the chosen product identity before the run assigns the winning checkout.</td></tr><tr><td><a href="/api/gpu/captureread/destroy-captureread.html">~CaptureRead</a></td><td>Releases an abandoned candidate or fails a committed run missing physical completion.</td></tr></tbody></table><h2 id="methods">Methods</h2><table class="catalog"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/gpu/captureread/committed.html">committed</a></td><td>Confirms the exact selected product and fails qualification on identity mismatch.</td></tr><tr><td><a href="/api/gpu/captureread/released.html">released</a></td><td>Accepts a successful read of the committed revision and wakes the settlement waiter.</td></tr></tbody></table><h2 id="implementation-details">Implementation details</h2><details><summary>Show 4 members</summary><table class="catalog"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/gpu/internal/captureread/selection.html">Selection</a></td><td>Restricts creation of checkouts to the qualification owner.</td></tr></tbody></table><details class="member"><summary><code>run_</code> Retains the qualification run only for the winning candidate.</summary><article id="s-a575e772bb2e1ff1" data-symbol-id="native-213823e008a05113c9b67801eb0f7f10"><h2><a href="#s-a575e772bb2e1ff1">mmltk::<wbr>frameworks::<wbr>gpu::<wbr>CaptureRead::<wbr>run_</a></h2><p class="brief">Retains the qualification run only for the winning candidate.</p><pre class="signature"><code>std::shared_ptr&lt;<a href="/api/gpu/capturequalification.html">CaptureQualification</a>&gt; run_;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/memory/dma_capability.h#L201">src/frameworks/gpu/memory/dma_capability.h:201</a></p></article></details><details class="member"><summary><code>product_</code> Immutable identity required at native publication and graphics release.</summary><article id="s-b2f4746536eef947" data-symbol-id="native-f42251abeb2edc2bb7b8d6c4add9128c"><h2><a href="#s-b2f4746536eef947">mmltk::<wbr>frameworks::<wbr>gpu::<wbr>CaptureRead::<wbr>product_</a></h2><p class="brief">Immutable identity required at native publication and graphics release.</p><pre class="signature"><code><span class="keyword">const</span> <a href="/api/gpu/captureproduct.html">CaptureProduct</a> product_;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/memory/dma_capability.h#L203">src/frameworks/gpu/memory/dma_capability.h:203</a></p></article></details><details class="member"><summary><code>committed_</code> Distinguishes an unpublished candidate from a read that must physically complete.</summary><article id="s-f10fdd0c146aee9f" data-symbol-id="native-899e89cce3d0a4057053a034d096f099"><h2><a href="#s-f10fdd0c146aee9f">mmltk::<wbr>frameworks::<wbr>gpu::<wbr>CaptureRead::<wbr>committed_</a></h2><p class="brief">Distinguishes an unpublished candidate from a read that must physically complete.</p><pre class="signature"><code>std::atomic&lt;<span class="keyword">bool</span>&gt; committed_{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/memory/dma_capability.h#L205">src/frameworks/gpu/memory/dma_capability.h:205</a></p></article></details></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/gpu-execution.html">Handbook · GPU execution</a></li><li><a href="/api/src/frameworks/gpu/memory/dma_capability.h.html">src/frameworks/gpu/memory/dma_capability.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-6427b70b93f756d5">Declaration</a><a href="#construction-and-destruction">Construction and destruction</a><a href="#methods">Methods</a><a href="#implementation-details">Implementation details</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

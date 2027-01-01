@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measure benchmark performance · MMLTK</title>
+<meta name="description" content="Measure dataset compiler costs and interpret RF-DETR Nano training results on the RTX 3090 Ti, including throughput and Tensor Core measurements.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/benchmark-performance.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Measure benchmark performance · MMLTK">
+<meta property="og:description" content="Measure dataset compiler costs and interpret RF-DETR Nano training results on the RTX 3090 Ti, including throughput and Tensor Core measurements.">
+<meta property="og:url" content="https://mmltk.github.io/docs/benchmark-performance.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Measure benchmark performance · MMLTK">
+<meta name="twitter:description" content="Measure dataset compiler costs and interpret RF-DETR Nano training results on the RTX 3090 Ti, including throughput and Tensor Core measurements.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/benchmark-performance.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/benchmark-performance.html#breadcrumbs"},"description":"Measure dataset compiler costs and interpret RF-DETR Nano training results on the RTX 3090 Ti, including throughput and Tensor Core measurements.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/benchmark-performance.html#article"},"name":"Measure benchmark performance · MMLTK","url":"https://mmltk.github.io/docs/benchmark-performance.html"},{"@id":"https://mmltk.github.io/docs/benchmark-performance.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Data and training","description":"Measure dataset compiler costs and interpret RF-DETR Nano training results on the RTX 3090 Ti, including throughput and Tensor Core measurements.","headline":"Measure benchmark performance","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/benchmark-performance.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/benchmark-performance.html"},{"@id":"https://mmltk.github.io/docs/benchmark-performance.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/benchmark-performance.html","name":"Performance","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html" aria-current="page">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Performance<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="measure-benchmark-performance">Measure benchmark performance</h1>
+<h2 id="benchmark-compiler-performance">Benchmark compiler performance</h2>
+<p>Start with <code>./mmltk --test data-profile -- --help</code>. Choose the smallest
+<a href="/docs/validation.html#data-compilation-and-resampling-profiles">profile</a> that includes
+the suspected bottleneck. Keep measurements under <code>build/validation/</code>.</p>
+<table><thead><tr><th>What to measure</th><th>Profile</th></tr></thead><tbody>
+<tr><td>Directory preparation through publication</td><td><code>Compile</code></td></tr>
+<tr><td>Decode, resize and memory stores</td><td><code>Pixels</code></td></tr>
+<tr><td>Resize and store already decoded RGB</td><td><code>Resample</code></td></tr>
+<tr><td>Bounded image and label writes through finalization</td><td><code>Pipeline</code></td></tr>
+<tr><td>Full COCONut with stock validation and mask recovery</td><td><code>Coconut</code></td></tr>
+<tr><td>Compile followed by sequential, shuffled and overlapped CUDA reads</td><td><code>Loader</code></td></tr>
+</tbody></table>
+<p><strong>Every Coconut warmup and repetition compiles the full population.</strong>
+<code>--num-images</code> cannot limit it. Check <a href="/docs/benchmark-datasets.html#cache-formats-and-capacity">capacity</a>
+first. For one full pass use <code>--warmup-runs 0 --repetitions 1</code>.</p>
+<h3 id="compare-like-workloads">Compare like workloads</h3>
+<ol>
+<li>Match the source, order, geometry, sampling method, worker count, CPU
+placement, transfer route, storage and cache state. Record the build
+and <a href="/docs/gpu-execution.html#read-only-capability-inspection">device facts</a>.</li>
+<li>Check <a href="/docs/validation.html#benchmark-compilation-evidence">numerical results</a>.
+Time with tracing off. Record setup, warmups, every repetition and
+<a href="/docs/compile-execution.html#file-preparation-and-settlement">final sync</a>.</li>
+<li>Reverse the run order to expose cache or temperature effects.
+Collect <a href="/docs/logging.html#benchmark-compilation-traces">diagnostics</a> separately.
+<code>--trace-prefix</code> narrows collection and still incurs overhead.</li>
+</ol>
+<p>Worker times overlap. Divide summed task CPU time by elapsed time to estimate
+busy cores. Measure operating-system allocations, physical traffic and peak
+memory separately from arena requests, logical extents and archive replay
+bytes. Confirm a full recipe speedup with a full recipe run.</p>
+<h2 id="rf-detr-nano-on-the-rtx-3090-ti">RF-DETR Nano on the RTX 3090 Ti</h2>
+<p>To reproduce the <a href="https://github.com/rlewkowicz/mmltk/blob/main/README.md#compute-normalized-comparison">README comparison</a>,
+use 384 × 384 Nano, FP16 mixed precision, selective compilation, fused
+AdamW, GPU augmentation and EMA validation. Use seed 42, 16 workers, batch
+32 and one batch per step. COCO 2017 with COCONut annotations gives 3,693
+full training batches and 5,000 validation images. Check the actual storage
+route separately because the Auto preference alone cannot identify it.</p>
+<p>Read completed images and total epoch seconds from
+<a href="/docs/rfdetr-workflows.html#saved-history-and-plots">saved history</a>. Include validation.
+For duration <code>t</code> in seconds and dense FP16/BF16 rating <code>P</code> in TFLOPS with
+FP32 accumulation, compute the following before rounding.</p>
+<table><thead><tr><th>Quantity</th><th>Calculation</th></tr></thead><tbody>
+<tr><td>Training images per second</td><td>completed training images ÷ <code>t</code></td></tr>
+<tr><td>Peak capacity over the epoch in PFLOP</td><td><code>P × t / 1000</code></td></tr>
+<tr><td>Epochs per hour per 100 TFLOPS</td><td><code>(3600 / t) × (100 / P)</code></td></tr>
+</tbody></table>
+<p>Use NVIDIA's <a href="https://images.nvidia.com/aem-dam/Solutions/Data-Center/l4/nvidia-ada-gpu-architecture-whitepaper-V2.02.pdf#page=30">GeForce and L4 ratings</a>
+and <a href="https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1.0.pdf#page=46">Blackwell workstation rating</a>
+for stock comparisons. The README's extended 3090 Ti estimate uses 84 SMs
+at a 1.830 GHz ceiling and <a href="https://www.nvidia.com/content/PDF/nvidia-ampere-ga-102-gpu-architecture-whitepaper-v2.pdf#page=15">1,024 operations per SM per cycle</a>.
+The same epoch time yields a different normalized rate under that assumption.</p>
+<p><a href="https://aiadvances.org/busy-is-not-the-same-as-productive-rf-detr-now-trains-9-faster-on-the-same-gpu-07c720cc54c0">Version comparisons</a>
+and the <a href="https://rfdetr.roboflow.com/latest/cookbooks/train-coco2017/">COCO cookbook</a>
+use different annotations, batch sizes or timing windows. A peak-normalized
+rate cannot establish executed FLOPs, energy consumption or the effect
+of a hardware setting. Benchmark matrix throughput separately under a
+declared power cap and record actual clocks during the timed region.</p>
+</div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/benchmark-performance.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#benchmark-compiler-performance">Benchmark compiler performance</a><small><a href="#compare-like-workloads">Compare like workloads</a></small><a href="#rf-detr-nano-on-the-rtx-3090-ti">RF-DETR Nano on the RTX 3090 Ti</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

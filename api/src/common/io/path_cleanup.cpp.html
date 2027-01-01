@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/common/io/path_cleanup.cpp · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/common/io/path_cleanup.cpp.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/common/io/path_cleanup.cpp.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/common/io/path_cleanup.cpp · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/common/io/path_cleanup.cpp.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/common/io/path_cleanup.cpp.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/common/io/path_cleanup.cpp · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/common/io/path_cleanup.cpp.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/common/io/path_cleanup.cpp.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/common/io/path_cleanup.cpp.html#breadcrumbs"},"description":"Declarations and implementations in src/common/io/path_cleanup.cpp.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/common/io/path_cleanup.cpp.html#article"},"name":"src/common/io/path_cleanup.cpp · MMLTK API","url":"https://mmltk.github.io/api/src/common/io/path_cleanup.cpp.html"},{"@id":"https://mmltk.github.io/api/src/common/io/path_cleanup.cpp.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/common/io/path_cleanup.cpp.","headline":"src/common/io/path_cleanup.cpp","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/common/io/path_cleanup.cpp.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/common/io/path_cleanup.cpp.html"},{"@id":"https://mmltk.github.io/api/src/common/io/path_cleanup.cpp.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/common/io/","name":"src/common/io","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/common/io/path_cleanup.cpp.html","name":"path_cleanup.cpp","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/common/io/">src/common/io</a> / path_cleanup.cpp<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>path_cleanup.cpp</h1><span id="s-6df5b3a14ce0e696"></span><details class="member"><summary><code>assign_errno</code> Store the supplied errno value, defaulting to the current one, in the generic error category.</summary><article id="s-4ed6c6a44269f03d" data-symbol-id="native-47ba5df5e47d2cab254872c76182f118"><h2><a href="#s-4ed6c6a44269f03d">mmltk::<wbr>common::<wbr>io::<wbr>(anonymous namespace)::<wbr>assign_errno</a></h2><p class="brief">Store the supplied errno value, defaulting to the current one, in the generic error category.</p><pre class="signature"><code><span class="keyword">void</span> assign_errno(std::error_code&amp; error, <span class="keyword">const</span> <span class="keyword">int</span> value = errno) <span class="keyword">noexcept</span></code></pre><h3>Parameters</h3><dl><dt data-argument="error"><code>std::error_code&amp; error</code></dt><dt data-argument="value"><code><span class="keyword">const</span> <span class="keyword">int</span> value = errno</code></dt></dl><p class="meta" data-pagefind-ignore>C++ · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/io/path_cleanup.cpp#L14">src/common/io/path_cleanup.cpp:14</a></p></article></details><span id="s-6a77ecb03a82a037"></span><details class="member"><summary><code>is_dot_entry</code> Recognize only the current and parent directory entries during enumeration.</summary><article id="s-ca43a0e2704458cb" data-symbol-id="native-179d893762316c8314b4e2c51b967b07"><h2><a href="#s-ca43a0e2704458cb">mmltk::<wbr>common::<wbr>io::<wbr>(anonymous namespace)::<wbr>is_dot_entry</a></h2><p class="brief">Recognize only the current and parent directory entries during enumeration.</p><pre class="signature"><code>[[nodiscard]] <span class="keyword">bool</span> is_dot_entry(<span class="keyword">const</span> char* name) <span class="keyword">noexcept</span></code></pre><h3>Parameters</h3><dl><dt data-argument="name"><code><span class="keyword">const</span> char* name</code></dt></dl><h3>Returns</h3><code class="result"><span class="keyword">bool</span></code><p class="meta" data-pagefind-ignore>C++ · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/io/path_cleanup.cpp#L19">src/common/io/path_cleanup.cpp:19</a></p></article></details><div class="source-entry" id="s-9491b14b3f6426d9" data-pagefind-ignore><a href="/api/shared/internal/cleanuppolicy.html#s-36504b03b9da5da9">mmltk::common::io::(anonymous namespace)::CleanupPolicy</a> <small>· enum · line 23</small></div><div class="source-entry" id="s-d5f109b0be5b5f7e" data-pagefind-ignore><a href="/api/shared/internal/cleanuppolicy.html#s-28fab1fb714cd711">mmltk::common::io::(anonymous namespace)::CleanupPolicy::FailFast</a> <small>· value · line 25</small></div><div class="source-entry" id="s-9b25cc82e4daba0a" data-pagefind-ignore><a href="/api/shared/internal/cleanuppolicy.html#s-b9d3f5f7f7d9a379">mmltk::common::io::(anonymous namespace)::CleanupPolicy::BestEffort</a> <small>· value · line 27</small></div><span id="s-a1162c2a6c2c7f4f"></span><details class="member"><summary><code>remove_directory_entries</code> Visit each ordinary directory entry and return false on a read error or a child failure under the fail-fast policy.</summary><article id="s-db74cb691f7f7e20" data-symbol-id="native-26bd05c5efc1641668b378f35bad1621"><h2><a href="#s-db74cb691f7f7e20">mmltk::<wbr>common::<wbr>io::<wbr>(anonymous namespace)::<wbr>remove_directory_entries</a></h2><p class="brief">Visit each ordinary directory entry and return false on a read error or a child failure under
+the fail-fast policy.</p><pre class="signature"><code><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Remove&gt;
+<span class="keyword">bool</span> remove_directory_entries(DIR* directory, <a href="/api/shared/internal/cleanuppolicy.html">CleanupPolicy</a> policy, Remove remove,
+                              std::error_code&amp; error)</code></pre><h3>Parameters</h3><dl><dt data-argument="directory"><code>DIR* directory</code></dt><dt data-argument="policy"><code><a href="/api/shared/internal/cleanuppolicy.html">CleanupPolicy</a> policy</code></dt><dt data-argument="remove"><code>Remove remove</code></dt><dt data-argument="error"><code>std::error_code&amp; error</code></dt></dl><h3>Returns</h3><code class="result"><span class="keyword">bool</span></code><p class="meta" data-pagefind-ignore>C++ · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/io/path_cleanup.cpp#L32">src/common/io/path_cleanup.cpp:32</a></p></article></details><span id="s-5f9970cf90bd4aac"></span><details class="member"><summary><code>remove_entry_at</code> Remove a child relative to its open parent, checking directory identity before descent and removal and refusing device changes.</summary><article id="s-7d34feef33a7c719" data-symbol-id="native-cc615a9e6ca13d2bde80cf0beaa00fe8"><h2><a href="#s-7d34feef33a7c719">mmltk::<wbr>common::<wbr>io::<wbr>(anonymous namespace)::<wbr>remove_entry_at</a></h2><p class="brief">Remove a child relative to its open parent, checking directory identity before descent and
+removal and refusing device changes.</p><pre class="signature"><code>[[nodiscard]] <span class="keyword">bool</span> remove_entry_at(<span class="keyword">const</span> <span class="keyword">int</span> parent_fd, <span class="keyword">const</span> char* name, <span class="keyword">const</span> dev_t root_device,
+                                   std::error_code&amp; error) <span class="keyword">noexcept</span></code></pre><h3>Parameters</h3><dl><dt data-argument="parent_fd"><code><span class="keyword">const</span> <span class="keyword">int</span> parent_fd</code></dt><dt data-argument="name"><code><span class="keyword">const</span> char* name</code></dt><dt data-argument="root_device"><code><span class="keyword">const</span> dev_t root_device</code></dt><dt data-argument="error"><code>std::error_code&amp; error</code></dt></dl><h3>Returns</h3><code class="result"><span class="keyword">bool</span></code><p class="meta" data-pagefind-ignore>C++ · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/io/path_cleanup.cpp#L54">src/common/io/path_cleanup.cpp:54</a></p></article></details></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/io/path_cleanup.cpp">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

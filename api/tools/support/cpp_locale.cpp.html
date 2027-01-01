@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tools/support/cpp_locale.cpp · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in tools/support/cpp_locale.cpp.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/tools/support/cpp_locale.cpp.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="tools/support/cpp_locale.cpp · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in tools/support/cpp_locale.cpp.">
+<meta property="og:url" content="https://mmltk.github.io/api/tools/support/cpp_locale.cpp.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="tools/support/cpp_locale.cpp · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in tools/support/cpp_locale.cpp.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/tools/support/cpp_locale.cpp.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/tools/support/cpp_locale.cpp.html#breadcrumbs"},"description":"Declarations and implementations in tools/support/cpp_locale.cpp.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/tools/support/cpp_locale.cpp.html#article"},"name":"tools/support/cpp_locale.cpp · MMLTK API","url":"https://mmltk.github.io/api/tools/support/cpp_locale.cpp.html"},{"@id":"https://mmltk.github.io/api/tools/support/cpp_locale.cpp.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in tools/support/cpp_locale.cpp.","headline":"tools/support/cpp_locale.cpp","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/tools/support/cpp_locale.cpp.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/tools/support/cpp_locale.cpp.html"},{"@id":"https://mmltk.github.io/api/tools/support/cpp_locale.cpp.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/tools/support/","name":"tools/support","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/tools/support/cpp_locale.cpp.html","name":"cpp_locale.cpp","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><div class="topics"><a href="/api/tools/testing/">Testing</a><a href="/api/tools/diagnostics/">Diagnostics</a><a href="/api/tools/documentation/">Documentation</a><a href="/api/tools/build-and-maintenance/">Build and maintenance</a></div><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/tools/support/">tools/support</a> / cpp_locale.cpp<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>cpp_locale.cpp</h1><span id="s-d9e6f473257c0430"></span><details class="member"><summary><code>mmltk.tools.cpp_locale</code> Compare report text using thread-local Unicode collation.</summary><article id="s-3706a0d19f57d40b" data-symbol-id="native-433f5e22b22076b2e32cc2b72dd0ee7b"><h2><a href="#s-3706a0d19f57d40b">mmltk.tools.cpp_locale</a></h2><p class="brief">Compare report text using thread-local Unicode collation.</p><pre class="signature"><code>export module mmltk.tools.cpp_locale;</code></pre><p class="meta" data-pagefind-ignore>C++ · module · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/support/cpp_locale.cpp#L6">tools/support/cpp_locale.cpp:6</a></p></article></details><span id="s-31401c214cd2be83"></span><details class="member"><summary><code>locale_compare</code> Order UTF-8 strings using default or English collation, returning the comparison sign.</summary><article id="s-c1e33b34f78fb7b9" data-symbol-id="native-e6158cefa94782651e651473d6a65652"><h2><a href="#s-c1e33b34f78fb7b9">mmltk::<wbr>tools::<wbr>locale_compare</a></h2><p class="brief">Order UTF-8 strings using default or English collation, returning the comparison sign.</p><pre class="signature"><code><span class="keyword">int</span> locale_compare(std::string_view left, std::string_view right, <span class="keyword">bool</span> english = false)</code></pre><h3>Parameters</h3><dl><dt data-argument="left"><code>std::string_view left</code></dt><dt data-argument="right"><code>std::string_view right</code></dt><dt data-argument="english"><code><span class="keyword">bool</span> english = false</code></dt></dl><h3>Returns</h3><code class="result"><span class="keyword">int</span></code><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/support/cpp_locale.cpp#L13">tools/support/cpp_locale.cpp:13</a></p></article></details><div class="source-entry" id="s-89c81769891729e2" data-pagefind-ignore><a href="/api/tools/internal/collator.html#s-f92e55595afa551f">mmltk::tools::locale_compare()::Collator</a> <small>· struct · line 15</small></div><div class="source-entry" id="s-522bcd1100c788e5" data-pagefind-ignore><a href="/api/tools/internal/collator.html#s-a0c82a3673878301">mmltk::tools::locale_compare()::Collator::handle</a> <small>· field · line 17</small></div><div class="source-entry" id="s-c515cbbbcb9aac5b" data-pagefind-ignore><a href="/api/tools/internal/collator.html#s-15f6ac77ee4b2989">mmltk::tools::locale_compare()::Collator::Collator</a> <small>· function · line 20</small></div><div class="source-entry" id="s-adc9946da968d3c8" data-pagefind-ignore><a href="/api/tools/internal/collator.html#s-3c16d1481743c82c">mmltk::tools::locale_compare()::Collator::~Collator</a> <small>· function · line 31</small></div><div class="source-entry" id="s-76b8fa29da8bb42d" data-pagefind-ignore><a href="/api/tools/internal/collator.html#s-4dd5b4660851ee20">mmltk::tools::locale_compare()::Collator::Collator</a> <small>· function · line 34</small></div><div class="source-entry" id="s-1fdfacbfcabbf82e" data-pagefind-ignore><a href="/api/tools/internal/collator.html#s-0da013953c98fb08">mmltk::tools::locale_compare()::Collator::operator=</a> <small>· function · line 36</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/support/cpp_locale.cpp">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

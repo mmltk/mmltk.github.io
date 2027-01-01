@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workspace layout atlas · MMLTK</title>
+<meta name="description" content="Locate controls across the seven MMLTK workspaces and compare measured layouts for Dock, Sheet and Stage with the components that render them.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/layout.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Workspace layout atlas · MMLTK">
+<meta property="og:description" content="Locate controls across the seven MMLTK workspaces and compare measured layouts for Dock, Sheet and Stage with the components that render them.">
+<meta property="og:url" content="https://mmltk.github.io/docs/layout.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Workspace layout atlas · MMLTK">
+<meta name="twitter:description" content="Locate controls across the seven MMLTK workspaces and compare measured layouts for Dock, Sheet and Stage with the components that render them.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/layout.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/layout.html#breadcrumbs"},"description":"Locate controls across the seven MMLTK workspaces and compare measured layouts for Dock, Sheet and Stage with the components that render them.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/layout.html#article"},"name":"Workspace layout atlas · MMLTK","url":"https://mmltk.github.io/docs/layout.html"},{"@id":"https://mmltk.github.io/docs/layout.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Workspaces","description":"Locate controls across the seven MMLTK workspaces and compare measured layouts for Dock, Sheet and Stage with the components that render them.","headline":"Workspace layout atlas","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/layout.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/layout.html"},{"@id":"https://mmltk.github.io/docs/layout.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/layout.html","name":"Workspace atlas","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html" aria-current="page">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Workspace atlas<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="workspace-layout-atlas">Workspace layout atlas</h1>
+<p>Use this map to find the owner of a control or to check a rendered layout.
+For operation and input behavior, see <a href="/docs/gui-interaction.html">desktop controls</a>.</p>
+<h2 id="reading-the-evidence">Reading the evidence</h2>
+<p>Measure in logical pixels at the application canvas, with the same UI
+scale and task state on both sides. The browser viewport can be wider
+than the canvas. Use <a href="/docs/gui-inspection.html">GUI inspection</a> to pair a screenshot
+with its operation tree. Require a stable, untruncated tree and use the
+same retry suffix throughout. Confirm painting in the screenshot. A hidden,
+clipped or disabled control can still have bounds.</p>
+<p>The dimensions below are observations at 100% scale and device pixel
+ratio 1. Controls vary with content, fonts, device inventory and scroll
+position. Use visible bounds to target input after any change.</p>
+<h2 id="shell-and-navigation">Shell and navigation</h2>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/App.studio.html">Routes</a> supply the destinations.
+The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/Shell.studio.html">shell</a> keeps Status,
+connection, System Info and Settings outside the scrolling route list.</p>
+<pre><code><span class="text plain">Dock    navigation and utilities
+        setup  | work                     | inspector
+        action |
+
+Sheet   rail | title and selection             action
+             | setup  | work              | inspector
+
+Stage   navigation and utilities
+        Setup   title and selection            action
+        [drawer over work]                | inspector
+</span></code></pre>
+<p>Measured Train panes on a <strong>1,500 px wide canvas</strong>, rounded to the nearest
+pixel. The two one-pixel dividers in Dock and Sheet account for the gaps.</p>
+<table><thead><tr><th>Layout</th><th style="text-align: right">Canvas height</th><th>Navigation</th><th style="text-align: right">Setup width</th><th style="text-align: right">Work width</th><th style="text-align: right">Inspector width</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/layouts/common.studio.html">Dock</a></td><td style="text-align: right">1,100</td><td>52 px top</td><td style="text-align: right">291</td><td style="text-align: right">877</td><td style="text-align: right">330</td></tr>
+<tr><td><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/layouts/sheet.studio.html">Sheet</a></td><td style="text-align: right">1,080</td><td>78 px left</td><td style="text-align: right">280</td><td style="text-align: right">821</td><td style="text-align: right">319</td></tr>
+<tr><td><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/layouts/stage.studio.html">Stage</a></td><td style="text-align: right">1,080</td><td>48 px top</td><td style="text-align: right">Closed</td><td style="text-align: right">1,124</td><td style="text-align: right">375</td></tr>
+</tbody></table>
+<p>In Stage open <strong>Setup</strong> and confirm covered panes stop receiving input.
+<strong>Close</strong> or Escape after a focused child releases it should restore
+focus to the trigger. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/components/Panes.studio.html">pane template</a>
+owns the drawer. <a href="/docs/studio-css.html#layout-stylesheets">Layout stylesheets</a>
+own widths and spacing.</p>
+<h2 id="how-a-control-reaches-the-screen">How a control reaches the screen</h2>
+<pre><code><span class="text plain">native setting → generated binding → component input
+                                      ↓
+page → layout slot → styled Iced widget → inspector bounds
+                                      ↓
+                         action → draft → native edit
+</span></code></pre>
+<p>For a missing control check its page and condition, then its slot and
+clipping. For a visible control that ignores clicks check the foreground
+surface, focus, lock state and action. Compare <a href="/docs/studio.html#edit-a-real-field">a real field</a>.</p>
+<p>The following Dock observations use a 1,500 × 1,100 canvas. The setup
+scroller measured 291 × 984, leaving the primary action below it on the
+four compute pages, Live and Annotate. Changing to Sheet or Stage moves
+the action into the command row.</p>
+<h2 id="train">Train</h2>
+<p><a href="/api/src/frontend/iced/src/view/train.rs.html">Training view</a> ·
+<a href="https://github.com/rlewkowicz/mmltk/tree/main/src/frontend/iced/site/pages/Train">Controls</a> ·
+<a href="/api/src/frontend/iced/src/view/metrics.rs.html">Plots</a></p>
+<p>Choose the model and continuation mode before the dataset. Inspect
+Training settings for epochs, batch and worker controls. The center
+scroll area starts at (292, 100) and measures 877 × 1,000. With a saved
+run, compare the displayed chart source with the active pass separately.</p>
+<h2 id="validate">Validate</h2>
+<p><a href="/api/src/frontend/iced/src/view/validate.rs.html">Validation view</a> ·
+<a href="https://github.com/rlewkowicz/mmltk/tree/main/src/frontend/iced/site/pages/Validate">Controls</a></p>
+<p>Check model, dataset and evaluation policy on the left. The results
+area spans the 877 px work column. With retained samples, compare the
+metrics and sample layers. Scrolling the table should leave inspection
+controls reachable.</p>
+<h2 id="predict">Predict</h2>
+<p><a href="/api/src/frontend/iced/src/view/predict.rs.html">Prediction view</a> ·
+<a href="https://github.com/rlewkowicz/mmltk/tree/main/src/frontend/iced/site/pages/Predict">Controls</a></p>
+<p>Choose the source in setup. The waiting surface at (302, 110) measured
+857 × 643. When a result appears, check scaling and annotation actions
+below the image. Saving options belong with Output in the inspector.</p>
+<h2 id="export">Export</h2>
+<p><a href="/api/src/frontend/iced/src/view/export.rs.html">Export view</a> ·
+<a href="https://github.com/rlewkowicz/mmltk/tree/main/src/frontend/iced/site/pages/Export">Controls</a></p>
+<p>Check model and output formats before precision and calibration. The
+waiting area matches Predict. When toggling a format, verify its dependent
+controls and confirm that the output destination remains accessible.</p>
+<h2 id="live">Live</h2>
+<p><a href="/api/src/frontend/iced/src/view/live.rs.html">Live view</a> ·
+<a href="/api/src/frontend/iced/src/view/live/crop_editor.rs.html">Region editor</a> ·
+<a href="/api/src/frontend/iced/src/view/live/classes.rs.html">Classes</a></p>
+<p>Setup starts at (0, 52). Capture and model slots precede compute and
+tracking. Scroll the 330 px inspector independently of the canvas.
+While editing crops, compare the full source with each region's
+coordinates. Check <a href="/docs/gui-interaction.html#review-the-last-frame">review after Stop</a>
+separately from active capture.</p>
+<h2 id="annotate">Annotate</h2>
+<p><a href="/api/src/frontend/iced/src/view/annotation.rs.html">Annotation view</a> ·
+<a href="/api/src/frontend/iced/src/view/annotation/toolbar.rs.html">Tools</a> ·
+<a href="/api/src/frontend/iced/src/view/annotation/properties.rs.html">Properties</a></p>
+<p>The measured image area was 877 px square. Open or import an image,
+select a tool and verify a mark against the displayed image after zooming.
+Check object selection and properties separately from the saved document.
+A <a href="/api/src/frontend/iced/src/view/annotation/review.rs.html">review</a> also exposes
+proposal decisions and sample publication.</p>
+<h2 id="explore">Explore</h2>
+<p><a href="/api/src/frontend/iced/src/view/explore/dataset.rs.html">Filters</a> ·
+<a href="/api/src/frontend/iced/src/view/explore/gallery.rs.html">Gallery</a> ·
+<a href="/api/src/frontend/iced/src/view/explore/detail.rs.html">Detail</a></p>
+<p>The gallery occupied (292, 143), 877 × 912. Filters and dataset details
+scroll independently. After a resize or shuffle confirm that selection
+follows the displayed tile. With a filmstrip, compare the featured image
+and detail view after scrolling. Check <a href="/docs/gui-interaction.html#export-visible-classes">export</a>
+against the committed filtered order.</p>
+<h2 id="overlays">Overlays</h2>
+<p>Open <a href="/api/src/frontend/iced/src/view/settings.rs.html">Settings</a> and change the
+layout without closing the dialog. Check the footer and focus at a short
+height. Open a <a href="/api/src/frontend/iced/src/view/file_dialog.rs.html">file picker</a>
+and verify cancellation. <a href="/api/src/frontend/iced/src/view/status.rs.html">Status</a>
+must remain reachable over dialogs. Inspect the
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/overlays/OverlayStack.studio.html">overlay stack</a>
+if a covered element takes input.</p>
+<h2 id="capture-index">Capture index</h2>
+<p>Use the <a href="/docs/validation.html#studio-parity">Studio parity matrix</a> for repeatable
+comparisons. Keep captures under <code>build/validation/</code>.</p>
+<table><thead><tr><th>Question</th><th>Compare</th></tr></thead><tbody>
+<tr><td>Does the chosen layout persist?</td><td>Select it, close Settings and reopen.</td></tr>
+<tr><td>Did the layout or scaling cause clipping?</td><td>Hold width fixed while changing scale, then test just above and below minimum width.</td></tr>
+<tr><td>Did a drawer steal focus?</td><td>Compare Setup open and closed on the same page.</td></tr>
+<tr><td>Did the image or data change?</td><td>Use the same saved chart, retained sample or held frame for both captures.</td></tr>
+</tbody></table>
+</div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/layout.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#reading-the-evidence">Reading the evidence</a><a href="#shell-and-navigation">Shell and navigation</a><a href="#how-a-control-reaches-the-screen">How a control reaches the screen</a><a href="#train">Train</a><a href="#validate">Validate</a><a href="#predict">Predict</a><a href="#export">Export</a><a href="#live">Live</a><a href="#annotate">Annotate</a><a href="#explore">Explore</a><a href="#overlays">Overlays</a><a href="#capture-index">Capture index</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

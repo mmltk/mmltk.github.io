@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tools/docs/coverage/native.py · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in tools/docs/coverage/native.py.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/tools/docs/coverage/native.py.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="tools/docs/coverage/native.py · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in tools/docs/coverage/native.py.">
+<meta property="og:url" content="https://mmltk.github.io/api/tools/docs/coverage/native.py.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="tools/docs/coverage/native.py · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in tools/docs/coverage/native.py.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/tools/docs/coverage/native.py.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/tools/docs/coverage/native.py.html#breadcrumbs"},"description":"Declarations and implementations in tools/docs/coverage/native.py.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/tools/docs/coverage/native.py.html#article"},"name":"tools/docs/coverage/native.py · MMLTK API","url":"https://mmltk.github.io/api/tools/docs/coverage/native.py.html"},{"@id":"https://mmltk.github.io/api/tools/docs/coverage/native.py.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in tools/docs/coverage/native.py.","headline":"tools/docs/coverage/native.py","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/tools/docs/coverage/native.py.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/tools/docs/coverage/native.py.html"},{"@id":"https://mmltk.github.io/api/tools/docs/coverage/native.py.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/tools/docs/","name":"tools/docs","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/tools/docs/coverage/native.py.html","name":"native.py","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><div class="topics"><a href="/api/tools/testing/">Testing</a><a href="/api/tools/diagnostics/">Diagnostics</a><a href="/api/tools/documentation/">Documentation</a><a href="/api/tools/build-and-maintenance/">Build and maintenance</a></div><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/tools/docs/">tools/docs</a> / native.py<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>native.py</h1><div class="source-entry" id="s-7e78afcbfccfeb42" data-pagefind-ignore><a href="/api/tools/registrations.html#s-398968a579366477">tools/docs/coverage/native.py::registrations</a> <small>· function · line 17</small></div><span id="s-264e8b74dae3bd9f"></span><details class="member"><summary><code>TAGS</code> Both definitions and standalone forward declarations introduce tag names.</summary><article id="s-9c8ebdeb18f92d25" data-symbol-id="source-e03672b9fc74d20e742b374c3ca7368b"><h2><a href="#s-9c8ebdeb18f92d25">tools/docs/coverage/native.py::<wbr>TAGS</a></h2><p class="brief">Both definitions and standalone forward declarations introduce tag names.</p><pre class="signature"><code>TAGS = {"struct_specifier", "class_specifier", "enum_specifier", "union_specifier"}</code></pre><p class="meta" data-pagefind-ignore>Python · binding · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/docs/coverage/native.py#L57">tools/docs/coverage/native.py:57</a></p></article></details><span id="s-3fad3f5207ed26b3"></span><details class="member"><summary><code>MODULE_DECLARATION</code> A named module has a provider or partition declaration, unlike a global module fragment.</summary><article id="s-b9b2e9ea2fce8821" data-symbol-id="source-7009f047bddd5bf65ae7bb9277d94b08"><h2><a href="#s-b9b2e9ea2fce8821">tools/docs/coverage/native.py::<wbr>MODULE_DECLARATION</a></h2><p class="brief">A named module has a provider or partition declaration, unlike a global module fragment.</p><pre class="signature"><code>MODULE_DECLARATION = re.compile(rb"(?m)^[ \t]*((?:export\s+)?module\s+([\w.:]+)\s*;)")</code></pre><p class="meta" data-pagefind-ignore>Python · binding · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/docs/coverage/native.py#L59">tools/docs/coverage/native.py:59</a></p></article></details><div class="source-entry" id="s-9beb1bcf49573fbe" data-pagefind-ignore><a href="/api/tools/written.html#s-aaae49fd609162e9">tools/docs/coverage/native.py::written</a> <small>· function · line 62</small></div><div class="source-entry" id="s-92a9c92466b21f7e" data-pagefind-ignore><a href="/api/tools/source_access.html#s-6719ea6a950f081e">tools/docs/coverage/native.py::source_access</a> <small>· function · line 69</small></div><div class="source-entry" id="s-e4edbef9061a9ba9" data-pagefind-ignore><a href="/api/tools/local_items.html#s-469ca805f2ad4c6c">tools/docs/coverage/native.py::local_items</a> <small>· function · line 90</small></div><div class="source-entry" id="s-591284396190b650" data-pagefind-ignore><a href="/api/tools/non_declaration.html#s-9a2bf54f9a67e266">tools/docs/coverage/native.py::non_declaration</a> <small>· function · line 108</small></div><div class="source-entry" id="s-cbd9f77405f3ffd0" data-pagefind-ignore><a href="/api/tools/recovery.html#s-ff072392ea58a1b7">tools/docs/coverage/native.py::recovery</a> <small>· function · line 139</small></div><div class="source-entry" id="s-a44dbd74fe8c3852" data-pagefind-ignore><a href="/api/tools/declarations-s-af414903cc6c9198.html#s-438eb4a206764c55">tools/docs/coverage/native.py::declarations</a> <small>· function · line 152</small></div><div class="source-entry" id="s-651ca59b990c6563" data-pagefind-ignore><a href="/api/tools/site.html#s-e9bea1b47d1702ce">tools/docs/coverage/native.py::declarations::site</a> <small>· function · line 156</small></div><div class="source-entry" id="s-f70855e4b706f3f2" data-pagefind-ignore><a href="/api/tools/supported.html#s-4c59cc5f156ce5ad">tools/docs/coverage/native.py::supported</a> <small>· function · line 283</small></div><div class="source-entry" id="s-32a738aaa3aef8b8" data-pagefind-ignore><a href="/api/tools/lexical.html#s-f0f41e32791896a1">tools/docs/coverage/native.py::lexical</a> <small>· function · line 297</small></div><div class="source-entry" id="s-feedb32ab9435ef8" data-pagefind-ignore><a href="/api/tools/contains.html#s-943da5abd1c3f9f6">tools/docs/coverage/native.py::contains</a> <small>· function · line 328</small></div><div class="source-entry" id="s-9c5f394b4ea25a14" data-pagefind-ignore><a href="/api/tools/connected.html#s-2910b9f3caba346f">tools/docs/coverage/native.py::connected</a> <small>· function · line 340</small></div><div class="source-entry" id="s-444432894b8c9e2f" data-pagefind-ignore><a href="/api/tools/evidence.html#s-f740b1db40965fa2">tools/docs/coverage/native.py::Evidence</a> <small>· class · line 372</small></div><div class="source-entry" id="s-89a6068177153590" data-pagefind-ignore><a href="/api/tools/evidence.html#s-b835a6f83a0c1838">tools/docs/coverage/native.py::Evidence::__init__</a> <small>· function · line 375</small></div><div class="source-entry" id="s-8ce5ea96344b81e7" data-pagefind-ignore><a href="/api/tools/evidence/observe.html#s-d7ed3d3bca2b44a0">tools/docs/coverage/native.py::Evidence::observe</a> <small>· function · line 390</small></div><div class="source-entry" id="s-40fed0a3d216e20d" data-pagefind-ignore><a href="/api/tools/evidence/check.html#s-da7d3027e8527270">tools/docs/coverage/native.py::Evidence::check</a> <small>· function · line 421</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/docs/coverage/native.py">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

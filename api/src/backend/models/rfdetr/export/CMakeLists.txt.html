@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/backend/models/rfdetr/export/CMakeLists.txt · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/backend/models/rfdetr/export/CMakeLists.txt.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/backend/models/rfdetr/export/CMakeLists.txt.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/backend/models/rfdetr/export/CMakeLists.txt · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/backend/models/rfdetr/export/CMakeLists.txt.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/backend/models/rfdetr/export/CMakeLists.txt.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/backend/models/rfdetr/export/CMakeLists.txt · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/backend/models/rfdetr/export/CMakeLists.txt.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/export/CMakeLists.txt.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/export/CMakeLists.txt.html#breadcrumbs"},"description":"Declarations and implementations in src/backend/models/rfdetr/export/CMakeLists.txt.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/export/CMakeLists.txt.html#article"},"name":"src/backend/models/rfdetr/export/CMakeLists.txt · MMLTK API","url":"https://mmltk.github.io/api/src/backend/models/rfdetr/export/CMakeLists.txt.html"},{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/export/CMakeLists.txt.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/backend/models/rfdetr/export/CMakeLists.txt.","headline":"src/backend/models/rfdetr/export/CMakeLists.txt","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/export/CMakeLists.txt.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/backend/models/rfdetr/export/CMakeLists.txt.html"},{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/export/CMakeLists.txt.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/backend/models/","name":"src/backend/models","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/backend/models/rfdetr/export/CMakeLists.txt.html","name":"CMakeLists.txt","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/backend/models/">src/backend/models</a> / CMakeLists.txt<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>CMakeLists.txt</h1><span id="s-85b62cdfa1e9ef87"></span><details class="member"><summary><code>MMLTK_ONNX_ROOT</code> Installation prefix required to locate the ONNX CMake package.</summary><article id="s-cf39454e7be3e6f0" data-symbol-id="source-799eef3c7579b92de571f627f50e932c"><h2><a href="#s-cf39454e7be3e6f0">src/backend/models/rfdetr/export/CMakeLists.txt::<wbr>MMLTK_ONNX_ROOT</a></h2><p class="brief">Installation prefix required to locate the ONNX CMake package.</p><pre class="signature"><code>set(MMLTK_ONNX_ROOT "" CACHE PATH
+    "ONNX installation prefix containing lib/cmake/ONNX")</code></pre><p class="meta" data-pagefind-ignore>CMake · cache · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/export/CMakeLists.txt#L4">src/backend/models/rfdetr/export/CMakeLists.txt:4</a></p></article></details><span id="s-320ece8d637c9b31"></span><details class="member"><summary><code>Protobuf_INCLUDE_DIR</code> Pins discovered system protobuf headers for the export dependency graph.</summary><article id="s-259138bf3e3a019d" data-symbol-id="source-c062bcd0077c06d52865cc97e962c19b"><h2><a href="#s-259138bf3e3a019d">src/backend/models/rfdetr/export/CMakeLists.txt::<wbr>Protobuf_INCLUDE_DIR</a></h2><p class="brief">Pins discovered system protobuf headers for the export dependency graph.</p><pre class="signature"><code>set(Protobuf_INCLUDE_DIR "${MMLTK_SYSTEM_PROTOBUF_INCLUDE_DIR}"
+        CACHE PATH "Pinned system protobuf headers" FORCE)</code></pre><p class="meta" data-pagefind-ignore>CMake · cache · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/export/CMakeLists.txt#L41">src/backend/models/rfdetr/export/CMakeLists.txt:41</a></p></article></details><span id="s-5e08c058d3c34c36"></span><details class="member"><summary><code>Protobuf_LIBRARY</code> Pins the system protobuf library when discovered.</summary><article id="s-c07ba32041178b21" data-symbol-id="source-88749dd6bee7f2c6c4888b36fc577f70"><h2><a href="#s-c07ba32041178b21">src/backend/models/rfdetr/export/CMakeLists.txt::<wbr>Protobuf_LIBRARY</a></h2><p class="brief">Pins the system protobuf library when discovered.</p><pre class="signature"><code>set(Protobuf_LIBRARY "${MMLTK_SYSTEM_PROTOBUF_LIBRARY}"
+        CACHE FILEPATH "Pinned system protobuf library" FORCE)</code></pre><p class="meta" data-pagefind-ignore>CMake · cache · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/export/CMakeLists.txt#L46">src/backend/models/rfdetr/export/CMakeLists.txt:46</a></p></article></details><span id="s-33fb116dffd75b7e"></span><details class="member"><summary><code>Protobuf_PROTOC_EXECUTABLE</code> Selects the system protocol buffer compiler.</summary><article id="s-a0e585656b70a4f3" data-symbol-id="source-166c24529d01a40613b9d959d464c974"><h2><a href="#s-a0e585656b70a4f3">src/backend/models/rfdetr/export/CMakeLists.txt::<wbr>Protobuf_PROTOC_EXECUTABLE</a></h2><p class="brief">Selects the system protocol buffer compiler.</p><pre class="signature"><code>set(Protobuf_PROTOC_EXECUTABLE "/usr/bin/protoc" CACHE FILEPATH
+    "Pinned protoc executable" FORCE)</code></pre><p class="meta" data-pagefind-ignore>CMake · cache · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/export/CMakeLists.txt#L50">src/backend/models/rfdetr/export/CMakeLists.txt:50</a></p></article></details><span id="s-5537b6bf9e043091"></span><details class="member"><summary><code>mmltk_prefer_system_protobuf_headers</code> Prepends the system protobuf header redirect or include path with the requested target visibility.</summary><article id="s-c0ee9f22c31bd1a4" data-symbol-id="source-97d164a29541d254b80d5a22c7339a75"><h2><a href="#s-c0ee9f22c31bd1a4">src/backend/models/rfdetr/export/CMakeLists.txt::<wbr>mmltk_prefer_system_protobuf_headers</a></h2><p class="brief">Prepends the system protobuf header redirect or include path with the requested target
+visibility.</p><pre class="signature"><code>function(mmltk_prefer_system_protobuf_headers target visibility)</code></pre><p class="meta" data-pagefind-ignore>CMake · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/export/CMakeLists.txt#L91">src/backend/models/rfdetr/export/CMakeLists.txt:91</a></p></article></details><span id="s-6397dd78a975cb49"></span><details class="member"><summary><code>mmltk_add_backend_models_rfdetr_export_tests</code> Registers RF-DETR export checks with the native test graph.</summary><article id="s-7d30ce72e4425751" data-symbol-id="source-0f1ae4476b6c2c76ce4751dfc79fdbdc"><h2><a href="#s-7d30ce72e4425751">src/backend/models/rfdetr/export/CMakeLists.txt::<wbr>mmltk_add_backend_models_rfdetr_export_tests</a></h2><p class="brief">Registers RF-DETR export checks with the native test graph.</p><pre class="signature"><code>function(mmltk_add_backend_models_rfdetr_export_tests)</code></pre><p class="meta" data-pagefind-ignore>CMake · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/export/CMakeLists.txt#L157">src/backend/models/rfdetr/export/CMakeLists.txt:157</a></p></article></details></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/export/CMakeLists.txt">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

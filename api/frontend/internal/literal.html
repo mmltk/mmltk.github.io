@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Literal · enum · Browser and frontend · MMLTK API</title>
+<meta name="description" content="An editable range with enough information to advance past its source spelling.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/frontend/internal/literal.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Literal · enum · Browser and frontend · MMLTK API">
+<meta property="og:description" content="An editable range with enough information to advance past its source spelling.">
+<meta property="og:url" content="https://mmltk.github.io/api/frontend/internal/literal.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Literal · enum · Browser and frontend · MMLTK API">
+<meta name="twitter:description" content="An editable range with enough information to advance past its source spelling.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/frontend/internal/literal.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/frontend/internal/literal.html#breadcrumbs"},"description":"An editable range with enough information to advance past its source spelling.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/frontend/internal/literal.html#article"},"name":"Literal · enum · Browser and frontend · MMLTK API","url":"https://mmltk.github.io/api/frontend/internal/literal.html"},{"@id":"https://mmltk.github.io/api/frontend/internal/literal.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"An editable range with enough information to advance past its source spelling.","headline":"Literal · enum · Browser and frontend","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/frontend/internal/literal.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/frontend/internal/literal.html"},{"@id":"https://mmltk.github.io/api/frontend/internal/literal.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/","name":"Browser and frontend","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/studio/","name":"Studio","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/internal/literal.html","name":"Literal","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><div class="topics"><a href="/api/frontend/protocol/">Protocol</a><a href="/api/frontend/views/">Views</a><a href="/api/frontend/live-controls/">Live controls</a><a href="/api/frontend/dataset-views/">Dataset views</a><a href="/api/frontend/workflow-views/">Workflow views</a><a href="/api/frontend/shared-controls/">Shared controls</a><a href="/api/frontend/workspace-state/">Workspace state</a><a href="/api/frontend/inspection-and-automation/">Inspection and automation</a><a href="/api/frontend/studio/" aria-current="location">Studio</a><a href="/api/frontend/application-state/">Application state</a></div><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/frontend/">Browser and frontend</a> / <a href="/api/frontend/studio/">Studio</a> / Literal<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">Literal</h1><div class="kind" data-pagefind-meta="kind">Rust · enum · Browser and frontend · Implementation detail</div><article id="s-dbe898a32f67bb4e" data-symbol-id="source-b145488221e6129345ecef17fdf80aec"><h2><a href="#s-dbe898a32f67bb4e">src/frontend/iced/studio-compiler/src/preview.rs::<wbr>Literal</a></h2><p class="brief">An editable range with enough information to advance past its source spelling.</p><pre class="signature"><code><span class="keyword">enum</span> Literal</code></pre><p class="meta" data-pagefind-ignore>Rust · enum · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/studio-compiler/src/preview.rs#L43">src/frontend/iced/studio-compiler/src/preview.rs:43</a></p></article><h2 id="values">Values</h2><details class="member"><summary><code>Style</code> Leave style value registration to the style emitter.</summary><article id="s-4b18e53edd4c5955" data-symbol-id="source-1cd2f9447eaa8278e77d935d2d2dcf2a"><h2><a href="#s-4b18e53edd4c5955">src/frontend/iced/studio-compiler/src/preview.rs::<wbr>Literal::<wbr>Style</a></h2><p class="brief">Leave style value registration to the style emitter.</p><pre class="signature"><code><a href="/api/frontend/style.html">Style</a>(
+        <a href="/api/frontend/span.html">Span</a>,
+    )</code></pre><p class="meta" data-pagefind-ignore>Rust · variant · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/studio-compiler/src/preview.rs#L45">src/frontend/iced/studio-compiler/src/preview.rs:45</a></p></article><h3>Payload</h3><details class="member"><summary><code>0</code> End of the excluded style range.</summary><article id="s-e2719f2dd6bff5a4" data-symbol-id="source-840024bdfd153af597e5661d87f4e343"><h2><a href="#s-e2719f2dd6bff5a4">src/frontend/iced/studio-compiler/src/preview.rs::<wbr>Literal::<wbr>Style::<wbr>0</a></h2><p class="brief">End of the excluded style range.</p><pre class="signature"><code><a href="/api/frontend/span.html">Span</a></code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/studio-compiler/src/preview.rs#L47">src/frontend/iced/studio-compiler/src/preview.rs:47</a></p></article></details></details><details class="member"><summary><code>Caption</code> Display copy whose source range covers a complete caption.</summary><article id="s-fd526feb7c409a20" data-symbol-id="source-a4cd113fea680842095ad1043f8a043d"><h2><a href="#s-fd526feb7c409a20">src/frontend/iced/studio-compiler/src/preview.rs::<wbr>Literal::<wbr>Caption</a></h2><p class="brief">Display copy whose source range covers a complete caption.</p><pre class="signature"><code><a href="/api/frontend/caption.html">Caption</a>(
+        <a href="/api/frontend/span.html">Span</a>,
+        String,
+    )</code></pre><p class="meta" data-pagefind-ignore>Rust · variant · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/studio-compiler/src/preview.rs#L50">src/frontend/iced/studio-compiler/src/preview.rs:50</a></p></article><h3>Payload</h3><details class="member"><summary><code>0</code> First position after the caption.</summary><article id="s-5f9634779d3b4383" data-symbol-id="source-bf4ea97369bc00ed92d0fd04a1dff652"><h2><a href="#s-5f9634779d3b4383">src/frontend/iced/studio-compiler/src/preview.rs::<wbr>Literal::<wbr>Caption::<wbr>0</a></h2><p class="brief">First position after the caption.</p><pre class="signature"><code><a href="/api/frontend/span.html">Span</a></code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/studio-compiler/src/preview.rs#L52">src/frontend/iced/studio-compiler/src/preview.rs:52</a></p></article></details><details class="member"><summary><code>1</code> Literal markup text stored as the caption default.</summary><article id="s-fbd93a83d4f84fef" data-symbol-id="source-e4c4b2031dad612a6ee38c19a425c4fb"><h2><a href="#s-fbd93a83d4f84fef">src/frontend/iced/studio-compiler/src/preview.rs::<wbr>Literal::<wbr>Caption::<wbr>1</a></h2><p class="brief">Literal markup text stored as the caption default.</p><pre class="signature"><code>String</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/studio-compiler/src/preview.rs#L54">src/frontend/iced/studio-compiler/src/preview.rs:54</a></p></article></details></details><details class="member"><summary><code>Label</code> A potential label slot subject to a direct quotation check.</summary><article id="s-23b1e1bb9eb4be9e" data-symbol-id="source-236477f9fc2b3614a927e5d0a5ac9b9b"><h2><a href="#s-23b1e1bb9eb4be9e">src/frontend/iced/studio-compiler/src/preview.rs::<wbr>Literal::<wbr>Label</a></h2><p class="brief">A potential label slot subject to a direct quotation check.</p><pre class="signature"><code>Label(
+        String,
+    )</code></pre><p class="meta" data-pagefind-ignore>Rust · variant · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/studio-compiler/src/preview.rs#L57">src/frontend/iced/studio-compiler/src/preview.rs:57</a></p></article><h3>Payload</h3><details class="member"><summary><code>0</code> Label text after decoding source escapes.</summary><article id="s-7b4140064c979f4a" data-symbol-id="source-478b0dbc55e0b851234899c0bfafe15c"><h2><a href="#s-7b4140064c979f4a">src/frontend/iced/studio-compiler/src/preview.rs::<wbr>Literal::<wbr>Label::<wbr>0</a></h2><p class="brief">Label text after decoding source escapes.</p><pre class="signature"><code>String</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/studio-compiler/src/preview.rs#L59">src/frontend/iced/studio-compiler/src/preview.rs:59</a></p></article></details></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/application-wire.html">Handbook · Application protocol</a></li><li><a href="/api/src/frontend/iced/studio-compiler/src/preview.rs.html">src/frontend/iced/studio-compiler/src/preview.rs</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-dbe898a32f67bb4e">Declaration</a><a href="#values">Values</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PcieHop · struct · Shared infrastructure · MMLTK API</title>
+<meta name="description" content="Negotiated width, signaling rate and estimated capacity of one PCIe link.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/shared/pciehop.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="PcieHop · struct · Shared infrastructure · MMLTK API">
+<meta property="og:description" content="Negotiated width, signaling rate and estimated capacity of one PCIe link.">
+<meta property="og:url" content="https://mmltk.github.io/api/shared/pciehop.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PcieHop · struct · Shared infrastructure · MMLTK API">
+<meta name="twitter:description" content="Negotiated width, signaling rate and estimated capacity of one PCIe link.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/shared/pciehop.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/shared/pciehop.html#breadcrumbs"},"description":"Negotiated width, signaling rate and estimated capacity of one PCIe link.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/shared/pciehop.html#article"},"name":"PcieHop · struct · Shared infrastructure · MMLTK API","url":"https://mmltk.github.io/api/shared/pciehop.html"},{"@id":"https://mmltk.github.io/api/shared/pciehop.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Negotiated width, signaling rate and estimated capacity of one PCIe link.","headline":"PcieHop · struct · Shared infrastructure","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/shared/pciehop.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/shared/pciehop.html"},{"@id":"https://mmltk.github.io/api/shared/pciehop.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/shared/","name":"Shared infrastructure","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/shared/system-facilities/","name":"System facilities","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/shared/pciehop.html","name":"PcieHop","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><div class="topics"><a href="/api/shared/concurrency/">Concurrency</a><a href="/api/shared/reflection/">Reflection</a><a href="/api/shared/serialization/">Serialization</a><a href="/api/shared/system-facilities/" aria-current="location">System facilities</a></div><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/shared/">Shared infrastructure</a> / <a href="/api/shared/system-facilities/">System facilities</a> / PcieHop<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">PcieHop</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Shared infrastructure</div><article id="s-25280eda1684243b" data-symbol-id="native-45509939627e474624595cdb47d7f0ec"><h2><a href="#s-25280eda1684243b">mmltk::<wbr>common::<wbr>system::<wbr>PcieHop</a></h2><p class="brief">Negotiated width, signaling rate and estimated capacity of one PCIe link.</p><pre class="signature"><code><span class="keyword">struct</span> PcieHop <span class="keyword">final</span></code></pre><p class="meta" data-pagefind-ignore>C++ · record · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/system/pcie_path.h#L18">src/common/system/pcie_path.h:18</a></p></article><h2 id="methods">Methods</h2><table class="catalog"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/shared/pciehop/operator.html">operator==</a></td><td>Compare the node identity and every negotiated and derived link property.</td></tr></tbody></table><h2 id="fields">Fields</h2><details class="member"><summary><code>pci</code> PCI domain, bus, device and function identifying the sampled node.</summary><article id="s-8e758419c6eaa9e2" data-symbol-id="native-2902d59429041324770b8f04d909209c"><h2><a href="#s-8e758419c6eaa9e2">mmltk::<wbr>common::<wbr>system::<wbr>PcieHop::<wbr>pci</a></h2><p class="brief">PCI domain, bus, device and function identifying the sampled node.</p><pre class="signature"><code>std::string pci;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/system/pcie_path.h#L20">src/common/system/pcie_path.h:20</a></p></article></details><details class="member"><summary><code>generation</code> PCIe generation inferred from the negotiated per-lane rate.</summary><article id="s-9091d592d78e8593" data-symbol-id="native-39726c0c9e03497982705256928180b7"><h2><a href="#s-9091d592d78e8593">mmltk::<wbr>common::<wbr>system::<wbr>PcieHop::<wbr>generation</a></h2><p class="brief">PCIe generation inferred from the negotiated per-lane rate.</p><pre class="signature"><code>unsigned generation{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/system/pcie_path.h#L22">src/common/system/pcie_path.h:22</a></p></article></details><details class="member"><summary><code>width</code> Number of active lanes in the negotiated link.</summary><article id="s-231ef240d560ced9" data-symbol-id="native-3717686f85925623cad9c15c6bc0755b"><h2><a href="#s-231ef240d560ced9">mmltk::<wbr>common::<wbr>system::<wbr>PcieHop::<wbr>width</a></h2><p class="brief">Number of active lanes in the negotiated link.</p><pre class="signature"><code>unsigned width{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/system/pcie_path.h#L24">src/common/system/pcie_path.h:24</a></p></article></details><details class="member"><summary><code>rate_gt</code> Signaling rate per lane in billions of transfers per second.</summary><article id="s-e80808b20ef64067" data-symbol-id="native-02b9311cafca3efe24346a90a2f641d4"><h2><a href="#s-e80808b20ef64067">mmltk::<wbr>common::<wbr>system::<wbr>PcieHop::<wbr>rate_gt</a></h2><p class="brief">Signaling rate per lane in billions of transfers per second.</p><pre class="signature"><code>double rate_gt{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/system/pcie_path.h#L26">src/common/system/pcie_path.h:26</a></p></article></details><details class="member"><summary><code>bytes_per_second</code> One-way link capacity in bytes per second after line encoding, before protocol overhead.</summary><article id="s-5548bd78a608985d" data-symbol-id="native-a1285f64b44dafd6cbff73f33b9498f3"><h2><a href="#s-5548bd78a608985d">mmltk::<wbr>common::<wbr>system::<wbr>PcieHop::<wbr>bytes_per_second</a></h2><p class="brief">One-way link capacity in bytes per second after line encoding, before protocol overhead.</p><pre class="signature"><code>double bytes_per_second{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/system/pcie_path.h#L28">src/common/system/pcie_path.h:28</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/architecture.html">Handbook · Source guide</a></li><li><a href="/api/src/common/system/pcie_path.h.html">src/common/system/pcie_path.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-25280eda1684243b">Declaration</a><a href="#methods">Methods</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

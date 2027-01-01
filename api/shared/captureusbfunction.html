@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaptureUsbFunction · struct · Shared infrastructure · MMLTK API</title>
+<meta name="description" content="Describe the USB video function accompanying a capture registration.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/shared/captureusbfunction.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="CaptureUsbFunction · struct · Shared infrastructure · MMLTK API">
+<meta property="og:description" content="Describe the USB video function accompanying a capture registration.">
+<meta property="og:url" content="https://mmltk.github.io/api/shared/captureusbfunction.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CaptureUsbFunction · struct · Shared infrastructure · MMLTK API">
+<meta name="twitter:description" content="Describe the USB video function accompanying a capture registration.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/shared/captureusbfunction.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/shared/captureusbfunction.html#breadcrumbs"},"description":"Describe the USB video function accompanying a capture registration.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/shared/captureusbfunction.html#article"},"name":"CaptureUsbFunction · struct · Shared infrastructure · MMLTK API","url":"https://mmltk.github.io/api/shared/captureusbfunction.html"},{"@id":"https://mmltk.github.io/api/shared/captureusbfunction.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Describe the USB video function accompanying a capture registration.","headline":"CaptureUsbFunction · struct · Shared infrastructure","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/shared/captureusbfunction.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/shared/captureusbfunction.html"},{"@id":"https://mmltk.github.io/api/shared/captureusbfunction.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/shared/","name":"Shared infrastructure","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/shared/system-facilities/","name":"System facilities","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/shared/captureusbfunction.html","name":"CaptureUsbFunction","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><div class="topics"><a href="/api/shared/concurrency/">Concurrency</a><a href="/api/shared/reflection/">Reflection</a><a href="/api/shared/serialization/">Serialization</a><a href="/api/shared/system-facilities/" aria-current="location">System facilities</a></div><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/shared/">Shared infrastructure</a> / <a href="/api/shared/system-facilities/">System facilities</a> / CaptureUsbFunction<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">CaptureUsbFunction</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Shared infrastructure</div><article id="s-bdef42795edecb85" data-symbol-id="native-978e527229d6802e1f12f3189381228b"><h2><a href="#s-bdef42795edecb85">mmltk::<wbr>common::<wbr>system::<wbr>CaptureUsbFunction</a></h2><p class="brief">Describe the USB video function accompanying a capture registration. The supervisor can check an
+opened V4L2 device alongside the streaming usbfs descriptor.</p><pre class="signature"><code><span class="keyword">struct</span> CaptureUsbFunction <span class="keyword">final</span></code></pre><p class="meta" data-pagefind-ignore>C++ · record · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/system/capture_worker_role.h#L39">src/common/system/capture_worker_role.h:39</a></p></article><h2 id="methods">Methods</h2><table class="catalog"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/shared/captureusbfunction/direct.html">direct</a></td><td>Identify a direct USB function by distinct control and streaming interface numbers.</td></tr></tbody></table><h2 id="fields">Fields</h2><details class="member"><summary><code>selected_video_fd</code> V4L2 selection descriptor in the readiness peer at entry, otherwise minus one.</summary><article id="s-4cadc889c51f0334" data-symbol-id="native-d09c87b78d76386f90d104c0553d92a3"><h2><a href="#s-4cadc889c51f0334">mmltk::<wbr>common::<wbr>system::<wbr>CaptureUsbFunction::<wbr>selected_video_fd</a></h2><p class="brief">V4L2 selection descriptor in the readiness peer at entry, otherwise minus one.</p><pre class="signature"><code><span class="keyword">int</span> selected_video_fd = -1;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/system/capture_worker_role.h#L41">src/common/system/capture_worker_role.h:41</a></p></article></details><details class="member"><summary><code>control</code> USB interface number for video control.</summary><article id="s-096efe3cc52cf08e" data-symbol-id="native-b09671098422c563b6ec0eed0e9584f8"><h2><a href="#s-096efe3cc52cf08e">mmltk::<wbr>common::<wbr>system::<wbr>CaptureUsbFunction::<wbr>control</a></h2><p class="brief">USB interface number for video control.</p><pre class="signature"><code>std::uint8_t control{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/system/capture_worker_role.h#L43">src/common/system/capture_worker_role.h:43</a></p></article></details><details class="member"><summary><code>stream</code> USB interface number selected for video streaming.</summary><article id="s-29f133dc80192a08" data-symbol-id="native-a7c4c006147cc38a8e6c0dde393c6ffc"><h2><a href="#s-29f133dc80192a08">mmltk::<wbr>common::<wbr>system::<wbr>CaptureUsbFunction::<wbr>stream</a></h2><p class="brief">USB interface number selected for video streaming.</p><pre class="signature"><code>std::uint8_t stream{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/system/capture_worker_role.h#L45">src/common/system/capture_worker_role.h:45</a></p></article></details><details class="member"><summary><code>kernel_session</code> Request a supervisor-provided kernel capture session on the direct USB route.</summary><article id="s-8a2d8696b988a95c" data-symbol-id="native-4766eecccb9df9a82b4bdd4c6f66ea6b"><h2><a href="#s-8a2d8696b988a95c">mmltk::<wbr>common::<wbr>system::<wbr>CaptureUsbFunction::<wbr>kernel_session</a></h2><p class="brief">Request a supervisor-provided kernel capture session on the direct USB route.</p><pre class="signature"><code><span class="keyword">bool</span> kernel_session{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/system/capture_worker_role.h#L47">src/common/system/capture_worker_role.h:47</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/architecture.html">Handbook · Source guide</a></li><li><a href="/api/src/common/system/capture_worker_role.h.html">src/common/system/capture_worker_role.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-bdef42795edecb85">Declaration</a><a href="#methods">Methods</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RF-DETR training and native compilation · MMLTK</title>
+<meta name="description" content="Follow an RF-DETR training step through batch preparation, precision selection, loss calculation, optimizer updates and native compilation.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/rfdetr-training.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="RF-DETR training and native compilation · MMLTK">
+<meta property="og:description" content="Follow an RF-DETR training step through batch preparation, precision selection, loss calculation, optimizer updates and native compilation.">
+<meta property="og:url" content="https://mmltk.github.io/docs/rfdetr-training.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RF-DETR training and native compilation · MMLTK">
+<meta name="twitter:description" content="Follow an RF-DETR training step through batch preparation, precision selection, loss calculation, optimizer updates and native compilation.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/rfdetr-training.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/rfdetr-training.html#breadcrumbs"},"description":"Follow an RF-DETR training step through batch preparation, precision selection, loss calculation, optimizer updates and native compilation.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/rfdetr-training.html#article"},"name":"RF-DETR training and native compilation · MMLTK","url":"https://mmltk.github.io/docs/rfdetr-training.html"},{"@id":"https://mmltk.github.io/docs/rfdetr-training.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Data and training","description":"Follow an RF-DETR training step through batch preparation, precision selection, loss calculation, optimizer updates and native compilation.","headline":"RF-DETR training and native compilation","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/rfdetr-training.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/rfdetr-training.html"},{"@id":"https://mmltk.github.io/docs/rfdetr-training.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/rfdetr-training.html","name":"RF-DETR training","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html" aria-current="page">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / RF-DETR training<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="rf-detr-training-and-native-compilation">RF-DETR training and native compilation</h1>
+<p><a href="/docs/rfdetr-workflows.html#training-initialization">Choose the run and inputs</a>
+first. Use this page to reason about batch size, determinism, throughput
+and checkpoint continuity. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/train.cpp">session</a>
+owns the draw schedule and distributed order. Each logical model owns its
+optimizer and trajectory.</p>
+<pre><code><span class="text plain">scheduled draw → rank slices → augmentation → forward and loss
+       ↓                                             ↓
+global counts ───────────────────────────────→ gradient sum
+                                                     ↓
+                                        agreed update or skip
+                                                     ↓
+                                  validation → checkpoint → selection
+</span></code></pre>
+<h2 id="execution-precision">Execution precision</h2>
+<p>Native model weights stay FP32. Float32 uses full precision. Float16 uses
+automatic mixed precision and gradient scaling. BFloat16 uses mixed precision
+without scaling. Check <a href="/api/src/backend/models/rfdetr/contract/precision.h.html">device capability</a>
+before launch. Compare the same model and draws when changing precision.</p>
+<h3 id="deploying-the-selected-model">Deploying the selected model</h3>
+<p>On desktop, open <strong>Export</strong> with the selected weights. CLI training can
+request <a href="/docs/commands.html#rf-detr-deployment-commands">deployment</a> after final
+selection, optional testing, native publication and training resource release.
+Rank zero reopens the frozen artifact in <code>selected.json</code>.</p>
+<p>Check <code>results.json</code> for status, provenance and published paths. Pending
+means a terminal outcome has yet to be recorded. Look for <code>selected.onnx</code>
+and <code>selected.engine</code>. Engine failure preserves the native selection and
+any published ONNX.</p>
+<h2 id="pretrained-encoder-initialization">Pretrained encoder initialization</h2>
+<p>Scratch pairs the preset's <a href="/api/src/backend/models/rfdetr/contract/encoder_pretraining.h.html">verified encoder</a>
+with new detector weights. Import stages the adapted tensors on CPU in FP32.
+For distributed training, rank zero imports and all ranks agree on admission
+before broadcasting the complete model. Keep <a href="/docs/validation.html#encoder-pretraining-evidence">encoder evidence</a>
+separate from the <a href="/docs/model-merging.html#encoder-provenance">saved session</a>.</p>
+<h2 id="logical-lanes-and-global-batch">Logical lanes and global batch</h2>
+<p>Set global microbatch size B with <code>--batch-size</code>, accumulation A with
+<code>--grad-accum-steps</code> and logical lanes L with <code>--lanes</code>. The default uses
+one lane with shared gradients.</p>
+<table><thead><tr><th>Goal</th><th>Models</th><th>Effective batch per model</th></tr></thead><tbody>
+<tr><td>Combine lane gradients into one update</td><td>One shared model</td><td>B × L × A</td></tr>
+<tr><td>Train separate trajectories</td><td>L independent models</td><td>B × A</td></tr>
+<tr><td>Synchronize learned weights at intervals</td><td>L models with <a href="/docs/model-merging.html#periodic-averaging">periodic averaging</a></td><td>B × A</td></tr>
+</tbody></table>
+<p>At B = 4, A = 2 and L = 3 a full round uses 24 images. Shared makes
+one 24-image attempt. The other modes make three 8-image attempts.
+Physical concurrency changes how many contributions run together.</p>
+<p>Every model uses all selected GPUs. <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/contract/execution_plan.cpp">Placement</a>
+splits each global draw into contiguous shares. A rank with no images
+skips forward and still joins collectives. Check unused tails before
+comparing throughput. Training admits complete accumulation windows.</p>
+<h2 id="attempt-execution-and-target-lifetime">Attempt execution and target lifetime</h2>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/training_lanes.cpp">Lane workers</a>
+prepare the assigned parameter version, augmentation and targets. Source
+pixels can return after the last augmentation read. Pinned metadata can
+refill after upload. Device targets survive matching and backward through
+the final consumer event. A failed upload leaves reuse unproven.</p>
+<p>Trainable BatchNorm uses global statistics by default. Experimental
+<code>--normalization alternate-card-global</code> requires paired workers with local
+exchange. Even zero-based epochs use card-local statistics and odd epochs
+use global statistics. Separate banks survive Resume. Gradients stay global.
+Recalibrate evaluation buffers after card-local work or periodic averaging.</p>
+<h3 id="bounded-next-batch-preparation">Bounded next-batch preparation</h3>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/training_model.cpp">model scheduler</a>
+can prepare the next wave's first draw while current work runs. Shared
+gradients can also prepare across attempts in the same epoch. Shape,
+annotations, prospective donors and target upload can proceed early.
+Admission rechecks the actual batch and draw keys before consuming pixels,
+advancing a cursor or changing donor history.</p>
+<h2 id="accumulation-optimizer-and-ema">Accumulation, optimizer and EMA</h2>
+<p>All workers use the global supervision count for each microbatch. Sum
+gradients, unscale and clip globally. Dividing again by the rank count
+would change the update when placement changes. A nonfinite loss fails the
+run. Recoverable Float16 gradient overflow skips the optimizer on all ranks
+and backs off the scaler. Draw and schedule progress still advance.</p>
+<h3 id="recipes-and-schedules">Recipes and schedules</h3>
+<p>Choose AdamW, Muon or SGD in <a href="/docs/gui-interaction.html#lane-and-recipe-controls">Train</a>
+or supply the <a href="/docs/commands.html#training-request-selection">full request</a>.
+Compare <a href="/api/src/backend/models/rfdetr/contract/train_hyperparameters.h.html">recipe defaults</a>
+before changing learning rates, warmup or decay. Keep the admitted recipe
+for Resume. <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/optimization/native_optimizer.cpp">Optimizer state</a>
+is attached to named parameter groups.</p>
+<p>Use <code>--freeze-encoder</code> to start frozen. <code>--unfreeze-encoder-last-epochs</code> and
+<code>--disable-augmentation-last-epochs</code> independently activate final-epoch
+policies. Zero leaves a policy inactive. Extending a run preserves applied
+policies and moves pending ones with the new horizon.</p>
+<h3 id="ema">EMA</h3>
+<p>Desktop presets enable exponential moving averages. Plain CLI requests
+default to off. Set <code>--use-ema</code> or <code>--no-ema</code> explicitly for comparisons.
+The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/optimization/model_ema.cpp">first update</a>
+copies parameters. A skipped Float16 optimizer update advances EMA over
+unchanged parameters. Evaluate EMA temporarily, then restore working
+weights. Check the selected source in <a href="/docs/rfdetr-workflows.html#saved-history-and-plots">history</a>.</p>
+<h2 id="sparse-data-planning-and-stochastic-identity">Sparse data planning and stochastic identity</h2>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/input/training_data_plan.cpp">data plan</a>
+retains physical image IDs across holes. Empty and crowd-only images remain
+members. Crowd contributes no foreground support. Shared training uses
+the whole dataset. Independent and periodic modes partition by model
+before splitting across ranks.</p>
+<p>Use deterministic shards for an even baseline. Stratification favors scarce
+classes within shard capacity. Rare repeats add bounded seeded draws for
+underrepresented support. Compare support, exposure and dropped tails
+separately. Repetition cannot supply a missing class.</p>
+<h3 id="augmentation-preparation-and-transfer">Augmentation preparation and transfer</h3>
+<p>Desktop Train enables GPU augmentation by default. For CLI use <code>--gpu-augment</code>.
+<a href="/docs/gui-interaction.html#augmentation-controls">Controls</a> change probabilities
+and strengths. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/input/gpu_augment.cpp">planner</a>
+selects donors from logical history. Only selected missing pixels need
+upload. A cache hit must preserve the chosen instance and its mask.</p>
+<p>For a new group, extend the <a href="/docs/reflection.html#nested-training-options">reflected options</a>,
+sampling plan and GPU transform together. Compare image, box, mask, joint
+and flip correspondence with fixed draws and different worker counts.</p>
+<h2 id="supervision-choices">Supervision choices</h2>
+<p>Use Hungarian assignment for the stock objective. Match-Free and denoising
+are independent options for detection and segmentation with decoder layers.
+Keypoint models and zero-decoder Atto require Hungarian without denoising.
+Check <a href="/api/src/backend/models/rfdetr/contract/training_supervision.h.html">supported combinations</a>
+before enabling capture. Keep training-only state in the session and out
+of deployment. For a numerical change, use the <a href="/docs/validation.html#independent-upstream-diagnostic">independent comparison</a>.</p>
+<h2 id="native-selective-compilation">Native selective compilation</h2>
+<p>Start with ordinary execution to establish numerical behavior. Selective
+capture, the training default, reuses bounded model and criterion regions
+while the host still owns target preparation, assignment and updates.
+Measure the same draws after warmup. Optimizer fusion is independent.</p>
+<h3 id="fulltrace-and-export">FullTrace and export</h3>
+<p>FullTrace captures the whole model forward. Shape, requested outputs and
+mask presence affect specialization. Use ordinary or selective execution
+for target-dependent denoising and Match-Free training. ONNX export uses
+an independent inference clone so tracing leaves the working model's mode
+and execution state intact. Check <a href="/docs/rfdetr-workflows.html#deployment-precision">deployment precision</a>
+and compare the resulting artifact with held-out data.</p>
+<h2>API reference</h2><ul><li><a href="/api/training/">Training</a></li></ul></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/rfdetr-training.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#execution-precision">Execution precision</a><small><a href="#deploying-the-selected-model">Deploying the selected model</a></small><a href="#pretrained-encoder-initialization">Pretrained encoder initialization</a><a href="#logical-lanes-and-global-batch">Logical lanes and global batch</a><a href="#attempt-execution-and-target-lifetime">Attempt execution and target lifetime</a><small><a href="#bounded-next-batch-preparation">Bounded next-batch preparation</a></small><a href="#accumulation-optimizer-and-ema">Accumulation, optimizer and EMA</a><small><a href="#recipes-and-schedules">Recipes and schedules</a></small><small><a href="#ema">EMA</a></small><a href="#sparse-data-planning-and-stochastic-identity">Sparse data planning and stochastic identity</a><small><a href="#augmentation-preparation-and-transfer">Augmentation preparation and transfer</a></small><a href="#supervision-choices">Supervision choices</a><a href="#native-selective-compilation">Native selective compilation</a><small><a href="#fulltrace-and-export">FullTrace and export</a></small></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaskBoxLabelRgbWork · struct · Imaging and upscaling · MMLTK API</title>
+<meta name="description" content="Apply dense masks, rectangle borders and numeric labels to packed RGB.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/imaging/maskboxlabelrgbwork.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="MaskBoxLabelRgbWork · struct · Imaging and upscaling · MMLTK API">
+<meta property="og:description" content="Apply dense masks, rectangle borders and numeric labels to packed RGB.">
+<meta property="og:url" content="https://mmltk.github.io/api/imaging/maskboxlabelrgbwork.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MaskBoxLabelRgbWork · struct · Imaging and upscaling · MMLTK API">
+<meta name="twitter:description" content="Apply dense masks, rectangle borders and numeric labels to packed RGB.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/imaging/maskboxlabelrgbwork.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/imaging/maskboxlabelrgbwork.html#breadcrumbs"},"description":"Apply dense masks, rectangle borders and numeric labels to packed RGB.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/imaging/maskboxlabelrgbwork.html#article"},"name":"MaskBoxLabelRgbWork · struct · Imaging and upscaling · MMLTK API","url":"https://mmltk.github.io/api/imaging/maskboxlabelrgbwork.html"},{"@id":"https://mmltk.github.io/api/imaging/maskboxlabelrgbwork.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Apply dense masks, rectangle borders and numeric labels to packed RGB.","headline":"MaskBoxLabelRgbWork · struct · Imaging and upscaling","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/imaging/maskboxlabelrgbwork.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/imaging/maskboxlabelrgbwork.html"},{"@id":"https://mmltk.github.io/api/imaging/maskboxlabelrgbwork.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/imaging/","name":"Imaging and upscaling","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/imaging/rasterization/","name":"Rasterization","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/imaging/maskboxlabelrgbwork.html","name":"MaskBoxLabelRgbWork","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><div class="topics"><a href="/api/imaging/upscaling/">Upscaling</a><a href="/api/imaging/rasterization/" aria-current="location">Rasterization</a><a href="/api/imaging/image-processing/">Image processing</a></div><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/imaging/">Imaging and upscaling</a> / <a href="/api/imaging/rasterization/">Rasterization</a> / MaskBoxLabelRgbWork<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">MaskBoxLabelRgbWork</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Imaging and upscaling</div><article id="s-7b6fd6ec21c0e2c2" data-symbol-id="native-c1dfc1f655350293e02aa2f3b779593f"><h2><a href="#s-7b6fd6ec21c0e2c2">mmltk::<wbr>backend::<wbr>imaging::<wbr>raster::<wbr>MaskBoxLabelRgbWork</a></h2><p class="brief">Apply dense masks, rectangle borders and numeric labels to packed RGB.</p><pre class="signature"><code><span class="keyword">struct</span> MaskBoxLabelRgbWork <span class="keyword">final</span></code></pre><p class="meta" data-pagefind-ignore>C++ · record · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/raster.cppm#L87">src/backend/imaging/raster/raster.cppm:87</a></p></article><h2 id="fields">Fields</h2><details class="member"><summary><code>image</code> Writable contiguous RGB triples in row-major order.</summary><article id="s-afed82651a5c75b7" data-symbol-id="native-3e3203dc68c16a17b23dc5a45de10176"><h2><a href="#s-afed82651a5c75b7">mmltk::<wbr>backend::<wbr>imaging::<wbr>raster::<wbr>MaskBoxLabelRgbWork::<wbr>image</a></h2><p class="brief">Writable contiguous RGB triples in row-major order.</p><pre class="signature"><code><a href="/api/imaging/packedimage.html">PackedImage</a> image{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/raster.cppm#L89">src/backend/imaging/raster/raster.cppm:89</a></p></article></details><details class="member"><summary><code>instances</code> Borrow dense foreground planes, boxes, palette bytes and labels.</summary><article id="s-c60e4283e1831d92" data-symbol-id="native-d1fcb98ccef797aeadacd24473b9b185"><h2><a href="#s-c60e4283e1831d92">mmltk::<wbr>backend::<wbr>imaging::<wbr>raster::<wbr>MaskBoxLabelRgbWork::<wbr>instances</a></h2><p class="brief">Borrow dense foreground planes, boxes, palette bytes and labels.</p><pre class="signature"><code><a href="/api/imaging/maskboxlabelinputs.html">MaskBoxLabelInputs</a> instances{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/raster.cppm#L91">src/backend/imaging/raster/raster.cppm:91</a></p></article></details><details class="member"><summary><code>mask_alpha</code> Mask interpolation fraction from zero through one.</summary><article id="s-b9014aa182f5f8e1" data-symbol-id="native-4559e2a211c86b05fbcfffaeb8dc0596"><h2><a href="#s-b9014aa182f5f8e1">mmltk::<wbr>backend::<wbr>imaging::<wbr>raster::<wbr>MaskBoxLabelRgbWork::<wbr>mask_alpha</a></h2><p class="brief">Mask interpolation fraction from zero through one.</p><pre class="signature"><code>float mask_alpha = 0.0F;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/raster.cppm#L93">src/backend/imaging/raster/raster.cppm:93</a></p></article></details><details class="member"><summary><code>box_thickness</code> Positive exterior stroke extent in pixels.</summary><article id="s-8bd8a8e53c6b7e0f" data-symbol-id="native-019c937a21b291217074ad27f6895605"><h2><a href="#s-8bd8a8e53c6b7e0f">mmltk::<wbr>backend::<wbr>imaging::<wbr>raster::<wbr>MaskBoxLabelRgbWork::<wbr>box_thickness</a></h2><p class="brief">Positive exterior stroke extent in pixels.</p><pre class="signature"><code><span class="keyword">int</span> box_thickness = 1;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/raster.cppm#L95">src/backend/imaging/raster/raster.cppm:95</a></p></article></details><details class="member"><summary><code>stream</code> Nonzero submission handle for a nonempty batch.</summary><article id="s-408470d60f490ef9" data-symbol-id="native-ac13ac6dde29e0cbb5c20156c75c6d40"><h2><a href="#s-408470d60f490ef9">mmltk::<wbr>backend::<wbr>imaging::<wbr>raster::<wbr>MaskBoxLabelRgbWork::<wbr>stream</a></h2><p class="brief">Nonzero submission handle for a nonempty batch.</p><pre class="signature"><code><a href="/api/imaging/nativestream.html">NativeStream</a> stream{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/raster.cppm#L97">src/backend/imaging/raster/raster.cppm:97</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/gpu-execution.html">Handbook · GPU execution</a></li><li><a href="/api/src/backend/imaging/raster/raster.cppm.html">src/backend/imaging/raster/raster.cppm</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-7b6fd6ec21c0e2c2">Declaration</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/frontend/iced/src/studio/element/image.rs · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/frontend/iced/src/studio/element/image.rs.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/frontend/iced/src/studio/element/image.rs.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/frontend/iced/src/studio/element/image.rs · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/frontend/iced/src/studio/element/image.rs.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/frontend/iced/src/studio/element/image.rs.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/frontend/iced/src/studio/element/image.rs · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/frontend/iced/src/studio/element/image.rs.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/studio/element/image.rs.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/studio/element/image.rs.html#breadcrumbs"},"description":"Declarations and implementations in src/frontend/iced/src/studio/element/image.rs.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/studio/element/image.rs.html#article"},"name":"src/frontend/iced/src/studio/element/image.rs · MMLTK API","url":"https://mmltk.github.io/api/src/frontend/iced/src/studio/element/image.rs.html"},{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/studio/element/image.rs.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/frontend/iced/src/studio/element/image.rs.","headline":"src/frontend/iced/src/studio/element/image.rs","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/studio/element/image.rs.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/frontend/iced/src/studio/element/image.rs.html"},{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/studio/element/image.rs.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/frontend/iced/","name":"src/frontend/iced","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/frontend/iced/src/studio/element/image.rs.html","name":"image.rs","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/frontend/iced/">src/frontend/iced</a> / image.rs<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>image.rs</h1><div class="source-entry" id="s-90c803fe6424c341" data-pagefind-ignore><a href="/api/frontend/internal/imageasset.html#s-6cb219b24a88e1de">src/frontend/iced/src/studio/element/image.rs::impl&lt;M&gt; shader::Program&lt;M&gt; for ImageAsset::State</a> <small>· assoc_type · line 10</small></div><div class="source-entry" id="s-716548680ac71698" data-pagefind-ignore><a href="/api/frontend/internal/imageasset.html#s-1c703e1169babea1">src/frontend/iced/src/studio/element/image.rs::impl&lt;M&gt; shader::Program&lt;M&gt; for ImageAsset::Primitive</a> <small>· assoc_type · line 12</small></div><div class="source-entry" id="s-1a3db3e959dbd5a9" data-pagefind-ignore><a href="/api/frontend/internal/imageasset.html#s-51605dc5ddb21b64">src/frontend/iced/src/studio/element/image.rs::impl&lt;M&gt; shader::Program&lt;M&gt; for ImageAsset::draw</a> <small>· function · line 15</small></div><div class="source-entry" id="s-028e222a1f875c2c" data-pagefind-ignore><a href="/api/frontend/internal/pipeline.html#s-f008031df1ae6eb6">src/frontend/iced/src/studio/element/image.rs::Pipeline</a> <small>· struct · line 21</small></div><div class="source-entry" id="s-11be9f6a7a044074" data-pagefind-ignore><a href="/api/frontend/internal/pipeline.html#s-1e74b8a1b3ac9aab">src/frontend/iced/src/studio/element/image.rs::Pipeline::render</a> <small>· field · line 23</small></div><div class="source-entry" id="s-badde4d699eda6e9" data-pagefind-ignore><a href="/api/frontend/internal/pipeline.html#s-c3b8ce36e862499f">src/frontend/iced/src/studio/element/image.rs::Pipeline::sampler</a> <small>· field · line 25</small></div><div class="source-entry" id="s-7b19fd195ef2ad20" data-pagefind-ignore><a href="/api/frontend/internal/pipeline.html#s-e4b3b50f080ac512">src/frontend/iced/src/studio/element/image.rs::Pipeline::bindings</a> <small>· field · line 27</small></div><div class="source-entry" id="s-309109361700adcb" data-pagefind-ignore><a href="/api/frontend/internal/pipeline.html#s-31724bd90c985e64">src/frontend/iced/src/studio/element/image.rs::impl shader::Pipeline for Pipeline::new</a> <small>· function · line 32</small></div><div class="source-entry" id="s-e35a72ec2bcbafb0" data-pagefind-ignore><a href="/api/frontend/internal/imageasset.html#s-42bc725a4caf65a8">src/frontend/iced/src/studio/element/image.rs::impl shader::Primitive for ImageAsset::Pipeline</a> <small>· assoc_type · line 56</small></div><div class="source-entry" id="s-2e26af5c9c2565a8" data-pagefind-ignore><a href="/api/frontend/internal/imageasset.html#s-07fe7093d1aa7da1">src/frontend/iced/src/studio/element/image.rs::impl shader::Primitive for ImageAsset::prepare</a> <small>· function · line 59</small></div><div class="source-entry" id="s-36872583f70e2bee" data-pagefind-ignore><a href="/api/frontend/internal/imageasset.html#s-87a32c826d182376">src/frontend/iced/src/studio/element/image.rs::impl shader::Primitive for ImageAsset::draw</a> <small>· function · line 109</small></div><span id="s-aa734adf4561b9f5"></span><details class="member"><summary><code>SHADER</code> Shader sampling a static premultiplied image onto the widget quad.</summary><article id="s-ba6bded545152f11" data-symbol-id="source-98f3a36370c128c12a2ccb5da7559f10"><h2><a href="#s-ba6bded545152f11">src/frontend/iced/src/studio/element/image.rs::<wbr>SHADER</a></h2><p class="brief">Shader sampling a static premultiplied image onto the widget quad.</p><pre class="signature"><code><span class="keyword">const</span> SHADER: &amp;str = r#"
+@group(0) @binding(0) var pixels: texture_2d&lt;f32&gt;;
+@group(0) @binding(1) var filtering: sampler;
+<span class="keyword">struct</span> Vertex { @builtin(position) position: vec4&lt;f32&gt;, @location(0) uv: vec2&lt;f32&gt; }
+@vertex <span class="keyword">fn</span> vertex(@builtin(vertex_index) index: u32) -&gt; Vertex {
+    let uv = array&lt;vec2&lt;f32&gt;, 3&gt;(vec2(0., 0.), vec2(2., 0.), vec2(0., 2.))[index];
+    return Vertex(vec4(uv.x * 2. - 1., 1. - uv.y * 2., 0., 1.), uv);
+}
+@fragment <span class="keyword">fn</span> fragment(input: Vertex) -&gt; @location(0) vec4&lt;f32&gt; {
+    return textureSample(pixels, filtering, input.uv);
+}
+"#;</code></pre><p class="meta" data-pagefind-ignore>Rust · constant · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/studio/element/image.rs#L129">src/frontend/iced/src/studio/element/image.rs:129</a></p></article></details></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/studio/element/image.rs">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

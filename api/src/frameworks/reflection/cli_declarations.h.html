@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/frameworks/reflection/cli_declarations.h · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/frameworks/reflection/cli_declarations.h.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/frameworks/reflection/cli_declarations.h.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/frameworks/reflection/cli_declarations.h · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/frameworks/reflection/cli_declarations.h.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/frameworks/reflection/cli_declarations.h.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/frameworks/reflection/cli_declarations.h · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/frameworks/reflection/cli_declarations.h.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/frameworks/reflection/cli_declarations.h.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/frameworks/reflection/cli_declarations.h.html#breadcrumbs"},"description":"Declarations and implementations in src/frameworks/reflection/cli_declarations.h.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/frameworks/reflection/cli_declarations.h.html#article"},"name":"src/frameworks/reflection/cli_declarations.h · MMLTK API","url":"https://mmltk.github.io/api/src/frameworks/reflection/cli_declarations.h.html"},{"@id":"https://mmltk.github.io/api/src/frameworks/reflection/cli_declarations.h.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/frameworks/reflection/cli_declarations.h.","headline":"src/frameworks/reflection/cli_declarations.h","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/frameworks/reflection/cli_declarations.h.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/frameworks/reflection/cli_declarations.h.html"},{"@id":"https://mmltk.github.io/api/src/frameworks/reflection/cli_declarations.h.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/frameworks/reflection/","name":"src/frameworks/reflection","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/frameworks/reflection/cli_declarations.h.html","name":"cli_declarations.h","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/frameworks/reflection/">src/frameworks/reflection</a> / cli_declarations.h<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>cli_declarations.h</h1><div class="source-entry" id="s-936796ea77ab27e9" data-pagefind-ignore><a href="/api/shared/cliscope.html#s-f2a4f288825efd4e">mmltk::frameworks::reflection::CliScope</a> <small>· class · line 10</small></div><div class="source-entry" id="s-31cf8a5c9f680e39" data-pagefind-ignore><a href="/api/shared/cliscope/request_type.html#s-db86ee65d1e7e065">mmltk::frameworks::reflection::CliScope::request_type</a> <small>· type alias · line 13</small></div><div class="source-entry" id="s-4203723d438ad38a" data-pagefind-ignore><a href="/api/shared/cliscope/owner_type.html#s-386734954ec557ef">mmltk::frameworks::reflection::CliScope::owner_type</a> <small>· type alias · line 15</small></div><div class="source-entry" id="s-b7e8f40a6fe2e7f5" data-pagefind-ignore><a href="/api/shared/cliscope.html#s-a78fb849ac6df06d">mmltk::frameworks::reflection::CliScope::path</a> <small>· variable · line 17</small></div><div class="source-entry" id="s-0588d9743609b51c" data-pagefind-ignore><a href="/api/shared/cliscope/within.html#s-9f2f1ee8e1d2b579">mmltk::frameworks::reflection::CliScope::within</a> <small>· type alias · line 20</small></div><div class="source-entry" id="s-26257e3599b061c6" data-pagefind-ignore><a href="/api/shared/cliscope/name.html#s-61d3b38816e7cd45">mmltk::frameworks::reflection::CliScope::name</a> <small>· function · line 25</small></div><span id="s-e04c99c1bcb73f4e"></span><details class="member"><summary><code>MMLTK_CLI_NAMED</code> Expose Member under an explicit public spelling.</summary><article id="s-f3a0375ba9c904c5" data-symbol-id="native-841d2ad730e32636ae6270a0ef49a83f"><h2><a href="#s-f3a0375ba9c904c5">MMLTK_CLI_NAMED</a></h2><p class="brief">Expose Member under an explicit public spelling. Pass the spelling, help text and remaining
+option arguments in factory order.</p><pre class="signature"><code>#define MMLTK_CLI_NAMED(<a href="/api/models/analysisactivity/scope.html">Scope</a>, <a href="/api/datasets/member.html">Member</a>, ...)                                                  \
+  ::mmltk::frameworks::reflection::option&lt;<span class="keyword">typename</span> Scope::request_type,                      \
+                                          Scope::template path&lt;&amp;Scope::owner_type::Member&gt;&gt;( \
+      __VA_ARGS__)</code></pre><p class="meta" data-pagefind-ignore>C++ · macro · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/reflection/cli_declarations.h#L36">src/frameworks/reflection/cli_declarations.h:36</a></p></article></details><span id="s-591babecdb28d31e"></span><details class="member"><summary><code>MMLTK_CLI_UNEXPOSED</code> Account for Member in descriptor coverage.</summary><article id="s-8377dc3c7c83a4d7" data-symbol-id="native-baed987e23c1154d71f3c5bf7746e775"><h2><a href="#s-8377dc3c7c83a4d7">MMLTK_CLI_UNEXPOSED</a></h2><p class="brief">Account for Member in descriptor coverage. Supply a nonempty reason for omitting it.</p><pre class="signature"><code>#define MMLTK_CLI_UNEXPOSED(<a href="/api/models/analysisactivity/scope.html">Scope</a>, <a href="/api/datasets/member.html">Member</a>, ...)                                                 \
+  ::mmltk::frameworks::reflection::unexposed&lt;<span class="keyword">typename</span> Scope::request_type,                      \
+                                             Scope::template path&lt;&amp;Scope::owner_type::Member&gt;&gt;( \
+      __VA_ARGS__)</code></pre><p class="meta" data-pagefind-ignore>C++ · macro · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/reflection/cli_declarations.h#L42">src/frameworks/reflection/cli_declarations.h:42</a></p></article></details><span id="s-d20719a1a7a0b443"></span><details class="member"><summary><code>MMLTK_CLI_OPTION</code> Expose Member under its derived spelling.</summary><article id="s-55a1ca01954c1e27" data-symbol-id="native-841f6071badce62de6bf9c719144db72"><h2><a href="#s-55a1ca01954c1e27">MMLTK_CLI_OPTION</a></h2><p class="brief">Expose Member under its derived spelling. Factory arguments begin with the help text.</p><pre class="signature"><code>#define MMLTK_CLI_OPTION(<a href="/api/models/analysisactivity/scope.html">Scope</a>, <a href="/api/datasets/member.html">Member</a>, ...) \
+  MMLTK_CLI_NAMED(<a href="/api/models/analysisactivity/scope.html">Scope</a>, <a href="/api/datasets/member.html">Member</a>, Scope::template name&lt;&amp;Scope::owner_type::Member&gt;(), __VA_ARGS__)</code></pre><p class="meta" data-pagefind-ignore>C++ · macro · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/reflection/cli_declarations.h#L48">src/frameworks/reflection/cli_declarations.h:48</a></p></article></details></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/reflection/cli_declarations.h">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

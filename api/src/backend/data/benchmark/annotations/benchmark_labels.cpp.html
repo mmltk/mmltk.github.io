@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/backend/data/benchmark/annotations/benchmark_labels.cpp · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/backend/data/benchmark/annotations/benchmark_labels.cpp.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/backend/data/benchmark/annotations/benchmark_labels.cpp.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/backend/data/benchmark/annotations/benchmark_labels.cpp · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/backend/data/benchmark/annotations/benchmark_labels.cpp.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/backend/data/benchmark/annotations/benchmark_labels.cpp.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/backend/data/benchmark/annotations/benchmark_labels.cpp · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/backend/data/benchmark/annotations/benchmark_labels.cpp.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/backend/data/benchmark/annotations/benchmark_labels.cpp.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/backend/data/benchmark/annotations/benchmark_labels.cpp.html#breadcrumbs"},"description":"Declarations and implementations in src/backend/data/benchmark/annotations/benchmark_labels.cpp.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/backend/data/benchmark/annotations/benchmark_labels.cpp.html#article"},"name":"src/backend/data/benchmark/annotations/benchmark_labels.cpp · MMLTK API","url":"https://mmltk.github.io/api/src/backend/data/benchmark/annotations/benchmark_labels.cpp.html"},{"@id":"https://mmltk.github.io/api/src/backend/data/benchmark/annotations/benchmark_labels.cpp.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/backend/data/benchmark/annotations/benchmark_labels.cpp.","headline":"src/backend/data/benchmark/annotations/benchmark_labels.cpp","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/backend/data/benchmark/annotations/benchmark_labels.cpp.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/backend/data/benchmark/annotations/benchmark_labels.cpp.html"},{"@id":"https://mmltk.github.io/api/src/backend/data/benchmark/annotations/benchmark_labels.cpp.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/backend/data/","name":"src/backend/data","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/backend/data/benchmark/annotations/benchmark_labels.cpp.html","name":"benchmark_labels.cpp","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/backend/data/">src/backend/data</a> / benchmark_labels.cpp<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>benchmark_labels.cpp</h1><span id="s-6e71429ff20ee61a"></span><details class="member"><summary><code>project_labels</code> Projects detections and masks onto the resized canvas and counts the entire required payload even after a capacity failure.</summary><article id="s-4ce68819bd655d5a" data-symbol-id="native-6e522c32c5ac40ddca624b0247c2f7a3"><h2><a href="#s-4ce68819bd655d5a">mmltk::<wbr>backend::<wbr>data::<wbr>benchmark_internal::<wbr>(anonymous namespace)::<wbr>project_labels</a></h2><p class="brief">Projects detections and masks onto the resized canvas and counts the entire required payload
+even after a capacity failure.</p><pre class="signature"><code><span class="keyword">template</span> &lt;<span class="keyword">class</span> Chunk&gt;
+<span class="keyword">void</span> project_labels(<span class="keyword">const</span> <a href="/api/datasets/internal/normalizedannotationreadview.html">NormalizedAnnotationReadView</a>&amp; index, std::size_t position,
+                    std::pair&lt;std::uint32_t, std::uint32_t&gt; dimensions, std::uint32_t resolution,
+                    <a href="/api/imaging/imageresizemode.html">mmltk::backend::imaging::resample::ImageResizeMode</a> resize_mode,
+                    <a href="/api/datasets/internal/benchmarklabelworkspace.html">BenchmarkLabelWorkspace</a>&amp; workspace, Chunk&amp; chunk,
+                    <a href="/api/shared/cancellationobservation.html">mmltk::common::concurrency::CancellationObservation</a> cancel_requested)</code></pre><h3>Parameters</h3><dl><dt data-argument="index"><code><span class="keyword">const</span> <a href="/api/datasets/internal/normalizedannotationreadview.html">NormalizedAnnotationReadView</a>&amp; index</code></dt><dt data-argument="position"><code>std::size_t position</code></dt><dt data-argument="dimensions"><code>std::pair&lt;std::uint32_t, std::uint32_t&gt; dimensions</code></dt><dt data-argument="resolution"><code>std::uint32_t resolution</code></dt><dt data-argument="resize_mode"><code><a href="/api/imaging/imageresizemode.html">mmltk::backend::imaging::resample::ImageResizeMode</a> resize_mode</code></dt><dt data-argument="workspace"><code><a href="/api/datasets/internal/benchmarklabelworkspace.html">BenchmarkLabelWorkspace</a>&amp; workspace</code></dt><dt data-argument="chunk"><code>Chunk&amp; chunk</code></dt><dt data-argument="cancel_requested"><code><a href="/api/shared/cancellationobservation.html">mmltk::common::concurrency::CancellationObservation</a> cancel_requested</code></dt></dl><p class="meta" data-pagefind-ignore>C++ · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/annotations/benchmark_labels.cpp#L24">src/backend/data/benchmark/annotations/benchmark_labels.cpp:24</a></p></article></details><span id="s-9a494100734d9d08"></span><details class="member"><summary><code>common_math</code> Checks arithmetic for mask offsets, instance counts and required output bytes.</summary><article id="s-1a11c444b188b2c4" data-symbol-id="native-2f6870369e712b289731b5dcc59db3e6"><h2><a href="#s-1a11c444b188b2c4">mmltk::<wbr>backend::<wbr>data::<wbr>benchmark_internal::<wbr>(anonymous namespace)::<wbr>project_labels()::<wbr>common_math</a></h2><p class="brief">Checks arithmetic for mask offsets, instance counts and required output bytes.</p><pre class="signature"><code>namespace common_math = mmltk::common::math;</code></pre><p class="meta" data-pagefind-ignore>C++ · namespace-alias · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/annotations/benchmark_labels.cpp#L31">src/backend/data/benchmark/annotations/benchmark_labels.cpp:31</a></p></article></details><div class="source-entry" id="s-de54599665a27c79" data-pagefind-ignore><a href="/api/datasets/internal/projection.html#s-79ee5f54c85b2561">mmltk::backend::data::benchmark_internal::compile_benchmark_image_labels_reused()::Projection</a> <small>· struct · line 126</small></div><div class="source-entry" id="s-de8ee8c5c51e2357" data-pagefind-ignore><a href="/api/datasets/internal/projection.html#s-722ea100d5c98b37">mmltk::backend::data::benchmark_internal::compile_benchmark_image_labels_reused()::Projection::width</a> <small>· field · line 128</small></div><div class="source-entry" id="s-f36446433e83ef4c" data-pagefind-ignore><a href="/api/datasets/internal/projection.html#s-891be92cd829cdcf">mmltk::backend::data::benchmark_internal::compile_benchmark_image_labels_reused()::Projection::height</a> <small>· field · line 130</small></div><div class="source-entry" id="s-2fc70f07bbdc9526" data-pagefind-ignore><a href="/api/datasets/internal/projection.html#s-7a6b4a40d58c61b6">mmltk::backend::data::benchmark_internal::compile_benchmark_image_labels_reused()::Projection::dropped</a> <small>· field · line 132</small></div><div class="source-entry" id="s-738bafd31c204c51" data-pagefind-ignore><a href="/api/datasets/internal/projection.html#s-1b315f1eaed9f4f5">mmltk::backend::data::benchmark_internal::compile_benchmark_image_labels_reused()::Projection::labels</a> <small>· field · line 134</small></div><div class="source-entry" id="s-c8acdcf57162e542" data-pagefind-ignore><a href="/api/datasets/internal/projection.html#s-7cd724864531ae03">mmltk::backend::data::benchmark_internal::compile_benchmark_image_labels_reused()::Projection::runs</a> <small>· field · line 136</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/annotations/benchmark_labels.cpp">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

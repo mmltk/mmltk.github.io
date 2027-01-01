@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/common/system/cpu_affinity.h · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/common/system/cpu_affinity.h.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/common/system/cpu_affinity.h.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/common/system/cpu_affinity.h · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/common/system/cpu_affinity.h.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/common/system/cpu_affinity.h.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/common/system/cpu_affinity.h · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/common/system/cpu_affinity.h.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/common/system/cpu_affinity.h.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/common/system/cpu_affinity.h.html#breadcrumbs"},"description":"Declarations and implementations in src/common/system/cpu_affinity.h.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/common/system/cpu_affinity.h.html#article"},"name":"src/common/system/cpu_affinity.h · MMLTK API","url":"https://mmltk.github.io/api/src/common/system/cpu_affinity.h.html"},{"@id":"https://mmltk.github.io/api/src/common/system/cpu_affinity.h.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/common/system/cpu_affinity.h.","headline":"src/common/system/cpu_affinity.h","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/common/system/cpu_affinity.h.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/common/system/cpu_affinity.h.html"},{"@id":"https://mmltk.github.io/api/src/common/system/cpu_affinity.h.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/common/system/","name":"src/common/system","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/common/system/cpu_affinity.h.html","name":"cpu_affinity.h","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/common/system/">src/common/system</a> / cpu_affinity.h<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>cpu_affinity.h</h1><div class="source-entry" id="s-1b289a6e73d88f70" data-pagefind-ignore><a href="/api/shared/cpuaffinity.html#s-8edcb7f7bc30956e">mmltk::common::system::CpuAffinity</a> <small>· class · line 12</small></div><div class="source-entry" id="s-4be91bcaebbc30b6" data-pagefind-ignore><a href="/api/shared/cpuaffinity/cpuaffinity.html#s-d2f7f3561c7ce318">mmltk::common::system::CpuAffinity::CpuAffinity</a> <small>· function · line 15</small></div><div class="source-entry" id="s-18d1e202a0d8a9a1" data-pagefind-ignore><a href="/api/shared/cpuaffinity/capture.html#s-458b5b6a91972c35">mmltk::common::system::CpuAffinity::capture</a> <small>· function · line 18</small></div><div class="source-entry" id="s-a4780c86cf88cb4e" data-pagefind-ignore><a href="/api/shared/cpuaffinity/try_capture.html#s-d31d6b6c1f969613">mmltk::common::system::CpuAffinity::try_capture</a> <small>· function · line 23</small></div><div class="source-entry" id="s-252972f6a12d4e00" data-pagefind-ignore><a href="/api/shared/cpuaffinity/recapture.html#s-81b99463a4015d5d">mmltk::common::system::CpuAffinity::recapture</a> <small>· function · line 25</small></div><div class="source-entry" id="s-c238c5678f72e12e" data-pagefind-ignore><a href="/api/shared/cpuaffinity/assign.html#s-64c6866caa4438d7">mmltk::common::system::CpuAffinity::assign</a> <small>· function · line 27</small></div><div class="source-entry" id="s-1ba2bb8dfb012657" data-pagefind-ignore><a href="/api/shared/cpuaffinity/apply.html#s-4fafaa2c80ce101e">mmltk::common::system::CpuAffinity::apply</a> <small>· function · line 29</small></div><div class="source-entry" id="s-3fb4599f16d1d4de" data-pagefind-ignore><a href="/api/shared/cpuaffinity/capacity.html#s-d0e9a982ab440c6e">mmltk::common::system::CpuAffinity::capacity</a> <small>· function · line 31</small></div><div class="source-entry" id="s-7b768431df27f24e" data-pagefind-ignore><a href="/api/shared/cpuaffinity/count.html#s-3909fd4b9d532152">mmltk::common::system::CpuAffinity::count</a> <small>· function · line 33</small></div><div class="source-entry" id="s-b0c62226980f0ea5" data-pagefind-ignore><a href="/api/shared/cpuaffinity/cpus.html#s-682ca1c4ab60bd36">mmltk::common::system::CpuAffinity::cpus</a> <small>· function · line 35</small></div><div class="source-entry" id="s-098ba5f7aad3ae7f" data-pagefind-ignore><a href="/api/shared/cpuaffinity/operator.html#s-13571fc83619781e">mmltk::common::system::CpuAffinity::operator==</a> <small>· function · line 37</small></div><div class="source-entry" id="s-3ca46a56d75d0e04" data-pagefind-ignore><a href="/api/shared/internal/cpuaffinity/deleter.html#s-b54564ae775c37bf">mmltk::common::system::CpuAffinity::Deleter</a> <small>· struct · line 41</small></div><div class="source-entry" id="s-99dee83a68816bce" data-pagefind-ignore><a href="/api/shared/internal/cpuaffinity/deleter.html#s-7d0fec7e8bce1ab7">mmltk::common::system::CpuAffinity::Deleter::operator()</a> <small>· function · line 43</small></div><div class="source-entry" id="s-02e32a037c343237" data-pagefind-ignore><a href="/api/shared/cpuaffinity.html#s-96fdbf8846ea2c4f">mmltk::common::system::CpuAffinity::requested_</a> <small>· field · line 47</small></div><div class="source-entry" id="s-99a7e6748254bd89" data-pagefind-ignore><a href="/api/shared/cpuaffinity.html#s-c3ab3c5929af30f5">mmltk::common::system::CpuAffinity::bytes_</a> <small>· field · line 49</small></div><div class="source-entry" id="s-0fbb474040aa617b" data-pagefind-ignore><a href="/api/shared/cpuaffinity.html#s-1b1df5cd89f71540">mmltk::common::system::CpuAffinity::mask_</a> <small>· field · line 51</small></div><div class="source-entry" id="s-dcebf257d6c66ed5" data-pagefind-ignore><a href="/api/shared/allowed_cpu_set.html#s-5ebc14d39bfd30f4">mmltk::common::system::allowed_cpu_set</a> <small>· function · line 56</small></div><div class="source-entry" id="s-f9fbac6345a466b4" data-pagefind-ignore><a href="/api/shared/parse_cpu_list.html#s-a8678c5ba42ddffc">mmltk::common::system::parse_cpu_list</a> <small>· function · line 59</small></div><div class="source-entry" id="s-7d5c46d28a18f762" data-pagefind-ignore><a href="/api/shared/resolve_cpu_affinity.html#s-023935ea77d1a9cc">mmltk::common::system::resolve_cpu_affinity</a> <small>· function · line 61</small></div><div class="source-entry" id="s-46ef6ebf89ad5be5" data-pagefind-ignore><a href="/api/shared/format_cpu_list.html#s-792a117595700ba0">mmltk::common::system::format_cpu_list</a> <small>· function · line 64</small></div><div class="source-entry" id="s-fc10e839e9c955d0" data-pagefind-ignore><a href="/api/shared/set_thread_affinity.html#s-faef9e525493f778">mmltk::common::system::set_thread_affinity</a> <small>· function · line 67</small></div><div class="source-entry" id="s-0ffd3f50c9602a40" data-pagefind-ignore><a href="/api/shared/pin_thread_to_cpu.html#s-009619197f51d24d">mmltk::common::system::pin_thread_to_cpu</a> <small>· function · line 70</small></div><div class="source-entry" id="s-8b07a9d1eeeaed4c" data-pagefind-ignore><a href="/api/shared/set_thread_name.html#s-a8199f3191fba585">mmltk::common::system::set_thread_name</a> <small>· function · line 73</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/system/cpu_affinity.h">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

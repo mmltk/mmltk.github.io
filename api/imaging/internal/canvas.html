@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canvas · struct · Imaging and upscaling · MMLTK API</title>
+<meta name="description" content="Map source content into a padded destination canvas.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/imaging/internal/canvas.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Canvas · struct · Imaging and upscaling · MMLTK API">
+<meta property="og:description" content="Map source content into a padded destination canvas.">
+<meta property="og:url" content="https://mmltk.github.io/api/imaging/internal/canvas.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Canvas · struct · Imaging and upscaling · MMLTK API">
+<meta name="twitter:description" content="Map source content into a padded destination canvas.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/imaging/internal/canvas.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/imaging/internal/canvas.html#breadcrumbs"},"description":"Map source content into a padded destination canvas.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/imaging/internal/canvas.html#article"},"name":"Canvas · struct · Imaging and upscaling · MMLTK API","url":"https://mmltk.github.io/api/imaging/internal/canvas.html"},{"@id":"https://mmltk.github.io/api/imaging/internal/canvas.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Map source content into a padded destination canvas.","headline":"Canvas · struct · Imaging and upscaling","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/imaging/internal/canvas.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/imaging/internal/canvas.html"},{"@id":"https://mmltk.github.io/api/imaging/internal/canvas.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/imaging/","name":"Imaging and upscaling","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/imaging/rasterization/","name":"Rasterization","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/imaging/internal/canvas.html","name":"Canvas","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><div class="topics"><a href="/api/imaging/upscaling/">Upscaling</a><a href="/api/imaging/rasterization/" aria-current="location">Rasterization</a><a href="/api/imaging/image-processing/">Image processing</a></div><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/imaging/">Imaging and upscaling</a> / <a href="/api/imaging/rasterization/">Rasterization</a> / Canvas<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">Canvas</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Imaging and upscaling · Implementation detail</div><article id="s-f1b53e3d8bc9139c" data-symbol-id="native-e3f35d8465354d681a0637010199e390"><h2><a href="#s-f1b53e3d8bc9139c">mmltk::<wbr>backend::<wbr>imaging::<wbr>raster::<wbr>detail::<wbr>assist::<wbr>Canvas</a></h2><p class="brief">Map source content into a padded destination canvas.</p><pre class="signature"><code><span class="keyword">struct</span> Canvas</code></pre><p class="meta" data-pagefind-ignore>C++ · record · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/assist/image_assist_cuda.h#L42">src/backend/imaging/raster/assist/image_assist_cuda.h:42</a></p></article><h2 id="fields">Fields</h2><details class="member"><summary><code>width</code> Total output columns including padding.</summary><article id="s-01affe8abfccfbe6" data-symbol-id="native-27111ec87402804424cb295b5c06a9fd"><h2><a href="#s-01affe8abfccfbe6">mmltk::<wbr>backend::<wbr>imaging::<wbr>raster::<wbr>detail::<wbr>assist::<wbr>Canvas::<wbr>width</a></h2><p class="brief">Total output columns including padding.</p><pre class="signature"><code>unsigned width;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/assist/image_assist_cuda.h#L44">src/backend/imaging/raster/assist/image_assist_cuda.h:44</a></p></article></details><details class="member"><summary><code>height</code> Total output rows including padding.</summary><article id="s-c19d862022dd1e48" data-symbol-id="native-0811ec44f0d2b53856e7e3530fee35b0"><h2><a href="#s-c19d862022dd1e48">mmltk::<wbr>backend::<wbr>imaging::<wbr>raster::<wbr>detail::<wbr>assist::<wbr>Canvas::<wbr>height</a></h2><p class="brief">Total output rows including padding.</p><pre class="signature"><code>unsigned height;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/assist/image_assist_cuda.h#L46">src/backend/imaging/raster/assist/image_assist_cuda.h:46</a></p></article></details><details class="member"><summary><code>content</code> Destination region occupied by projected source data.</summary><article id="s-387cab5aca5f1753" data-symbol-id="native-b8e2a1b71368c8e728fc98656a06f6c1"><h2><a href="#s-387cab5aca5f1753">mmltk::<wbr>backend::<wbr>imaging::<wbr>raster::<wbr>detail::<wbr>assist::<wbr>Canvas::<wbr>content</a></h2><p class="brief">Destination region occupied by projected source data.</p><pre class="signature"><code><a href="/api/imaging/internal/rect.html">Rect</a> content;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/assist/image_assist_cuda.h#L48">src/backend/imaging/raster/assist/image_assist_cuda.h:48</a></p></article></details><details class="member"><summary><code>source_x</code> First sampled source column.</summary><article id="s-4a1e9e5b4fdf399c" data-symbol-id="native-80c3e9845a0d14c2fc254bac65a2e0ae"><h2><a href="#s-4a1e9e5b4fdf399c">mmltk::<wbr>backend::<wbr>imaging::<wbr>raster::<wbr>detail::<wbr>assist::<wbr>Canvas::<wbr>source_x</a></h2><p class="brief">First sampled source column.</p><pre class="signature"><code>unsigned source_x{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/assist/image_assist_cuda.h#L50">src/backend/imaging/raster/assist/image_assist_cuda.h:50</a></p></article></details><details class="member"><summary><code>source_y</code> First sampled source row.</summary><article id="s-d6def342ee30c664" data-symbol-id="native-c07afdf1fe39489bfb066267c3c645d3"><h2><a href="#s-d6def342ee30c664">mmltk::<wbr>backend::<wbr>imaging::<wbr>raster::<wbr>detail::<wbr>assist::<wbr>Canvas::<wbr>source_y</a></h2><p class="brief">First sampled source row.</p><pre class="signature"><code>unsigned source_y{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/assist/image_assist_cuda.h#L52">src/backend/imaging/raster/assist/image_assist_cuda.h:52</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/gpu-execution.html">Handbook · GPU execution</a></li><li><a href="/api/src/backend/imaging/raster/assist/image_assist_cuda.h.html">src/backend/imaging/raster/assist/image_assist_cuda.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-f1b53e3d8bc9139c">Declaration</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models · MMLTK API</title>
+<meta name="description" content="Select a checkpoint, check its class catalog and resolve the model configuration shared by training and inference.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/models/">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Models · MMLTK API">
+<meta property="og:description" content="Select a checkpoint, check its class catalog and resolve the model configuration shared by training and inference.">
+<meta property="og:url" content="https://mmltk.github.io/api/models/">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Models · MMLTK API">
+<meta name="twitter:description" content="Select a checkpoint, check its class catalog and resolve the model configuration shared by training and inference.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/models/","@type":"CollectionPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/models/#breadcrumbs"},"description":"Select a checkpoint, check its class catalog and resolve the model configuration shared by training and inference.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"name":"Models · MMLTK API","url":"https://mmltk.github.io/api/models/"},{"@id":"https://mmltk.github.io/api/models/#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/","name":"Models","position":3}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/" aria-current="location">Models</a><div class="topics"><a href="/api/models/selection/">Selection</a><a href="/api/models/rf-detr/">RF-DETR</a><a href="/api/models/configuration-and-presets/">Configuration and presets</a><a href="/api/models/checkpoints-and-weights/">Checkpoints and weights</a><a href="/api/models/neural-network-layers/">Neural network layers</a></div><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / Models<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>Models</h1><p class="lead">Select a checkpoint, check its class catalog and resolve the model configuration shared by training and inference.</p><h2 id="workflow">Workflow</h2><figure class="flow" aria-label="Workflow" data-pagefind-ignore><svg width="217pt" height="203pt"
+ viewBox="0.00 0.00 217.20 203.20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(3.6 199.6)">
+<title>%3</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="lightgrey" stroke="black" d="M133.67,-196C133.67,-196 69.33,-196 69.33,-196 64.17,-196 59,-190.83 59,-185.67 59,-185.67 59,-175.33 59,-175.33 59,-170.17 64.17,-165 69.33,-165 69.33,-165 133.67,-165 133.67,-165 138.83,-165 144,-170.17 144,-175.33 144,-175.33 144,-185.67 144,-185.67 144,-190.83 138.83,-196 133.67,-196"/>
+<text text-anchor="middle" x="101.5" y="-177.1" font-family="DejaVu Sans" font-size="13.00">Workflow</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<g id="a_node2"><a href="/api/models/modelsystem.html" aria-label="ModelSystem">
+<path fill="lightgrey" stroke="black" d="M147.67,-144C147.67,-144 55.33,-144 55.33,-144 50.17,-144 45,-138.83 45,-133.67 45,-133.67 45,-123.33 45,-123.33 45,-118.17 50.17,-113 55.33,-113 55.33,-113 147.67,-113 147.67,-113 152.83,-113 158,-118.17 158,-123.33 158,-123.33 158,-133.67 158,-133.67 158,-138.83 152.83,-144 147.67,-144"/>
+<text text-anchor="middle" x="101.5" y="-125.1" font-family="DejaVu Sans" font-size="13.00">ModelSystem</text>
+</a>
+</g>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M101.5,-164.77C101.5,-160.33 101.5,-155.37 101.5,-150.61"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="103.67,-150.5 101.5,-144.3 99.33,-150.5 103.67,-150.5"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<g id="a_node3"><a href="/api/models/modelartifactadmission.html" aria-label="ModelArtifactAdmission">
+<path fill="lightgrey" stroke="black" d="M181.67,-92C181.67,-92 21.33,-92 21.33,-92 16.17,-92 11,-86.83 11,-81.67 11,-81.67 11,-71.33 11,-71.33 11,-66.17 16.17,-61 21.33,-61 21.33,-61 181.67,-61 181.67,-61 186.83,-61 192,-66.17 192,-71.33 192,-71.33 192,-81.67 192,-81.67 192,-86.83 186.83,-92 181.67,-92"/>
+<text text-anchor="middle" x="101.5" y="-73.1" font-family="DejaVu Sans" font-size="13.00">ModelArtifactAdmission</text>
+</a>
+</g>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M101.5,-112.77C101.5,-108.33 101.5,-103.37 101.5,-98.61"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="103.67,-98.5 101.5,-92.3 99.33,-98.5 103.67,-98.5"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<g id="a_node4"><a href="/api/prediction/" aria-label="Prediction">
+<path fill="lightgrey" stroke="black" d="M80.67,-35.5C80.67,-35.5 10.33,-35.5 10.33,-35.5 5.17,-35.5 0,-30.33 0,-25.17 0,-25.17 0,-14.83 0,-14.83 0,-9.67 5.17,-4.5 10.33,-4.5 10.33,-4.5 80.67,-4.5 80.67,-4.5 85.83,-4.5 91,-9.67 91,-14.83 91,-14.83 91,-25.17 91,-25.17 91,-30.33 85.83,-35.5 80.67,-35.5"/>
+<text text-anchor="middle" x="45.5" y="-16.6" font-family="DejaVu Sans" font-size="13.00">Prediction</text>
+</a>
+</g>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M86.49,-60.9C79.96,-54.54 72.23,-47.01 65.24,-40.21"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="66.51,-38.41 60.55,-35.65 63.48,-41.52 66.51,-38.41"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<g id="a_node5"><a href="/api/deployment/" aria-label="Deployment and export">
+<path fill="lightgrey" stroke="black" d="M198,-40C198,-40 117,-40 117,-40 111,-40 105,-34 105,-28 105,-28 105,-12 105,-12 105,-6 111,0 117,0 117,0 198,0 198,0 204,0 210,-6 210,-12 210,-12 210,-28 210,-28 210,-34 204,-40 198,-40"/>
+<text text-anchor="middle" x="157.5" y="-23.6" font-family="DejaVu Sans" font-size="13.00">Deployment</text>
+<text text-anchor="middle" x="157.5" y="-9.6" font-family="DejaVu Sans" font-size="13.00">and export</text>
+</a>
+</g>
+</g>
+<!-- n2&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M116.51,-60.9C121.57,-55.97 127.36,-50.33 132.96,-44.88"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="134.67,-46.24 137.6,-40.36 131.65,-43.13 134.67,-46.24"/>
+</g>
+</g>
+</svg>
+</figure><h2 id="entry-points">Entry points</h2><table class="catalog"><thead><tr><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/models/modelsystem.html">ModelSystem</a></td><td>Owns interactive model selection and supplies independent admissions to workflows.</td></tr><tr><td><a href="/api/models/modelartifactadmission.html">ModelArtifactAdmission</a></td><td>Retains private file evidence alongside the public model selection.</td></tr></tbody></table><h2 id="topics">Topics</h2><ul><li><a href="/api/models/selection/">Selection</a> <small>(15)</small></li><li><a href="/api/models/rf-detr/">RF-DETR</a> <small>(158)</small></li><li><a href="/api/models/configuration-and-presets/">Configuration and presets</a> <small>(313)</small></li><li><a href="/api/models/checkpoints-and-weights/">Checkpoints and weights</a> <small>(41)</small></li><li><a href="/api/models/neural-network-layers/">Neural network layers</a> <small>(139)</small></li></ul></div>
+    <footer><a href="/docs/rfdetr-workflows.html">Handbook · RF-DETR workflows</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#workflow">Workflow</a><a href="#entry-points">Entry points</a><a href="#topics">Topics</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

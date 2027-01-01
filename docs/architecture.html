@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture and source guide · MMLTK</title>
+<meta name="description" content="Find the MMLTK source files behind each workflow and trace how C++ systems send state and GPU images to the Rust and Iced desktop.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/architecture.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Architecture and source guide · MMLTK">
+<meta property="og:description" content="Find the MMLTK source files behind each workflow and trace how C++ systems send state and GPU images to the Rust and Iced desktop.">
+<meta property="og:url" content="https://mmltk.github.io/docs/architecture.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Architecture and source guide · MMLTK">
+<meta name="twitter:description" content="Find the MMLTK source files behind each workflow and trace how C++ systems send state and GPU images to the Rust and Iced desktop.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/architecture.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/architecture.html#breadcrumbs"},"description":"Find the MMLTK source files behind each workflow and trace how C++ systems send state and GPU images to the Rust and Iced desktop.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/architecture.html#article"},"name":"Architecture and source guide · MMLTK","url":"https://mmltk.github.io/docs/architecture.html"},{"@id":"https://mmltk.github.io/docs/architecture.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Architecture","description":"Find the MMLTK source files behind each workflow and trace how C++ systems send state and GPU images to the Rust and Iced desktop.","headline":"Architecture and source guide","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/architecture.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/architecture.html"},{"@id":"https://mmltk.github.io/docs/architecture.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/architecture.html","name":"Source guide","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html" aria-current="page">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Source guide<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="architecture-and-source-guide">Architecture and source guide</h1>
+<p>Start with the <a href="/docs/CONTRACT.html#ownership">ownership matrix</a>. Find the system
+that can accept or reject the change. Follow the data across a boundary
+only when the change affects a consumer.</p>
+<pre><code><span class="text plain">CLI ────────────────────────────────┐
+                                    v
+Iced ── request ──&gt; native system → backend → artifact
+  ↑                     │
+  ├── reply or event ───┤
+  └── paired image ← Presentation ← retained product
+</span></code></pre>
+<h2 id="entrypoints-and-application-construction">Entrypoints and application construction</h2>
+<table><thead><tr><th>Start here</th><th>To change</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/mmltk.cpp">Repository wrapper</a></td><td>Containers, cache selection and <a href="/docs/build.html">build commands</a></td></tr>
+<tr><td><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/cli/cli.cpp">CLI</a> and <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/cli/rfdetr_cli.cpp">RF-DETR CLI</a></td><td>Which requests a command admits and how it starts work</td></tr>
+<tr><td><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/desktop/browser_runtime_entry.cpp">Desktop entry</a></td><td>Packaged browser host, process launch and shared storage lifetime</td></tr>
+<tr><td><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/shell/application_shell.cpp">Shell</a></td><td>Startup, browser replacement, shutdown and failure barriers</td></tr>
+<tr><td><a href="/api/src/frontend/iced/src/app.rs.html">Iced application</a></td><td>Browser-side initialization, input and reduction</td></tr>
+</tbody></table>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/shell/application_system_storage.cpp">System storage</a>
+constructs the live systems. <a href="/api/src/controller/application_systems.h.html">Composition</a>
+borrows them so dispatch, events and generated bindings share one set of
+owners. When adding a worker, register its position in the
+<a href="/api/src/controller/shell/application_shutdown_order.h.html">shutdown order</a>.
+The compile-time check catches omissions and duplicates.</p>
+<p>On exit, close admission and signal stops before joining. After Firefox
+exits, mark the peer lost and settle settings setup and capture. Presentation
+must release its image reads before Live releases their backing. A closed
+window alone tells you nothing about the last GPU read.</p>
+<h2 id="native-domain-work">Native domain work</h2>
+<p>Use a <a href="https://github.com/rlewkowicz/mmltk/tree/main/src/controller/subsystems">controller subsystem</a> to admit requests,
+retain state, cancel work and publish outcomes. Put reusable computation in
+<a href="https://github.com/rlewkowicz/mmltk/tree/main/src/backend">backend</a> so both desktop and CLI can use it. Share
+<a href="https://github.com/rlewkowicz/mmltk/tree/main/src/controller/services">services</a> for persistence, files and external
+processes. Keep the workflow's decision to accept or reject a result with
+the system that requested it.</p>
+<h3 id="dataset-owners">Dataset owners</h3>
+<pre><code><span class="text plain">source → acquire and normalize → compile → publish an index and payloads
+                                         ↓
+                      Explore ← open a generation → training and validation
+</span></code></pre>
+<p>Follow <a href="https://github.com/rlewkowicz/mmltk/tree/main/src/backend/data/compiler">compilation</a> when samples are missing,
+<a href="https://github.com/rlewkowicz/mmltk/tree/main/src/backend/data/compiled">compiled data</a> for index and payload meaning,
+<a href="https://github.com/rlewkowicz/mmltk/tree/main/src/backend/data/loading">loading</a> for reader scheduling and
+<a href="https://github.com/rlewkowicz/mmltk/tree/main/src/backend/data/storage">storage</a> for transfer and retirement. An open
+reader needs a consistent generation even during repair. See
+<a href="/docs/compile-execution.html">compilation</a> and <a href="/docs/datasets.html">dataset formats</a>.</p>
+<h3 id="model-and-media-owners">Model and media owners</h3>
+<table><thead><tr><th>Decision</th><th>Owner</th></tr></thead><tbody>
+<tr><td>Which class or checkpoint a selection means</td><td><a href="/api/src/controller/subsystems/system/model_system.h.html">Model system</a> and <a href="https://github.com/rlewkowicz/mmltk/tree/main/src/backend/models/catalog">model catalog</a></td></tr>
+<tr><td>How to train, validate and resume</td><td><a href="https://github.com/rlewkowicz/mmltk/tree/main/src/backend/models/rfdetr/training">Training</a> and <a href="/docs/rfdetr-workflows.html">workflow decisions</a></td></tr>
+<tr><td>How an admitted artifact becomes predictions or deployment output</td><td><a href="https://github.com/rlewkowicz/mmltk/tree/main/src/backend/models/rfdetr/inference">Inference</a> and <a href="https://github.com/rlewkowicz/mmltk/tree/main/src/backend/models/rfdetr/export">export</a></td></tr>
+<tr><td>How to preserve frame order, timestamps and audio</td><td><a href="https://github.com/rlewkowicz/mmltk/tree/main/src/backend/media/video">Video input and output</a></td></tr>
+</tbody></table>
+<h3 id="live-capture">Live capture</h3>
+<pre><code><span class="text plain">screen or camera → complete source generation → inference crops → joined analysis
+                            │                                       │
+                            └─────────── clean image ──────&gt; review and samples
+                                                                    │
+                                                    paired display product
+</span></code></pre>
+<h4 id="source-admission">Source admission</h4>
+<p><a href="https://github.com/rlewkowicz/mmltk/tree/main/src/controller/subsystems/live">Live</a> owns the run and its capture GPU.
+<a href="https://github.com/rlewkowicz/mmltk/tree/main/src/backend/media/capture">Capture</a> acquires input. Check permission and
+the selected <a href="/docs/gpu-dma.html">transfer route</a> first. A source change can invalidate
+a saved crop. Keep the original region editable until the user commits
+a valid mapping.</p>
+<h4 id="frame-processing">Frame processing</h4>
+<p><a href="https://github.com/rlewkowicz/mmltk/tree/main/src/backend/media/live">Live processing</a> can replace waiting frames.
+Once a consumer has acquired an image, keep it until the last read completes.
+All crops for a result share one generation. Join in source coordinates
+before tracking or display. To diagnose delay, separate source arrival,
+analysis, optional pacing and <a href="/docs/gui-interaction.html#reading-live-ttd">presentation</a>.</p>
+<h3 id="sample-collection-and-review">Sample collection and review</h3>
+<p><a href="https://github.com/rlewkowicz/mmltk/tree/main/src/backend/media/live/samples">Automatic collection</a> and
+<a href="https://github.com/rlewkowicz/mmltk/tree/main/src/controller/subsystems/annotation">reviewed edits</a> publish clean
+pixels with corresponding labels through the
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/directory_writer.cpp">Directory writer</a>. Keep the
+sample's geometry and original model evidence available even when overlays
+change. See <a href="/docs/live-samples.html">collection and review</a>.</p>
+<h2 id="workflow-output-and-media-handoffs">Workflow output and media handoffs</h2>
+<p>Freeze the destination and saving policy at admission. Keep draft settings,
+the reserved directory and actually published artifacts distinct. Check the
+<a href="/api/src/controller/contracts/workflow/workflow_output.h.html">workflow output declaration</a>
+and <a href="/api/src/controller/services/training/run_output.h.html">run reservation</a> if the
+UI reports a different destination from the writer.</p>
+<p>A prediction pass can feed preview, samples and a movie. Keep source timing
+through decoding and encoding, and retain borrowed reads until the writer has
+copied or consumed them. A partial output and a successful run are separate
+outcomes. See <a href="/docs/rfdetr-workflows.html">prediction output</a>.</p>
+<h2 id="shared-native-facilities">Shared native facilities</h2>
+<ul>
+<li>Use the existing <a href="/api/src/common/concurrency/worker_pool.h.html">worker pool</a>
+when a system owns one. For a standalone pass, use
+<a href="/api/src/common/concurrency/parallel_range.h.html">parallel ranges</a>. Keep borrowed
+state alive through every callback, including after an error or cancellation.</li>
+<li>Put common <a href="https://github.com/rlewkowicz/mmltk/tree/main/src/common/io">I/O</a> and <a href="https://github.com/rlewkowicz/mmltk/tree/main/src/common/system">host policy</a>
+below workflows. Use the <a href="https://github.com/rlewkowicz/mmltk/tree/main/src/frameworks/gpu">GPU framework</a> for
+placement and completion. A notification can wake a consumer without
+proving the underlying work has retired.</li>
+<li>Keep diagnostics optional. Use <a href="/docs/logging.html">logging</a> to follow existing
+identities across a handoff. An observation never transfers ownership.</li>
+</ul>
+<h2 id="reflected-value-and-persistence-boundaries">Reflected value and persistence boundaries</h2>
+<p>Define a value and its admissible range at its <a href="/docs/reflection.html">native owner</a>.
+Registration supplies the information used by validation, serialization
+and code generation. Keep file naming, compatibility and repair with the
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/contracts/settings/gui_settings.cpp">persisted format</a>.
+A change to a wire projection must leave saved files interpretable.</p>
+<p>For an edit that appears to work until relaunch, follow the setting from
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/contracts/settings/gui_settings_mutation.cpp">admission</a>
+to persistence, then reopen it. For a stale control, check the
+<a href="/docs/application-wire.html#generated-replies-and-constraints">generated projection</a>
+and the reducer first.</p>
+<h2 id="nativerust-boundary">Native/Rust boundary</h2>
+<p><a href="https://github.com/rlewkowicz/mmltk/tree/main/src/frameworks/transport">Browser transport</a> carries logical state.
+The <a href="https://github.com/rlewkowicz/mmltk/tree/main/src/frontend/iced/src/view_model">Rust model</a> owns drafts, selection,
+focus and pending requests. A reducer can accept a newer snapshot before an
+earlier request settles. Keep the request's correlation until its reply.
+See <a href="/docs/application-wire.html">connection and recovery</a>.</p>
+<h3 id="studio-and-the-iced-view-tree">Studio and the Iced view tree</h3>
+<p><a href="/docs/studio.html">Studio</a> compiles <a href="https://github.com/rlewkowicz/mmltk/tree/main/src/frontend/iced/site">templates</a>
+and <a href="/docs/studio-css.html">styles</a> into Iced. The
+<a href="https://github.com/rlewkowicz/mmltk/tree/main/src/frontend/iced/src/view">view owner</a> supplies state and allowed
+actions. Use a layout for moving a group, a typed template for adding
+a control and a native declaration for changing what an edit means.
+The <a href="/docs/layout.html">workspace atlas</a> maps rendered regions to those owners.</p>
+<h3 id="training-plots">Training plots</h3>
+<p>Follow <a href="/api/src/frontend/iced/src/view/metrics/sources.rs.html">data sources</a>,
+<a href="/api/src/frontend/iced/src/view/metrics/history.rs.html">history</a> and the
+<a href="/api/src/frontend/iced/src/view/metrics/chart.rs.html">chart</a>. The selected run
+supplies measurements. The current pass supplies progress. Check the
+<a href="/docs/gui-interaction.html#training-dashboard">dashboard</a> before changing telemetry
+to solve a visibility or scaling problem.</p>
+<h2 id="presentation-and-browser-integration">Presentation and browser integration</h2>
+<pre><code><span class="text plain">product → Presentation → graphics connection → Firefox → Wayland
+   ^                                              │
+   └─────────── reuse after final GPU read ────────┘
+</span></code></pre>
+<p><a href="/api/src/controller/presentation/presentation_system.h.html">Presentation</a>
+selects the foreground and coordinates graphics access. A separate
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/presentation/workspace_surface_import_channel.cpp">import channel</a>
+carries graphics resources. Firefox can redraw the last completed image while
+new work runs. If controls update but pixels stall, check the selected
+source, publication, browser draw and final presentation separately.
+See <a href="/docs/gpu-execution.html">graphics handoffs</a> and <a href="/docs/gui-inspection.html">GUI inspection</a>.</p>
+<h2 id="tests-and-vendor-changes">Tests and vendor changes</h2>
+<p>Test a value rule at its owner, a cross-language change at the
+<a href="/docs/application-wire.html#boundary-coverage">protocol boundary</a> and an interaction
+in the <a href="/docs/validation.html">packaged workspace</a>. Check vendor changes through
+their first-party consumers and keep application policy in this repository's
+own systems.</p>
+<h2>API reference</h2><ul><li><a href="/api/application/">Application and presentation</a></li><li><a href="/api/shared/">Shared infrastructure</a></li></ul></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/architecture.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#entrypoints-and-application-construction">Entrypoints and application construction</a><a href="#native-domain-work">Native domain work</a><small><a href="#dataset-owners">Dataset owners</a></small><small><a href="#model-and-media-owners">Model and media owners</a></small><small><a href="#live-capture">Live capture</a></small><small><a href="#sample-collection-and-review">Sample collection and review</a></small><a href="#workflow-output-and-media-handoffs">Workflow output and media handoffs</a><a href="#shared-native-facilities">Shared native facilities</a><a href="#reflected-value-and-persistence-boundaries">Reflected value and persistence boundaries</a><a href="#nativerust-boundary">Native/Rust boundary</a><small><a href="#studio-and-the-iced-view-tree">Studio and the Iced view tree</a></small><small><a href="#training-plots">Training plots</a></small><a href="#presentation-and-browser-integration">Presentation and browser integration</a><a href="#tests-and-vendor-changes">Tests and vendor changes</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

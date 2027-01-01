@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiskReach · class · Annotation and exploration · MMLTK API</title>
+<meta name="description" content="Caches horizontal reach by vertical offset for disk-shaped morphology.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/annotation/internal/diskreach.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="DiskReach · class · Annotation and exploration · MMLTK API">
+<meta property="og:description" content="Caches horizontal reach by vertical offset for disk-shaped morphology.">
+<meta property="og:url" content="https://mmltk.github.io/api/annotation/internal/diskreach.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DiskReach · class · Annotation and exploration · MMLTK API">
+<meta name="twitter:description" content="Caches horizontal reach by vertical offset for disk-shaped morphology.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/annotation/internal/diskreach.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/annotation/internal/diskreach.html#breadcrumbs"},"description":"Caches horizontal reach by vertical offset for disk-shaped morphology.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/annotation/internal/diskreach.html#article"},"name":"DiskReach · class · Annotation and exploration · MMLTK API","url":"https://mmltk.github.io/api/annotation/internal/diskreach.html"},{"@id":"https://mmltk.github.io/api/annotation/internal/diskreach.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Caches horizontal reach by vertical offset for disk-shaped morphology.","headline":"DiskReach · class · Annotation and exploration","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/annotation/internal/diskreach.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/annotation/internal/diskreach.html"},{"@id":"https://mmltk.github.io/api/annotation/internal/diskreach.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/annotation/","name":"Annotation and exploration","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/annotation/annotation/","name":"Annotation","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/annotation/internal/diskreach.html","name":"DiskReach","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><div class="topics"><a href="/api/annotation/annotation/" aria-current="location">Annotation</a><a href="/api/annotation/exploration/">Exploration</a></div><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/annotation/">Annotation and exploration</a> / <a href="/api/annotation/annotation/">Annotation</a> / DiskReach<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">DiskReach</h1><div class="kind" data-pagefind-meta="kind">C++ · class · Annotation and exploration · Implementation detail</div><article id="s-391f97ae4dec8dac" data-symbol-id="native-e0bbd2b7095e89aa66e790145f2906f1"><h2><a href="#s-391f97ae4dec8dac">mmltk::<wbr>controller::<wbr>subsystems::<wbr>annotation::<wbr>(anonymous namespace)::<wbr>DiskReach</a></h2><p class="brief">Caches horizontal reach by vertical offset for disk-shaped morphology.</p><pre class="signature"><code><span class="keyword">class</span> DiskReach <span class="keyword">final</span></code></pre><p class="meta" data-pagefind-ignore>C++ · record · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/annotation/annotation_mask.cpp#L122">src/controller/subsystems/annotation/annotation_mask.cpp:122</a></p></article><h2 id="construction-and-destruction">Construction and destruction</h2><details class="member"><summary><code>DiskReach</code> Starts an empty reach cache for the supplied radius in pixels.</summary><article id="s-2142f96011fea7c9" data-symbol-id="native-1a1745cef478558be6086854d323e04a"><h2><a href="#s-2142f96011fea7c9">mmltk::<wbr>controller::<wbr>subsystems::<wbr>annotation::<wbr>(anonymous namespace)::<wbr>DiskReach::<wbr>DiskReach</a></h2><p class="brief">Starts an empty reach cache for the supplied radius in pixels.</p><pre class="signature"><code><span class="keyword">explicit</span> <a href="/api/annotation/internal/diskreach.html">DiskReach</a>(std::uint16_t radius) : radius_(radius)</code></pre><h3>Parameters</h3><dl><dt data-argument="radius"><code>std::uint16_t radius</code></dt></dl><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/annotation/annotation_mask.cpp#L125">src/controller/subsystems/annotation/annotation_mask.cpp:125</a></p></article></details><h2 id="methods">Methods</h2><details class="member"><summary><code>At</code> Returns the integral half-width at a vertical offset within the disk.</summary><article id="s-688eb6847c26d3b9" data-symbol-id="native-3790f0cbb408521cbd9d5b5d8ea072fc"><h2><a href="#s-688eb6847c26d3b9">mmltk::<wbr>controller::<wbr>subsystems::<wbr>annotation::<wbr>(anonymous namespace)::<wbr>DiskReach::<wbr>At</a></h2><p class="brief">Returns the integral half-width at a vertical offset within the disk.</p><pre class="signature"><code><span class="keyword">int</span> At(<span class="keyword">int</span> dy)</code></pre><h3>Parameters</h3><dl><dt data-argument="dy"><code><span class="keyword">int</span> dy</code></dt></dl><h3>Returns</h3><code class="result"><span class="keyword">int</span></code><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/annotation/annotation_mask.cpp#L128">src/controller/subsystems/annotation/annotation_mask.cpp:128</a></p></article></details><h2 id="implementation-details">Implementation details</h2><details><summary>Show 2 members</summary><details class="member"><summary><code>radius_</code> Defines the cleanup disk radius in pixels.</summary><article id="s-8a8d44fa2ca179af" data-symbol-id="native-b8aae160205b74768a48d0b1a38ec640"><h2><a href="#s-8a8d44fa2ca179af">mmltk::<wbr>controller::<wbr>subsystems::<wbr>annotation::<wbr>(anonymous namespace)::<wbr>DiskReach::<wbr>radius_</a></h2><p class="brief">Defines the cleanup disk radius in pixels.</p><pre class="signature"><code>std::uint16_t radius_;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/annotation/annotation_mask.cpp#L137">src/controller/subsystems/annotation/annotation_mask.cpp:137</a></p></article></details><details class="member"><summary><code>reach_</code> Stores computed widths by absolute row distance, using negative values for misses.</summary><article id="s-0a5b619270ac505a" data-symbol-id="native-5e08f23eac3a45c4b2d652f774f6741a"><h2><a href="#s-0a5b619270ac505a">mmltk::<wbr>controller::<wbr>subsystems::<wbr>annotation::<wbr>(anonymous namespace)::<wbr>DiskReach::<wbr>reach_</a></h2><p class="brief">Stores computed widths by absolute row distance, using negative values for misses.</p><pre class="signature"><code>std::array&lt;<span class="keyword">int</span>, c::kMaxAnnotationMaskCleanupRadius + 1&gt; reach_;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/annotation/annotation_mask.cpp#L139">src/controller/subsystems/annotation/annotation_mask.cpp:139</a></p></article></details></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/gui-interaction.html">Handbook · Desktop controls</a></li><li><a href="/api/src/controller/subsystems/annotation/annotation_mask.cpp.html">src/controller/subsystems/annotation/annotation_mask.cpp</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-391f97ae4dec8dac">Declaration</a><a href="#construction-and-destruction">Construction and destruction</a><a href="#methods">Methods</a><a href="#implementation-details">Implementation details</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

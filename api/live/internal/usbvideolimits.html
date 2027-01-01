@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UsbVideoLimits · struct · Live capture · MMLTK API</title>
+<meta name="description" content="Constrains direct USB mode selection by requested image size, link speed and capture route.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/live/internal/usbvideolimits.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="UsbVideoLimits · struct · Live capture · MMLTK API">
+<meta property="og:description" content="Constrains direct USB mode selection by requested image size, link speed and capture route.">
+<meta property="og:url" content="https://mmltk.github.io/api/live/internal/usbvideolimits.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="UsbVideoLimits · struct · Live capture · MMLTK API">
+<meta name="twitter:description" content="Constrains direct USB mode selection by requested image size, link speed and capture route.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/live/internal/usbvideolimits.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/live/internal/usbvideolimits.html#breadcrumbs"},"description":"Constrains direct USB mode selection by requested image size, link speed and capture route.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/live/internal/usbvideolimits.html#article"},"name":"UsbVideoLimits · struct · Live capture · MMLTK API","url":"https://mmltk.github.io/api/live/internal/usbvideolimits.html"},{"@id":"https://mmltk.github.io/api/live/internal/usbvideolimits.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Constrains direct USB mode selection by requested image size, link speed and capture route.","headline":"UsbVideoLimits · struct · Live capture","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/live/internal/usbvideolimits.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/live/internal/usbvideolimits.html"},{"@id":"https://mmltk.github.io/api/live/internal/usbvideolimits.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/live/","name":"Live capture","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/live/capture/","name":"Capture","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/live/internal/usbvideolimits.html","name":"UsbVideoLimits","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><div class="topics"><a href="/api/live/session-control/">Session control</a><a href="/api/live/capture/" aria-current="location">Capture</a><a href="/api/live/analysis-and-samples/">Analysis and samples</a><a href="/api/live/phone-camera/">Phone camera</a></div><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/live/">Live capture</a> / <a href="/api/live/capture/">Capture</a> / UsbVideoLimits<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">UsbVideoLimits</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Live capture · Implementation detail</div><article id="s-a540ec8c519d7ed3" data-symbol-id="native-d69136cfe0e208af555ec72f75aeded1"><h2><a href="#s-a540ec8c519d7ed3">mmltk::<wbr>backend::<wbr>media::<wbr>capture::<wbr>UsbVideoLimits</a></h2><p class="brief">Constrains direct USB mode selection by requested image size, link speed and capture route.</p><pre class="signature"><code><span class="keyword">struct</span> UsbVideoLimits</code></pre><p class="meta" data-pagefind-ignore>C++ · record · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/capture/detail/usb_video.h#L11">src/backend/media/capture/detail/usb_video.h:11</a></p></article><h2 id="fields">Fields</h2><details class="member"><summary><code>width</code> Largest acceptable output width in pixels.</summary><article id="s-dd2f3f4d8fb4acd2" data-symbol-id="native-4bc411c92361f6dbd0ef013de3108efa"><h2><a href="#s-dd2f3f4d8fb4acd2">mmltk::<wbr>backend::<wbr>media::<wbr>capture::<wbr>UsbVideoLimits::<wbr>width</a></h2><p class="brief">Largest acceptable output width in pixels.</p><pre class="signature"><code>unsigned width;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/capture/detail/usb_video.h#L13">src/backend/media/capture/detail/usb_video.h:13</a></p></article></details><details class="member"><summary><code>height</code> Largest acceptable output height in pixels.</summary><article id="s-eb4bd38b2a22b4c4" data-symbol-id="native-a4cc82e50358af7c85191e671664b082"><h2><a href="#s-eb4bd38b2a22b4c4">mmltk::<wbr>backend::<wbr>media::<wbr>capture::<wbr>UsbVideoLimits::<wbr>height</a></h2><p class="brief">Largest acceptable output height in pixels.</p><pre class="signature"><code>unsigned height;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/capture/detail/usb_video.h#L15">src/backend/media/capture/detail/usb_video.h:15</a></p></article></details><details class="member"><summary><code>speed_mbps</code> Active USB link rate in megabits per second.</summary><article id="s-10de9be43b8bbfd0" data-symbol-id="native-f65ace31d5db747d8b67d14a0616a33a"><h2><a href="#s-10de9be43b8bbfd0">mmltk::<wbr>backend::<wbr>media::<wbr>capture::<wbr>UsbVideoLimits::<wbr>speed_mbps</a></h2><p class="brief">Active USB link rate in megabits per second.</p><pre class="signature"><code>unsigned speed_mbps;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/capture/detail/usb_video.h#L17">src/backend/media/capture/detail/usb_video.h:17</a></p></article></details><details class="member"><summary><code>transport</code> Route used to filter unsupported pixel formats and frame sizes.</summary><article id="s-d4938e02c1838204" data-symbol-id="native-31b5bc4ff6d3a31470239054e27fb6e7"><h2><a href="#s-d4938e02c1838204">mmltk::<wbr>backend::<wbr>media::<wbr>capture::<wbr>UsbVideoLimits::<wbr>transport</a></h2><p class="brief">Route used to filter unsupported pixel formats and frame sizes.</p><pre class="signature"><code><a href="/api/live/internal/capturetransport.html">CaptureTransport</a> transport;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/capture/detail/usb_video.h#L19">src/backend/media/capture/detail/usb_video.h:19</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/live-samples.html">Handbook · Collect Live samples</a></li><li><a href="/api/src/backend/media/capture/detail/usb_video.h.html">src/backend/media/capture/detail/usb_video.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-a540ec8c519d7ed3">Declaration</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

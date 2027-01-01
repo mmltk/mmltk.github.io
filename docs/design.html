@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop design · MMLTK</title>
+<meta name="description" content="Keep images, charts and annotations in focus when changing desktop controls. Compare Dock, Sheet and Stage layout and theme choices.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/design.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Desktop design · MMLTK">
+<meta property="og:description" content="Keep images, charts and annotations in focus when changing desktop controls. Compare Dock, Sheet and Stage layout and theme choices.">
+<meta property="og:url" content="https://mmltk.github.io/docs/design.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Desktop design · MMLTK">
+<meta name="twitter:description" content="Keep images, charts and annotations in focus when changing desktop controls. Compare Dock, Sheet and Stage layout and theme choices.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/design.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/design.html#breadcrumbs"},"description":"Keep images, charts and annotations in focus when changing desktop controls. Compare Dock, Sheet and Stage layout and theme choices.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/design.html#article"},"name":"Desktop design · MMLTK","url":"https://mmltk.github.io/docs/design.html"},{"@id":"https://mmltk.github.io/docs/design.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Architecture","description":"Keep images, charts and annotations in focus when changing desktop controls. Compare Dock, Sheet and Stage layout and theme choices.","headline":"Desktop design","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/design.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/design.html"},{"@id":"https://mmltk.github.io/docs/design.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/design.html","name":"Desktop design","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html" aria-current="page">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Desktop design<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="desktop-design">Desktop design</h1>
+<p>Keep the image, annotation or chart in view while someone changes settings.
+Reserve space for the primary action so it stays reachable when the setup
+pane scrolls, a long label wraps or an operation starts.</p>
+<h2 id="choose-a-layout">Choose a layout</h2>
+<table><thead><tr><th>Layout</th><th>Where setup and actions live</th><th>Visual cues</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/layouts/common.scss">Dock</a></td><td>Setup and action on the left, inspector on the right</td><td>Blue and green in light mode, violet and mint in dark mode</td></tr>
+<tr><td><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/layouts/sheet.scss">Sheet</a></td><td>Navigation rail and a command row above the work</td><td>Navy rail and a filled tab</td></tr>
+<tr><td><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/layouts/stage.scss">Stage</a></td><td>Setup drawer over the work</td><td>Warm surfaces, amber or russet accents</td></tr>
+</tbody></table>
+<p>Use <a href="/docs/studio-css.html#layout-exports">layout exports</a> to keep the Iced theme,
+Studio controls and charts in sync. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/theme.scss">theme</a>
+sets text size and weight. Use Inter semibold for headings. Wrap explanations.
+Keep the full value available to tooltips and the copy menu when a name or
+status has to fit on one line.</p>
+<h2 id="arrange-the-workspace">Arrange the workspace</h2>
+<ul>
+<li><strong>Annotate and Live</strong> fit the source at its native proportions. Keep the
+toolbar footprint stable when tools change. In Live, leave room below the
+picture for the crop strip and display controls.</li>
+<li><strong>Explore</strong> uses gutters between previews. Give selection a stronger border
+than hover. Keep dense grids and filmstrips free of captions.</li>
+<li><strong>Train</strong> fills each row with chart tiles. Keep the title, reading and legend
+above the data, including when expanded. Show individual samples and mark
+the leading curve's endpoint so a new run is readable immediately.</li>
+<li><strong>Frame timing</strong> aligns labels left and values right. Keep the heading and
+checkboxes together as width shrinks. Distinguish estimates (<strong>≈</strong>) from
+unavailable values (<strong>—</strong>). Preserve the sign of an over-budget reading and
+use warning text. See <a href="/docs/gui-interaction.html#reading-live-ttd">source-to-display time</a>.</li>
+</ul>
+<h2 id="fit-controls-and-feedback">Fit controls and feedback</h2>
+<p>Size peer editors for the longest caption or placeholder, including padding
+and stepper space. Use equal tracks even on a partial row. Wrap labels outside
+editors and scroll long values inside. See <a href="/docs/studio-css.html#responsive-forms">form sizing</a>.</p>
+<p>Use the <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/components/controls.scss">shared controls</a>
+for focus, hover, press and spacing. Keep keyboard labels available even
+with hints disabled. Show the same hint on hover and keyboard focus. A
+tooltip lets input through. A floating catalog reveals its focused row and
+leaves its trigger in reach.</p>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/components/RunAction.studio.html">workflow action</a>
+keeps its size while the <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/components/motion.scss">busy border</a>
+moves. Use the warning state during preparation, danger for Stop and a
+neutral outline for an unavailable idle action.</p>
+<h2 id="check-a-change">Check a change</h2>
+<p>Use the <a href="/docs/layout.html#shell-and-navigation">workspace atlas</a> to choose the
+affected views. Check narrow and wide panes, both themes and a larger text
+size. Verify <a href="/docs/gui-interaction.html">keyboard and pointer behavior</a>, then
+compare <a href="/docs/validation.html#studio-parity">packaged Studio captures</a>.</p>
+</div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/design.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#choose-a-layout">Choose a layout</a><a href="#arrange-the-workspace">Arrange the workspace</a><a href="#fit-controls-and-feedback">Fit controls and feedback</a><a href="#check-a-change">Check a change</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

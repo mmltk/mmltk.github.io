@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draws · struct · Browser and frontend · MMLTK API</title>
+<meta name="description" content="Copy the latest surface observations without transferring ownership of pending probes.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/frontend/internal/draws.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Draws · struct · Browser and frontend · MMLTK API">
+<meta property="og:description" content="Copy the latest surface observations without transferring ownership of pending probes.">
+<meta property="og:url" content="https://mmltk.github.io/api/frontend/internal/draws.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Draws · struct · Browser and frontend · MMLTK API">
+<meta name="twitter:description" content="Copy the latest surface observations without transferring ownership of pending probes.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/frontend/internal/draws.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/frontend/internal/draws.html#breadcrumbs"},"description":"Copy the latest surface observations without transferring ownership of pending probes.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/frontend/internal/draws.html#article"},"name":"Draws · struct · Browser and frontend · MMLTK API","url":"https://mmltk.github.io/api/frontend/internal/draws.html"},{"@id":"https://mmltk.github.io/api/frontend/internal/draws.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Copy the latest surface observations without transferring ownership of pending probes.","headline":"Draws · struct · Browser and frontend","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/frontend/internal/draws.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/frontend/internal/draws.html"},{"@id":"https://mmltk.github.io/api/frontend/internal/draws.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/","name":"Browser and frontend","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/inspection-and-automation/","name":"Inspection and automation","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/internal/draws.html","name":"Draws","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><div class="topics"><a href="/api/frontend/protocol/">Protocol</a><a href="/api/frontend/views/">Views</a><a href="/api/frontend/live-controls/">Live controls</a><a href="/api/frontend/dataset-views/">Dataset views</a><a href="/api/frontend/workflow-views/">Workflow views</a><a href="/api/frontend/shared-controls/">Shared controls</a><a href="/api/frontend/workspace-state/">Workspace state</a><a href="/api/frontend/inspection-and-automation/" aria-current="location">Inspection and automation</a><a href="/api/frontend/studio/">Studio</a><a href="/api/frontend/application-state/">Application state</a></div><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/frontend/">Browser and frontend</a> / <a href="/api/frontend/inspection-and-automation/">Inspection and automation</a> / Draws<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">Draws</h1><div class="kind" data-pagefind-meta="kind">Rust · struct · Browser and frontend · Implementation detail</div><article id="s-5eb2a605811ef261" data-symbol-id="source-10773f9d7fb3c89a38f4b54605a7a7af"><h2><a href="#s-5eb2a605811ef261">src/frontend/iced/src/integration_control/probe.rs::<wbr>Draws</a></h2><p class="brief">Copy the latest surface observations without transferring ownership of pending probes.</p><pre class="signature"><code><span class="keyword">pub</span>(super) <span class="keyword">struct</span> Draws</code></pre><p class="meta" data-pagefind-ignore>Rust · struct · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/integration_control/probe.rs#L1019">src/frontend/iced/src/integration_control/probe.rs:1019</a></p></article><h2 id="methods">Methods</h2><details class="member"><summary><code>upscale</code> Require a sampleable upscale publication and matching drawn presentation and source revisions.</summary><article id="s-1e6d8df05b7f0cba" data-symbol-id="source-aedafa830f7b3f628355b747c96f0fa0"><h2><a href="#s-1e6d8df05b7f0cba">src/frontend/iced/src/integration_control/probe.rs::<wbr>impl Draws::<wbr>upscale</a></h2><p class="brief">Require a sampleable upscale publication and matching drawn presentation and source
+revisions.</p><pre class="signature"><code><span class="keyword">pub</span>(super) <span class="keyword">fn</span> upscale(
+        self,
+        frame: Option&lt;crate::presentation_surface::FrameReady&gt;,
+        revision: u64,
+    ) -&gt; Option&lt;SampleablePresentation&gt;</code></pre><h3>Parameters</h3><dl><dt data-argument=""><code>self</code></dt><dt data-argument="frame"><code>frame: Option&lt;crate::presentation_surface::FrameReady&gt;</code></dt><dt data-argument="revision"><code>revision: u64</code></dt></dl><h3>Returns</h3><code class="result">Option&lt;SampleablePresentation&gt;</code><p class="meta" data-pagefind-ignore>Rust · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/integration_control/probe.rs#L1030">src/frontend/iced/src/integration_control/probe.rs:1030</a></p></article></details><h2 id="fields">Fields</h2><details class="member"><summary><code>annotation</code> Revision pair used to confirm the annotation image reached the renderer.</summary><article id="s-3397d92695202b3a" data-symbol-id="source-a4a16ca6bdc15116a080f86df14a71d8"><h2><a href="#s-3397d92695202b3a">src/frontend/iced/src/integration_control/probe.rs::<wbr>Draws::<wbr>annotation</a></h2><p class="brief">Revision pair used to confirm the annotation image reached the renderer.</p><pre class="signature"><code><span class="keyword">pub</span>(super) annotation: Option&lt;(u64, u64)&gt;</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/integration_control/probe.rs#L1021">src/frontend/iced/src/integration_control/probe.rs:1021</a></p></article></details><details class="member"><summary><code>viewer</code> Detail revisions and crop geometry consumed by fit and upscale checks.</summary><article id="s-6b9c4241bd353d32" data-symbol-id="source-f90299916b7a6b2a849eab01ad9c7c19"><h2><a href="#s-6b9c4241bd353d32">src/frontend/iced/src/integration_control/probe.rs::<wbr>Draws::<wbr>viewer</a></h2><p class="brief">Detail revisions and crop geometry consumed by fit and upscale checks.</p><pre class="signature"><code><span class="keyword">pub</span>(super) viewer: Option&lt;(u64, u64, <a href="/api/frontend/viewerdraw.html">ViewerDraw</a>)&gt;</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/integration_control/probe.rs#L1023">src/frontend/iced/src/integration_control/probe.rs:1023</a></p></article></details><details class="member"><summary><code>gallery</code> Revision pair used to compare gallery draws with publications.</summary><article id="s-aec259508eae449c" data-symbol-id="source-b35f71d5aa47b5df403aecf2ec41c29f"><h2><a href="#s-aec259508eae449c">src/frontend/iced/src/integration_control/probe.rs::<wbr>Draws::<wbr>gallery</a></h2><p class="brief">Revision pair used to compare gallery draws with publications.</p><pre class="signature"><code><span class="keyword">pub</span>(super) gallery: Option&lt;(u64, u64)&gt;</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/integration_control/probe.rs#L1025">src/frontend/iced/src/integration_control/probe.rs:1025</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/application-wire.html">Handbook · Application protocol</a></li><li><a href="/api/src/frontend/iced/src/integration_control/probe.rs.html">src/frontend/iced/src/integration_control/probe.rs</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-5eb2a605811ef261">Declaration</a><a href="#methods">Methods</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

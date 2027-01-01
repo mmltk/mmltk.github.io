@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkspaceViewport · struct · Browser and frontend · MMLTK API</title>
+<meta name="description" content="Widget-local state preserved across workspace redraws.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/frontend/workspaceviewport.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="WorkspaceViewport · struct · Browser and frontend · MMLTK API">
+<meta property="og:description" content="Widget-local state preserved across workspace redraws.">
+<meta property="og:url" content="https://mmltk.github.io/api/frontend/workspaceviewport.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="WorkspaceViewport · struct · Browser and frontend · MMLTK API">
+<meta name="twitter:description" content="Widget-local state preserved across workspace redraws.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/frontend/workspaceviewport.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/frontend/workspaceviewport.html#breadcrumbs"},"description":"Widget-local state preserved across workspace redraws.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/frontend/workspaceviewport.html#article"},"name":"WorkspaceViewport · struct · Browser and frontend · MMLTK API","url":"https://mmltk.github.io/api/frontend/workspaceviewport.html"},{"@id":"https://mmltk.github.io/api/frontend/workspaceviewport.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Widget-local state preserved across workspace redraws.","headline":"WorkspaceViewport · struct · Browser and frontend","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/frontend/workspaceviewport.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/frontend/workspaceviewport.html"},{"@id":"https://mmltk.github.io/api/frontend/workspaceviewport.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/","name":"Browser and frontend","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/application-state/","name":"Application state","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/workspaceviewport.html","name":"WorkspaceViewport","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><div class="topics"><a href="/api/frontend/protocol/">Protocol</a><a href="/api/frontend/views/">Views</a><a href="/api/frontend/live-controls/">Live controls</a><a href="/api/frontend/dataset-views/">Dataset views</a><a href="/api/frontend/workflow-views/">Workflow views</a><a href="/api/frontend/shared-controls/">Shared controls</a><a href="/api/frontend/workspace-state/">Workspace state</a><a href="/api/frontend/inspection-and-automation/">Inspection and automation</a><a href="/api/frontend/studio/">Studio</a><a href="/api/frontend/application-state/" aria-current="location">Application state</a></div><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/frontend/">Browser and frontend</a> / <a href="/api/frontend/application-state/">Application state</a> / WorkspaceViewport<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">WorkspaceViewport</h1><div class="kind" data-pagefind-meta="kind">Rust · struct · Browser and frontend</div><article id="s-f2dbbaf4ca371332" data-symbol-id="source-a43a3a7dd62f48521d6ac0ad2fb49c84"><h2><a href="#s-f2dbbaf4ca371332">src/frontend/iced/src/presentation_surface.rs::<wbr>WorkspaceViewport</a></h2><p class="brief">Widget-local state preserved across workspace redraws.</p><pre class="signature"><code><span class="keyword">pub</span>(crate) <span class="keyword">struct</span> WorkspaceViewport</code></pre><p class="meta" data-pagefind-ignore>Rust · struct · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/presentation_surface.rs#L387">src/frontend/iced/src/presentation_surface.rs:387</a></p></article><h2 id="implementation-details">Implementation details</h2><details><summary>Show 5 members</summary><details class="member"><summary><code>viewport</code> Owner of pan, zoom and active pointer state.</summary><article id="s-852790761985e32b" data-symbol-id="source-eba94fee0d1f027b91ce32f653a685c7"><h2><a href="#s-852790761985e32b">src/frontend/iced/src/presentation_surface.rs::<wbr>WorkspaceViewport::<wbr>viewport</a></h2><p class="brief">Owner of pan, zoom and active pointer state.</p><pre class="signature"><code>viewport: <a href="/api/frontend/viewportowner.html">ViewportOwner</a></code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/presentation_surface.rs#L389">src/frontend/iced/src/presentation_surface.rs:389</a></p></article></details><details class="member"><summary><code>card_rgba</code> Packed gallery background color shared with the draw primitive.</summary><article id="s-8e7746000824cdfd" data-symbol-id="source-e54066f6a2c1823338ff3b576ead3d15"><h2><a href="#s-8e7746000824cdfd">src/frontend/iced/src/presentation_surface.rs::<wbr>WorkspaceViewport::<wbr>card_rgba</a></h2><p class="brief">Packed gallery background color shared with the draw primitive.</p><pre class="signature"><code>card_rgba: std::cell::Cell&lt;u32&gt;</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/presentation_surface.rs#L391">src/frontend/iced/src/presentation_surface.rs:391</a></p></article></details><details class="member"><summary><code>gallery_hover</code> Current hovered gallery index, absent outside a hit.</summary><article id="s-f7e0faf35db38852" data-symbol-id="source-9c3ad2b5108f96d652ae086177e865fe"><h2><a href="#s-f7e0faf35db38852">src/frontend/iced/src/presentation_surface.rs::<wbr>WorkspaceViewport::<wbr>gallery_hover</a></h2><p class="brief">Current hovered gallery index, absent outside a hit.</p><pre class="signature"><code>gallery_hover: std::cell::Cell&lt;Option&lt;u32&gt;&gt;</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/presentation_surface.rs#L393">src/frontend/iced/src/presentation_surface.rs:393</a></p></article></details><details class="member"><summary><code>input</code> Native workspace press capture retained until release or cancellation.</summary><article id="s-ae9dce34a1ac9cc1" data-symbol-id="source-e487098ce287c5bf62df083c458d5a8e"><h2><a href="#s-ae9dce34a1ac9cc1">src/frontend/iced/src/presentation_surface.rs::<wbr>WorkspaceViewport::<wbr>input</a></h2><p class="brief">Native workspace press capture retained until release or cancellation.</p><pre class="signature"><code>input: crate::workspace_input::Capture</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/presentation_surface.rs#L395">src/frontend/iced/src/presentation_surface.rs:395</a></p></article></details><details class="member"><summary><code>fps</code> Optional frame meter advanced by widget events.</summary><article id="s-25059a8241df5788" data-symbol-id="source-dbd430081d2861938c4eb96b9b7517a2"><h2><a href="#s-25059a8241df5788">src/frontend/iced/src/presentation_surface.rs::<wbr>WorkspaceViewport::<wbr>fps</a></h2><p class="brief">Optional frame meter advanced by widget events.</p><pre class="signature"><code>fps: Option&lt;crate::workspace_fps::Meter&gt;</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/presentation_surface.rs#L397">src/frontend/iced/src/presentation_surface.rs:397</a></p></article></details></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/application-wire.html">Handbook · Application protocol</a></li><li><a href="/api/src/frontend/iced/src/presentation_surface.rs.html">src/frontend/iced/src/presentation_surface.rs</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-f2dbbaf4ca371332">Declaration</a><a href="#implementation-details">Implementation details</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

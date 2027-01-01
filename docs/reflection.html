@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflected declarations and authoring · MMLTK</title>
+<meta name="description" content="Use C++26 reflection to add a bounded setting, expose an endpoint or event and define CLI options with shared defaults and constraints.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/reflection.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Reflected declarations and authoring · MMLTK">
+<meta property="og:description" content="Use C++26 reflection to add a bounded setting, expose an endpoint or event and define CLI options with shared defaults and constraints.">
+<meta property="og:url" content="https://mmltk.github.io/docs/reflection.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Reflected declarations and authoring · MMLTK">
+<meta name="twitter:description" content="Use C++26 reflection to add a bounded setting, expose an endpoint or event and define CLI options with shared defaults and constraints.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/reflection.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/reflection.html#breadcrumbs"},"description":"Use C++26 reflection to add a bounded setting, expose an endpoint or event and define CLI options with shared defaults and constraints.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/reflection.html#article"},"name":"Reflected declarations and authoring · MMLTK","url":"https://mmltk.github.io/docs/reflection.html"},{"@id":"https://mmltk.github.io/docs/reflection.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Architecture","description":"Use C++26 reflection to add a bounded setting, expose an endpoint or event and define CLI options with shared defaults and constraints.","headline":"Reflected declarations and authoring","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/reflection.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/reflection.html"},{"@id":"https://mmltk.github.io/docs/reflection.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/reflection.html","name":"Reflection","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html" aria-current="page">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Reflection<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="reflected-declarations-and-authoring">Reflected declarations and authoring</h1>
+<p>Use reflection to describe a value once. Keep work, resource ownership
+and cancellation with the ordinary system that acts on it.</p>
+<pre><code><span class="text plain">member + default + constraints
+          │
+          ├── admission and CLI parsing
+          ├── saved settings
+          └── browser schema → generated Rust → Iced control
+</span></code></pre>
+<h2 id="declare-once-project-structurally">Declare once, project structurally</h2>
+<p>Put the declaration in a self-contained header beside its owner. Include
+the <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/reflection/reflected_declarations.h">reflection surface</a>.
+Register the record or enum in its namespace so argument-dependent lookup
+finds its metadata. Check the complete reachable shape, including bases
+and nested values. Keep storage, worker handles and callbacks private.</p>
+<table><thead><tr><th>When you need</th><th>Reuse</th></tr></thead><tbody>
+<tr><td>A smaller record whose names and types match the source</td><td><a href="/api/src/frameworks/reflection/record_projection.h.html">Record projection</a></td></tr>
+<tr><td>One destination per choice</td><td><a href="/api/src/frameworks/reflection/record_projection.h.html">Enum bindings</a></td></tr>
+<tr><td>Different paths or fixed values</td><td><a href="/api/src/frameworks/reflection/include/mmltk/frameworks/reflection/member_path.h.html">Member paths</a> and <a href="/api/src/frameworks/reflection/include/mmltk/frameworks/reflection/member_relation.h.html">static relations</a></td></tr>
+<tr><td>A genuinely different external representation</td><td>An explicit conversion at the format boundary</td></tr>
+</tbody></table>
+<h2 id="short-annotation-syntax">Short annotation syntax</h2>
+<p>Place <a href="/api/src/frameworks/reflection/declaration_annotations.h.html">annotations</a>
+on the member and keep its default there. Choose <a href="/api/src/frameworks/reflection/field_policy.h.html">bounds</a>
+for the input domain. Check finiteness for floats, bytes for strings and
+paths, and capacity for collections. A collection of strings needs both
+a count bound and a per-element byte bound.</p>
+<p>When a <a href="/api/src/frameworks/reflection/reflected_field_policy.h.html">policy assertion</a>
+fails, check the underlying type, duplicate or reversed limits, fixed
+capacities and defaults, including inherited values. A workflow destination
+also needs the workflow to reserve the directory. A path limit alone
+cannot check that it is writable.</p>
+<h2 id="add-a-bounded-setting">Add a bounded setting</h2>
+<p>Follow the gallery column count in <a href="/api/src/controller/contracts/workflow/view_state.h.html">Explore view state</a>.</p>
+<pre><code><span class="source c++"><span class="meta function-call c++"><span class="variable function c++">MMLTK_MINIMUM</span><span class="meta group c++"><span class="punctuation section group begin c++">(</span></span></span><span class="meta function-call c++"><span class="meta group c++"><span class="storage type c">int</span><span class="punctuation separator c++">,</span> <span class="constant numeric c++">1</span></span><span class="meta group c++"><span class="punctuation section group end c++">)</span></span></span> <span class="meta function c++"><span class="entity name function c++">MMLTK_MAXIMUM</span></span><span class="meta function parameters c++"><span class="meta group c++"><span class="punctuation section group begin c++">(</span></span></span><span class="meta function parameters c++"><span class="meta group c++"><span class="variable parameter c++">int</span><span class="punctuation separator c++">,</span> <span class="variable parameter c++">kMaxExploreGridColumns</span><span class="punctuation section group end c++">)</span></span></span><span class="meta function c++"> </span><span class="storage type c">int</span> grid_width <span class="keyword operator assignment c">=</span> <span class="constant numeric c++">3</span><span class="punctuation terminator c++">;</span>
+</span></code></pre>
+<ol>
+<li>Add the member to the owning record. Check that
+<a href="/api/src/controller/contracts/settings/settings_vocabulary.h.html">settings traversal</a>
+admits it as editable and <a href="/api/src/controller/contracts/settings/settings_projection.h.html">projection</a>
+supplies the right scope and constraints.</li>
+<li>Check the <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/contracts/settings/gui_settings.cpp">saved representation</a>.
+Preserve custom keys and cross-field repair there. For a filtered or
+overlaid projection, check that each required destination has one source.</li>
+<li>Run <code>./mmltk --generate-application-bindings</code>. Inspect the
+<a href="/docs/build.html#generated-bindings-and-dependency-maintenance">generated output</a>.
+Bind the typed value in the <a href="/api/src/frontend/iced/src/view_model/explore.rs.html">view model</a>.
+The <a href="/api/src/frontend/iced/src/view/explore/gallery.rs.html">gallery</a> can offer
+fewer choices than the full valid range.</li>
+<li>Exercise both bounds and a rejected edit. Load settings without the
+member, save a change and reopen it. Inspect the
+<a href="/docs/gui-inspection.html">rendered control</a>.</li>
+</ol>
+<h2 id="add-an-endpoint-and-event">Add an endpoint and event</h2>
+<p>Choose a <a href="/api/src/controller/contracts/application_boundary.h.html">boundary annotation</a>
+on a public method of the owning system. Use an intent when the caller
+needs a reply. Use an interaction for bounded, frequent input. Give the
+system one budgeted snapshot so a new peer can obtain current state.</p>
+<p>Choose event delivery by asking what a receiver can miss. Progress
+can be transient. A state update can replace an older revision of the same
+state. A transition that cannot be reconstructed in sequence needs critical
+delivery. Leave local notifications unannotated.</p>
+<h3 id="extend-a-system-following-train-resume">Extend a system following Train Resume</h3>
+<ol>
+<li>Compare the <a href="/api/src/controller/subsystems/train/training_system.h.html">Training declarations</a>
+with their <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/train/training_system.cpp">implementation</a>.
+Preparation restores saved settings. Resume checks the selected checkpoint
+before handing the admitted run to the training path.</li>
+<li>Regenerate bindings. In the <a href="/api/src/frontend/iced/src/app/workflows.rs.html">workflow controller</a>
+wait for the preparation reply and restored settings before submitting
+Resume. This prevents a new start with a stale draft.</li>
+<li>Follow the <a href="/api/src/frontend/iced/src/view_model/workflow.rs.html">reducer</a>.
+A change event may arrive before the reply. Apply valid state updates
+independently, and settle the pending request only with its reply.</li>
+<li>Check rejection before dispatch, failure after admission and restoration
+on reconnect. See <a href="/docs/application-wire.html#boundary-coverage">boundary coverage</a>.</li>
+</ol>
+<h3 id="detection-and-schema-identity">Detection and schema identity</h3>
+<p>A rename can affect stable identity. Reordering a record can change its
+positional encoding. Check <a href="/docs/application-wire.html#schema-admission">schema admission</a>
+and deploy both endpoints together. Keep saved-file compatibility with
+the format owner.</p>
+<h2 id="compact-cli-declarations">Compact CLI declarations</h2>
+<p>Let <a href="/api/src/frameworks/reflection/cli_declarations.h.html">CLI scopes</a> carry the
+request type and path. Bind the member once. Keep public spellings, help
+and aliases on the option. Use the <a href="/api/src/frameworks/reflection/reflected_descriptors.h.html">descriptor factories</a>
+for parsing and emission.</p>
+<h3 id="root-options">Root options</h3>
+<p>Start with <a href="/api/src/entrypoints/cli/cli_options.h.html">root commands</a>. Use the
+derived flag name when the public spelling follows the member. Supply
+an explicit name for an independent CLI contract. Give an intentionally
+hidden option a reason.</p>
+<h3 id="nested-training-options">Nested training options</h3>
+<p>In <a href="/api/src/entrypoints/cli/rfdetr_cli_options.h.html">RF-DETR options</a> the
+training scope descends through the request to the recipe, lane and
+supervision records. Extend the closest scope so the descriptor still edits
+the original request. Keep special parsers local to unusual input syntax.</p>
+<h3 id="audit-and-placement">Audit and placement</h3>
+<p>Check descriptor coverage, collisions, repeated inputs, required options and
+help output. Exercise parse and emission together where commands must round
+trip. Check defaults separately for records with nontrivial construction.</p>
+<h2 id="local-repetition-and-aliases">Local repetition and aliases</h2>
+<p>A local alias can shorten a long type. If two consumers walk the same
+members, put the shared projection with the declaration. Keep checks for
+missing destinations there so a future field change fails at the owner.</p>
+<h2 id="safe-mechanical-formatting">Safe mechanical formatting</h2>
+<p>Use the <a href="/docs/validation.html#raw-cpd-and-declaration-formatting">declaration formatter</a>
+in preview mode first. Review relative lookup, conditional includes,
+comments and module boundaries by hand. Preserve the order and types of
+annotations. A repetition report alone cannot establish equivalent behavior.</p>
+</div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/reflection.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#declare-once-project-structurally">Declare once, project structurally</a><a href="#short-annotation-syntax">Short annotation syntax</a><a href="#add-a-bounded-setting">Add a bounded setting</a><a href="#add-an-endpoint-and-event">Add an endpoint and event</a><small><a href="#extend-a-system-following-train-resume">Extend a system following Train Resume</a></small><small><a href="#detection-and-schema-identity">Detection and schema identity</a></small><a href="#compact-cli-declarations">Compact CLI declarations</a><small><a href="#root-options">Root options</a></small><small><a href="#nested-training-options">Nested training options</a></small><small><a href="#audit-and-placement">Audit and placement</a></small><a href="#local-repetition-and-aliases">Local repetition and aliases</a><a href="#safe-mechanical-formatting">Safe mechanical formatting</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

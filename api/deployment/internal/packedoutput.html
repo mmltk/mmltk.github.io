@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PackedOutput · struct · Deployment and export · MMLTK API</title>
+<meta name="description" content="Maps one requested measurement onto the contiguous reduction buffer.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/deployment/internal/packedoutput.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="PackedOutput · struct · Deployment and export · MMLTK API">
+<meta property="og:description" content="Maps one requested measurement onto the contiguous reduction buffer.">
+<meta property="og:url" content="https://mmltk.github.io/api/deployment/internal/packedoutput.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PackedOutput · struct · Deployment and export · MMLTK API">
+<meta name="twitter:description" content="Maps one requested measurement onto the contiguous reduction buffer.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/deployment/internal/packedoutput.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/deployment/internal/packedoutput.html#breadcrumbs"},"description":"Maps one requested measurement onto the contiguous reduction buffer.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/deployment/internal/packedoutput.html#article"},"name":"PackedOutput · struct · Deployment and export · MMLTK API","url":"https://mmltk.github.io/api/deployment/internal/packedoutput.html"},{"@id":"https://mmltk.github.io/api/deployment/internal/packedoutput.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Maps one requested measurement onto the contiguous reduction buffer.","headline":"PackedOutput · struct · Deployment and export","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/deployment/internal/packedoutput.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/deployment/internal/packedoutput.html"},{"@id":"https://mmltk.github.io/api/deployment/internal/packedoutput.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/deployment/","name":"Deployment and export","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/deployment/graph-and-engine/","name":"Graph and engine","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/deployment/internal/packedoutput.html","name":"PackedOutput","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><div class="topics"><a href="/api/deployment/export-jobs/">Export jobs</a><a href="/api/deployment/graph-and-engine/" aria-current="location">Graph and engine</a></div><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/deployment/">Deployment and export</a> / <a href="/api/deployment/graph-and-engine/">Graph and engine</a> / PackedOutput<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">PackedOutput</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Deployment and export · Implementation detail</div><article id="s-229b7ca0562859f2" data-symbol-id="native-cb7d5471351c87b192c2052275d7cff0"><h2><a href="#s-229b7ca0562859f2">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>precision::<wbr>run_calibration_probe()::<wbr>PackedOutput</a></h2><p class="brief">Maps one requested measurement onto the contiguous reduction buffer.</p><pre class="signature"><code><span class="keyword">struct</span> PackedOutput</code></pre><p class="meta" data-pagefind-ignore>C++ · record · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/export/calibration/quantization_probe.cpp#L282">src/backend/models/rfdetr/export/calibration/quantization_probe.cpp:282</a></p></article><h2 id="fields">Fields</h2><details class="member"><summary><code>measurement</code> Borrowed definition of the reduction and its destination accumulator.</summary><article id="s-ea5a45bba429f60e" data-symbol-id="native-9ca61d4cfb1d16ce3cfa3dade78bcc2f"><h2><a href="#s-ea5a45bba429f60e">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>precision::<wbr>run_calibration_probe()::<wbr>PackedOutput::<wbr>measurement</a></h2><p class="brief">Borrowed definition of the reduction and its destination accumulator.</p><pre class="signature"><code><span class="keyword">const</span> <a href="/api/deployment/internal/probeoutput.html">ProbeOutput</a>&amp; measurement;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/export/calibration/quantization_probe.cpp#L284">src/backend/models/rfdetr/export/calibration/quantization_probe.cpp:284</a></p></article></details><details class="member"><summary><code>offset</code> Starting float index within the packed result.</summary><article id="s-6df7e26218e4597b" data-symbol-id="native-9d1f5707f4fcbd51bc622cea18313afe"><h2><a href="#s-6df7e26218e4597b">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>precision::<wbr>run_calibration_probe()::<wbr>PackedOutput::<wbr>offset</a></h2><p class="brief">Starting float index within the packed result.</p><pre class="signature"><code>std::size_t offset;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/export/calibration/quantization_probe.cpp#L286">src/backend/models/rfdetr/export/calibration/quantization_probe.cpp:286</a></p></article></details><details class="member"><summary><code>length</code> Number of floats reserved for this measurement.</summary><article id="s-f71e6866223bd1e9" data-symbol-id="native-bd01edd48d187f13e25e2aa47acdd6e1"><h2><a href="#s-f71e6866223bd1e9">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>precision::<wbr>run_calibration_probe()::<wbr>PackedOutput::<wbr>length</a></h2><p class="brief">Number of floats reserved for this measurement.</p><pre class="signature"><code>std::size_t length;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/export/calibration/quantization_probe.cpp#L288">src/backend/models/rfdetr/export/calibration/quantization_probe.cpp:288</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/rfdetr-workflows.html">Handbook · RF-DETR workflows</a></li><li><a href="/api/src/backend/models/rfdetr/export/calibration/quantization_probe.cpp.html">src/backend/models/rfdetr/export/calibration/quantization_probe.cpp</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-229b7ca0562859f2">Declaration</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMLTK handbook · MMLTK</title>
+<meta name="description" content="Find the MMLTK guide for your task, from labeling images and training a model to customizing the desktop, running tests and diagnosing failures.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/README.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="MMLTK handbook · MMLTK">
+<meta property="og:description" content="Find the MMLTK guide for your task, from labeling images and training a model to customizing the desktop, running tests and diagnosing failures.">
+<meta property="og:url" content="https://mmltk.github.io/docs/README.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MMLTK handbook · MMLTK">
+<meta name="twitter:description" content="Find the MMLTK guide for your task, from labeling images and training a model to customizing the desktop, running tests and diagnosing failures.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/README.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/README.html#breadcrumbs"},"description":"Find the MMLTK guide for your task, from labeling images and training a model to customizing the desktop, running tests and diagnosing failures.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/README.html#article"},"name":"MMLTK handbook · MMLTK","url":"https://mmltk.github.io/docs/README.html"},{"@id":"https://mmltk.github.io/docs/README.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Getting started","description":"Find the MMLTK guide for your task, from labeling images and training a model to customizing the desktop, running tests and diagnosing failures.","headline":"MMLTK handbook","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/README.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/README.html"},{"@id":"https://mmltk.github.io/docs/README.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/README.html","name":"Find a guide","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html" aria-current="page">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Find a guide<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="mmltk-handbook">MMLTK handbook</h1>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/README.md">Introduction</a> · <a href="/docs/CONTRACT.html">Architecture contract</a> · <a href="/docs/design.html">Design system</a> · <a href="https://github.com/rlewkowicz/mmltk/blob/main/AGENTS.md">Engineering policy</a></p>
+<p>Use the guides to operate MMLTK, trace a decision or find where a change
+belongs. Look up individual declarations in the <a href="https://mmltk.github.io/api/">API reference</a>
+or <a href="/docs/build.html#documentation-site">build it from your checkout</a>.</p>
+<h2 id="getting-started-and-reference">Getting started and reference</h2>
+<table><thead><tr><th>I want to</th><th>Start here</th></tr></thead><tbody>
+<tr><td>Install, build or run a command</td><td><a href="/docs/build.html">Build</a> · <a href="/docs/commands.html">Wrapper and CLI</a></td></tr>
+<tr><td>Find a control or inspect a layout</td><td><a href="/docs/gui-interaction.html">Desktop controls</a> · <a href="/docs/layout.html">Workspace atlas</a> · <a href="/docs/gui-inspection.html">GUI inspection</a></td></tr>
+<tr><td>Train, resume, evaluate or deploy</td><td><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a> · <a href="/docs/model-merging.html">Model selection and averaging</a></td></tr>
+<tr><td>Capture and label images</td><td><a href="/docs/gui-interaction.html#live-capture-and-analysis">Live controls</a> · <a href="/docs/live-samples.html">Sample collection</a> · <a href="/docs/phone-camera.html">Phone camera</a></td></tr>
+</tbody></table>
+<h2 id="architecture-and-frameworks">Architecture and frameworks</h2>
+<table><thead><tr><th>I want to</th><th>Start here</th></tr></thead><tbody>
+<tr><td>Find the owner of a behavior</td><td><a href="/docs/architecture.html">Source guide</a> · <a href="/docs/CONTRACT.html#ownership">Ownership matrix</a></td></tr>
+<tr><td>Change a native value or operation</td><td><a href="/docs/reflection.html">Reflected declarations</a> · <a href="/docs/application-wire.html">Application protocol</a></td></tr>
+<tr><td>Add or style a control</td><td><a href="/docs/studio.html">Studio templates</a> · <a href="/docs/studio-css.html">Styles and layout</a></td></tr>
+</tbody></table>
+<h2 id="data-and-backend-systems">Data and backend systems</h2>
+<table><thead><tr><th>I want to</th><th>Start here</th></tr></thead><tbody>
+<tr><td>Prepare or repair a dataset</td><td><a href="/docs/datasets.html">Formats and loading</a> · <a href="/docs/benchmark-datasets.html">Benchmark recipes</a> · <a href="/docs/compile-execution.html">Compilation</a></td></tr>
+<tr><td>Follow a training step</td><td><a href="/docs/rfdetr-training.html">RF-DETR training</a> · <a href="/docs/gpu-execution.html">GPU execution</a></td></tr>
+<tr><td>Check a transfer route</td><td><a href="/docs/gpu-dma.html">Storage and capture DMA</a></td></tr>
+<tr><td>Measure throughput</td><td><a href="/docs/benchmark-performance.html">Performance</a> · <a href="/docs/validation.html#timing-benchmarks">Timing benchmarks</a></td></tr>
+</tbody></table>
+<h2 id="validation-and-operations">Validation and operations</h2>
+<table><thead><tr><th>I want to</th><th>Start here</th></tr></thead><tbody>
+<tr><td>Select tests, inspect evidence or retry</td><td><a href="/docs/validation.html">Validation</a> · <a href="/docs/logging.html">Logging</a></td></tr>
+<tr><td>Check a packaged workspace</td><td><a href="/docs/headless-wayland.html">Wayland acceptance</a> · <a href="/docs/validation.html#studio-parity">Studio comparisons</a></td></tr>
+<tr><td>Update the reference</td><td><a href="/docs/build.html#documentation-site">Site build</a> · <a href="/docs/validation.html#documentation-coverage">Documentation coverage</a></td></tr>
+</tbody></table>
+</div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/README.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#getting-started-and-reference">Getting started and reference</a><a href="#architecture-and-frameworks">Architecture and frameworks</a><a href="#data-and-backend-systems">Data and backend systems</a><a href="#validation-and-operations">Validation and operations</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

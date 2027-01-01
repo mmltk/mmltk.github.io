@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TableFamily · enum · Imaging and upscaling · MMLTK API</title>
+<meta name="description" content="Select a packed block family and determine which dimensions and offsets apply.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/imaging/tablefamily.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="TableFamily · enum · Imaging and upscaling · MMLTK API">
+<meta property="og:description" content="Select a packed block family and determine which dimensions and offsets apply.">
+<meta property="og:url" content="https://mmltk.github.io/api/imaging/tablefamily.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TableFamily · enum · Imaging and upscaling · MMLTK API">
+<meta name="twitter:description" content="Select a packed block family and determine which dimensions and offsets apply.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/imaging/tablefamily.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/imaging/tablefamily.html#breadcrumbs"},"description":"Select a packed block family and determine which dimensions and offsets apply.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/imaging/tablefamily.html#article"},"name":"TableFamily · enum · Imaging and upscaling · MMLTK API","url":"https://mmltk.github.io/api/imaging/tablefamily.html"},{"@id":"https://mmltk.github.io/api/imaging/tablefamily.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Select a packed block family and determine which dimensions and offsets apply.","headline":"TableFamily · enum · Imaging and upscaling","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/imaging/tablefamily.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/imaging/tablefamily.html"},{"@id":"https://mmltk.github.io/api/imaging/tablefamily.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/imaging/","name":"Imaging and upscaling","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/imaging/upscaling/","name":"Upscaling","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/imaging/tablefamily.html","name":"TableFamily","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><div class="topics"><a href="/api/imaging/upscaling/" aria-current="location">Upscaling</a><a href="/api/imaging/rasterization/">Rasterization</a><a href="/api/imaging/image-processing/">Image processing</a></div><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/imaging/">Imaging and upscaling</a> / <a href="/api/imaging/upscaling/">Upscaling</a> / TableFamily<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">TableFamily</h1><div class="kind" data-pagefind-meta="kind">C++ · enum · Imaging and upscaling</div><article id="s-ecb0bcbef6070ee1" data-symbol-id="native-09e485c42a839ec285b1c6f396fa855d"><h2><a href="#s-ecb0bcbef6070ee1">mmltk::<wbr>backend::<wbr>imaging::<wbr>upscale::<wbr>shiftlut::<wbr>TableFamily</a></h2><p class="brief">Select a packed block family and determine which dimensions and offsets apply.</p><pre class="signature"><code><span class="keyword">enum</span> <span class="keyword">class</span> TableFamily : std::uint8_t</code></pre><p class="meta" data-pagefind-ignore>C++ · enum · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/upscale/shiftlut/shiftlut_model_format.h#L59">src/backend/imaging/upscale/shiftlut/shiftlut_model_format.h:59</a></p></article><h2 id="implementation-details">Implementation details</h2><details><summary>Show 5 members</summary><details class="member"><summary><code>Low</code> Initial spatial lookup indexed by the two least significant bits.</summary><article id="s-2927f7e85fa332a7" data-symbol-id="native-b52858e200b4ee24469f26c6378d13ee"><h2><a href="#s-2927f7e85fa332a7">mmltk::<wbr>backend::<wbr>imaging::<wbr>upscale::<wbr>shiftlut::<wbr>TableFamily::<wbr>Low</a></h2><p class="brief">Initial spatial lookup indexed by the two least significant bits.</p><pre class="signature"><code>Low</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/upscale/shiftlut/shiftlut_model_format.h#L61">src/backend/imaging/upscale/shiftlut/shiftlut_model_format.h:61</a></p></article></details><details class="member"><summary><code>Depthwise</code> Per-feature spatial lookup over nine taps and 64 domain values.</summary><article id="s-de183f3799a1f0eb" data-symbol-id="native-8bbb8458e6c1c4db7d3275ac34b275f4"><h2><a href="#s-de183f3799a1f0eb">mmltk::<wbr>backend::<wbr>imaging::<wbr>upscale::<wbr>shiftlut::<wbr>TableFamily::<wbr>Depthwise</a></h2><p class="brief">Per-feature spatial lookup over nine taps and 64 domain values.</p><pre class="signature"><code>Depthwise</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/upscale/shiftlut/shiftlut_model_format.h#L63">src/backend/imaging/upscale/shiftlut/shiftlut_model_format.h:63</a></p></article></details><details class="member"><summary><code>Pointwise</code> Per-stage mapping from each input channel to each output channel.</summary><article id="s-873d519a40826527" data-symbol-id="native-51b23c019e3699e811a14fc0a7e739a8"><h2><a href="#s-873d519a40826527">mmltk::<wbr>backend::<wbr>imaging::<wbr>upscale::<wbr>shiftlut::<wbr>TableFamily::<wbr>Pointwise</a></h2><p class="brief">Per-stage mapping from each input channel to each output channel.</p><pre class="signature"><code>Pointwise</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/upscale/shiftlut/shiftlut_model_format.h#L65">src/backend/imaging/upscale/shiftlut/shiftlut_model_format.h:65</a></p></article></details><details class="member"><summary><code>Up</code> Map the last features into the sixteen output subpixel phases.</summary><article id="s-a06d9db6f36acfb1" data-symbol-id="native-37753d5d91a17394ff9824bfeb095f23"><h2><a href="#s-a06d9db6f36acfb1">mmltk::<wbr>backend::<wbr>imaging::<wbr>upscale::<wbr>shiftlut::<wbr>TableFamily::<wbr>Up</a></h2><p class="brief">Map the last features into the sixteen output subpixel phases.</p><pre class="signature"><code>Up</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/upscale/shiftlut/shiftlut_model_format.h#L67">src/backend/imaging/upscale/shiftlut/shiftlut_model_format.h:67</a></p></article></details><details class="member"><summary><code>Shifts</code> Per-stage and per-axis integer displacements for every feature channel.</summary><article id="s-59876e617731182d" data-symbol-id="native-d8d412fd581098e0b6f67f314199bcd7"><h2><a href="#s-59876e617731182d">mmltk::<wbr>backend::<wbr>imaging::<wbr>upscale::<wbr>shiftlut::<wbr>TableFamily::<wbr>Shifts</a></h2><p class="brief">Per-stage and per-axis integer displacements for every feature channel.</p><pre class="signature"><code>Shifts</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/upscale/shiftlut/shiftlut_model_format.h#L69">src/backend/imaging/upscale/shiftlut/shiftlut_model_format.h:69</a></p></article></details></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/gpu-execution.html">Handbook · GPU execution</a></li><li><a href="/api/src/backend/imaging/upscale/shiftlut/shiftlut_model_format.h.html">src/backend/imaging/upscale/shiftlut/shiftlut_model_format.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-ecb0bcbef6070ee1">Declaration</a><a href="#implementation-details">Implementation details</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

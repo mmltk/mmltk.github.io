@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/frontend/iced/studio-compiler/src/bindings.rs · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/frontend/iced/studio-compiler/src/bindings.rs.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/frontend/iced/studio-compiler/src/bindings.rs.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/frontend/iced/studio-compiler/src/bindings.rs · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/frontend/iced/studio-compiler/src/bindings.rs.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/frontend/iced/studio-compiler/src/bindings.rs.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/frontend/iced/studio-compiler/src/bindings.rs · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/frontend/iced/studio-compiler/src/bindings.rs.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/frontend/iced/studio-compiler/src/bindings.rs.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/frontend/iced/studio-compiler/src/bindings.rs.html#breadcrumbs"},"description":"Declarations and implementations in src/frontend/iced/studio-compiler/src/bindings.rs.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/frontend/iced/studio-compiler/src/bindings.rs.html#article"},"name":"src/frontend/iced/studio-compiler/src/bindings.rs · MMLTK API","url":"https://mmltk.github.io/api/src/frontend/iced/studio-compiler/src/bindings.rs.html"},{"@id":"https://mmltk.github.io/api/src/frontend/iced/studio-compiler/src/bindings.rs.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/frontend/iced/studio-compiler/src/bindings.rs.","headline":"src/frontend/iced/studio-compiler/src/bindings.rs","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/frontend/iced/studio-compiler/src/bindings.rs.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/frontend/iced/studio-compiler/src/bindings.rs.html"},{"@id":"https://mmltk.github.io/api/src/frontend/iced/studio-compiler/src/bindings.rs.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/frontend/iced/","name":"src/frontend/iced","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/frontend/iced/studio-compiler/src/bindings.rs.html","name":"bindings.rs","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/frontend/iced/">src/frontend/iced</a> / bindings.rs<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>bindings.rs</h1><div class="source-entry" id="s-4782a0a3387befce" data-pagefind-ignore><a href="/api/frontend/layouts.html#s-40e15004d6ac1f52">src/frontend/iced/studio-compiler/src/bindings.rs::Layouts</a> <small>· struct · line 13</small></div><div class="source-entry" id="s-44dbbc48327cb877" data-pagefind-ignore><a href="/api/frontend/layouts.html#s-6c49322e0d711c02">src/frontend/iced/studio-compiler/src/bindings.rs::Layouts::regions</a> <small>· field · line 15</small></div><div class="source-entry" id="s-60524d72b565c59c" data-pagefind-ignore><a href="/api/frontend/layouts.html#s-bf0b9e77a37c003c">src/frontend/iced/studio-compiler/src/bindings.rs::Layouts::targets</a> <small>· field · line 17</small></div><div class="source-entry" id="s-0d80efa5411101b2" data-pagefind-ignore><a href="/api/frontend/layouts.html#s-28609b81a8a6d6d7">src/frontend/iced/studio-compiler/src/bindings.rs::Layouts::assets</a> <small>· field · line 19</small></div><div class="source-entry" id="s-f0cb828ca754afec" data-pagefind-ignore><a href="/api/frontend/layouts.html#s-8a9ef5b859343c13">src/frontend/iced/studio-compiler/src/bindings.rs::Layouts::sites</a> <small>· field · line 21</small></div><div class="source-entry" id="s-8f4ab8161fbcb37b" data-pagefind-ignore><a href="/api/frontend/layouts.html#s-d8602698e24f7c7a">src/frontend/iced/studio-compiler/src/bindings.rs::Layouts::slots</a> <small>· field · line 23</small></div><div class="source-entry" id="s-d9be269218aa0ce0" data-pagefind-ignore><a href="/api/frontend/layouts.html#s-91f65df9e03ce425">src/frontend/iced/studio-compiler/src/bindings.rs::Layouts::signature</a> <small>· field · line 25</small></div><span id="s-56e8774195424be8"></span><details class="member"><summary><code>nodes</code> Traverse descendants of both the ordinary component body and its route branches.</summary><article id="s-1a871cc4fee358fe" data-symbol-id="source-ec58f09463b955649406305f394d6402"><h2><a href="#s-1a871cc4fee358fe">src/frontend/iced/studio-compiler/src/bindings.rs::<wbr>nodes</a></h2><p class="brief">Traverse descendants of both the ordinary component body and its route branches.</p><pre class="signature"><code><span class="keyword">fn</span> nodes(project: &amp;<a href="/api/frontend/project.html">Project</a>) -&gt; <span class="keyword">impl</span> Iterator&lt;Item = &amp;Node&gt;</code></pre><h3>Parameters</h3><dl><dt data-argument="project"><code>project: &amp;<a href="/api/frontend/project.html">Project</a></code></dt></dl><h3>Returns</h3><code class="result"><span class="keyword">impl</span> Iterator&lt;Item = &amp;Node&gt;</code><p class="meta" data-pagefind-ignore>Rust · function · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/studio-compiler/src/bindings.rs#L29">src/frontend/iced/studio-compiler/src/bindings.rs:29</a></p></article></details><div class="source-entry" id="s-c69b25d15f9fc267" data-pagefind-ignore><a href="/api/frontend/layouts.html#s-e7d44782012d19bc">src/frontend/iced/studio-compiler/src/bindings.rs::impl&lt;'p&gt; Layouts&lt;'p&gt;::region</a> <small>· function · line 40</small></div><div class="source-entry" id="s-06570d021da87fb6" data-pagefind-ignore><a href="/api/frontend/layouts/index-symbol.html#s-1cea78800527ed33">src/frontend/iced/studio-compiler/src/bindings.rs::impl&lt;'p&gt; Layouts&lt;'p&gt;::index</a> <small>· function · line 81</small></div><div class="source-entry" id="s-ed33fc145cebbdba" data-pagefind-ignore><a href="/api/frontend/layouts/classes.html#s-4efb0dada7204b29">src/frontend/iced/studio-compiler/src/bindings.rs::impl&lt;'p&gt; Layouts&lt;'p&gt;::classes</a> <small>· function · line 86</small></div><div class="source-entry" id="s-c2c1affa6cb8bece" data-pagefind-ignore><a href="/api/frontend/layouts/collect.html#s-f92c1e124b30089a">src/frontend/iced/studio-compiler/src/bindings.rs::impl&lt;'p&gt; Layouts&lt;'p&gt;::collect</a> <small>· function · line 92</small></div><div class="source-entry" id="s-c770fff4c4f5f830" data-pagefind-ignore><a href="/api/frontend/layouts/emit.html#s-7bb4e1198ab00afc">src/frontend/iced/studio-compiler/src/bindings.rs::impl&lt;'p&gt; Layouts&lt;'p&gt;::emit</a> <small>· function · line 213</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/studio-compiler/src/bindings.rs">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

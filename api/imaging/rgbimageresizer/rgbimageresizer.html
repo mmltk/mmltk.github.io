@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RgbImageResizer::RgbImageResizer · function · Imaging and upscaling · MMLTK API</title>
+<meta name="description" content="Create a single-threaded worker, rejecting other thread counts and unavailable methods.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/imaging/rgbimageresizer/rgbimageresizer.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="RgbImageResizer::RgbImageResizer · function · Imaging and upscaling · MMLTK API">
+<meta property="og:description" content="Create a single-threaded worker, rejecting other thread counts and unavailable methods.">
+<meta property="og:url" content="https://mmltk.github.io/api/imaging/rgbimageresizer/rgbimageresizer.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RgbImageResizer::RgbImageResizer · function · Imaging and upscaling · MMLTK API">
+<meta name="twitter:description" content="Create a single-threaded worker, rejecting other thread counts and unavailable methods.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/imaging/rgbimageresizer/rgbimageresizer.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/imaging/rgbimageresizer/rgbimageresizer.html#breadcrumbs"},"description":"Create a single-threaded worker, rejecting other thread counts and unavailable methods.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/imaging/rgbimageresizer/rgbimageresizer.html#article"},"name":"RgbImageResizer::RgbImageResizer · function · Imaging and upscaling · MMLTK API","url":"https://mmltk.github.io/api/imaging/rgbimageresizer/rgbimageresizer.html"},{"@id":"https://mmltk.github.io/api/imaging/rgbimageresizer/rgbimageresizer.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Create a single-threaded worker, rejecting other thread counts and unavailable methods.","headline":"RgbImageResizer::RgbImageResizer · function · Imaging and upscaling","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/imaging/rgbimageresizer/rgbimageresizer.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/imaging/rgbimageresizer/rgbimageresizer.html"},{"@id":"https://mmltk.github.io/api/imaging/rgbimageresizer/rgbimageresizer.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/imaging/","name":"Imaging and upscaling","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/imaging/image-processing/","name":"Image processing","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/imaging/rgbimageresizer.html","name":"RgbImageResizer","position":5},{"@type":"ListItem","item":"https://mmltk.github.io/api/imaging/rgbimageresizer/rgbimageresizer.html","name":"RgbImageResizer","position":6}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><div class="topics"><a href="/api/imaging/upscaling/">Upscaling</a><a href="/api/imaging/rasterization/">Rasterization</a><a href="/api/imaging/image-processing/" aria-current="location">Image processing</a></div><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/imaging/">Imaging and upscaling</a> / <a href="/api/imaging/image-processing/">Image processing</a> / <a href="/api/imaging/rgbimageresizer.html">RgbImageResizer</a> / RgbImageResizer<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">RgbImageResizer::<wbr>RgbImageResizer</h1><div class="kind" data-pagefind-meta="kind">C++ · method · Imaging and upscaling</div><h2 id="overloads">Overloads</h2><ol class="overloads"><li><code><a href="#s-3bc498ccad6d91e4">explicit RgbImageResizer(int thread_count = 1,
+                           bool perceptual_downscale = kDefaultPerceptualDownscale,
+                           RgbResizeMethod method = kDefaultResizeMethod);</a></code></li><li><code><a href="#s-b233143b2fa3c34f">RgbImageResizer(const RgbImageResizer&amp;) = delete;</a></code></li><li><code><a href="#s-cc8868f9a3a4d8a6">RgbImageResizer(RgbImageResizer&amp;&amp;) noexcept;</a></code></li></ol><article id="s-3bc498ccad6d91e4" data-symbol-id="native-96f9195feac12cbdd60b51b7831babea"><h2><a href="#s-3bc498ccad6d91e4">mmltk::<wbr>backend::<wbr>imaging::<wbr>resample::<wbr>RgbImageResizer::<wbr>RgbImageResizer</a></h2><p class="brief">Create a single-threaded worker, rejecting other thread counts and unavailable methods.</p><pre class="signature"><code><span class="keyword">explicit</span> <a href="/api/imaging/rgbimageresizer.html">RgbImageResizer</a>(<span class="keyword">int</span> thread_count = 1,
+                           <span class="keyword">bool</span> perceptual_downscale = kDefaultPerceptualDownscale,
+                           <a href="/api/imaging/rgbresizemethod.html">RgbResizeMethod</a> method = kDefaultResizeMethod);</code></pre><h3>Parameters</h3><dl><dt data-argument="thread_count"><code><span class="keyword">int</span> thread_count = 1</code></dt><dt data-argument="perceptual_downscale"><code><span class="keyword">bool</span> perceptual_downscale = kDefaultPerceptualDownscale</code></dt><dt data-argument="method"><code><a href="/api/imaging/rgbresizemethod.html">RgbResizeMethod</a> method = kDefaultResizeMethod</code></dt></dl><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/resample/image_resize.h#L205">src/backend/imaging/resample/image_resize.h:205</a></p><small>Implementation · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/resample/image_resize.cpp#L491">src/backend/imaging/resample/image_resize.cpp:491</a></small></article><article id="s-b233143b2fa3c34f" data-symbol-id="native-8b0199dd323b9e413887d99cdaf6b1b8"><h2><a href="#s-b233143b2fa3c34f">mmltk::<wbr>backend::<wbr>imaging::<wbr>resample::<wbr>RgbImageResizer::<wbr>RgbImageResizer</a></h2><p class="brief">Keep a worker's filter state and workspace exclusive to that instance.</p><pre class="signature"><code><a href="/api/imaging/rgbimageresizer.html">RgbImageResizer</a>(<span class="keyword">const</span> <a href="/api/imaging/rgbimageresizer.html">RgbImageResizer</a>&amp;) = delete;</code></pre><h3>Parameters</h3><dl><dt data-argument=""><code><span class="keyword">const</span> <a href="/api/imaging/rgbimageresizer.html">RgbImageResizer</a>&amp;</code></dt></dl><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/resample/image_resize.h#L211">src/backend/imaging/resample/image_resize.h:211</a></p></article><article id="s-cc8868f9a3a4d8a6" data-symbol-id="native-c9c5e90e0e9dba2b6f2eab7709c5c6a7"><h2><a href="#s-cc8868f9a3a4d8a6">mmltk::<wbr>backend::<wbr>imaging::<wbr>resample::<wbr>RgbImageResizer::<wbr>RgbImageResizer</a></h2><p class="brief">Transfer the prepared state, preserving any external storage lifetime requirements.</p><pre class="signature"><code><a href="/api/imaging/rgbimageresizer.html">RgbImageResizer</a>(<a href="/api/imaging/rgbimageresizer.html">RgbImageResizer</a>&amp;&amp;) <span class="keyword">noexcept</span>;</code></pre><h3>Parameters</h3><dl><dt data-argument=""><code><a href="/api/imaging/rgbimageresizer.html">RgbImageResizer</a>&amp;&amp;</code></dt></dl><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/resample/image_resize.h#L215">src/backend/imaging/resample/image_resize.h:215</a></p></article><h2 id="see-also">See also</h2><ul><li><a href="/api/imaging/rgbimageresizer.html">RgbImageResizer</a></li><li><a href="/docs/gpu-execution.html">Handbook · GPU execution</a></li><li><a href="/api/src/backend/imaging/resample/image_resize.h.html">src/backend/imaging/resample/image_resize.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#overloads">Overloads</a><small><a href="#s-3bc498ccad6d91e4">Overload 1</a></small><small><a href="#s-b233143b2fa3c34f">Overload 2</a></small><small><a href="#s-cc8868f9a3a4d8a6">Overload 3</a></small><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

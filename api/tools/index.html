@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer tooling · MMLTK API</title>
+<meta name="description" content="Follow the repository wrapper into its build, test, diagnostic and documentation tools.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/tools/">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Developer tooling · MMLTK API">
+<meta property="og:description" content="Follow the repository wrapper into its build, test, diagnostic and documentation tools.">
+<meta property="og:url" content="https://mmltk.github.io/api/tools/">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Developer tooling · MMLTK API">
+<meta name="twitter:description" content="Follow the repository wrapper into its build, test, diagnostic and documentation tools.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/tools/","@type":"CollectionPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/tools/#breadcrumbs"},"description":"Follow the repository wrapper into its build, test, diagnostic and documentation tools.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"name":"Developer tooling · MMLTK API","url":"https://mmltk.github.io/api/tools/"},{"@id":"https://mmltk.github.io/api/tools/#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/tools/","name":"Developer tooling","position":3}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/" aria-current="location">Developer tooling</a><div class="topics"><a href="/api/tools/testing/">Testing</a><a href="/api/tools/diagnostics/">Diagnostics</a><a href="/api/tools/documentation/">Documentation</a><a href="/api/tools/build-and-maintenance/">Build and maintenance</a></div><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / Developer tooling<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>Developer tooling</h1><p class="lead">Follow the repository wrapper into its build, test, diagnostic and documentation tools.</p><h2 id="workflow">Workflow</h2><figure class="flow" aria-label="Workflow" data-pagefind-ignore><svg width="312pt" height="142pt"
+ viewBox="0.00 0.00 311.70 142.20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(3.6 138.6)">
+<title>%3</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="lightgrey" stroke="black" d="M161.67,-135C161.67,-135 106.33,-135 106.33,-135 101.17,-135 96,-129.83 96,-124.67 96,-124.67 96,-114.33 96,-114.33 96,-109.17 101.17,-104 106.33,-104 106.33,-104 161.67,-104 161.67,-104 166.83,-104 172,-109.17 172,-114.33 172,-114.33 172,-124.67 172,-124.67 172,-129.83 166.83,-135 161.67,-135"/>
+<text text-anchor="middle" x="134" y="-116.1" font-family="DejaVu Sans" font-size="13.00">./mmltk</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="lightgrey" stroke="black" d="M70.67,-83C70.67,-83 33.33,-83 33.33,-83 28.17,-83 23,-77.83 23,-72.67 23,-72.67 23,-62.33 23,-62.33 23,-57.17 28.17,-52 33.33,-52 33.33,-52 70.67,-52 70.67,-52 75.83,-52 81,-57.17 81,-62.33 81,-62.33 81,-72.67 81,-72.67 81,-77.83 75.83,-83 70.67,-83"/>
+<text text-anchor="middle" x="52" y="-64.1" font-family="DejaVu Sans" font-size="13.00">Build</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M109.84,-103.77C100.92,-98.33 90.7,-92.1 81.37,-86.41"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="82.41,-84.5 75.99,-83.13 80.15,-88.21 82.41,-84.5"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="lightgrey" stroke="black" d="M152.67,-83C152.67,-83 115.33,-83 115.33,-83 110.17,-83 105,-77.83 105,-72.67 105,-72.67 105,-62.33 105,-62.33 105,-57.17 110.17,-52 115.33,-52 115.33,-52 152.67,-52 152.67,-52 157.83,-52 163,-57.17 163,-62.33 163,-62.33 163,-72.67 163,-72.67 163,-77.83 157.83,-83 152.67,-83"/>
+<text text-anchor="middle" x="134" y="-64.1" font-family="DejaVu Sans" font-size="13.00">Tests</text>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M134,-103.77C134,-99.33 134,-94.37 134,-89.61"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="136.17,-89.5 134,-83.3 131.83,-89.5 136.17,-89.5"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="lightgrey" stroke="black" d="M294.17,-83C294.17,-83 187.83,-83 187.83,-83 182.67,-83 177.5,-77.83 177.5,-72.67 177.5,-72.67 177.5,-62.33 177.5,-62.33 177.5,-57.17 182.67,-52 187.83,-52 187.83,-52 294.17,-52 294.17,-52 299.33,-52 304.5,-57.17 304.5,-62.33 304.5,-62.33 304.5,-72.67 304.5,-72.67 304.5,-77.83 299.33,-83 294.17,-83"/>
+<text text-anchor="middle" x="241" y="-64.1" font-family="DejaVu Sans" font-size="13.00">Documentation</text>
+</g>
+<!-- n0&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n0&#45;&gt;n5</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M165.24,-103.9C177.43,-98.2 191.51,-91.63 204.19,-85.7"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="205.21,-87.62 209.91,-83.03 203.37,-83.69 205.21,-87.62"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="lightgrey" stroke="black" d="M69.67,-31C69.67,-31 10.33,-31 10.33,-31 5.17,-31 0,-25.83 0,-20.67 0,-20.67 0,-10.33 0,-10.33 0,-5.17 5.17,0 10.33,0 10.33,0 69.67,0 69.67,0 74.83,0 80,-5.17 80,-10.33 80,-10.33 80,-20.67 80,-20.67 80,-25.83 74.83,-31 69.67,-31"/>
+<text text-anchor="middle" x="40" y="-12.1" font-family="DejaVu Sans" font-size="13.00">Package</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M48.46,-51.77C47.4,-47.33 46.21,-42.37 45.07,-37.61"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="47.11,-36.82 43.55,-31.3 42.89,-37.83 47.11,-36.82"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="lightgrey" stroke="black" d="M169.17,-31C169.17,-31 104.83,-31 104.83,-31 99.67,-31 94.5,-25.83 94.5,-20.67 94.5,-20.67 94.5,-10.33 94.5,-10.33 94.5,-5.17 99.67,0 104.83,0 104.83,0 169.17,0 169.17,0 174.33,0 179.5,-5.17 179.5,-10.33 179.5,-10.33 179.5,-20.67 179.5,-20.67 179.5,-25.83 174.33,-31 169.17,-31"/>
+<text text-anchor="middle" x="137" y="-12.1" font-family="DejaVu Sans" font-size="13.00">Evidence</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M134.88,-51.77C135.15,-47.33 135.45,-42.37 135.73,-37.61"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="137.91,-37.62 136.11,-31.3 133.57,-37.36 137.91,-37.62"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="lightgrey" stroke="black" d="M276.17,-31C276.17,-31 205.83,-31 205.83,-31 200.67,-31 195.5,-25.83 195.5,-20.67 195.5,-20.67 195.5,-10.33 195.5,-10.33 195.5,-5.17 200.67,0 205.83,0 205.83,0 276.17,0 276.17,0 281.33,0 286.5,-5.17 286.5,-10.33 286.5,-10.33 286.5,-20.67 286.5,-20.67 286.5,-25.83 281.33,-31 276.17,-31"/>
+<text text-anchor="middle" x="241" y="-12.1" font-family="DejaVu Sans" font-size="13.00">Static site</text>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M241,-51.77C241,-47.33 241,-42.37 241,-37.61"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="243.17,-37.5 241,-31.3 238.83,-37.5 243.17,-37.5"/>
+</g>
+</g>
+</svg>
+</figure><h2 id="topics">Topics</h2><ul><li><a href="/api/tools/testing/">Testing</a></li><li><a href="/api/tools/diagnostics/">Diagnostics</a></li><li><a href="/api/tools/documentation/">Documentation</a> <small>(164)</small></li><li><a href="/api/tools/build-and-maintenance/">Build and maintenance</a> <small>(24)</small></li></ul></div>
+    <footer><a href="/docs/commands.html">Handbook · Command reference</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#workflow">Workflow</a><a href="#topics">Topics</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

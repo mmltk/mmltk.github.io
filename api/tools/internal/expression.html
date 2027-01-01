@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expression · struct · Developer tooling · MMLTK API</title>
+<meta name="description" content="Own an executable query tree.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/tools/internal/expression.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Expression · struct · Developer tooling · MMLTK API">
+<meta property="og:description" content="Own an executable query tree.">
+<meta property="og:url" content="https://mmltk.github.io/api/tools/internal/expression.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Expression · struct · Developer tooling · MMLTK API">
+<meta name="twitter:description" content="Own an executable query tree.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/tools/internal/expression.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/tools/internal/expression.html#breadcrumbs"},"description":"Own an executable query tree.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/tools/internal/expression.html#article"},"name":"Expression · struct · Developer tooling · MMLTK API","url":"https://mmltk.github.io/api/tools/internal/expression.html"},{"@id":"https://mmltk.github.io/api/tools/internal/expression.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Own an executable query tree.","headline":"Expression · struct · Developer tooling","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/tools/internal/expression.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/tools/internal/expression.html"},{"@id":"https://mmltk.github.io/api/tools/internal/expression.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/tools/","name":"Developer tooling","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/tools/diagnostics/","name":"Diagnostics","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/tools/internal/expression.html","name":"Expression","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><div class="topics"><a href="/api/tools/testing/">Testing</a><a href="/api/tools/diagnostics/" aria-current="location">Diagnostics</a><a href="/api/tools/documentation/">Documentation</a><a href="/api/tools/build-and-maintenance/">Build and maintenance</a></div><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/tools/">Developer tooling</a> / <a href="/api/tools/diagnostics/">Diagnostics</a> / Expression<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">Expression</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Developer tooling · Implementation detail</div><article id="s-2f3ab3da50ac0dd0" data-symbol-id="native-8ddc516207c702b685fed8efef9a6268"><h2><a href="#s-2f3ab3da50ac0dd0">mmltk::<wbr>log_query::<wbr>Expression</a></h2><p class="brief">Own an executable query tree. Leaf nodes carry literal operands and logical nodes contain
+subqueries.</p><pre class="signature"><code><span class="keyword">struct</span> Expression</code></pre><p class="meta" data-pagefind-ignore>C++ · record · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/logging/log_query.cpp#L158">tools/logging/log_query.cpp:158</a></p></article><h2 id="methods">Methods</h2><details class="member"><summary><code>matches</code> Evaluate with short-circuit logic.</summary><article id="s-ef971b97392af912" data-symbol-id="native-887967f9633435a3694bb6b53decc5f7"><h2><a href="#s-ef971b97392af912">mmltk::<wbr>log_query::<wbr>Expression::<wbr>matches</a></h2><p class="brief">Evaluate with short-circuit logic. An absent field fails even negative comparisons.</p><pre class="signature"><code><span class="keyword">bool</span> matches(<span class="keyword">const</span> <a href="/api/tools/internal/record-s-b3d71e3ff2f18e4a.html">Record</a>&amp; record) <span class="keyword">const</span>;</code></pre><h3>Parameters</h3><dl><dt data-argument="record"><code><span class="keyword">const</span> <a href="/api/tools/internal/record-s-b3d71e3ff2f18e4a.html">Record</a>&amp; record</code></dt></dl><h3>Returns</h3><code class="result"><span class="keyword">bool</span></code><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/logging/log_query.cpp#L166">tools/logging/log_query.cpp:166</a></p><small>Implementation · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/logging/log_query_runtime.cpp#L370">tools/logging/log_query_runtime.cpp:370</a></small></article></details><h2 id="fields">Fields</h2><details class="member"><summary><code>operation</code> Predicate to evaluate, defaulting to unrestricted selection.</summary><article id="s-994f2e691b8fde69" data-symbol-id="native-926d6e4a55f593efa1fa6a5c2b717014"><h2><a href="#s-994f2e691b8fde69">mmltk::<wbr>log_query::<wbr>Expression::<wbr>operation</a></h2><p class="brief">Predicate to evaluate, defaulting to unrestricted selection.</p><pre class="signature"><code><a href="/api/tools/internal/queryop.html">QueryOp</a> operation = QueryOp::All;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/logging/log_query.cpp#L160">tools/logging/log_query.cpp:160</a></p></article></details><details class="member"><summary><code>arguments</code> Ordered operands such as a field name and its typed comparison value.</summary><article id="s-6ac565a4e4d3297c" data-symbol-id="native-b7edf1df22a9a31c865199470bdbbd93"><h2><a href="#s-6ac565a4e4d3297c">mmltk::<wbr>log_query::<wbr>Expression::<wbr>arguments</a></h2><p class="brief">Ordered operands such as a field name and its typed comparison value.</p><pre class="signature"><code><a href="/api/tools/internal/json-s-d0641c2d2b4934e3.html">Json</a> arguments = Json::array();</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/logging/log_query.cpp#L162">tools/logging/log_query.cpp:162</a></p></article></details><details class="member"><summary><code>children</code> Subexpressions in evaluation order for logical combinations.</summary><article id="s-ec3c493e90e6c9a7" data-symbol-id="native-056c051ff6ebaa1af6f522ec0eb67939"><h2><a href="#s-ec3c493e90e6c9a7">mmltk::<wbr>log_query::<wbr>Expression::<wbr>children</a></h2><p class="brief">Subexpressions in evaluation order for logical combinations.</p><pre class="signature"><code>std::vector&lt;<a href="/api/tools/internal/expression.html">Expression</a>&gt; children;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/logging/log_query.cpp#L164">tools/logging/log_query.cpp:164</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/commands.html">Handbook · Command reference</a></li><li><a href="/api/tools/logging/log_query.cpp.html">tools/logging/log_query.cpp</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-2f3ab3da50ac0dd0">Declaration</a><a href="#methods">Methods</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

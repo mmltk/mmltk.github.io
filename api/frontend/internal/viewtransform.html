@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ViewTransform · struct · Browser and frontend · MMLTK API</title>
+<meta name="description" content="Local magnification and translation applied after initial fitting.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/frontend/internal/viewtransform.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="ViewTransform · struct · Browser and frontend · MMLTK API">
+<meta property="og:description" content="Local magnification and translation applied after initial fitting.">
+<meta property="og:url" content="https://mmltk.github.io/api/frontend/internal/viewtransform.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ViewTransform · struct · Browser and frontend · MMLTK API">
+<meta name="twitter:description" content="Local magnification and translation applied after initial fitting.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/frontend/internal/viewtransform.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/frontend/internal/viewtransform.html#breadcrumbs"},"description":"Local magnification and translation applied after initial fitting.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/frontend/internal/viewtransform.html#article"},"name":"ViewTransform · struct · Browser and frontend · MMLTK API","url":"https://mmltk.github.io/api/frontend/internal/viewtransform.html"},{"@id":"https://mmltk.github.io/api/frontend/internal/viewtransform.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Local magnification and translation applied after initial fitting.","headline":"ViewTransform · struct · Browser and frontend","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/frontend/internal/viewtransform.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/frontend/internal/viewtransform.html"},{"@id":"https://mmltk.github.io/api/frontend/internal/viewtransform.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/","name":"Browser and frontend","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/application-state/","name":"Application state","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/internal/viewtransform.html","name":"ViewTransform","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><div class="topics"><a href="/api/frontend/protocol/">Protocol</a><a href="/api/frontend/views/">Views</a><a href="/api/frontend/live-controls/">Live controls</a><a href="/api/frontend/dataset-views/">Dataset views</a><a href="/api/frontend/workflow-views/">Workflow views</a><a href="/api/frontend/shared-controls/">Shared controls</a><a href="/api/frontend/workspace-state/">Workspace state</a><a href="/api/frontend/inspection-and-automation/">Inspection and automation</a><a href="/api/frontend/studio/">Studio</a><a href="/api/frontend/application-state/" aria-current="location">Application state</a></div><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/frontend/">Browser and frontend</a> / <a href="/api/frontend/application-state/">Application state</a> / ViewTransform<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">ViewTransform</h1><div class="kind" data-pagefind-meta="kind">Rust · struct · Browser and frontend · Implementation detail</div><article id="s-6172f2fa9c00aa39" data-symbol-id="source-93ff708ed143636055cb59710a7a6117"><h2><a href="#s-6172f2fa9c00aa39">src/frontend/iced/src/presentation_surface/geometry.rs::<wbr>ViewTransform</a></h2><p class="brief">Local magnification and translation applied after initial fitting.</p><pre class="signature"><code><span class="keyword">pub</span>(super) <span class="keyword">struct</span> ViewTransform</code></pre><p class="meta" data-pagefind-ignore>Rust · struct · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/presentation_surface/geometry.rs#L689">src/frontend/iced/src/presentation_surface/geometry.rs:689</a></p></article><h2 id="fields">Fields</h2><details class="member"><summary><code>zoom</code> Multiplier on the fitted width and height.</summary><article id="s-c763c3ef525ae8c5" data-symbol-id="source-47e6c8341433f12e6734958e9e399f55"><h2><a href="#s-c763c3ef525ae8c5">src/frontend/iced/src/presentation_surface/geometry.rs::<wbr>ViewTransform::<wbr>zoom</a></h2><p class="brief">Multiplier on the fitted width and height.</p><pre class="signature"><code><span class="keyword">pub</span>(super) zoom: f32</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/presentation_surface/geometry.rs#L691">src/frontend/iced/src/presentation_surface/geometry.rs:691</a></p></article></details><details class="member"><summary><code>pan_x</code> Horizontal displacement from the centered fit.</summary><article id="s-603399ff2362c47b" data-symbol-id="source-5b36fbef30093f88e0c9ddc366355446"><h2><a href="#s-603399ff2362c47b">src/frontend/iced/src/presentation_surface/geometry.rs::<wbr>ViewTransform::<wbr>pan_x</a></h2><p class="brief">Horizontal displacement from the centered fit.</p><pre class="signature"><code><span class="keyword">pub</span>(super) pan_x: f32</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/presentation_surface/geometry.rs#L693">src/frontend/iced/src/presentation_surface/geometry.rs:693</a></p></article></details><details class="member"><summary><code>pan_y</code> Vertical displacement from the centered fit.</summary><article id="s-5dd40e3f11a71989" data-symbol-id="source-e9d55361ea98348e3166540feaf5f2a3"><h2><a href="#s-5dd40e3f11a71989">src/frontend/iced/src/presentation_surface/geometry.rs::<wbr>ViewTransform::<wbr>pan_y</a></h2><p class="brief">Vertical displacement from the centered fit.</p><pre class="signature"><code><span class="keyword">pub</span>(super) pan_y: f32</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/presentation_surface/geometry.rs#L695">src/frontend/iced/src/presentation_surface/geometry.rs:695</a></p></article></details><h2 id="other-members">Other members</h2><details class="member"><summary><code>FIT</code> Identity transform with unit zoom and zero translation.</summary><article id="s-bd41efb276a9e3d1" data-symbol-id="source-e3d1fd59a11fa11f1881a898f02e7c4f"><h2><a href="#s-bd41efb276a9e3d1">src/frontend/iced/src/presentation_surface/geometry.rs::<wbr>impl ViewTransform::<wbr>FIT</a></h2><p class="brief">Identity transform with unit zoom and zero translation.</p><pre class="signature"><code><span class="keyword">pub</span>(super) <span class="keyword">const</span> FIT: Self = Self {
+        zoom: 1.0,
+        pan_x: 0.0,
+        pan_y: 0.0,
+    };</code></pre><p class="meta" data-pagefind-ignore>Rust · assoc_const · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/presentation_surface/geometry.rs#L700">src/frontend/iced/src/presentation_surface/geometry.rs:700</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/application-wire.html">Handbook · Application protocol</a></li><li><a href="/api/src/frontend/iced/src/presentation_surface/geometry.rs.html">src/frontend/iced/src/presentation_surface/geometry.rs</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-6172f2fa9c00aa39">Declaration</a><a href="#fields">Fields</a><a href="#other-members">Other members</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

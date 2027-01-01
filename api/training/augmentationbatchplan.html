@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AugmentationBatchPlan · struct · Training · MMLTK API</title>
+<meta name="description" content="Retains reusable per-image decisions and batch-wide effect flags.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/training/augmentationbatchplan.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="AugmentationBatchPlan · struct · Training · MMLTK API">
+<meta property="og:description" content="Retains reusable per-image decisions and batch-wide effect flags.">
+<meta property="og:url" content="https://mmltk.github.io/api/training/augmentationbatchplan.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AugmentationBatchPlan · struct · Training · MMLTK API">
+<meta name="twitter:description" content="Retains reusable per-image decisions and batch-wide effect flags.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/training/augmentationbatchplan.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/training/augmentationbatchplan.html#breadcrumbs"},"description":"Retains reusable per-image decisions and batch-wide effect flags.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/training/augmentationbatchplan.html#article"},"name":"AugmentationBatchPlan · struct · Training · MMLTK API","url":"https://mmltk.github.io/api/training/augmentationbatchplan.html"},{"@id":"https://mmltk.github.io/api/training/augmentationbatchplan.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Retains reusable per-image decisions and batch-wide effect flags.","headline":"AugmentationBatchPlan · struct · Training","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/training/augmentationbatchplan.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/training/augmentationbatchplan.html"},{"@id":"https://mmltk.github.io/api/training/augmentationbatchplan.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/training/","name":"Training","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/training/augmentation/","name":"Augmentation","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/training/augmentationbatchplan.html","name":"AugmentationBatchPlan","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><div class="topics"><a href="/api/training/run-control/">Run control</a><a href="/api/training/optimization/">Optimization</a><a href="/api/training/augmentation/" aria-current="location">Augmentation</a><a href="/api/training/training-loop/">Training loop</a></div><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/training/">Training</a> / <a href="/api/training/augmentation/">Augmentation</a> / AugmentationBatchPlan<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">AugmentationBatchPlan</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Training</div><article id="s-e6f5894dd5f86c0e" data-symbol-id="native-e6a135a73c0214926671eaf6b04732cf"><h2><a href="#s-e6f5894dd5f86c0e">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>AugmentationBatchPlan</a></h2><p class="brief">Retains reusable per-image decisions and batch-wide effect flags.</p><pre class="signature"><code><span class="keyword">struct</span> AugmentationBatchPlan</code></pre><p class="meta" data-pagefind-ignore>C++ · record · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/augmentation/augmentation_plan.h#L117">src/backend/models/rfdetr/augmentation/augmentation_plan.h:117</a></p></article><h2 id="fields">Fields</h2><details class="member"><summary><code>images</code> Storage for image plans in original batch order.</summary><article id="s-ec8b664070b4ef38" data-symbol-id="native-4b53933e7a3768fb9a3e56457ac05bbf"><h2><a href="#s-ec8b664070b4ef38">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>AugmentationBatchPlan::<wbr>images</a></h2><p class="brief">Storage for image plans in original batch order.</p><pre class="signature"><code>std::vector&lt;<a href="/api/training/augmentationimageplan.html">AugmentationImagePlan</a>&gt; images;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/augmentation/augmentation_plan.h#L119">src/backend/models/rfdetr/augmentation/augmentation_plan.h:119</a></p></article></details><details class="member"><summary><code>active_size</code> Number of valid entries in the current prefix of image storage.</summary><article id="s-fee6b9f691e653a8" data-symbol-id="native-5286f8d847e9f79f4dc40d404d288f2a"><h2><a href="#s-fee6b9f691e653a8">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>AugmentationBatchPlan::<wbr>active_size</a></h2><p class="brief">Number of valid entries in the current prefix of image storage.</p><pre class="signature"><code>std::size_t active_size = 0;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/augmentation/augmentation_plan.h#L121">src/backend/models/rfdetr/augmentation/augmentation_plan.h:121</a></p></article></details><details class="member"><summary><code>transforms_geometry</code> Signals that image geometry may require target coordinates to be remapped.</summary><article id="s-db4dde695fb24a76" data-symbol-id="native-1cb117dc07c2da5b9af735cb7fc73c2c"><h2><a href="#s-db4dde695fb24a76">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>AugmentationBatchPlan::<wbr>transforms_geometry</a></h2><p class="brief">Signals that image geometry may require target coordinates to be remapped.</p><pre class="signature"><code><span class="keyword">bool</span> transforms_geometry = false;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/augmentation/augmentation_plan.h#L123">src/backend/models/rfdetr/augmentation/augmentation_plan.h:123</a></p></article></details><details class="member"><summary><code>erases_spatial_support</code> Indicates that at least one active image drew pixel dropout or rectangular erasure.</summary><article id="s-9c16deaf205c82be" data-symbol-id="native-d42b0155e93c9d1bfef3f0e95d971b5a"><h2><a href="#s-9c16deaf205c82be">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>AugmentationBatchPlan::<wbr>erases_spatial_support</a></h2><p class="brief">Indicates that at least one active image drew pixel dropout or rectangular erasure.</p><pre class="signature"><code><span class="keyword">bool</span> erases_spatial_support = false;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/augmentation/augmentation_plan.h#L125">src/backend/models/rfdetr/augmentation/augmentation_plan.h:125</a></p></article></details><details class="member"><summary><code>copy_paste_enabled</code> Indicates whether donor selection participates in this batch.</summary><article id="s-5137d56a18b0636e" data-symbol-id="native-79561ff13146320e72062b605474675e"><h2><a href="#s-5137d56a18b0636e">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>AugmentationBatchPlan::<wbr>copy_paste_enabled</a></h2><p class="brief">Indicates whether donor selection participates in this batch.</p><pre class="signature"><code><span class="keyword">bool</span> copy_paste_enabled = false;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/augmentation/augmentation_plan.h#L127">src/backend/models/rfdetr/augmentation/augmentation_plan.h:127</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/rfdetr-training.html">Handbook · RF-DETR training</a></li><li><a href="/api/src/backend/models/rfdetr/augmentation/augmentation_plan.h.html">src/backend/models/rfdetr/augmentation/augmentation_plan.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-e6f5894dd5f86c0e">Declaration</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

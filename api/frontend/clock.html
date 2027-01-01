@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock · struct · Browser and frontend · MMLTK API</title>
+<meta name="description" content="Widget-local clock tracking the installed animation and normalized progress.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/frontend/clock.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Clock · struct · Browser and frontend · MMLTK API">
+<meta property="og:description" content="Widget-local clock tracking the installed animation and normalized progress.">
+<meta property="og:url" content="https://mmltk.github.io/api/frontend/clock.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Clock · struct · Browser and frontend · MMLTK API">
+<meta name="twitter:description" content="Widget-local clock tracking the installed animation and normalized progress.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/frontend/clock.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/frontend/clock.html#breadcrumbs"},"description":"Widget-local clock tracking the installed animation and normalized progress.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/frontend/clock.html#article"},"name":"Clock · struct · Browser and frontend · MMLTK API","url":"https://mmltk.github.io/api/frontend/clock.html"},{"@id":"https://mmltk.github.io/api/frontend/clock.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Widget-local clock tracking the installed animation and normalized progress.","headline":"Clock · struct · Browser and frontend","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/frontend/clock.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/frontend/clock.html"},{"@id":"https://mmltk.github.io/api/frontend/clock.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/","name":"Browser and frontend","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/application-state/","name":"Application state","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/clock.html","name":"Clock","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><div class="topics"><a href="/api/frontend/protocol/">Protocol</a><a href="/api/frontend/views/">Views</a><a href="/api/frontend/live-controls/">Live controls</a><a href="/api/frontend/dataset-views/">Dataset views</a><a href="/api/frontend/workflow-views/">Workflow views</a><a href="/api/frontend/shared-controls/">Shared controls</a><a href="/api/frontend/workspace-state/">Workspace state</a><a href="/api/frontend/inspection-and-automation/">Inspection and automation</a><a href="/api/frontend/studio/">Studio</a><a href="/api/frontend/application-state/" aria-current="location">Application state</a></div><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/frontend/">Browser and frontend</a> / <a href="/api/frontend/application-state/">Application state</a> / Clock<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">Clock</h1><div class="kind" data-pagefind-meta="kind">Rust · struct · Browser and frontend</div><article id="s-5459b36af7c97fb5" data-symbol-id="source-708b73052e74b43e52a5b6a4262454c9"><h2><a href="#s-5459b36af7c97fb5">src/frontend/iced/src/studio/motion.rs::<wbr>Clock</a></h2><p class="brief">Widget-local clock tracking the installed animation and normalized progress.</p><pre class="signature"><code><span class="keyword">pub</span>(crate) <span class="keyword">struct</span> Clock</code></pre><p class="meta" data-pagefind-ignore>Rust · struct · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/studio/motion.rs#L122">src/frontend/iced/src/studio/motion.rs:122</a></p></article><h2 id="methods">Methods</h2><table class="catalog"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/frontend/clock/reconcile.html">reconcile</a></td><td>Reset timing only when the assigned animation changes.</td></tr><tr><td><a href="/api/frontend/clock/redraw.html">redraw</a></td><td>Advance visible animation and request another frame only during ongoing playback without a fixed inspector sample.</td></tr><tr><td><a href="/api/frontend/clock/paint.html">paint</a></td><td>Draw with the interpolated keyframe and return its phase, or zero for other effects.</td></tr></tbody></table><h2 id="implementation-details">Implementation details</h2><details><summary>Show 3 members</summary><details class="member"><summary><code>animation</code> Animation currently driving the widget, if any.</summary><article id="s-c30f527108d8829d" data-symbol-id="source-fef0d30be5b7491aa76ff818bfdedf86"><h2><a href="#s-c30f527108d8829d">src/frontend/iced/src/studio/motion.rs::<wbr>Clock::<wbr>animation</a></h2><p class="brief">Animation currently driving the widget, if any.</p><pre class="signature"><code>animation: Option&lt;<a href="/api/frontend/animation.html">Animation</a>&gt;</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/studio/motion.rs#L124">src/frontend/iced/src/studio/motion.rs:124</a></p></article></details><details class="member"><summary><code>origin</code> Time of the first visible redraw after installing the animation.</summary><article id="s-c74bcf75f21fc4b8" data-symbol-id="source-d33020e31718825311a64e170cb066cd"><h2><a href="#s-c74bcf75f21fc4b8">src/frontend/iced/src/studio/motion.rs::<wbr>Clock::<wbr>origin</a></h2><p class="brief">Time of the first visible redraw after installing the animation.</p><pre class="signature"><code>origin: Option&lt;Instant&gt;</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/studio/motion.rs#L126">src/frontend/iced/src/studio/motion.rs:126</a></p></article></details><details class="member"><summary><code>progress</code> Normalized position within the current cycle.</summary><article id="s-3c1f7279907293c3" data-symbol-id="source-df6357d95b5e85fac0ad1c2e8f1e4b00"><h2><a href="#s-3c1f7279907293c3">src/frontend/iced/src/studio/motion.rs::<wbr>Clock::<wbr>progress</a></h2><p class="brief">Normalized position within the current cycle.</p><pre class="signature"><code>progress: f32</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/studio/motion.rs#L128">src/frontend/iced/src/studio/motion.rs:128</a></p></article></details></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/application-wire.html">Handbook · Application protocol</a></li><li><a href="/api/src/frontend/iced/src/studio/motion.rs.html">src/frontend/iced/src/studio/motion.rs</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-5459b36af7c97fb5">Declaration</a><a href="#methods">Methods</a><a href="#implementation-details">Implementation details</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

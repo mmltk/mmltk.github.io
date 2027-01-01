@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/controller/presentation/visual/visual_document.cpp · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/controller/presentation/visual/visual_document.cpp.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/controller/presentation/visual/visual_document.cpp.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/controller/presentation/visual/visual_document.cpp · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/controller/presentation/visual/visual_document.cpp.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/controller/presentation/visual/visual_document.cpp.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/controller/presentation/visual/visual_document.cpp · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/controller/presentation/visual/visual_document.cpp.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/controller/presentation/visual/visual_document.cpp.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/controller/presentation/visual/visual_document.cpp.html#breadcrumbs"},"description":"Declarations and implementations in src/controller/presentation/visual/visual_document.cpp.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/controller/presentation/visual/visual_document.cpp.html#article"},"name":"src/controller/presentation/visual/visual_document.cpp · MMLTK API","url":"https://mmltk.github.io/api/src/controller/presentation/visual/visual_document.cpp.html"},{"@id":"https://mmltk.github.io/api/src/controller/presentation/visual/visual_document.cpp.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/controller/presentation/visual/visual_document.cpp.","headline":"src/controller/presentation/visual/visual_document.cpp","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/controller/presentation/visual/visual_document.cpp.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/controller/presentation/visual/visual_document.cpp.html"},{"@id":"https://mmltk.github.io/api/src/controller/presentation/visual/visual_document.cpp.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/controller/presentation/","name":"src/controller/presentation","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/controller/presentation/visual/visual_document.cpp.html","name":"visual_document.cpp","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/controller/presentation/">src/controller/presentation</a> / visual_document.cpp<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>visual_document.cpp</h1><div class="source-entry" id="s-67f2168318ec4fa0" data-pagefind-ignore><a href="/api/application/internal/visibility.html#s-940ce975a952d1c1">mmltk::controller::VisualSkeleton::Annotations()::Visibility</a> <small>· type alias · line 56</small></div><span id="s-4d4cabea8046c971"></span><details class="member"><summary><code>contains_annotation_point</code> Inspect reflected members at compile time so nonspatial subtrees such as mask runs incur no traversal.</summary><article id="s-c72764bf491eb82e" data-symbol-id="native-137653694b3582a3364601f327e75274"><h2><a href="#s-c72764bf491eb82e">mmltk::<wbr>controller::<wbr>(anonymous namespace)::<wbr>contains_annotation_point</a></h2><p class="brief">Inspect reflected members at compile time so nonspatial subtrees such as mask runs incur no
+traversal.</p><pre class="signature"><code><span class="keyword">template</span> &lt;<span class="keyword">class</span> T&gt;
+consteval <span class="keyword">bool</span> contains_annotation_point()</code></pre><h3>Returns</h3><code class="result"><span class="keyword">bool</span></code><p class="meta" data-pagefind-ignore>C++ · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/presentation/visual/visual_document.cpp#L133">src/controller/presentation/visual/visual_document.cpp:133</a></p></article></details><div class="source-entry" id="s-d0537f7a1080e69d" data-pagefind-ignore><a href="/api/application/internal/field-s-5cb0519bd4cc9ef3.html#s-8632ad86573941a4">mmltk::controller::(anonymous namespace)::contains_annotation_point()::Field</a> <small>· type alias · line 144</small></div><div class="source-entry" id="s-eb3bdff3cea3e364" data-pagefind-ignore><a href="/api/application/internal/pointprojection.html#s-8851b5a5d6fe88a4">mmltk::controller::(anonymous namespace)::PointProjection</a> <small>· struct · line 154</small></div><div class="source-entry" id="s-3100b11ed97174da" data-pagefind-ignore><a href="/api/application/internal/pointprojection.html#s-44b4aa7e1cf1341a">mmltk::controller::(anonymous namespace)::PointProjection::scale_x</a> <small>· field · line 156</small></div><div class="source-entry" id="s-1ed39000f1e31710" data-pagefind-ignore><a href="/api/application/internal/pointprojection.html#s-2768cb0f24b6609e">mmltk::controller::(anonymous namespace)::PointProjection::scale_y</a> <small>· field · line 158</small></div><div class="source-entry" id="s-830b29a5535b6898" data-pagefind-ignore><a href="/api/application/internal/pointprojection.html#s-415520503252d344">mmltk::controller::(anonymous namespace)::PointProjection::crop</a> <small>· field · line 160</small></div><div class="source-entry" id="s-d2e1084abde837e8" data-pagefind-ignore><a href="/api/application/internal/pointprojection.html#s-bf59c6c16501acdc">mmltk::controller::(anonymous namespace)::PointProjection::target</a> <small>· field · line 162</small></div><div class="source-entry" id="s-a7250281749e7a27" data-pagefind-ignore><a href="/api/application/internal/pointprojection.html#s-a30bf0e1e896d20b">mmltk::controller::(anonymous namespace)::PointProjection::Apply</a> <small>· function · line 165</small></div><span id="s-5b78e07622ece5f6"></span><details class="member"><summary><code>project_spatial_members</code> Visit only reflected branches capable of containing points and apply the geometric transform.</summary><article id="s-5dfd082f0e56bccd" data-symbol-id="native-b342d30ae5a0e68e6700aa46557fe932"><h2><a href="#s-5dfd082f0e56bccd">mmltk::<wbr>controller::<wbr>(anonymous namespace)::<wbr>project_spatial_members</a></h2><p class="brief">Visit only reflected branches capable of containing points and apply the geometric transform.</p><pre class="signature"><code><span class="keyword">template</span> &lt;<span class="keyword">class</span> T&gt;
+<span class="keyword">void</span> project_spatial_members(T&amp; value, <span class="keyword">const</span> <a href="/api/application/internal/pointprojection.html">PointProjection</a> projection)</code></pre><h3>Parameters</h3><dl><dt data-argument="value"><code>T&amp; value</code></dt><dt data-argument="projection"><code><span class="keyword">const</span> <a href="/api/application/internal/pointprojection.html">PointProjection</a> projection</code></dt></dl><p class="meta" data-pagefind-ignore>C++ · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/presentation/visual/visual_document.cpp#L184">src/controller/presentation/visual/visual_document.cpp:184</a></p></article></details></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/presentation/visual/visual_document.cpp">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

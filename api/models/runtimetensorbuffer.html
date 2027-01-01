@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RuntimeTensorBuffer · struct · Models · MMLTK API</title>
+<meta name="description" content="Borrows typed device memory whose capacity must cover its resolved dimensions.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/models/runtimetensorbuffer.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="RuntimeTensorBuffer · struct · Models · MMLTK API">
+<meta property="og:description" content="Borrows typed device memory whose capacity must cover its resolved dimensions.">
+<meta property="og:url" content="https://mmltk.github.io/api/models/runtimetensorbuffer.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RuntimeTensorBuffer · struct · Models · MMLTK API">
+<meta name="twitter:description" content="Borrows typed device memory whose capacity must cover its resolved dimensions.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/models/runtimetensorbuffer.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/models/runtimetensorbuffer.html#breadcrumbs"},"description":"Borrows typed device memory whose capacity must cover its resolved dimensions.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/models/runtimetensorbuffer.html#article"},"name":"RuntimeTensorBuffer · struct · Models · MMLTK API","url":"https://mmltk.github.io/api/models/runtimetensorbuffer.html"},{"@id":"https://mmltk.github.io/api/models/runtimetensorbuffer.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Borrows typed device memory whose capacity must cover its resolved dimensions.","headline":"RuntimeTensorBuffer · struct · Models","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/models/runtimetensorbuffer.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/models/runtimetensorbuffer.html"},{"@id":"https://mmltk.github.io/api/models/runtimetensorbuffer.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/","name":"Models","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/neural-network-layers/","name":"Neural network layers","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/runtimetensorbuffer.html","name":"RuntimeTensorBuffer","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><div class="topics"><a href="/api/models/selection/">Selection</a><a href="/api/models/rf-detr/">RF-DETR</a><a href="/api/models/configuration-and-presets/">Configuration and presets</a><a href="/api/models/checkpoints-and-weights/">Checkpoints and weights</a><a href="/api/models/neural-network-layers/" aria-current="location">Neural network layers</a></div><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/models/">Models</a> / <a href="/api/models/neural-network-layers/">Neural network layers</a> / RuntimeTensorBuffer<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">RuntimeTensorBuffer</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Models</div><article id="s-75d21417fd62a4da" data-symbol-id="native-daaabb2c1b7937dc243bdf95ce755b5d"><h2><a href="#s-75d21417fd62a4da">mmltk::<wbr>backend::<wbr>ml::<wbr>runtime::<wbr>RuntimeTensorBuffer</a></h2><p class="brief">Borrows typed device memory whose capacity must cover its resolved dimensions.</p><pre class="signature"><code><span class="keyword">struct</span> RuntimeTensorBuffer <span class="keyword">final</span></code></pre><p class="meta" data-pagefind-ignore>C++ · record · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/runtime/backend_factory.h#L218">src/backend/ml/runtime/backend_factory.h:218</a></p></article><h2 id="methods">Methods</h2><table class="catalog"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/models/runtimetensorbuffer/operator.html">operator==</a></td><td>Compare pointer identity, capacity, shape and scalar representation.</td></tr></tbody></table><h2 id="fields">Fields</h2><details class="member"><summary><code>device_data</code> Points to the device allocation retained through physical completion.</summary><article id="s-884dd8e35da8f09c" data-symbol-id="native-1154c6e6012e5e3abbd74ce7cc982c47"><h2><a href="#s-884dd8e35da8f09c">mmltk::<wbr>backend::<wbr>ml::<wbr>runtime::<wbr>RuntimeTensorBuffer::<wbr>device_data</a></h2><p class="brief">Points to the device allocation retained through physical completion.</p><pre class="signature"><code><span class="keyword">void</span>* device_data = nullptr;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/runtime/backend_factory.h#L220">src/backend/ml/runtime/backend_factory.h:220</a></p></article></details><details class="member"><summary><code>capacity_bytes</code> Gives the number of accessible bytes beginning at the device pointer.</summary><article id="s-ddc3b216b0ac0893" data-symbol-id="native-46444171a983d210168cab25ee951c53"><h2><a href="#s-ddc3b216b0ac0893">mmltk::<wbr>backend::<wbr>ml::<wbr>runtime::<wbr>RuntimeTensorBuffer::<wbr>capacity_bytes</a></h2><p class="brief">Gives the number of accessible bytes beginning at the device pointer.</p><pre class="signature"><code>std::size_t capacity_bytes = 0U;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/runtime/backend_factory.h#L222">src/backend/ml/runtime/backend_factory.h:222</a></p></article></details><details class="member"><summary><code>shape</code> Specifies the supplied tensor's logical dimensions.</summary><article id="s-c959803717aed0f1" data-symbol-id="native-6f7d59353ea5af72b3e9cf8c648227f1"><h2><a href="#s-c959803717aed0f1">mmltk::<wbr>backend::<wbr>ml::<wbr>runtime::<wbr>RuntimeTensorBuffer::<wbr>shape</a></h2><p class="brief">Specifies the supplied tensor's logical dimensions.</p><pre class="signature"><code><a href="/api/models/runtimeshape.html">RuntimeShape</a> shape{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/runtime/backend_factory.h#L224">src/backend/ml/runtime/backend_factory.h:224</a></p></article></details><details class="member"><summary><code>element_type</code> Declares the scalar type actually represented by device memory.</summary><article id="s-32a40d2e3a2ee498" data-symbol-id="native-506a110fdc22e32f7637db989fe31c74"><h2><a href="#s-32a40d2e3a2ee498">mmltk::<wbr>backend::<wbr>ml::<wbr>runtime::<wbr>RuntimeTensorBuffer::<wbr>element_type</a></h2><p class="brief">Declares the scalar type actually represented by device memory.</p><pre class="signature"><code><a href="/api/models/runtimeelementtype.html">RuntimeElementType</a> element_type = RuntimeElementType::Float32;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/runtime/backend_factory.h#L226">src/backend/ml/runtime/backend_factory.h:226</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/rfdetr-workflows.html">Handbook · RF-DETR workflows</a></li><li><a href="/api/src/backend/ml/runtime/backend_factory.h.html">src/backend/ml/runtime/backend_factory.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-75d21417fd62a4da">Declaration</a><a href="#methods">Methods</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

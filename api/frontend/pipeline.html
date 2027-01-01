@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline · struct · Browser and frontend · MMLTK API</title>
+<meta name="description" content="Iced pipeline wrapper selecting the workspace render target format.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/frontend/pipeline.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Pipeline · struct · Browser and frontend · MMLTK API">
+<meta property="og:description" content="Iced pipeline wrapper selecting the workspace render target format.">
+<meta property="og:url" content="https://mmltk.github.io/api/frontend/pipeline.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Pipeline · struct · Browser and frontend · MMLTK API">
+<meta name="twitter:description" content="Iced pipeline wrapper selecting the workspace render target format.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/frontend/pipeline.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/frontend/pipeline.html#breadcrumbs"},"description":"Iced pipeline wrapper selecting the workspace render target format.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/frontend/pipeline.html#article"},"name":"Pipeline · struct · Browser and frontend · MMLTK API","url":"https://mmltk.github.io/api/frontend/pipeline.html"},{"@id":"https://mmltk.github.io/api/frontend/pipeline.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Iced pipeline wrapper selecting the workspace render target format.","headline":"Pipeline · struct · Browser and frontend","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/frontend/pipeline.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/frontend/pipeline.html"},{"@id":"https://mmltk.github.io/api/frontend/pipeline.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/","name":"Browser and frontend","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/application-state/","name":"Application state","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/pipeline.html","name":"Pipeline","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><div class="topics"><a href="/api/frontend/protocol/">Protocol</a><a href="/api/frontend/views/">Views</a><a href="/api/frontend/live-controls/">Live controls</a><a href="/api/frontend/dataset-views/">Dataset views</a><a href="/api/frontend/workflow-views/">Workflow views</a><a href="/api/frontend/shared-controls/">Shared controls</a><a href="/api/frontend/workspace-state/">Workspace state</a><a href="/api/frontend/inspection-and-automation/">Inspection and automation</a><a href="/api/frontend/studio/">Studio</a><a href="/api/frontend/application-state/" aria-current="location">Application state</a></div><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/frontend/">Browser and frontend</a> / <a href="/api/frontend/application-state/">Application state</a> / Pipeline<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">Pipeline</h1><div class="kind" data-pagefind-meta="kind">Rust · struct · Browser and frontend</div><article id="s-8c2baae170dc5f92" data-symbol-id="source-2461a8359fe3c5bd9ddbb2babc14f79f"><h2><a href="#s-8c2baae170dc5f92">src/frontend/iced/src/presentation_surface/renderer.rs::<wbr>Pipeline</a></h2><p class="brief">Iced pipeline wrapper selecting the workspace render target format.</p><pre class="signature"><code><span class="keyword">pub</span>(crate) <span class="keyword">struct</span> Pipeline</code></pre><p class="meta" data-pagefind-ignore>Rust · struct · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/presentation_surface/renderer.rs#L2339">src/frontend/iced/src/presentation_surface/renderer.rs:2339</a></p></article><h2 id="implementation-details">Implementation details</h2><details><summary>Show 3 members</summary><details class="member"><summary><code>format</code> Current color attachment format expected by Iced.</summary><article id="s-103cae4f30d93a6e" data-symbol-id="source-7e6b4683907753f079ad58e3b54c148b"><h2><a href="#s-103cae4f30d93a6e">src/frontend/iced/src/presentation_surface/renderer.rs::<wbr>Pipeline::<wbr>format</a></h2><p class="brief">Current color attachment format expected by Iced.</p><pre class="signature"><code>format: wgpu::TextureFormat</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/presentation_surface/renderer.rs#L2341">src/frontend/iced/src/presentation_surface/renderer.rs:2341</a></p></article></details><details class="member"><summary><code>new</code> Release the old renderer before installing a new device and target format.</summary><article id="s-148c6f5f1e7b0cef" data-symbol-id="source-09d31dcd42092d03516b5a709ff66928"><h2><a href="#s-148c6f5f1e7b0cef">src/frontend/iced/src/presentation_surface/renderer.rs::<wbr>impl shader::<wbr>Pipeline for Pipeline::<wbr>new</a></h2><p class="brief">Release the old renderer before installing a new device and target format.</p><pre class="signature"><code><span class="keyword">fn</span> new(device: &amp;wgpu::Device, queue: &amp;wgpu::Queue, format: wgpu::TextureFormat) -&gt; Self</code></pre><h3>Parameters</h3><dl><dt data-argument="device"><code>device: &amp;wgpu::Device</code></dt><dt data-argument="queue"><code>queue: &amp;wgpu::Queue</code></dt><dt data-argument="format"><code>format: wgpu::TextureFormat</code></dt></dl><h3>Returns</h3><code class="result">Self</code><p class="meta" data-pagefind-ignore>Rust · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/presentation_surface/renderer.rs#L2845">src/frontend/iced/src/presentation_surface/renderer.rs:2845</a></p></article></details><details class="member"><summary><code>trim</code> Reset the claimed draw prefix for the next encoder while retaining cached slots.</summary><article id="s-b901b825174a943a" data-symbol-id="source-e9a9f8f4a5909958376e55602554ceb6"><h2><a href="#s-b901b825174a943a">src/frontend/iced/src/presentation_surface/renderer.rs::<wbr>impl shader::<wbr>Pipeline for Pipeline::<wbr>trim</a></h2><p class="brief">Reset the claimed draw prefix for the next encoder while retaining cached slots.</p><pre class="signature"><code><span class="keyword">fn</span> trim(&amp;<span class="keyword">mut</span> self)</code></pre><h3>Parameters</h3><dl><dt data-argument=""><code>&amp;<span class="keyword">mut</span> self</code></dt></dl><p class="meta" data-pagefind-ignore>Rust · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/presentation_surface/renderer.rs#L2856">src/frontend/iced/src/presentation_surface/renderer.rs:2856</a></p></article></details></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/application-wire.html">Handbook · Application protocol</a></li><li><a href="/api/src/frontend/iced/src/presentation_surface/renderer.rs.html">src/frontend/iced/src/presentation_surface/renderer.rs</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-8c2baae170dc5f92">Declaration</a><a href="#implementation-details">Implementation details</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

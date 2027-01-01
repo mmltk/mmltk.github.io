@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ApplicationShutdownReason · enum · Application and presentation · MMLTK API</title>
+<meta name="description" content="Classify the first shutdown request for lifecycle diagnostics.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/application/applicationshutdownreason.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="ApplicationShutdownReason · enum · Application and presentation · MMLTK API">
+<meta property="og:description" content="Classify the first shutdown request for lifecycle diagnostics.">
+<meta property="og:url" content="https://mmltk.github.io/api/application/applicationshutdownreason.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ApplicationShutdownReason · enum · Application and presentation · MMLTK API">
+<meta name="twitter:description" content="Classify the first shutdown request for lifecycle diagnostics.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/application/applicationshutdownreason.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/application/applicationshutdownreason.html#breadcrumbs"},"description":"Classify the first shutdown request for lifecycle diagnostics.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/application/applicationshutdownreason.html#article"},"name":"ApplicationShutdownReason · enum · Application and presentation · MMLTK API","url":"https://mmltk.github.io/api/application/applicationshutdownreason.html"},{"@id":"https://mmltk.github.io/api/application/applicationshutdownreason.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Classify the first shutdown request for lifecycle diagnostics.","headline":"ApplicationShutdownReason · enum · Application and presentation","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/application/applicationshutdownreason.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/application/applicationshutdownreason.html"},{"@id":"https://mmltk.github.io/api/application/applicationshutdownreason.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/application/","name":"Application and presentation","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/application/composition/","name":"Composition","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/application/applicationshutdownreason.html","name":"ApplicationShutdownReason","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><div class="topics"><a href="/api/application/composition/" aria-current="location">Composition</a><a href="/api/application/presentation/">Presentation</a><a href="/api/application/services/">Services</a><a href="/api/application/settings/">Settings</a><a href="/api/application/workflow-contracts/">Workflow contracts</a><a href="/api/application/requests-and-state/">Requests and state</a></div><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/application/">Application and presentation</a> / <a href="/api/application/composition/">Composition</a> / ApplicationShutdownReason<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">ApplicationShutdownReason</h1><div class="kind" data-pagefind-meta="kind">C++ · enum · Application and presentation</div><article id="s-8ab05c5351c5d6fe" data-symbol-id="native-6edfb4d3925c722921dc4bff5a675b02"><h2><a href="#s-8ab05c5351c5d6fe">mmltk::<wbr>controller::<wbr>shell::<wbr>ApplicationShutdownReason</a></h2><p class="brief">Classify the first shutdown request for lifecycle diagnostics.</p><pre class="signature"><code><span class="keyword">enum</span> <span class="keyword">class</span> ApplicationShutdownReason : unsigned char</code></pre><p class="meta" data-pagefind-ignore>C++ · enum · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/shell/application_shell.h#L32">src/controller/shell/application_shell.h:32</a></p></article><h2 id="implementation-details">Implementation details</h2><details><summary>Show 5 members</summary><details class="member"><summary><code>WindowClose</code> The window closed or its browser process exited successfully.</summary><article id="s-8673a0f656762417" data-symbol-id="native-633eec90c3c81e9c4165ea2b46424a7e"><h2><a href="#s-8673a0f656762417">mmltk::<wbr>controller::<wbr>shell::<wbr>ApplicationShutdownReason::<wbr>WindowClose</a></h2><p class="brief">The window closed or its browser process exited successfully.</p><pre class="signature"><code>WindowClose</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/shell/application_shell.h#L34">src/controller/shell/application_shell.h:34</a></p></article></details><details class="member"><summary><code>FirefoxExit</code> The browser ended with a failure or an unexpected terminal state.</summary><article id="s-57d9efbbd4253333" data-symbol-id="native-81bd38f342952c32bc2931636f27018a"><h2><a href="#s-57d9efbbd4253333">mmltk::<wbr>controller::<wbr>shell::<wbr>ApplicationShutdownReason::<wbr>FirefoxExit</a></h2><p class="brief">The browser ended with a failure or an unexpected terminal state.</p><pre class="signature"><code>FirefoxExit</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/shell/application_shell.h#L36">src/controller/shell/application_shell.h:36</a></p></article></details><details class="member"><summary><code>SignalInterrupt</code> The application received an interrupt from the operating system.</summary><article id="s-7b5a8f834aa2c223" data-symbol-id="native-529ab59b5beebb1906e68d3d15571f66"><h2><a href="#s-7b5a8f834aa2c223">mmltk::<wbr>controller::<wbr>shell::<wbr>ApplicationShutdownReason::<wbr>SignalInterrupt</a></h2><p class="brief">The application received an interrupt from the operating system.</p><pre class="signature"><code>SignalInterrupt</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/shell/application_shell.h#L38">src/controller/shell/application_shell.h:38</a></p></article></details><details class="member"><summary><code>SignalTerminate</code> The environment requested process termination.</summary><article id="s-9454b7a02aee4833" data-symbol-id="native-77df4b93531340aee4e33a053c98befa"><h2><a href="#s-9454b7a02aee4833">mmltk::<wbr>controller::<wbr>shell::<wbr>ApplicationShutdownReason::<wbr>SignalTerminate</a></h2><p class="brief">The environment requested process termination.</p><pre class="signature"><code>SignalTerminate</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/shell/application_shell.h#L40">src/controller/shell/application_shell.h:40</a></p></article></details><details class="member"><summary><code>InfrastructureFailure</code> An infrastructure observation prevented continued application operation.</summary><article id="s-0a1b9a4a33e65d43" data-symbol-id="native-76d6054922c26f9e0af052b8d9a68bd6"><h2><a href="#s-0a1b9a4a33e65d43">mmltk::<wbr>controller::<wbr>shell::<wbr>ApplicationShutdownReason::<wbr>InfrastructureFailure</a></h2><p class="brief">An infrastructure observation prevented continued application operation.</p><pre class="signature"><code>InfrastructureFailure</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/shell/application_shell.h#L42">src/controller/shell/application_shell.h:42</a></p></article></details></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/architecture.html">Handbook · Source guide</a></li><li><a href="/api/src/controller/shell/application_shell.h.html">src/controller/shell/application_shell.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-8ab05c5351c5d6fe">Declaration</a><a href="#implementation-details">Implementation details</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

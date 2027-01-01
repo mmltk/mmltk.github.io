@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compilation execution and working storage · MMLTK</title>
+<meta name="description" content="Trace a dataset build from source selection through CPU scheduling, pinned memory, progress reporting and publication of the compiled files.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/compile-execution.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Compilation execution and working storage · MMLTK">
+<meta property="og:description" content="Trace a dataset build from source selection through CPU scheduling, pinned memory, progress reporting and publication of the compiled files.">
+<meta property="og:url" content="https://mmltk.github.io/docs/compile-execution.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Compilation execution and working storage · MMLTK">
+<meta name="twitter:description" content="Trace a dataset build from source selection through CPU scheduling, pinned memory, progress reporting and publication of the compiled files.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/compile-execution.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/compile-execution.html#breadcrumbs"},"description":"Trace a dataset build from source selection through CPU scheduling, pinned memory, progress reporting and publication of the compiled files.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/compile-execution.html#article"},"name":"Compilation execution and working storage · MMLTK","url":"https://mmltk.github.io/docs/compile-execution.html"},{"@id":"https://mmltk.github.io/docs/compile-execution.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Data and training","description":"Trace a dataset build from source selection through CPU scheduling, pinned memory, progress reporting and publication of the compiled files.","headline":"Compilation execution and working storage","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/compile-execution.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/compile-execution.html"},{"@id":"https://mmltk.github.io/docs/compile-execution.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/compile-execution.html","name":"Dataset compilation","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html" aria-current="page">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Dataset compilation<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="compilation-execution-and-working-storage">Compilation execution and working storage</h1>
+<p>A Directory compile owns a fixed sequence of numbered samples. A benchmark
+compile discovers images and labels independently. Both share CPU admission,
+pinned storage and output settlement within a session. The <a href="/docs/datasets.html#loading-a-compiled-file">loader</a>
+has a separate reader pool.</p>
+<pre><code><span class="text plain"> source → inspect header → decode and resize ─┐
+                                              ├─ join by identity → seal → publish
+ labels → parse and validate → encode ────────┘
+             shared CPU slots and pinned storage
+</span></code></pre>
+<h2 id="owners-and-ready-work">Owners and ready work</h2>
+<ul>
+<li><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiler/dataset_compiler.cpp">Directory</a> keeps numbered
+slots. Fix a malformed pair before retrying.</li>
+<li><a href="/docs/benchmark-datasets.html#overlapping-acquisition-labels-and-pixels">Benchmark</a>
+joins arrivals by source and generation. Check exclusions and repaired
+membership in the manifest.</li>
+<li><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiler/execution/compile_execution.cpp">Execution</a>
+admits work, resumes dependencies and joins owners on interruption.
+Keep I/O waits outside compute tasks so unrelated work can advance.</li>
+</ul>
+<h3 id="cpu-scheduling">CPU scheduling</h3>
+<p>The scheduler prefers physical cores. When capacity permits it protects
+one lane per live class of work, then shares spare lanes at task boundaries.
+Under pressure, ready work can pass a blocked request. The scheduler tracks
+aged requests so a stream of small tasks cannot indefinitely displace a
+large one.</p>
+<h3 id="selective-readiness-and-resource-pressure">Selective readiness and resource pressure</h3>
+<p>A parked task keeps the inputs and completion state it still needs, releases
+its compute lane and resumes on a relevant change. Use the
+<a href="/docs/logging.html#benchmark-compilation-traces">trace</a> to identify the blocked resource.</p>
+<table><thead><tr><th>Symptom</th><th>Check first</th></tr></thead><tbody>
+<tr><td>Ready queue grows while workers are busy</td><td>CPU placement, active classes and duration of individual tasks</td></tr>
+<tr><td>Most workers idle with work outstanding</td><td>Dependencies, available descriptors, pending reads and writes</td></tr>
+<tr><td>Allocation waits despite free bytes</td><td>Largest contiguous eligible region, outstanding aliases and protected completion space</td></tr>
+<tr><td>Activity pauses at a large image</td><td>Decode dimensions, resampling scratch and exceptional storage admission</td></tr>
+<tr><td>Interruption appears slow</td><td>Outstanding borrowers and physical I/O completion</td></tr>
+</tbody></table>
+<h2 id="fixed-pinned-arenas">Fixed pinned arenas</h2>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiler/execution/compile_workspace.cpp">planner</a>
+combines shared source windows, reserved completion space and reusable worker
+storage. The normal budget scales between 256 MiB and 6 GiB. The planner
+accounts for actual image geometry and <a href="/docs/datasets.html#rgb-resampling-methods">sampling method</a>.
+<a href="/docs/gpu-execution.html#device-and-numa-placement">NUMA placement</a>, prefaulting and
+pinning must succeed before workers borrow memory.</p>
+<p>For a legal request larger than any compatible region, the session drains
+unrelated transient work and admits one additional arena. The normal backing
+stays pinned. Measure exceptional storage, retained products, library memory,
+mappings and filesystem cache separately when diagnosing peak usage.</p>
+<h2 id="file-preparation-and-settlement">File preparation and settlement</h2>
+<p>The <a href="/api/src/backend/data/storage/storage_reservation.h.html">storage ledger</a>
+accounts for promised growth per destination filesystem. Other processes
+can still consume free space. Leave room for the old destination, staging,
+cache growth and final metadata.</p>
+<p>Workers write disjoint pixel ranges. Annotation writes for one slot
+serialize and retain their input through completion. The
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/storage/compiled_slot_storage.cpp">split writer</a>
+drains users, writes the index and header, syncs and checks the staged file.
+A full pixel counter can therefore precede publication.</p>
+<h3 id="filesystem-publication">Filesystem publication</h3>
+<table><thead><tr><th>Output</th><th>When it becomes visible</th></tr></thead><tbody>
+<tr><td>Directory format 12 CLI</td><td>Each sealed split publishes independently</td></tr>
+<tr><td>Tensor13</td><td>The coordinator commits after immutable shards settle</td></tr>
+<tr><td>Benchmark or desktop dataset</td><td>Both splits settle before directory publication</td></tr>
+</tbody></table>
+<p>Keep staging and destination on the same filesystem. The
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/io/path_publication.cpp">publication owner</a> protects a
+new occupant and requires overwrite permission to exchange paths. A failed
+parent sync triggers rollback. A cleanup warning after a successful commit
+leaves the new output valid. Preserve <a href="/docs/gpu-dma.html#storage-and-tensor-layout">pending Tensor13 generations</a>
+for recovery.</p>
+<h2 id="progress-delivery">Progress delivery</h2>
+<p>The <a href="/api/src/backend/data/compiler/execution/detail/compile_progress_delivery.h.html">observer</a>
+coalesces ordinary changes over 100 ms. Lifecycle and repair updates can
+arrive immediately. Producers continue while the UI catches up. Inspect
+<a href="/docs/benchmark-datasets.html#reading-compilation-progress">all three tracks</a> and use
+the terminal result to decide when to open the artifact. For performance
+comparisons, <a href="/docs/benchmark-performance.html">measure through sync</a>.</p>
+</div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/compile-execution.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#owners-and-ready-work">Owners and ready work</a><small><a href="#cpu-scheduling">CPU scheduling</a></small><small><a href="#selective-readiness-and-resource-pressure">Selective readiness and resource pressure</a></small><a href="#fixed-pinned-arenas">Fixed pinned arenas</a><a href="#file-preparation-and-settlement">File preparation and settlement</a><small><a href="#filesystem-publication">Filesystem publication</a></small><a href="#progress-delivery">Progress delivery</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

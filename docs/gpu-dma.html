@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disk and capture DMA · MMLTK</title>
+<meta name="description" content="Check the active transfer path for storage, USB cameras or screen capture. Review DMA setup, kernel enrollment, recovery and throughput measurements.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/gpu-dma.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Disk and capture DMA · MMLTK">
+<meta property="og:description" content="Check the active transfer path for storage, USB cameras or screen capture. Review DMA setup, kernel enrollment, recovery and throughput measurements.">
+<meta property="og:url" content="https://mmltk.github.io/docs/gpu-dma.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Disk and capture DMA · MMLTK">
+<meta name="twitter:description" content="Check the active transfer path for storage, USB cameras or screen capture. Review DMA setup, kernel enrollment, recovery and throughput measurements.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/gpu-dma.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/gpu-dma.html#breadcrumbs"},"description":"Check the active transfer path for storage, USB cameras or screen capture. Review DMA setup, kernel enrollment, recovery and throughput measurements.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/gpu-dma.html#article"},"name":"Disk and capture DMA · MMLTK","url":"https://mmltk.github.io/docs/gpu-dma.html"},{"@id":"https://mmltk.github.io/docs/gpu-dma.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Architecture","description":"Check the active transfer path for storage, USB cameras or screen capture. Review DMA setup, kernel enrollment, recovery and throughput measurements.","headline":"Disk and capture DMA","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/gpu-dma.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/gpu-dma.html"},{"@id":"https://mmltk.github.io/docs/gpu-dma.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/gpu-dma.html","name":"Storage and capture DMA","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html" aria-current="page">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Storage and capture DMA<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="disk-and-capture-dma">Disk and capture DMA</h1>
+<p>Open <a href="/docs/gui-interaction.html#system-info">System Info</a> beside Settings. Check
+<strong>Compiled inputs</strong> and <strong>Live capture</strong> for the active route and reason.
+File, dedicated raw, USB and desktop access qualify independently.</p>
+<h2 id="startup-selection">Startup selection</h2>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/gpu/memory/device_dma_pool.cpp">parent</a> selects source
+storage per physical GPU before sharing it with workers. Match UUID and PCI
+address across tools. If export fails before sharing and all backing retires
+safely, the parent can select ordinary CUDA storage. Once readers join, a
+failed import or uncertain release must stop admission to that backing.</p>
+<table><thead><tr><th>Evidence</th><th>What still needs verification</th></tr></thead><tbody>
+<tr><td>DMA buffer available</td><td>The actual reader or capture transport</td></tr>
+<tr><td>Bounded NVMe transfer</td><td>File or raw admission, full tensor reads and sustained rate</td></tr>
+<tr><td>Camera discovery</td><td>Complete valid frames, analysis and clean device release</td></tr>
+<tr><td>Monitor permission</td><td>The selected transfer and return of borrowed images</td></tr>
+<tr><td>Peer transfer</td><td>Both directions under the intended rank placement</td></tr>
+</tbody></table>
+<h2 id="install-and-use">Install and use</h2>
+<p>Start with read-only inspection. Keep the distribution kernel bootable
+and recovery access available. The optional DMA boot uses <code>mitigations=off</code>.
+Review CPU mitigation and DMA isolation implications on the target host
+before selecting it.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gpu-dma</span> status</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gpu-dma</span> preflight</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gpu-dma</span> storage</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gpu-dma</span> capture-prerequisite</span>
+</span></code></pre>
+<p>For two GPUs, use <code>./mmltk --gpu-dma peer-path SOURCE_BDF DESTINATION_BDF</code>
+in each direction. Check the GPU driver, host libraries, PCI topology,
+active IOMMU domains, mounted filesystems and free space. Discovery starts
+no camera stream.</p>
+<h3 id="package-selection">Package selection</h3>
+<ol>
+<li>Review the <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/README.md#host-prerequisites">host prerequisites</a>,
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/sources.lock.json">source pins</a> and
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/docker/nvidia-payload.json">container payload</a>.</li>
+<li>Run <code>./mmltk --gpu-dma build</code>. The separate <code>./mmltk --build</code> stages
+the application. Read the selection from <code>build/gpu-dma/current</code>.</li>
+<li>In <code>build/gpu-dma/&lt;selection&gt;/</code>, compare <code>deployment.json</code> with the
+host and <code>manifest.json</code> with the artifacts. Review a fresh manifest
+whenever a <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/package-files.txt">package input</a> changes.
+A selection mismatch blocks preflight on enrolled hosts.</li>
+</ol>
+<h3 id="enroll-activate-and-restore">Enroll, activate and restore</h3>
+<p>Follow <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/README.md#explicit-host-actions">the host procedure</a>
+only with administrator authorization. Read the <a href="#replacing-an-enrollment">replacement effects</a>
+first.</p>
+<ol>
+<li>Enroll the reviewed manifest digest. Production capture also needs the
+separately reviewed digest of the staged <code>bin/mmltk-browser-host</code>.</li>
+<li>Run <code>./mmltk --gpu-dma check</code> and repeat <code>preflight</code>. Confirm the stock
+recovery entry, working desktop and persistent journal.</li>
+<li><code>./mmltk --gpu-dma install</code> stages a separate entry. <code>./mmltk --gpu-dma activate</code>
+changes the persistent default. Reboot separately.</li>
+<li>Compare <code>uname -r</code> and <code>mmltk_dma=</code> in <code>/proc/cmdline</code> with the manifest
+release and <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/host/check">boot identity</a>. Restart the
+app and check the running driver and route. <code>verify</code> and <code>qualify</code>
+exercise the same GPU memory tests. Check <a href="/docs/validation.html#device-and-storage-selection">hardware skips</a>.
+These tests cannot establish the selected boot.</li>
+<li><code>./mmltk --gpu-dma restore</code> revokes live receipts and selects stock.
+Reboot separately to leave a running DMA kernel. For an interruption,
+preserve receipts and follow <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/README.md#recovery">recovery</a>.
+Never force-unload the desktop driver.</li>
+</ol>
+<h3 id="replacing-an-enrollment">Replacing an enrollment</h3>
+<p>A new manifest digest changes the saved boot selection. The
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/host/install">installer</a> verifies the prior package,
+reconciles pending capture requests, restores stock selection, revokes
+receipts and archives the prior DMA entry. The running kernel and loaded
+modules remain in place.</p>
+<p>Keep <code>/var/lib/mmltk-dma/predecessor.json</code> and both archives, using the
+<strong>previous</strong> manifest digest in each path.</p>
+<ul>
+<li><code>/var/lib/mmltk-dma/history/&lt;digest&gt;/</code> retains receipts, enrollment,
+boot entry and retired service configuration.</li>
+<li><code>/usr/local/lib/mmltk-dma-&lt;digest&gt;/</code> retains the package. A preexisting
+destination blocks the rename.</li>
+</ul>
+<p>Resolve fingerprint or boot-file mismatches before repeating check, install
+and activation. On Ubuntu, if NVML or CUDA moves ahead of the running driver,
+compare <code>/sys/module/nvidia/version</code> with the stock module and follow the
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/README.md#ubuntu-2604-amd64">driver pin procedure</a>.
+Rebuild the kernel package and application together.</p>
+<h2 id="storage-and-tensor-layout">Storage and tensor layout</h2>
+<p>Compile from <a href="/docs/datasets.html#compile-and-inspect">Directory</a> or migrate existing
+format-12 splits to a separate destination.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> rfdetr compile<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>source-dir</span> ./dataset<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>output-dir</span> ./tensors <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>resolution</span> 432<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>format</span> Tensor13<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>backend</span> File</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> migrate<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>source-dir</span> ./compiled<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>output-dir</span> ./migrated</span>
+</span></code></pre>
+<p>Omit shard placement to use the local file profile. Otherwise supply
+<code>--shards N</code> and one <code>--shard-destination</code> per independent volume. Keep
+canonical shard directories separate from sources, cache and publication.
+<code>--byte-budget</code> covers the <a href="/api/src/backend/data/compiled/compiled_format_limits.h.html">entire object</a>
+including metadata, padding and benchmark manifest. Check free space and
+working margin on each volume. Preserve originals and pending generations
+until the published coordinator, shards and payloads are verified.</p>
+<h3 id="file-storage-profile">File storage profile</h3>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/common/system/dma_storage.cpp">storage reader</a> uses root-owned
+<code>/etc/mmltk-dma/storage-layout.json</code>, schema 2. Set <code>default_shards</code> to the
+number of devices, one to four, and a positive <code>test_budget_bytes</code>.
+Each entry needs an independent physical NVMe controller, exact <code>serial</code>,
+unique ext4 <code>filesystem_uuid</code> and canonical writable <code>compile_directory</code>.
+Use private directories owned by the test account with mode 0700.
+Run <code>./mmltk --gpu-dma storage</code> to check mounts and capacity.</p>
+<h3 id="dedicated-raw-storage">Dedicated raw storage</h3>
+<p>A file grant gives no raw access. Only a separately approved, exclusive
+dedicated target is eligible for <code>./mmltk --gpu-dma admit-raw-target PARTUUID</code>.
+Require the exact host allowlist, verified producer, enrolled media identity
+and ABI 3 controller. Use only the admitted <code>/dev/mmltk-nvme-&lt;PARTUUID&gt;</code>
+endpoint. Never substitute filesystem block offsets for an admitted route.
+<a href="/docs/validation.html#device-and-storage-selection">Read/write test grants</a> are separate.</p>
+<h3 id="select-a-reader">Select a reader</h3>
+<p>Use <code>--source-transfer</code> and compare the request with the
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/loading/compiled_source_reader.cpp">active reader</a>.</p>
+<table><thead><tr><th>Choice</th><th>When to use it</th></tr></thead><tbody>
+<tr><td><code>Auto</code></td><td>Prefer Tensor13 DMA. Allow a compatible gather route before submission for incompatible layouts or recoverable refusal.</td></tr>
+<tr><td><code>DmaRequired</code></td><td>Require direct transfer and reject incompatible inputs</td></tr>
+<tr><td><code>H2d</code></td><td>Gather in host storage and copy to the GPU</td></tr>
+<tr><td><code>GdrCopy</code></td><td>Write into mapped GPU memory from the CPU</td></tr>
+</tbody></table>
+<p>Distributed training can exclude incompatible shards while probing each
+GPU. A rejection on one shard can coexist with direct reads on another.
+A failed qualification read on the selected route or a later data error
+ends the operation.
+File-backed DMA needs kernel registration and valid padded extents.</p>
+<h2 id="source-views-and-edits">Source views and edits</h2>
+<p>Each physical GPU shares <a href="/api/src/frameworks/gpu/memory/dma_backing.h.html">bounded backing</a>
+among workers, capture, preloads and clean cache entries. Full capacity
+waits for release. Crops can borrow compatible views. Conversion, gathering,
+normalization and display still consume GPU work and storage. Preserve clean
+pixels for models and exports. Retain preimages before exclusive edits and
+release readers only after physical completion.</p>
+<h2 id="camera-and-desktop-admission">Camera and desktop admission</h2>
+<ul>
+<li><strong>USB</strong> needs <a href="/docs/commands.html#supervised-camera-capture">supervision</a>, active
+HDMI and an admitted mode for direct capture. Auto can select V4L2 at
+Start. Explicit <code>--capture-usb=UsbVramDma</code> requires direct USB and checks
+presentation at Start. Auto direct USB remains tied to its admitting
+session. Loss of the admitted USB route ends capture.</li>
+<li><strong>Monitor</strong> Auto tries direct DMA, then a PipeWire GPU copy, then a
+shared-memory upload. A recoverable downgrade must first settle direct
+work and retain monitor permission. Strict <code>--capture-desktop=DesktopVramDma</code>
+ends on route loss. Permission loss, device loss and uncertain retirement
+end capture.</li>
+</ul>
+<p>Keep capture and inference on one GPU. Never reset the shared xHCI controller.
+Restore the video driver only after safe retirement.</p>
+<h2 id="throughput-targets">Throughput targets</h2>
+<p>Use <a href="/docs/validation.html#timing-benchmarks">timing benchmarks</a>. Count verified,
+GPU-completed useful bytes once per extent, excluding cache hits and aliases.
+Target 1.125 GB/s per NVMe drive singly and concurrently, 4.5 GB/s across
+four drives. Report padding, queue depth, stalls, verification cost and
+tail latency separately. Check shared PCIe and chipset paths under load.</p>
+<h2 id="interpreting-live-measurements">Interpreting Live measurements</h2>
+<p>For 1920 × 1080 at 120 fps, three-byte packed RGB requires 746,496,000
+bytes/s before USB overhead. Recalculate from negotiated layout. Compare
+capture, analysis and confirmed presentation separately using
+<a href="/docs/gpu-execution.html#live-timing">Live timing</a>. At 120 fps ten frame intervals
+span 83.33 ms. Check frame count and elapsed age independently.</p>
+<h2 id="heterogeneous-training">Heterogeneous training</h2>
+<p>Keep the global sample order and batch size fixed across placements.
+Compare <a href="/docs/rfdetr-training.html#accumulation-optimizer-and-ema">supervision and update semantics</a>
+before throughput. Check empty ranks, overflow, running statistics and
+Resume. Measure each GPU alone and together, including peer transfers,
+memory and end-to-end step time.</p>
+</div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/gpu-dma.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#startup-selection">Startup selection</a><a href="#install-and-use">Install and use</a><small><a href="#package-selection">Package selection</a></small><small><a href="#enroll-activate-and-restore">Enroll, activate and restore</a></small><small><a href="#replacing-an-enrollment">Replacing an enrollment</a></small><a href="#storage-and-tensor-layout">Storage and tensor layout</a><small><a href="#file-storage-profile">File storage profile</a></small><small><a href="#dedicated-raw-storage">Dedicated raw storage</a></small><small><a href="#select-a-reader">Select a reader</a></small><a href="#source-views-and-edits">Source views and edits</a><a href="#camera-and-desktop-admission">Camera and desktop admission</a><a href="#throughput-targets">Throughput targets</a><a href="#interpreting-live-measurements">Interpreting Live measurements</a><a href="#heterogeneous-training">Heterogeneous training</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/entrypoints/tools/detail/onnx_tool_main.h · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/entrypoints/tools/detail/onnx_tool_main.h.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/entrypoints/tools/detail/onnx_tool_main.h.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/entrypoints/tools/detail/onnx_tool_main.h · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/entrypoints/tools/detail/onnx_tool_main.h.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/entrypoints/tools/detail/onnx_tool_main.h.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/entrypoints/tools/detail/onnx_tool_main.h · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/entrypoints/tools/detail/onnx_tool_main.h.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/entrypoints/tools/detail/onnx_tool_main.h.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/entrypoints/tools/detail/onnx_tool_main.h.html#breadcrumbs"},"description":"Declarations and implementations in src/entrypoints/tools/detail/onnx_tool_main.h.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/entrypoints/tools/detail/onnx_tool_main.h.html#article"},"name":"src/entrypoints/tools/detail/onnx_tool_main.h · MMLTK API","url":"https://mmltk.github.io/api/src/entrypoints/tools/detail/onnx_tool_main.h.html"},{"@id":"https://mmltk.github.io/api/src/entrypoints/tools/detail/onnx_tool_main.h.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/entrypoints/tools/detail/onnx_tool_main.h.","headline":"src/entrypoints/tools/detail/onnx_tool_main.h","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/entrypoints/tools/detail/onnx_tool_main.h.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/entrypoints/tools/detail/onnx_tool_main.h.html"},{"@id":"https://mmltk.github.io/api/src/entrypoints/tools/detail/onnx_tool_main.h.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/entrypoints/tools/","name":"src/entrypoints/tools","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/entrypoints/tools/detail/onnx_tool_main.h.html","name":"onnx_tool_main.h","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/entrypoints/tools/">src/entrypoints/tools</a> / onnx_tool_main.h<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>onnx_tool_main.h</h1><span id="s-6a3d5cd3fbbd12d7"></span><details class="member"><summary><code>mmltk::entrypoints::tools</code> Shared process handling for standalone model-file operations.</summary><article id="s-e57d8510fb0629c4" data-symbol-id="native-748e71bdb2b65ebaba899340a41ef0fb"><h2><a href="#s-e57d8510fb0629c4">mmltk::<wbr>entrypoints::<wbr>tools</a></h2><p class="brief">Shared process handling for standalone model-file operations.</p><pre class="signature"><code>namespace mmltk::entrypoints::tools</code></pre><p class="meta" data-pagefind-ignore>C++ · namespace · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/tools/detail/onnx_tool_main.h#L6">src/entrypoints/tools/detail/onnx_tool_main.h:6</a></p></article></details><div class="source-entry" id="s-d6c33785300bc4f5" data-pagefind-ignore><a href="/api/application/internal/onnxtoolmainconfig.html#s-210f385d2961524b">mmltk::entrypoints::tools::OnnxToolMainConfig</a> <small>· struct · line 8</small></div><div class="source-entry" id="s-af6a04cb80542f08" data-pagefind-ignore><a href="/api/application/internal/onnxtoolmainconfig.html#s-1521330af08a707a">mmltk::entrypoints::tools::OnnxToolMainConfig::usage</a> <small>· field · line 10</small></div><div class="source-entry" id="s-4eb817b12a66cc87" data-pagefind-ignore><a href="/api/application/internal/onnxtoolmainconfig.html#s-9a135a08e7befaf0">mmltk::entrypoints::tools::OnnxToolMainConfig::application_name</a> <small>· field · line 12</small></div><div class="source-entry" id="s-ff53b28c3f86a8d6" data-pagefind-ignore><a href="/api/application/internal/onnxtoolmainconfig.html#s-4535918bc08e95c0">mmltk::entrypoints::tools::OnnxToolMainConfig::logger_name</a> <small>· field · line 14</small></div><div class="source-entry" id="s-b47a6b9911a7d14e" data-pagefind-ignore><a href="/api/application/internal/onnxtoolmainconfig.html#s-04f5383ea8db83dc">mmltk::entrypoints::tools::OnnxToolMainConfig::error_prefix</a> <small>· field · line 16</small></div><div class="source-entry" id="s-f9ff71aeeae91e64" data-pagefind-ignore><a href="/api/application/internal/onnxtooloperation.html#s-0657e63a08083928">mmltk::entrypoints::tools::OnnxToolOperation</a> <small>· type alias · line 20</small></div><span id="s-a9d06319c676205b"></span><details class="member"><summary><code>run_onnx_tool_main</code> Handle help and logging flags, require one model file and translate operation failures into an exit status.</summary><article id="s-f2ea37f0e9fa2fda" data-symbol-id="native-03fe1a82d25bdc73da2bc0b6a0b126c9"><h2><a href="#s-f2ea37f0e9fa2fda">mmltk::<wbr>entrypoints::<wbr>tools::<wbr>run_onnx_tool_main</a></h2><p class="brief">Handle help and logging flags, require one model file and translate operation failures into an
+exit status.</p><pre class="signature"><code><span class="keyword">int</span> run_onnx_tool_main(<span class="keyword">int</span> argc, char** argv, <span class="keyword">const</span> <a href="/api/application/internal/onnxtoolmainconfig.html">OnnxToolMainConfig</a>&amp; config,
+                       <a href="/api/application/internal/onnxtooloperation.html">OnnxToolOperation</a> operation);</code></pre><h3>Parameters</h3><dl><dt data-argument="argc"><code><span class="keyword">int</span> argc</code></dt><dt data-argument="argv"><code>char** argv</code></dt><dt data-argument="config"><code><span class="keyword">const</span> <a href="/api/application/internal/onnxtoolmainconfig.html">OnnxToolMainConfig</a>&amp; config</code></dt><dt data-argument="operation"><code><a href="/api/application/internal/onnxtooloperation.html">OnnxToolOperation</a> operation</code></dt></dl><h3>Returns</h3><code class="result"><span class="keyword">int</span></code><p class="meta" data-pagefind-ignore>C++ · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/tools/detail/onnx_tool_main.h#L23">src/entrypoints/tools/detail/onnx_tool_main.h:23</a></p><small>Implementation · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/tools/detail/onnx_tool_main.cpp#L12">src/entrypoints/tools/detail/onnx_tool_main.cpp:12</a></small></article></details></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/tools/detail/onnx_tool_main.h">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

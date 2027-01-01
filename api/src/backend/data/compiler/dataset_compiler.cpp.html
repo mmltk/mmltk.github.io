@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/backend/data/compiler/dataset_compiler.cpp · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/backend/data/compiler/dataset_compiler.cpp.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/backend/data/compiler/dataset_compiler.cpp.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/backend/data/compiler/dataset_compiler.cpp · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/backend/data/compiler/dataset_compiler.cpp.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/backend/data/compiler/dataset_compiler.cpp.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/backend/data/compiler/dataset_compiler.cpp · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/backend/data/compiler/dataset_compiler.cpp.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/backend/data/compiler/dataset_compiler.cpp.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/backend/data/compiler/dataset_compiler.cpp.html#breadcrumbs"},"description":"Declarations and implementations in src/backend/data/compiler/dataset_compiler.cpp.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/backend/data/compiler/dataset_compiler.cpp.html#article"},"name":"src/backend/data/compiler/dataset_compiler.cpp · MMLTK API","url":"https://mmltk.github.io/api/src/backend/data/compiler/dataset_compiler.cpp.html"},{"@id":"https://mmltk.github.io/api/src/backend/data/compiler/dataset_compiler.cpp.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/backend/data/compiler/dataset_compiler.cpp.","headline":"src/backend/data/compiler/dataset_compiler.cpp","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/backend/data/compiler/dataset_compiler.cpp.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/backend/data/compiler/dataset_compiler.cpp.html"},{"@id":"https://mmltk.github.io/api/src/backend/data/compiler/dataset_compiler.cpp.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/backend/data/","name":"src/backend/data","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/backend/data/compiler/dataset_compiler.cpp.html","name":"dataset_compiler.cpp","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/backend/data/">src/backend/data</a> / dataset_compiler.cpp<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>dataset_compiler.cpp</h1><span id="s-d8bb8add5f97fc4f"></span><details class="member"><summary><code>FileHandle</code> Hold output file descriptors across compiler writes and verification.</summary><article id="s-e2ee36ec5b6765e0" data-symbol-id="native-87c54504f7bfafd0d2cc0ce533f921ad"><h2><a href="#s-e2ee36ec5b6765e0">mmltk::<wbr>backend::<wbr>data::<wbr>FileHandle</a></h2><p class="brief">Hold output file descriptors across compiler writes and verification.</p><pre class="signature"><code>using <a href="/api/shared/filehandle.html">mmltk::common::io::FileHandle</a>;</code></pre><p class="meta" data-pagefind-ignore>C++ · using · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiler/dataset_compiler.cpp#L43">src/backend/data/compiler/dataset_compiler.cpp:43</a></p></article></details><span id="s-15fd2f9d0054b602"></span><details class="member"><summary><code>allowed_cpu_set</code> Resolve the eligible processor set when no explicit domain is supplied.</summary><article id="s-b92271981c144969" data-symbol-id="native-f64ca5d95f565b59b2615510db38d15a"><h2><a href="#s-b92271981c144969">mmltk::<wbr>backend::<wbr>data::<wbr>allowed_cpu_set</a></h2><p class="brief">Resolve the eligible processor set when no explicit domain is supplied.</p><pre class="signature"><code>using mmltk::common::system::allowed_cpu_set;</code></pre><p class="meta" data-pagefind-ignore>C++ · using · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiler/dataset_compiler.cpp#L45">src/backend/data/compiler/dataset_compiler.cpp:45</a></p></article></details><div class="source-entry" id="s-7b09913bebd06fca" data-pagefind-ignore><a href="/api/datasets/internal/deliverymode.html#s-ac2d3d6e5a29e2d4">mmltk::backend::data::DeliveryMode</a> <small>· type alias · line 47</small></div><div class="source-entry" id="s-25fdbdf29e2d02bd" data-pagefind-ignore><a href="/api/datasets/internal/delivery-s-c7bdd761365cc265.html#s-380e09f302bb0992">mmltk::backend::data::CompileTelemetry::CompileTelemetry()::Delivery</a> <small>· type alias · line 77</small></div><div class="source-entry" id="s-2c6a5ae3fe3fd3fe" data-pagefind-ignore><a href="/api/datasets/internal/directorypublication.html#s-9652c03587568461">mmltk::backend::data::detail::DirectoryPublication</a> <small>· struct · line 200</small></div><div class="source-entry" id="s-6f190c948c0ae4f5" data-pagefind-ignore><a href="/api/datasets/internal/directorypublication.html#s-35cb6b4655cbff37">mmltk::backend::data::detail::DirectoryPublication::DirectoryPublication</a> <small>· function · line 202</small></div><div class="source-entry" id="s-0f528efbdf008225" data-pagefind-ignore><a href="/api/datasets/internal/directorypublication.html#s-842eca6c1e08db3d">mmltk::backend::data::detail::DirectoryPublication::start</a> <small>· function · line 215</small></div><div class="source-entry" id="s-6deb398b933ae8da" data-pagefind-ignore><a href="/api/datasets/internal/directorypublication.html#s-4bad41e288678710">mmltk::backend::data::detail::DirectoryPublication::owner</a> <small>· field · line 237</small></div><div class="source-entry" id="s-21b96fbcaf3d2c78" data-pagefind-ignore><a href="/api/datasets/internal/directorypublication.html#s-71ec720a7d97013b">mmltk::backend::data::detail::DirectoryPublication::ledger</a> <small>· field · line 239</small></div><div class="source-entry" id="s-6b670c9daaee204a" data-pagefind-ignore><a href="/api/datasets/internal/directorypublication.html#s-c71eeb257ccef154">mmltk::backend::data::detail::DirectoryPublication::destinations</a> <small>· field · line 241</small></div><div class="source-entry" id="s-1e01bed01535d5a4" data-pagefind-ignore><a href="/api/datasets/internal/directorypublication.html#s-0e6dc27d96fbd206">mmltk::backend::data::detail::DirectoryPublication::source</a> <small>· field · line 243</small></div><div class="source-entry" id="s-2efec53272bc622f" data-pagefind-ignore><a href="/api/datasets/internal/directorypublication.html#s-67c79c71fab505e9">mmltk::backend::data::detail::DirectoryPublication::splits</a> <small>· field · line 245</small></div><div class="source-entry" id="s-cf9d080cc7f57aac" data-pagefind-ignore><a href="/api/datasets/internal/directorypublication.html#s-14b5c934f7dbf11e">mmltk::backend::data::detail::DirectoryPublication::mutex</a> <small>· field · line 247</small></div><div class="source-entry" id="s-ad7fd8a9f70d62a6" data-pagefind-ignore><a href="/api/datasets/internal/directorypublication.html#s-73a154bd6a48f386">mmltk::backend::data::detail::DirectoryPublication::sealed</a> <small>· field · line 249</small></div><div class="source-entry" id="s-98bdb6a0edc976e8" data-pagefind-ignore><a href="/api/datasets/internal/directorypublication.html#s-5e85b881944e7e29">mmltk::backend::data::detail::DirectoryPublication::sources</a> <small>· field · line 251</small></div><div class="source-entry" id="s-23b1dd6e491eca60" data-pagefind-ignore><a href="/api/datasets/internal/directorypublication.html#s-828585a645f489f6">mmltk::backend::data::detail::DirectoryPublication::started</a> <small>· field · line 253</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiler/dataset_compiler.cpp">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

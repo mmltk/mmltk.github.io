@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GalleryBufferFamily::Traversal · struct · Annotation and exploration · MMLTK API</title>
+<meta name="description" content="Visits the compile-time sequence of reflected buffer member pointers.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/annotation/internal/gallerybufferfamily/traversal.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="GalleryBufferFamily::Traversal · struct · Annotation and exploration · MMLTK API">
+<meta property="og:description" content="Visits the compile-time sequence of reflected buffer member pointers.">
+<meta property="og:url" content="https://mmltk.github.io/api/annotation/internal/gallerybufferfamily/traversal.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GalleryBufferFamily::Traversal · struct · Annotation and exploration · MMLTK API">
+<meta name="twitter:description" content="Visits the compile-time sequence of reflected buffer member pointers.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/annotation/internal/gallerybufferfamily/traversal.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/annotation/internal/gallerybufferfamily/traversal.html#breadcrumbs"},"description":"Visits the compile-time sequence of reflected buffer member pointers.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/annotation/internal/gallerybufferfamily/traversal.html#article"},"name":"GalleryBufferFamily::Traversal · struct · Annotation and exploration · MMLTK API","url":"https://mmltk.github.io/api/annotation/internal/gallerybufferfamily/traversal.html"},{"@id":"https://mmltk.github.io/api/annotation/internal/gallerybufferfamily/traversal.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Visits the compile-time sequence of reflected buffer member pointers.","headline":"GalleryBufferFamily::Traversal · struct · Annotation and exploration","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/annotation/internal/gallerybufferfamily/traversal.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/annotation/internal/gallerybufferfamily/traversal.html"},{"@id":"https://mmltk.github.io/api/annotation/internal/gallerybufferfamily/traversal.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/annotation/","name":"Annotation and exploration","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/annotation/exploration/","name":"Exploration","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/annotation/internal/gallerybufferfamily.html","name":"GalleryBufferFamily","position":5},{"@type":"ListItem","item":"https://mmltk.github.io/api/annotation/internal/gallerybufferfamily/traversal.html","name":"Traversal","position":6}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><div class="topics"><a href="/api/annotation/annotation/">Annotation</a><a href="/api/annotation/exploration/" aria-current="location">Exploration</a></div><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/annotation/">Annotation and exploration</a> / <a href="/api/annotation/exploration/">Exploration</a> / <a href="/api/annotation/internal/gallerybufferfamily.html">GalleryBufferFamily</a> / Traversal<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">GalleryBufferFamily::<wbr>Traversal</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Annotation and exploration · Implementation detail</div><article id="s-659295d0ffc2fc60" data-symbol-id="native-dc653c8c8e7b1073e46f82ebc1128edf"><h2><a href="#s-659295d0ffc2fc60">mmltk::<wbr>controller::<wbr>explore_detail::<wbr>GalleryBufferFamily::<wbr>Traversal</a></h2><p class="brief">Visits the compile-time sequence of reflected buffer member pointers.</p><pre class="signature"><code><span class="keyword">template</span> &lt;<span class="keyword">auto</span>... Members&gt;
+  <span class="keyword">struct</span> Traversal <span class="keyword">final</span></code></pre><p class="meta" data-pagefind-ignore>C++ · record · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/explore/gallery/detail/gallery_buffer_family.h#L19">src/controller/subsystems/explore/gallery/detail/gallery_buffer_family.h:19</a></p></article><h2 id="methods">Methods</h2><details class="member"><summary><code>VisitLeaf</code> Expands one buffer or fixed array into individual visitor calls.</summary><article id="s-4e05999c53a6f335" data-symbol-id="native-45f9d204290c70d78961a39159e5a81b"><h2><a href="#s-4e05999c53a6f335">mmltk::<wbr>controller::<wbr>explore_detail::<wbr>GalleryBufferFamily::<wbr>Traversal::<wbr>VisitLeaf</a></h2><p class="brief">Expands one buffer or fixed array into individual visitor calls.</p><pre class="signature"><code><span class="keyword">template</span> &lt;<span class="keyword">class</span> Leaf, <span class="keyword">class</span> <a href="/api/datasets/compiledsourcereader/visitor.html">Visitor</a>&gt;
+    <span class="keyword">static</span> <span class="keyword">void</span> VisitLeaf(Leaf&amp; leaf, <a href="/api/datasets/compiledsourcereader/visitor.html">Visitor</a>&amp; visitor)</code></pre><h3>Parameters</h3><dl><dt data-argument="leaf"><code>Leaf&amp; leaf</code></dt><dt data-argument="visitor"><code><a href="/api/datasets/compiledsourcereader/visitor.html">Visitor</a>&amp; visitor</code></dt></dl><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/explore/gallery/detail/gallery_buffer_family.h#L22">src/controller/subsystems/explore/gallery/detail/gallery_buffer_family.h:22</a></p></article></details><details class="member"><summary><code>Visit</code> Applies the visitor to reflected members in declaration order.</summary><article id="s-e11db55e69d877a6" data-symbol-id="native-c02d3b303e4a8a2926053fa609c5e769"><h2><a href="#s-e11db55e69d877a6">mmltk::<wbr>controller::<wbr>explore_detail::<wbr>GalleryBufferFamily::<wbr>Traversal::<wbr>Visit</a></h2><p class="brief">Applies the visitor to reflected members in declaration order.</p><pre class="signature"><code><span class="keyword">template</span> &lt;<span class="keyword">class</span> Owner, <span class="keyword">class</span> <a href="/api/datasets/compiledsourcereader/visitor.html">Visitor</a>&gt;
+    <span class="keyword">static</span> <span class="keyword">void</span> Visit(Owner&amp; owner, <a href="/api/datasets/compiledsourcereader/visitor.html">Visitor</a>&amp;&amp; visitor)</code></pre><h3>Parameters</h3><dl><dt data-argument="owner"><code>Owner&amp; owner</code></dt><dt data-argument="visitor"><code><a href="/api/datasets/compiledsourcereader/visitor.html">Visitor</a>&amp;&amp; visitor</code></dt></dl><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/explore/gallery/detail/gallery_buffer_family.h#L36">src/controller/subsystems/explore/gallery/detail/gallery_buffer_family.h:36</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/api/annotation/internal/gallerybufferfamily.html">GalleryBufferFamily</a></li><li><a href="/docs/gui-interaction.html">Handbook · Desktop controls</a></li><li><a href="/api/src/controller/subsystems/explore/gallery/detail/gallery_buffer_family.h.html">src/controller/subsystems/explore/gallery/detail/gallery_buffer_family.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-659295d0ffc2fc60">Declaration</a><a href="#methods">Methods</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ModelOutputs · struct · Models · MMLTK API</title>
+<meta name="description" content="Collects ordinary prediction layers and any separate directly supervised denoising branch.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/models/modeloutputs.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="ModelOutputs · struct · Models · MMLTK API">
+<meta property="og:description" content="Collects ordinary prediction layers and any separate directly supervised denoising branch.">
+<meta property="og:url" content="https://mmltk.github.io/api/models/modeloutputs.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ModelOutputs · struct · Models · MMLTK API">
+<meta name="twitter:description" content="Collects ordinary prediction layers and any separate directly supervised denoising branch.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/models/modeloutputs.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/models/modeloutputs.html#breadcrumbs"},"description":"Collects ordinary prediction layers and any separate directly supervised denoising branch.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/models/modeloutputs.html#article"},"name":"ModelOutputs · struct · Models · MMLTK API","url":"https://mmltk.github.io/api/models/modeloutputs.html"},{"@id":"https://mmltk.github.io/api/models/modeloutputs.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Collects ordinary prediction layers and any separate directly supervised denoising branch.","headline":"ModelOutputs · struct · Models","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/models/modeloutputs.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/models/modeloutputs.html"},{"@id":"https://mmltk.github.io/api/models/modeloutputs.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/","name":"Models","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/rf-detr/","name":"RF-DETR","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/modeloutputs.html","name":"ModelOutputs","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><div class="topics"><a href="/api/models/selection/">Selection</a><a href="/api/models/rf-detr/" aria-current="location">RF-DETR</a><a href="/api/models/configuration-and-presets/">Configuration and presets</a><a href="/api/models/checkpoints-and-weights/">Checkpoints and weights</a><a href="/api/models/neural-network-layers/">Neural network layers</a></div><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/models/">Models</a> / <a href="/api/models/rf-detr/">RF-DETR</a> / ModelOutputs<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">ModelOutputs</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Models</div><article id="s-91d00f70e3a409c2" data-symbol-id="native-50a603f2853a205088d13428ef010198"><h2><a href="#s-91d00f70e3a409c2">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>ModelOutputs</a></h2><p class="brief">Collects ordinary prediction layers and any separate directly supervised denoising branch.</p><pre class="signature"><code><span class="keyword">struct</span> ModelOutputs</code></pre><p class="meta" data-pagefind-ignore>C++ · record · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/core/detection_types.h#L289">src/backend/models/rfdetr/core/detection_types.h:289</a></p></article><h2 id="methods">Methods</h2><table class="catalog"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/models/modeloutputs/for_each_layer.html">for_each_layer</a></td><td>Visits the main layer, each auxiliary and any encoder with their criterion identities.</td></tr><tr><td><a href="/api/models/modeloutputs/ordinary_layers.html">ordinary_layers</a></td><td>Returns borrowed layer pointers in criterion order for an lvalue owner whose storage must remain stable.</td></tr></tbody></table><h2 id="fields">Fields</h2><details class="member"><summary><code>main</code> Provides the primary prediction layer consumed by inference and matching.</summary><article id="s-861f292cef2372a6" data-symbol-id="native-b821dc56a6852c56e8ffd109fe79cf98"><h2><a href="#s-861f292cef2372a6">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>ModelOutputs::<wbr>main</a></h2><p class="brief">Provides the primary prediction layer consumed by inference and matching.</p><pre class="signature"><code><a href="/api/models/outputlayer.html">OutputLayer</a> main;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/core/detection_types.h#L291">src/backend/models/rfdetr/core/detection_types.h:291</a></p></article></details><details class="member"><summary><code>aux_outputs</code> Retains intermediate predictions for auxiliary objectives in layer order.</summary><article id="s-aea67b0c96ae8d0c" data-symbol-id="native-0529978b26eb1e6e72cbe6bcfa436b77"><h2><a href="#s-aea67b0c96ae8d0c">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>ModelOutputs::<wbr>aux_outputs</a></h2><p class="brief">Retains intermediate predictions for auxiliary objectives in layer order.</p><pre class="signature"><code>std::vector&lt;<a href="/api/models/outputlayer.html">OutputLayer</a>&gt; aux_outputs;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/core/detection_types.h#L293">src/backend/models/rfdetr/core/detection_types.h:293</a></p></article></details><details class="member"><summary><code>enc_outputs</code> Holds encoder proposal predictions for two-stage supervision when emitted.</summary><article id="s-67c39d72f1ad7aaf" data-symbol-id="native-ffcd196d3d2184ca599201aa65d2fd74"><h2><a href="#s-67c39d72f1ad7aaf">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>ModelOutputs::<wbr>enc_outputs</a></h2><p class="brief">Holds encoder proposal predictions for two-stage supervision when emitted.</p><pre class="signature"><code>std::optional&lt;<a href="/api/models/outputlayer.html">OutputLayer</a>&gt; enc_outputs;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/core/detection_types.h#L295">src/backend/models/rfdetr/core/detection_types.h:295</a></p></article></details><details class="member"><summary><code>denoising</code> Contains known-correspondence predictions excluded from ordinary layer traversal.</summary><article id="s-61e60cb69b2d3b09" data-symbol-id="native-ef96af1f1934ddeeaa404d1da11ee851"><h2><a href="#s-61e60cb69b2d3b09">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>ModelOutputs::<wbr>denoising</a></h2><p class="brief">Contains known-correspondence predictions excluded from ordinary layer traversal.</p><pre class="signature"><code>std::optional&lt;<a href="/api/models/denoisingoutputs.html">DenoisingOutputs</a>&gt; denoising;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/core/detection_types.h#L297">src/backend/models/rfdetr/core/detection_types.h:297</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/rfdetr-workflows.html">Handbook · RF-DETR workflows</a></li><li><a href="/api/src/backend/models/rfdetr/core/detection_types.h.html">src/backend/models/rfdetr/core/detection_types.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-91d00f70e3a409c2">Declaration</a><a href="#methods">Methods</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

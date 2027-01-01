@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Author the Studio interface · MMLTK</title>
+<meta name="description" content="Customize MMLTK workspaces with Studio layouts and typed components. Add controls, connect actions and preview local changes in the desktop.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/studio.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Author the Studio interface · MMLTK">
+<meta property="og:description" content="Customize MMLTK workspaces with Studio layouts and typed components. Add controls, connect actions and preview local changes in the desktop.">
+<meta property="og:url" content="https://mmltk.github.io/docs/studio.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Author the Studio interface · MMLTK">
+<meta name="twitter:description" content="Customize MMLTK workspaces with Studio layouts and typed components. Add controls, connect actions and preview local changes in the desktop.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/studio.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/studio.html#breadcrumbs"},"description":"Customize MMLTK workspaces with Studio layouts and typed components. Add controls, connect actions and preview local changes in the desktop.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/studio.html#article"},"name":"Author the Studio interface · MMLTK","url":"https://mmltk.github.io/docs/studio.html"},{"@id":"https://mmltk.github.io/docs/studio.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Architecture","description":"Customize MMLTK workspaces with Studio layouts and typed components. Add controls, connect actions and preview local changes in the desktop.","headline":"Author the Studio interface","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/studio.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/studio.html"},{"@id":"https://mmltk.github.io/docs/studio.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/studio.html","name":"Studio templates","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html" aria-current="page">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Studio templates<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="author-the-studio-interface">Author the Studio interface</h1>
+<p>Edit the <a href="https://github.com/rlewkowicz/mmltk/tree/main/src/frontend/iced/site">Studio site</a>. Firefox hosts one
+canvas. Studio compiles templates and styles into Iced widgets. Use the
+compiler's vocabulary for the installed version.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>exec</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>no-gpu</span> /opt/mmltk/bin/mmltk-studio-compiler<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>reference</span></span>
+</span></code></pre><table><thead><tr><th>Goal</th><th>Edit</th><th>Apply</th></tr></thead><tbody>
+<tr><td>Move an existing group or change the shell</td><td><a href="#add-a-workspace-layout">Layout documents</a></td><td>Relaunch with the local site</td></tr>
+<tr><td>Try a caption, color or length</td><td><a href="#preview-local-values">Display literals</a></td><td>Relaunch with the local site</td></tr>
+<tr><td>Change a control, action, route, import or data binding</td><td><a href="#file-grammar">Typed components</a></td><td>Rebuild</td></tr>
+<tr><td>Change a setting's default or valid range</td><td><a href="/docs/reflection.html#add-a-bounded-setting">Native declaration</a></td><td>Regenerate and rebuild</td></tr>
+</tbody></table>
+<h2 id="add-a-workspace-layout">Add a workspace layout</h2>
+<p>To put the primary action above setup, start from Dock. Work in
+<a href="https://github.com/rlewkowicz/mmltk/tree/main/src/frontend/iced/site/layouts">layouts/</a>.</p>
+<ol>
+<li>
+<p>Append a choice to <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/layouts/index.studio.html">index.studio.html</a>.</p>
+<pre><code><span class="text html basic"><span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">layout</span> <span class="meta attribute-with-value html"><span class="entity other attribute-name html">key</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>top-action<span class="punctuation definition string end html">&quot;</span></span></span> <span class="meta attribute-with-value html"><span class="entity other attribute-name html">label</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>Top action<span class="punctuation definition string end html">&quot;</span></span></span>
+        <span class="meta attribute-with-value html"><span class="entity other attribute-name html">templates</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>common.studio.html top.studio.html<span class="punctuation definition string end html">&quot;</span></span></span>
+        <span class="meta attribute-with-value html"><span class="entity other attribute-name html">styles</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>common.scss<span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html"> /&gt;</span></span>
+</span></code></pre></li>
+<li>
+<p>Create <code>top.studio.html</code>. Reuse the common shell and replace the entire
+workspace region. Each slot still receives its original controls.</p>
+<pre><code><span class="text html basic"><span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">template</span> <span class="meta attribute-with-value html"><span class="entity other attribute-name html">name</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>workspace<span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">layout-row layout-fill layout-panels</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">layout-column layout-controls</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+      <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">slot</span> <span class="meta attribute-with-value html"><span class="entity other attribute-name html">name</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>context<span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html"> /&gt;</span></span>
+      <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">slot</span> <span class="meta attribute-with-value html"><span class="entity other attribute-name html">name</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>primary<span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html"> /&gt;</span></span>
+      <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">slot</span> <span class="meta attribute-with-value html"><span class="entity other attribute-name html">name</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>setup<span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html"> /&gt;</span></span>
+    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+    <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">slot</span> <span class="meta attribute-with-value html"><span class="entity other attribute-name html">name</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>content<span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html"> /&gt;</span></span>
+  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag other html">template</span><span class="punctuation definition tag end html">&gt;</span></span>
+</span></code></pre></li>
+<li>
+<p>From the checkout root, launch the matching Release package.
+This replaces the current GUI session and uses the real backend.</p>
+<pre><code><span class="source shell bash"><span class="variable other readwrite assignment shell">MMLTK_STUDIO_SITE</span><span class="keyword operator assignment shell">=</span><span class="string unquoted shell"><span class="string quoted double shell"><span class="punctuation definition string begin shell">&quot;</span><span class="meta group expansion parameter shell"><span class="punctuation definition variable shell">$</span><span class="variable other readwrite shell">PWD</span></span>/src/frontend/iced/site<span class="punctuation definition string end shell">&quot;</span></span></span> <span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gui</span></span>
+</span></code></pre></li>
+<li>
+<p>In <strong>Settings → Workspace layout</strong>, select <strong>Top action</strong>. Check
+Start Training and Explore's export action. Verify tab order, scroll,
+narrow widths, dialogs and both themes. To change just this layout's
+appearance, append its own <a href="/docs/studio-css.html#layout-stylesheets">stylesheet</a>
+after <code>common.scss</code> in the new entry.</p>
+</li>
+</ol>
+<h3 id="layout-document-grammar">Layout document grammar</h3>
+<p>Keep the key unique and stable across label changes. Missing preferences
+fall back to the first entry. Paths are relative to <code>layouts/</code> and listed
+in order. Include each file once per list. Remove unused files.</p>
+<p>Each choice needs a complete <code>shell</code> and <code>workspace</code>. Later templates
+replace a whole region. Use one root <code>div</code> per template and each required
+slot exactly once. Refer to <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/Shell.studio.html">Shell</a>
+for navigation and utilities and <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/components/Panes.studio.html">Panes</a>
+for context, setup, primary action and content. Keep a slot inside a
+normal-flow group, even inside an overlay.</p>
+<p>Use literal classes defined by the selected sheets. Keep expressions,
+handlers, controllers and new widgets in compiled components. See the
+<a href="/api/src/frontend/iced/studio-compiler/src/layout.rs.html">layout reader</a> for
+admission and <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/layouts/stage.studio.html">Stage</a>
+for a drawer.</p>
+<h2 id="edit-a-real-field">Edit a real field</h2>
+<p>Open <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/pages/Train/Epochs.studio.html">Epochs</a>.
+The component derives a field from a training draft. The input uses that
+same field for its identity and edit target.</p>
+<pre><code><span class="text html basic"><span class="meta tag inline form html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag inline form html">input</span> <span class="meta attribute-with-value html"><span class="entity other attribute-name html">type</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>number<span class="punctuation definition string end html">&quot;</span></span></span> <span class="meta attribute-with-value id html"><span class="entity other attribute-name id html">id</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value id html"><span class="string unquoted html"><span class="meta toc-list id html">{fieldId(epochs)}</span></span></span> <span class="meta attribute-with-value html"><span class="entity other attribute-name html">bind</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string unquoted html">{epochs}</span></span>
+       <span class="meta attribute-with-value html"><span class="entity other attribute-name html">disabled</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string unquoted html">{!settings.editable}</span></span> <span class="meta attribute-with-value html"><span class="entity other attribute-name html">cadence</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>debounced<span class="punctuation definition string end html">&quot;</span></span></span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">control</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html"> /&gt;</span></span>
+</span></code></pre>
+<p>Try changing the caption on the enclosing label. For a new field preserve
+the owner, stable identity, edit permission and cadence. Inspect focus,
+keyboard input and saving independently.</p>
+<h3 id="where-a-change-belongs">Where a change belongs</h3>
+<p>Use the nearest page for workflow-specific copy. Move shared visual
+structure into a component. The Rust view supplies capabilities and
+translates actions. The system that admits the operation owns its
+validation. Follow the <a href="/docs/application-wire.html">application protocol</a> for
+missing generated values.</p>
+<h2 id="file-grammar">File grammar</h2>
+<p>Outside <code>layouts/</code>, a <code>.studio.html</code> file describes one component with
+a paired <code>&lt;template&gt;</code>. Add bindings, a controller or local styles as needed.
+Import components and sheets relative to the file. Import assets from
+the <a href="https://github.com/rlewkowicz/mmltk/tree/main/src/frontend/iced/assets">asset root</a>. Keep files reachable from a
+route or registered mount.</p>
+<p>Use case-sensitive names, matching end tags or self-closing tags, and
+double quotes for literals. Expressions use braces, including Boolean
+attributes such as <code>disabled={true}</code>. Put display text in text elements.
+The <a href="/api/src/frontend/iced/studio-compiler/src/parser.rs.html">parser</a> checks
+markup before <a href="/api/src/frontend/iced/studio-compiler/src/resolve.rs.html">resolution</a>
+checks types and targets.</p>
+<h3 id="extract-a-component">Extract a component</h3>
+<ol>
+<li>Move the shared template and local styles to a sibling file.</li>
+<li>Declare values as props. Use a slot for caller-supplied content and
+a typed event to return a choice.</li>
+<li>Import the component with an uppercase alias and pass only the values
+and capabilities it needs. Compare <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/pages/Train/TrainingData.studio.html">Training data</a>
+with <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/pages/Train/TrainingToggle.studio.html">its toggle</a>.</li>
+</ol>
+<h2 id="bindings-and-expressions">Bindings and expressions</h2>
+<p>Use a prop for a value, an input for a borrowed capability and a page
+or global binding for an owner-scoped projection. Declare dependencies
+before deriving another value. A field alias preserves the original
+edit target. Reading a value during a redraw must leave application state
+unchanged.</p>
+<h3 id="branches-lists-and-identity">Branches, lists and identity</h3>
+<p>Use an <code>if</code> branch for conditional content and a keyed <code>for</code> for dynamic
+rows. Key a row by stable domain identity so focus and drafts follow
+the item across reordering. <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/components/Navigation.studio.html">Navigation</a>
+keys routes by feature. Local state ends at unmount. Retain a choice
+explicitly only if its owner should remember it across mounts.</p>
+<h2 id="elements">Elements</h2>
+<p>Start with a group for layout and a text element for copy. Associate
+a label with a control by using the same ID in the same template and
+row. Use a button for activation. Keep menu, focus and dismissal behavior
+with the foreground component. See <a href="/docs/studio-css.html">styles and layout</a>.</p>
+<h3 id="inputs">Inputs</h3>
+<p>Bind reflected settings directly where possible. Use a typed callback
+when a change requires a transaction. In a range editor, compare each
+end with the other while retaining the native bounds.
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/pages/Train/AugmentationGroup.studio.html">Augmentation controls</a></p>
+<h2 id="actions-and-delivery">Actions and delivery</h2>
+<p>A view builds an action. Input invokes it. Wire a button to an available
+action or to a local controller for disclosure. Pass a change value as
+the last argument, as in <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/pages/Train/Continuation.studio.html">Train continuation</a>.
+Keep the control disabled when the owner cannot act.</p>
+<h3 id="pass-a-typed-event">Pass a typed event</h3>
+<p>A child declares the event and emits a value. The caller supplies a
+local action with a matching argument type and receives <code>$event</code>. Check
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/studio-compiler/tests/compile.rs">compiler examples</a>
+for optional handlers and signature mismatches.</p>
+<h3 id="follow-a-preset-click">Follow a preset click</h3>
+<p>Trace the selected row through the <a href="/api/src/frontend/iced/src/studio/weights.rs.html">weights controller</a>
+and <a href="/api/src/frontend/iced/src/view_model/model_selection.rs.html">model selection</a>.
+A local menu can close before the native owner accepts the selection.
+Inspect the resulting state before starting work.</p>
+<h2 id="entry-native-slots-and-assets">Entry, native slots and assets</h2>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/App.studio.html">App</a> declares routes, assets
+and the active outlet. A <a href="https://github.com/rlewkowicz/mmltk/tree/main/src/frontend/iced/src/view">native view</a>
+supplies specialized content such as an image or plot. Keep slot identity
+stable when moving surrounding controls. Rebuild after changing imported
+files or assets.</p>
+<h2 id="preview-local-values">Preview local values</h2>
+<p>Use the <a href="#add-a-workspace-layout">layout launch command</a> with an absolute
+site path free of symlinks or parent traversal. Relaunch after each edit.
+Omit <code>MMLTK_STUDIO_SITE</code> to return to the installed appearance.</p>
+<p>Outside layouts, change only supported nonempty display literals and
+<a href="/docs/studio-css.html#previewable-values">eligible style values</a>. Preserve the
+rest of the source, including whitespace. Keep overrides small by adding
+a final layout layer. Preview can save settings or start native work.</p>
+<h2 id="diagnose-an-edit">Diagnose an edit</h2>
+<table><thead><tr><th>Failure</th><th>Check</th></tr></thead><tbody>
+<tr><td>Unknown file, class or slot</td><td>Import path, catalog order, reachability and the complete replacement region</td></tr>
+<tr><td>Type or capability error</td><td>Binding owner, argument type, edit target and action signature</td></tr>
+<tr><td>Local preview rejected</td><td>Matching installed site, allowed literals and <a href="/api/src/frontend/iced/studio-compiler/src/preview.rs.html">preview constraints</a></td></tr>
+<tr><td>Valid build, wrong interaction</td><td>Focus, clipping, foreground ownership, permission and target identity in <a href="/docs/gui-inspection.html">GUI inspection</a></td></tr>
+</tbody></table>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> browser-app<span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> --rust-package mmltk-studio-compiler</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> browser-app<span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> --rust-package mmltk-browser-app --lib -- studio::</span>
+</span></code></pre>
+<h3 id="extending-the-boundary">Extending the boundary</h3>
+<p>Update the compiler, typed Iced owner and language guide together. Build
+with <code>./mmltk --build</code>. Run <code>./mmltk --test browser-app</code> and check the
+<a href="/docs/validation.html#studio-parity">packaged result</a> for focus, clipping and
+behavior across layouts.</p>
+</div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/studio.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#add-a-workspace-layout">Add a workspace layout</a><small><a href="#layout-document-grammar">Layout document grammar</a></small><a href="#edit-a-real-field">Edit a real field</a><small><a href="#where-a-change-belongs">Where a change belongs</a></small><a href="#file-grammar">File grammar</a><small><a href="#extract-a-component">Extract a component</a></small><a href="#bindings-and-expressions">Bindings and expressions</a><small><a href="#branches-lists-and-identity">Branches, lists and identity</a></small><a href="#elements">Elements</a><small><a href="#inputs">Inputs</a></small><a href="#actions-and-delivery">Actions and delivery</a><small><a href="#pass-a-typed-event">Pass a typed event</a></small><small><a href="#follow-a-preset-click">Follow a preset click</a></small><a href="#entry-native-slots-and-assets">Entry, native slots and assets</a><a href="#preview-local-values">Preview local values</a><a href="#diagnose-an-edit">Diagnose an edit</a><small><a href="#extending-the-boundary">Extending the boundary</a></small></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

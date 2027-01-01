@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DatasetAnnotationFrame · struct · Datasets · MMLTK API</title>
+<meta name="description" content="Resume an on-demand container traversal from a bounded workspace stack.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/datasets/internal/datasetannotationframe.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="DatasetAnnotationFrame · struct · Datasets · MMLTK API">
+<meta property="og:description" content="Resume an on-demand container traversal from a bounded workspace stack.">
+<meta property="og:url" content="https://mmltk.github.io/api/datasets/internal/datasetannotationframe.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DatasetAnnotationFrame · struct · Datasets · MMLTK API">
+<meta name="twitter:description" content="Resume an on-demand container traversal from a bounded workspace stack.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/datasets/internal/datasetannotationframe.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/datasets/internal/datasetannotationframe.html#breadcrumbs"},"description":"Resume an on-demand container traversal from a bounded workspace stack.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/datasets/internal/datasetannotationframe.html#article"},"name":"DatasetAnnotationFrame · struct · Datasets · MMLTK API","url":"https://mmltk.github.io/api/datasets/internal/datasetannotationframe.html"},{"@id":"https://mmltk.github.io/api/datasets/internal/datasetannotationframe.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Resume an on-demand container traversal from a bounded workspace stack.","headline":"DatasetAnnotationFrame · struct · Datasets","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/datasets/internal/datasetannotationframe.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/datasets/internal/datasetannotationframe.html"},{"@id":"https://mmltk.github.io/api/datasets/internal/datasetannotationframe.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/datasets/","name":"Datasets","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/datasets/compilation/","name":"Compilation","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/datasets/internal/datasetannotationframe.html","name":"DatasetAnnotationFrame","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><div class="topics"><a href="/api/datasets/compilation/" aria-current="location">Compilation</a><a href="/api/datasets/compiled-storage/">Compiled storage</a><a href="/api/datasets/loading/">Loading</a><a href="/api/datasets/formats-and-labels/">Formats and labels</a></div><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/datasets/">Datasets</a> / <a href="/api/datasets/compilation/">Compilation</a> / DatasetAnnotationFrame<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">DatasetAnnotationFrame</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Datasets · Implementation detail</div><article id="s-b9eef57ac96f9ff6" data-symbol-id="native-2b4b4fd16d8b41808476933a87d81587"><h2><a href="#s-b9eef57ac96f9ff6">mmltk::<wbr>backend::<wbr>data::<wbr>compiler_internal::<wbr>DatasetAnnotationFrame</a></h2><p class="brief">Resume an on-demand container traversal from a bounded workspace stack.</p><pre class="signature"><code><span class="keyword">struct</span> DatasetAnnotationFrame</code></pre><p class="meta" data-pagefind-ignore>C++ · record · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiler/detail/dataset_annotation_json.h#L80">src/backend/data/compiler/detail/dataset_annotation_json.h:80</a></p></article><h2 id="fields">Fields</h2><details class="member"><summary><code>object</code> Track the next object member while iterating nested fields.</summary><article id="s-7f574d98832c73e4" data-symbol-id="native-4b645d4ef04dfb90ffa18fb74009dec4"><h2><a href="#s-7f574d98832c73e4">mmltk::<wbr>backend::<wbr>data::<wbr>compiler_internal::<wbr>DatasetAnnotationFrame::<wbr>object</a></h2><p class="brief">Track the next object member while iterating nested fields.</p><pre class="signature"><code>simdjson::ondemand::object_iterator object;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiler/detail/dataset_annotation_json.h#L82">src/backend/data/compiler/detail/dataset_annotation_json.h:82</a></p></article></details><details class="member"><summary><code>array</code> Track the next array element while projecting coordinates.</summary><article id="s-9fe8d4ab846c9cde" data-symbol-id="native-265a117f58223a8f7e62838a6190ec21"><h2><a href="#s-9fe8d4ab846c9cde">mmltk::<wbr>backend::<wbr>data::<wbr>compiler_internal::<wbr>DatasetAnnotationFrame::<wbr>array</a></h2><p class="brief">Track the next array element while projecting coordinates.</p><pre class="signature"><code>simdjson::ondemand::array_iterator array;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiler/detail/dataset_annotation_json.h#L84">src/backend/data/compiler/detail/dataset_annotation_json.h:84</a></p></article></details><details class="member"><summary><code>coordinates</code> Borrow the array result that receives selected element values.</summary><article id="s-86ad8f1c9887960d" data-symbol-id="native-97e5ab45f92393c199e17797cfee1847"><h2><a href="#s-86ad8f1c9887960d">mmltk::<wbr>backend::<wbr>data::<wbr>compiler_internal::<wbr>DatasetAnnotationFrame::<wbr>coordinates</a></h2><p class="brief">Borrow the array result that receives selected element values.</p><pre class="signature"><code><a href="/api/datasets/internal/datasetannotationvalue.html">DatasetAnnotationValue</a>* coordinates = nullptr;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiler/detail/dataset_annotation_json.h#L86">src/backend/data/compiler/detail/dataset_annotation_json.h:86</a></p></article></details><details class="member"><summary><code>is_object</code> Choose the object iterator instead of the array iterator.</summary><article id="s-cd948d41a3eb2ff7" data-symbol-id="native-cf500c57b5b4709780af817c8f577e65"><h2><a href="#s-cd948d41a3eb2ff7">mmltk::<wbr>backend::<wbr>data::<wbr>compiler_internal::<wbr>DatasetAnnotationFrame::<wbr>is_object</a></h2><p class="brief">Choose the object iterator instead of the array iterator.</p><pre class="signature"><code><span class="keyword">bool</span> is_object = false;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiler/detail/dataset_annotation_json.h#L88">src/backend/data/compiler/detail/dataset_annotation_json.h:88</a></p></article></details><details class="member"><summary><code>child_consumed</code> Advance the parent iterator after a child has been fully consumed.</summary><article id="s-ab332e6bd9f5afcb" data-symbol-id="native-83fddb9718e9aaf361b4026a6b512761"><h2><a href="#s-ab332e6bd9f5afcb">mmltk::<wbr>backend::<wbr>data::<wbr>compiler_internal::<wbr>DatasetAnnotationFrame::<wbr>child_consumed</a></h2><p class="brief">Advance the parent iterator after a child has been fully consumed.</p><pre class="signature"><code><span class="keyword">bool</span> child_consumed = false;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiler/detail/dataset_annotation_json.h#L90">src/backend/data/compiler/detail/dataset_annotation_json.h:90</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/datasets.html">Handbook · Dataset formats</a></li><li><a href="/api/src/backend/data/compiler/detail/dataset_annotation_json.h.html">src/backend/data/compiler/detail/dataset_annotation_json.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-b9eef57ac96f9ff6">Declaration</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

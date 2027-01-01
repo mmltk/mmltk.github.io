@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExploreExportState · struct · Annotation and exploration · MMLTK API</title>
+<meta name="description" content="Combines backend progress with destination and controller publication status.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/annotation/exploreexportstate.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="ExploreExportState · struct · Annotation and exploration · MMLTK API">
+<meta property="og:description" content="Combines backend progress with destination and controller publication status.">
+<meta property="og:url" content="https://mmltk.github.io/api/annotation/exploreexportstate.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ExploreExportState · struct · Annotation and exploration · MMLTK API">
+<meta name="twitter:description" content="Combines backend progress with destination and controller publication status.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/annotation/exploreexportstate.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/annotation/exploreexportstate.html#breadcrumbs"},"description":"Combines backend progress with destination and controller publication status.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/annotation/exploreexportstate.html#article"},"name":"ExploreExportState · struct · Annotation and exploration · MMLTK API","url":"https://mmltk.github.io/api/annotation/exploreexportstate.html"},{"@id":"https://mmltk.github.io/api/annotation/exploreexportstate.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Combines backend progress with destination and controller publication status.","headline":"ExploreExportState · struct · Annotation and exploration","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/annotation/exploreexportstate.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/annotation/exploreexportstate.html"},{"@id":"https://mmltk.github.io/api/annotation/exploreexportstate.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/annotation/","name":"Annotation and exploration","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/annotation/exploration/","name":"Exploration","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/annotation/exploreexportstate.html","name":"ExploreExportState","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><div class="topics"><a href="/api/annotation/annotation/">Annotation</a><a href="/api/annotation/exploration/" aria-current="location">Exploration</a></div><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/annotation/">Annotation and exploration</a> / <a href="/api/annotation/exploration/">Exploration</a> / ExploreExportState<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">ExploreExportState</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Annotation and exploration</div><article id="s-c579f71ae2b830f4" data-symbol-id="native-cb132c88f06fee3153c4497960dbcbe3"><h2><a href="#s-c579f71ae2b830f4">mmltk::<wbr>controller::<wbr>ExploreExportState</a></h2><p class="brief">Combines backend progress with destination and controller publication status.</p><pre class="signature"><code><span class="keyword">struct</span> ExploreExportState <span class="keyword">final</span> : <a href="/api/annotation/exploreexportprogress.html">backend::imaging::explore::ExploreExportProgress</a></code></pre><h3>Base types</h3><ul><li><code><a href="/api/annotation/exploreexportprogress.html">backend::imaging::explore::ExploreExportProgress</a></code></li></ul><p class="meta" data-pagefind-ignore>C++ · record · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/explore/explore_system.h#L173">src/controller/subsystems/explore/explore_system.h:173</a></p></article><h2 id="fields">Fields</h2><details class="member"><summary><code>revision</code> Orders export updates independently of browsing revisions.</summary><article id="s-b3af692c58c7e452" data-symbol-id="native-a5eec2ba76720e551cbdf747e3687fe7"><h2><a href="#s-b3af692c58c7e452">mmltk::<wbr>controller::<wbr>ExploreExportState::<wbr>revision</a></h2><p class="brief">Orders export updates independently of browsing revisions.</p><pre class="signature"><code>std::uint64_t revision = 0U;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/explore/explore_system.h#L175">src/controller/subsystems/explore/explore_system.h:175</a></p></article></details><details class="member"><summary><code>status</code> Records the current export lifecycle or terminal disposition.</summary><article id="s-88bba409846d2771" data-symbol-id="native-11e6f6c75b0ed234e19a2b5d90913633"><h2><a href="#s-88bba409846d2771">mmltk::<wbr>controller::<wbr>ExploreExportState::<wbr>status</a></h2><p class="brief">Records the current export lifecycle or terminal disposition.</p><pre class="signature"><code><a href="/api/annotation/exploreexportstatus.html">ExploreExportStatus</a> status = ExploreExportStatus::Idle;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/explore/explore_system.h#L177">src/controller/subsystems/explore/explore_system.h:177</a></p></article></details><details class="member"><summary><code>total</code> Counts matching source images in the admitted selection.</summary><article id="s-2b86d269f2dd6c3c" data-symbol-id="native-4fcc4dba1f4a7484e034e95b0b0ec082"><h2><a href="#s-2b86d269f2dd6c3c">mmltk::<wbr>controller::<wbr>ExploreExportState::<wbr>total</a></h2><p class="brief">Counts matching source images in the admitted selection.</p><pre class="signature"><code>std::uint32_t total = 0;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/explore/explore_system.h#L179">src/controller/subsystems/explore/explore_system.h:179</a></p></article></details><details class="member"><summary><code>dataset_path</code> Names the reserved dataset destination when an output run was created.</summary><article id="s-5acf0cfa1957ca32" data-symbol-id="native-655c1d95bdae452e617814ac2506483c"><h2><a href="#s-5acf0cfa1957ca32">mmltk::<wbr>controller::<wbr>ExploreExportState::<wbr>dataset_path</a></h2><p class="brief">Names the reserved dataset destination when an output run was created.</p><pre class="signature"><code>MMLTK_MAX_PATH_BYTES std::string dataset_path;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/explore/explore_system.h#L181">src/controller/subsystems/explore/explore_system.h:181</a></p></article></details><details class="member"><summary><code>failure</code> Preserves the export error within the configured diagnostic byte limit.</summary><article id="s-e014fd4422a99c48" data-symbol-id="native-79daa5b06ad71de87f984ea53874563e"><h2><a href="#s-e014fd4422a99c48">mmltk::<wbr>controller::<wbr>ExploreExportState::<wbr>failure</a></h2><p class="brief">Preserves the export error within the configured diagnostic byte limit.</p><pre class="signature"><code>MMLTK_MAX_BYTES(kVisualFailureByteCapacity) std::string failure;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/explore/explore_system.h#L183">src/controller/subsystems/explore/explore_system.h:183</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/gui-interaction.html">Handbook · Desktop controls</a></li><li><a href="/api/src/controller/subsystems/explore/explore_system.h.html">src/controller/subsystems/explore/explore_system.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-c579f71ae2b830f4">Declaration</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

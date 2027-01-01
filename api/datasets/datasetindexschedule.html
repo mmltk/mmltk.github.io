@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DatasetIndexSchedule · struct · Datasets · MMLTK API</title>
+<meta name="description" content="Retain an ordered dataset draw with optional per-occurrence and microbatch identities.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/datasets/datasetindexschedule.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="DatasetIndexSchedule · struct · Datasets · MMLTK API">
+<meta property="og:description" content="Retain an ordered dataset draw with optional per-occurrence and microbatch identities.">
+<meta property="og:url" content="https://mmltk.github.io/api/datasets/datasetindexschedule.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DatasetIndexSchedule · struct · Datasets · MMLTK API">
+<meta name="twitter:description" content="Retain an ordered dataset draw with optional per-occurrence and microbatch identities.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/datasets/datasetindexschedule.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/datasets/datasetindexschedule.html#breadcrumbs"},"description":"Retain an ordered dataset draw with optional per-occurrence and microbatch identities.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/datasets/datasetindexschedule.html#article"},"name":"DatasetIndexSchedule · struct · Datasets · MMLTK API","url":"https://mmltk.github.io/api/datasets/datasetindexschedule.html"},{"@id":"https://mmltk.github.io/api/datasets/datasetindexschedule.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Retain an ordered dataset draw with optional per-occurrence and microbatch identities.","headline":"DatasetIndexSchedule · struct · Datasets","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/datasets/datasetindexschedule.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/datasets/datasetindexschedule.html"},{"@id":"https://mmltk.github.io/api/datasets/datasetindexschedule.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/datasets/","name":"Datasets","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/datasets/loading/","name":"Loading","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/datasets/datasetindexschedule.html","name":"DatasetIndexSchedule","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><div class="topics"><a href="/api/datasets/compilation/">Compilation</a><a href="/api/datasets/compiled-storage/">Compiled storage</a><a href="/api/datasets/loading/" aria-current="location">Loading</a><a href="/api/datasets/formats-and-labels/">Formats and labels</a></div><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/datasets/">Datasets</a> / <a href="/api/datasets/loading/">Loading</a> / DatasetIndexSchedule<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">DatasetIndexSchedule</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Datasets</div><article id="s-3bba4b78a5c67ef1" data-symbol-id="native-997e5692ab1250fd654957901098916b"><h2><a href="#s-3bba4b78a5c67ef1">mmltk::<wbr>backend::<wbr>data::<wbr>DatasetIndexSchedule</a></h2><p class="brief">Retain an ordered dataset draw with optional per-occurrence and microbatch identities.</p><pre class="signature"><code><span class="keyword">struct</span> DatasetIndexSchedule <span class="keyword">final</span></code></pre><p class="meta" data-pagefind-ignore>C++ · record · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/loading/dataset_index_schedule.h#L10">src/backend/data/loading/dataset_index_schedule.h:10</a></p></article><h2 id="nested-types">Nested types</h2><table class="catalog"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/datasets/datasetindexschedule/occurrences.html">Occurrences</a></td><td>Borrow corresponding image indices and occurrence keys from a schedule.</td></tr><tr><td><a href="/api/datasets/datasetindexschedule/drawrange.html">DrawRange</a></td><td>Pair a complete keyed microbatch with the requested local portion.</td></tr></tbody></table><h2 id="methods">Methods</h2><table class="catalog"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/datasets/datasetindexschedule/draw_range.html">draw_range</a></td><td>Borrow global and local occurrence spans for a full uniform or explicitly bounded draw, returning empty for missing occurrence keys or invalid bounds.</td></tr></tbody></table><h2 id="fields">Fields</h2><details class="member"><summary><code>image_indices</code> Map each scheduled occurrence to its source image index.</summary><article id="s-c033c2caa83fb88c" data-symbol-id="native-9085cda2f7a04c6fc654d1ba4f115f95"><h2><a href="#s-c033c2caa83fb88c">mmltk::<wbr>backend::<wbr>data::<wbr>DatasetIndexSchedule::<wbr>image_indices</a></h2><p class="brief">Map each scheduled occurrence to its source image index.</p><pre class="signature"><code>std::vector&lt;std::uint32_t&gt; image_indices;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/loading/dataset_index_schedule.h#L12">src/backend/data/loading/dataset_index_schedule.h:12</a></p></article></details><details class="member"><summary><code>draw_keys</code> Distinguish repeated selections by a key parallel to the image indices.</summary><article id="s-6afd20ece8e31b57" data-symbol-id="native-8f863d4facc83e481602c18e4fa9f129"><h2><a href="#s-6afd20ece8e31b57">mmltk::<wbr>backend::<wbr>data::<wbr>DatasetIndexSchedule::<wbr>draw_keys</a></h2><p class="brief">Distinguish repeated selections by a key parallel to the image indices.</p><pre class="signature"><code>std::vector&lt;std::uint64_t&gt; draw_keys;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/loading/dataset_index_schedule.h#L14">src/backend/data/loading/dataset_index_schedule.h:14</a></p></article></details><details class="member"><summary><code>microbatch_keys</code> Optionally supply one identity for each logical microbatch.</summary><article id="s-0d81cca68fd8dd93" data-symbol-id="native-5f799a8f10098fe55de48d4e1f31e9be"><h2><a href="#s-0d81cca68fd8dd93">mmltk::<wbr>backend::<wbr>data::<wbr>DatasetIndexSchedule::<wbr>microbatch_keys</a></h2><p class="brief">Optionally supply one identity for each logical microbatch.</p><pre class="signature"><code>std::vector&lt;std::uint64_t&gt; microbatch_keys;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/loading/dataset_index_schedule.h#L16">src/backend/data/loading/dataset_index_schedule.h:16</a></p></article></details><details class="member"><summary><code>batch_offsets</code> Use explicit boundaries for unequal or empty shares, ending at the total number of scheduled occurrences.</summary><article id="s-105829795c633438" data-symbol-id="native-dd7d1d0313aa2164839427bb22542a02"><h2><a href="#s-105829795c633438">mmltk::<wbr>backend::<wbr>data::<wbr>DatasetIndexSchedule::<wbr>batch_offsets</a></h2><p class="brief">Use explicit boundaries for unequal or empty shares, ending at the total number of scheduled
+occurrences.</p><pre class="signature"><code>std::vector&lt;std::size_t&gt; batch_offsets{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/loading/dataset_index_schedule.h#L19">src/backend/data/loading/dataset_index_schedule.h:19</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/datasets.html">Handbook · Dataset formats</a></li><li><a href="/api/src/backend/data/loading/dataset_index_schedule.h.html">src/backend/data/loading/dataset_index_schedule.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-3bba4b78a5c67ef1">Declaration</a><a href="#nested-types">Nested types</a><a href="#methods">Methods</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

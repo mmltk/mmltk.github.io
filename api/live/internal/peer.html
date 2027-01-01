@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peer · struct · Live capture · MMLTK API</title>
+<meta name="description" content="Tracks one active phone worker and its feed replacement channel.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/live/internal/peer.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Peer · struct · Live capture · MMLTK API">
+<meta property="og:description" content="Tracks one active phone worker and its feed replacement channel.">
+<meta property="og:url" content="https://mmltk.github.io/api/live/internal/peer.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Peer · struct · Live capture · MMLTK API">
+<meta name="twitter:description" content="Tracks one active phone worker and its feed replacement channel.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/live/internal/peer.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/live/internal/peer.html#breadcrumbs"},"description":"Tracks one active phone worker and its feed replacement channel.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/live/internal/peer.html#article"},"name":"Peer · struct · Live capture · MMLTK API","url":"https://mmltk.github.io/api/live/internal/peer.html"},{"@id":"https://mmltk.github.io/api/live/internal/peer.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Tracks one active phone worker and its feed replacement channel.","headline":"Peer · struct · Live capture","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/live/internal/peer.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/live/internal/peer.html"},{"@id":"https://mmltk.github.io/api/live/internal/peer.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/live/","name":"Live capture","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/live/phone-camera/","name":"Phone camera","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/live/internal/peer.html","name":"Peer","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><div class="topics"><a href="/api/live/session-control/">Session control</a><a href="/api/live/capture/">Capture</a><a href="/api/live/analysis-and-samples/">Analysis and samples</a><a href="/api/live/phone-camera/" aria-current="location">Phone camera</a></div><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/live/">Live capture</a> / <a href="/api/live/phone-camera/">Phone camera</a> / Peer<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">Peer</h1><div class="kind" data-pagefind-meta="kind">Rust · struct · Live capture · Implementation detail</div><article id="s-8baa96d66ca2dea4" data-symbol-id="source-c38fec377bc2ff8490f80b56d30e6827"><h2><a href="#s-8baa96d66ca2dea4">src/backend/media/phone/src/https.rs::<wbr>Peer</a></h2><p class="brief">Tracks one active phone worker and its feed replacement channel.</p><pre class="signature"><code><span class="keyword">struct</span> Peer</code></pre><p class="meta" data-pagefind-ignore>Rust · struct · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/phone/src/https.rs#L18">src/backend/media/phone/src/https.rs:18</a></p></article><h2 id="implementation-details">Implementation details</h2><details><summary>Show 4 members</summary><details class="member"><summary><code>worker</code> Join handle for the current WebRTC media loop.</summary><article id="s-8d8c47c39b742b11" data-symbol-id="source-98707cad5007878f58168ce8e0f6e917"><h2><a href="#s-8d8c47c39b742b11">src/backend/media/phone/src/https.rs::<wbr>Peer::<wbr>worker</a></h2><p class="brief">Join handle for the current WebRTC media loop.</p><pre class="signature"><code>worker: thread::JoinHandle&lt;()&gt;</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/phone/src/https.rs#L20">src/backend/media/phone/src/https.rs:20</a></p></article></details><details class="member"><summary><code>changes</code> Bounded channel admitting one pending replacement camera feed.</summary><article id="s-358289cae7ad3fc5" data-symbol-id="source-ceba7255f1c20a5d72ae72a731866201"><h2><a href="#s-358289cae7ad3fc5">src/backend/media/phone/src/https.rs::<wbr>Peer::<wbr>changes</a></h2><p class="brief">Bounded channel admitting one pending replacement camera feed.</p><pre class="signature"><code>changes: std::sync::mpsc::SyncSender&lt;Feed&gt;</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/phone/src/https.rs#L22">src/backend/media/phone/src/https.rs:22</a></p></article></details><details class="member"><summary><code>ip</code> Remote address required to match the active phone on a feed change.</summary><article id="s-82a2566e971a4314" data-symbol-id="source-0227abf00c7259acdcc88b4b9c0cfea1"><h2><a href="#s-82a2566e971a4314">src/backend/media/phone/src/https.rs::<wbr>Peer::<wbr>ip</a></h2><p class="brief">Remote address required to match the active phone on a feed change.</p><pre class="signature"><code>ip: std::net::IpAddr</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/phone/src/https.rs#L24">src/backend/media/phone/src/https.rs:24</a></p></article></details><details class="member"><summary><code>session</code> Optional paired session identifier distinguishing clients at the same address.</summary><article id="s-4e1d9efa122e132f" data-symbol-id="source-232c48a235806aa61253c2e665a4da41"><h2><a href="#s-4e1d9efa122e132f">src/backend/media/phone/src/https.rs::<wbr>Peer::<wbr>session</a></h2><p class="brief">Optional paired session identifier distinguishing clients at the same address.</p><pre class="signature"><code>session: Option&lt;u128&gt;</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/phone/src/https.rs#L26">src/backend/media/phone/src/https.rs:26</a></p></article></details></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/live-samples.html">Handbook · Collect Live samples</a></li><li><a href="/api/src/backend/media/phone/src/https.rs.html">src/backend/media/phone/src/https.rs</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-8baa96d66ca2dea4">Declaration</a><a href="#implementation-details">Implementation details</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

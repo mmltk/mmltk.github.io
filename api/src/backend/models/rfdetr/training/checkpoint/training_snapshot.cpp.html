@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp.html#breadcrumbs"},"description":"Declarations and implementations in src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp.html#article"},"name":"src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp · MMLTK API","url":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp.html"},{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp.","headline":"src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp.html"},{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/backend/models/","name":"src/backend/models","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp.html","name":"training_snapshot.cpp","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/backend/models/">src/backend/models</a> / training_snapshot.cpp<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>training_snapshot.cpp</h1><span id="s-1d47633ae007aae9"></span><details class="member"><summary><code>torch_cuda</code> Uses reusable CUDA readback buffers for the frozen publication inventory.</summary><article id="s-15fa2a42a032c522" data-symbol-id="native-9c0fffdfe71a612dd1e39e60ceca0f3a"><h2><a href="#s-15fa2a42a032c522">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>torch_cuda</a></h2><p class="brief">Uses reusable CUDA readback buffers for the frozen publication inventory.</p><pre class="signature"><code>namespace torch_cuda = mmltk::backend::ml::cuda;</code></pre><p class="meta" data-pagefind-ignore>C++ · namespace-alias · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp#L17">src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp:17</a></p></article></details><span id="s-24b22ee640c5bdee"></span><details class="member"><summary><code>collect_ema_state</code> Pairs detached shadow handles with parameter names in order and rejects count changes.</summary><article id="s-2e340ac2dc07d066" data-symbol-id="native-901624a80c1eab2abe6469a38c63733f"><h2><a href="#s-2e340ac2dc07d066">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>collect_ema_state</a></h2><p class="brief">Pairs detached shadow handles with parameter names in order and rejects count changes.</p><pre class="signature"><code><span class="keyword">void</span> collect_ema_state(std::vector&lt;<a href="/api/models/normalizedmodelstateentry.html">NormalizedModelStateEntry</a>&gt;&amp; state,
+                       <span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; param_names, <span class="keyword">const</span> <a href="/api/training/internal/modelema.html">ModelEma</a>&amp; ema)</code></pre><h3>Parameters</h3><dl><dt data-argument="state"><code>std::vector&lt;<a href="/api/models/normalizedmodelstateentry.html">NormalizedModelStateEntry</a>&gt;&amp; state</code></dt><dt data-argument="param_names"><code><span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; param_names</code></dt><dt data-argument="ema"><code><span class="keyword">const</span> <a href="/api/training/internal/modelema.html">ModelEma</a>&amp; ema</code></dt></dl><p class="meta" data-pagefind-ignore>C++ · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp#L46">src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp:46</a></p></article></details><span id="s-80e5dab10cd062f6"></span><details class="member"><summary><code>save_resume_checkpoint</code> Updates continuation facts and publishes complete model, optimizer and optional EMA state from frozen readback slots.</summary><article id="s-8dc8338d0e082888" data-symbol-id="native-7ebeaa6768da82f5f2aff188f1e4d324"><h2><a href="#s-8dc8338d0e082888">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>save_resume_checkpoint</a></h2><p class="brief">Updates continuation facts and publishes complete model, optimizer and optional EMA state from
+frozen readback slots.</p><pre class="signature"><code><span class="keyword">void</span> save_resume_checkpoint(<span class="keyword">const</span> std::filesystem::path&amp; checkpoint_path,
+                            <span class="keyword">const</span> <a href="/api/models/nativecheckpointmetadata.html">NativeCheckpointMetadata</a>&amp; metadata,
+                            <span class="keyword">const</span> <a href="/api/training/internal/nativeoptimizer.html">NativeOptimizer</a>&amp; optimizer, <span class="keyword">const</span> <a href="/api/training/internal/gradscaler.html">GradScaler</a>&amp; grad_scaler,
+                            <span class="keyword">const</span> <a href="/api/models/trainrequest.html">TrainRequest</a>&amp; options, <span class="keyword">int</span> epoch, int64_t ema_completed_updates,
+                            <span class="keyword">const</span> std::vector&lt;<a href="/api/models/normalizedmodelstateentry.html">NormalizedModelStateEntry</a>&gt;&amp; model_state,
+                            <span class="keyword">const</span> std::vector&lt;<a href="/api/models/normalizedmodelstateentry.html">NormalizedModelStateEntry</a>&gt;&amp; ema_state,
+                            std::string_view attempt_id,
+                            <span class="keyword">const</span> std::filesystem::path&amp; original_descriptor,
+                            <span class="keyword">const</span> std::filesystem::path&amp; publication_descriptor,
+                            torch_cuda::TensorReadbackBuffers&amp; readback,
+                            <a href="/api/training/internal/trainingcontinuationvalues.html">detail::TrainingContinuationValues</a>&amp; continuation)</code></pre><h3>Parameters</h3><dl><dt data-argument="checkpoint_path"><code><span class="keyword">const</span> std::filesystem::path&amp; checkpoint_path</code></dt><dt data-argument="metadata"><code><span class="keyword">const</span> <a href="/api/models/nativecheckpointmetadata.html">NativeCheckpointMetadata</a>&amp; metadata</code></dt><dt data-argument="optimizer"><code><span class="keyword">const</span> <a href="/api/training/internal/nativeoptimizer.html">NativeOptimizer</a>&amp; optimizer</code></dt><dt data-argument="grad_scaler"><code><span class="keyword">const</span> <a href="/api/training/internal/gradscaler.html">GradScaler</a>&amp; grad_scaler</code></dt><dt data-argument="options"><code><span class="keyword">const</span> <a href="/api/models/trainrequest.html">TrainRequest</a>&amp; options</code></dt><dt data-argument="epoch"><code><span class="keyword">int</span> epoch</code></dt><dt data-argument="ema_completed_updates"><code>int64_t ema_completed_updates</code></dt><dt data-argument="model_state"><code><span class="keyword">const</span> std::vector&lt;<a href="/api/models/normalizedmodelstateentry.html">NormalizedModelStateEntry</a>&gt;&amp; model_state</code></dt><dt data-argument="ema_state"><code><span class="keyword">const</span> std::vector&lt;<a href="/api/models/normalizedmodelstateentry.html">NormalizedModelStateEntry</a>&gt;&amp; ema_state</code></dt><dt data-argument="attempt_id"><code>std::string_view attempt_id</code></dt><dt data-argument="original_descriptor"><code><span class="keyword">const</span> std::filesystem::path&amp; original_descriptor</code></dt><dt data-argument="publication_descriptor"><code><span class="keyword">const</span> std::filesystem::path&amp; publication_descriptor</code></dt><dt data-argument="readback"><code>torch_cuda::TensorReadbackBuffers&amp; readback</code></dt><dt data-argument="continuation"><code><a href="/api/training/internal/trainingcontinuationvalues.html">detail::TrainingContinuationValues</a>&amp; continuation</code></dt></dl><p class="meta" data-pagefind-ignore>C++ · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp#L60">src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp:60</a></p></article></details></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/checkpoint/training_snapshot.cpp">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

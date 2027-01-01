@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painted · struct · Browser and frontend · MMLTK API</title>
+<meta name="description" content="Pairs one paint specification with a widget's reusable binding.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/frontend/internal/painted.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Painted · struct · Browser and frontend · MMLTK API">
+<meta property="og:description" content="Pairs one paint specification with a widget's reusable binding.">
+<meta property="og:url" content="https://mmltk.github.io/api/frontend/internal/painted.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Painted · struct · Browser and frontend · MMLTK API">
+<meta name="twitter:description" content="Pairs one paint specification with a widget's reusable binding.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/frontend/internal/painted.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/frontend/internal/painted.html#breadcrumbs"},"description":"Pairs one paint specification with a widget's reusable binding.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/frontend/internal/painted.html#article"},"name":"Painted · struct · Browser and frontend · MMLTK API","url":"https://mmltk.github.io/api/frontend/internal/painted.html"},{"@id":"https://mmltk.github.io/api/frontend/internal/painted.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Pairs one paint specification with a widget's reusable binding.","headline":"Painted · struct · Browser and frontend","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/frontend/internal/painted.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/frontend/internal/painted.html"},{"@id":"https://mmltk.github.io/api/frontend/internal/painted.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/","name":"Browser and frontend","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/shared-controls/","name":"Shared controls","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/internal/painted.html","name":"Painted","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><div class="topics"><a href="/api/frontend/protocol/">Protocol</a><a href="/api/frontend/views/">Views</a><a href="/api/frontend/live-controls/">Live controls</a><a href="/api/frontend/dataset-views/">Dataset views</a><a href="/api/frontend/workflow-views/">Workflow views</a><a href="/api/frontend/shared-controls/" aria-current="location">Shared controls</a><a href="/api/frontend/workspace-state/">Workspace state</a><a href="/api/frontend/inspection-and-automation/">Inspection and automation</a><a href="/api/frontend/studio/">Studio</a><a href="/api/frontend/application-state/">Application state</a></div><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/frontend/">Browser and frontend</a> / <a href="/api/frontend/shared-controls/">Shared controls</a> / Painted<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">Painted</h1><div class="kind" data-pagefind-meta="kind">Rust · struct · Browser and frontend · Implementation detail</div><article id="s-19fe087a0a0a8594" data-symbol-id="source-cfe81c1562c3f903c645647d6c2dd699"><h2><a href="#s-19fe087a0a0a8594">src/frontend/iced/src/view/shared/quad.rs::<wbr>Painted</a></h2><p class="brief">Pairs one paint specification with a widget's reusable binding.</p><pre class="signature"><code><span class="keyword">pub</span>(super) <span class="keyword">struct</span> Painted&lt;P, <span class="keyword">const</span> N: usize&gt;</code></pre><p class="meta" data-pagefind-ignore>Rust · struct · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/shared/quad.rs#L82">src/frontend/iced/src/view/shared/quad.rs:82</a></p></article><h2 id="methods">Methods</h2><details class="member"><summary><code>prepare</code> Rebuild mismatched device bindings and upload uniforms only when new or changed.</summary><article id="s-3346aff4785d8e71" data-symbol-id="source-b5bc5652ac0f1a393b176436eb2dd136"><h2><a href="#s-3346aff4785d8e71">src/frontend/iced/src/view/shared/quad.rs::<wbr>impl&lt;P: Paint&lt;N&gt;, const N: usize&gt; shader::<wbr>Primitive for Painted&lt;P, N&gt;::<wbr>prepare</a></h2><p class="brief">Rebuild mismatched device bindings and upload uniforms only when new or changed.</p><pre class="signature"><code><span class="keyword">fn</span> prepare(
+        &amp;self,
+        pipeline: &amp;<span class="keyword">mut</span> Self::Pipeline,
+        device: &amp;wgpu::Device,
+        queue: &amp;wgpu::Queue,
+        bounds: &amp;Rectangle,
+        viewport: &amp;shader::Viewport,
+    )</code></pre><h3>Parameters</h3><dl><dt data-argument=""><code>&amp;self</code></dt><dt data-argument="pipeline"><code>pipeline: &amp;<span class="keyword">mut</span> Self::Pipeline</code></dt><dt data-argument="device"><code>device: &amp;wgpu::Device</code></dt><dt data-argument="queue"><code>queue: &amp;wgpu::Queue</code></dt><dt data-argument="bounds"><code>bounds: &amp;Rectangle</code></dt><dt data-argument="viewport"><code>viewport: &amp;shader::Viewport</code></dt></dl><p class="meta" data-pagefind-ignore>Rust · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/shared/quad.rs#L123">src/frontend/iced/src/view/shared/quad.rs:123</a></p></article></details><details class="member"><summary><code>draw</code> Report the draw as handled, issuing six vertices per instance only with a matching pipeline binding.</summary><article id="s-44622e884af7db17" data-symbol-id="source-2ab7361e6fb8a0f281216b0fce820ed7"><h2><a href="#s-44622e884af7db17">src/frontend/iced/src/view/shared/quad.rs::<wbr>impl&lt;P: Paint&lt;N&gt;, const N: usize&gt; shader::<wbr>Primitive for Painted&lt;P, N&gt;::<wbr>draw</a></h2><p class="brief">Report the draw as handled, issuing six vertices per instance only with a matching pipeline
+binding.</p><pre class="signature"><code><span class="keyword">fn</span> draw(
+        &amp;self,
+        pipeline: &amp;Self::Pipeline,
+        pass: &amp;<span class="keyword">mut</span> wgpu::RenderPass&lt;'_&gt;,
+        bounds: &amp;Rectangle,
+        _: &amp;Rectangle&lt;u32&gt;,
+        _: &amp;<span class="keyword">mut</span> shader::Resources,
+    ) -&gt; <span class="keyword">bool</span></code></pre><h3>Parameters</h3><dl><dt data-argument=""><code>&amp;self</code></dt><dt data-argument="pipeline"><code>pipeline: &amp;Self::Pipeline</code></dt><dt data-argument="pass"><code>pass: &amp;<span class="keyword">mut</span> wgpu::RenderPass&lt;'_&gt;</code></dt><dt data-argument="bounds"><code>bounds: &amp;Rectangle</code></dt><dt data-argument="_"><code>_: &amp;Rectangle&lt;u32&gt;</code></dt><dt data-argument="_"><code>_: &amp;<span class="keyword">mut</span> shader::Resources</code></dt></dl><h3>Returns</h3><code class="result"><span class="keyword">bool</span></code><p class="meta" data-pagefind-ignore>Rust · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/shared/quad.rs#L169">src/frontend/iced/src/view/shared/quad.rs:169</a></p></article></details><h2 id="fields">Fields</h2><details class="member"><summary><code>paint</code> Current shader inputs used to derive uniform values.</summary><article id="s-67f8307e330835a2" data-symbol-id="source-c33d51cffa867dc90b08943836ee86b1"><h2><a href="#s-67f8307e330835a2">src/frontend/iced/src/view/shared/quad.rs::<wbr>Painted::<wbr>paint</a></h2><p class="brief">Current shader inputs used to derive uniform values.</p><pre class="signature"><code><span class="keyword">pub</span> paint: P</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/shared/quad.rs#L84">src/frontend/iced/src/view/shared/quad.rs:84</a></p></article></details><details class="member"><summary><code>resources</code> Retained resources shared with previous draws of this widget.</summary><article id="s-ffdc281355c6a1c5" data-symbol-id="source-89cf4897241d7dc4a9e5d75ea35f776a"><h2><a href="#s-ffdc281355c6a1c5">src/frontend/iced/src/view/shared/quad.rs::<wbr>Painted::<wbr>resources</a></h2><p class="brief">Retained resources shared with previous draws of this widget.</p><pre class="signature"><code><span class="keyword">pub</span> resources: <a href="/api/frontend/internal/resources.html">Resources</a>&lt;N&gt;</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/shared/quad.rs#L86">src/frontend/iced/src/view/shared/quad.rs:86</a></p></article></details><h2 id="other-members">Other members</h2><details class="member"><summary><code>Pipeline</code> Select the matching pipeline for this paint type and uniform row count.</summary><article id="s-b7cf650fb7b2ae69" data-symbol-id="source-ac8f9860e6b3eb965739026fcac593bc"><h2><a href="#s-b7cf650fb7b2ae69">src/frontend/iced/src/view/shared/quad.rs::<wbr>impl&lt;P: Paint&lt;N&gt;, const N: usize&gt; shader::<wbr>Primitive for Painted&lt;P, N&gt;::<wbr>Pipeline</a></h2><p class="brief">Select the matching pipeline for this paint type and uniform row count.</p><pre class="signature"><code>type <a href="/api/frontend/internal/pipeline-s-f910789b68989806.html">Pipeline</a> = <a href="/api/frontend/internal/pipeline-s-f910789b68989806.html">Pipeline</a>&lt;P, N&gt;;</code></pre><p class="meta" data-pagefind-ignore>Rust · assoc_type · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/shared/quad.rs#L121">src/frontend/iced/src/view/shared/quad.rs:121</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/application-wire.html">Handbook · Application protocol</a></li><li><a href="/api/src/frontend/iced/src/view/shared/quad.rs.html">src/frontend/iced/src/view/shared/quad.rs</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-19fe087a0a0a8594">Declaration</a><a href="#methods">Methods</a><a href="#fields">Fields</a><a href="#other-members">Other members</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

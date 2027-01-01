@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkspaceInput · class · Application and presentation · MMLTK API</title>
+<meta name="description" content="Consumes pointer records and retains button state even for passive workspaces without GPU scheduling.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/application/workspaceinput.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="WorkspaceInput · class · Application and presentation · MMLTK API">
+<meta property="og:description" content="Consumes pointer records and retains button state even for passive workspaces without GPU scheduling.">
+<meta property="og:url" content="https://mmltk.github.io/api/application/workspaceinput.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="WorkspaceInput · class · Application and presentation · MMLTK API">
+<meta name="twitter:description" content="Consumes pointer records and retains button state even for passive workspaces without GPU scheduling.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/application/workspaceinput.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/application/workspaceinput.html#breadcrumbs"},"description":"Consumes pointer records and retains button state even for passive workspaces without GPU scheduling.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/application/workspaceinput.html#article"},"name":"WorkspaceInput · class · Application and presentation · MMLTK API","url":"https://mmltk.github.io/api/application/workspaceinput.html"},{"@id":"https://mmltk.github.io/api/application/workspaceinput.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Consumes pointer records and retains button state even for passive workspaces without GPU scheduling.","headline":"WorkspaceInput · class · Application and presentation","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/application/workspaceinput.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/application/workspaceinput.html"},{"@id":"https://mmltk.github.io/api/application/workspaceinput.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/application/","name":"Application and presentation","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/application/presentation/","name":"Presentation","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/application/workspaceinput.html","name":"WorkspaceInput","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><div class="topics"><a href="/api/application/composition/">Composition</a><a href="/api/application/presentation/" aria-current="location">Presentation</a><a href="/api/application/services/">Services</a><a href="/api/application/settings/">Settings</a><a href="/api/application/workflow-contracts/">Workflow contracts</a><a href="/api/application/requests-and-state/">Requests and state</a></div><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/application/">Application and presentation</a> / <a href="/api/application/presentation/">Presentation</a> / WorkspaceInput<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">WorkspaceInput</h1><div class="kind" data-pagefind-meta="kind">C++ · class · Application and presentation</div><article id="s-9825022752e1521c" data-symbol-id="native-0a40e84a6336191f4c2d63efd7bc4929"><h2><a href="#s-9825022752e1521c">mmltk::<wbr>controller::<wbr>WorkspaceInput</a></h2><p class="brief">Consumes pointer records and retains button state even for passive workspaces without GPU
+scheduling.</p><pre class="signature"><code><span class="keyword">class</span> WorkspaceInput <span class="keyword">final</span></code></pre><p class="meta" data-pagefind-ignore>C++ · record · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/presentation/runtime/workspace_input.h#L76">src/controller/presentation/runtime/workspace_input.h:76</a></p></article><h2 id="methods">Methods</h2><table class="catalog"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/application/workspaceinput/setpeer.html">SetPeer</a></td><td>Install the new epoch, clear pointer state and return the previous peer.</td></tr><tr><td><a href="/api/application/workspaceinput/peer.html">peer</a></td><td>Return the epoch required for subsequent mouse records.</td></tr><tr><td><a href="/api/application/workspaceinput/accept.html">Accept</a></td><td>Retain the event and update button state after rejecting supplied unavailability or invalid source and peer ownership.</td></tr><tr><td><a href="/api/application/workspaceinput/latest.html">latest</a></td><td>Borrow the last accepted mouse record until the next event or peer reset.</td></tr><tr><td><a href="/api/application/workspaceinput/pressed.html">pressed</a></td><td>Check the button latch maintained by press, release and cancellation.</td></tr></tbody></table><h2 id="implementation-details">Implementation details</h2><details><summary>Show 3 members</summary><details class="member"><summary><code>peer_</code> Application peer epoch owning current input.</summary><article id="s-a19d3c16354cc993" data-symbol-id="native-86ff56ed8b69be75dc3d9b003d7a62b1"><h2><a href="#s-a19d3c16354cc993">mmltk::<wbr>controller::<wbr>WorkspaceInput::<wbr>peer_</a></h2><p class="brief">Application peer epoch owning current input.</p><pre class="signature"><code>std::uint64_t peer_ = 0U;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/presentation/runtime/workspace_input.h#L96">src/controller/presentation/runtime/workspace_input.h:96</a></p></article></details><details class="member"><summary><code>buttons_</code> Pressed-button mask cleared by cancellation or peer replacement.</summary><article id="s-27ec411ca8486803" data-symbol-id="native-941d4bc1947047983143866b26bfb36a"><h2><a href="#s-27ec411ca8486803">mmltk::<wbr>controller::<wbr>WorkspaceInput::<wbr>buttons_</a></h2><p class="brief">Pressed-button mask cleared by cancellation or peer replacement.</p><pre class="signature"><code>std::uint8_t buttons_ = 0U;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/presentation/runtime/workspace_input.h#L98">src/controller/presentation/runtime/workspace_input.h:98</a></p></article></details><details class="member"><summary><code>latest_</code> Last accepted event, absent after a peer reset.</summary><article id="s-d2b7dada9b3249b8" data-symbol-id="native-7d2854f1fdfed476bbd4dae5ed1bea60"><h2><a href="#s-d2b7dada9b3249b8">mmltk::<wbr>controller::<wbr>WorkspaceInput::<wbr>latest_</a></h2><p class="brief">Last accepted event, absent after a peer reset.</p><pre class="signature"><code>std::optional&lt;<a href="/api/application/workspacemouse.html">WorkspaceMouse</a>&gt; latest_;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/presentation/runtime/workspace_input.h#L100">src/controller/presentation/runtime/workspace_input.h:100</a></p></article></details></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/architecture.html">Handbook · Source guide</a></li><li><a href="/api/src/controller/presentation/runtime/workspace_input.h.html">src/controller/presentation/runtime/workspace_input.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-9825022752e1521c">Declaration</a><a href="#methods">Methods</a><a href="#implementation-details">Implementation details</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

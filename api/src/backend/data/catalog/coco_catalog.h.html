@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/backend/data/catalog/coco_catalog.h · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/backend/data/catalog/coco_catalog.h.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/backend/data/catalog/coco_catalog.h.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/backend/data/catalog/coco_catalog.h · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/backend/data/catalog/coco_catalog.h.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/backend/data/catalog/coco_catalog.h.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/backend/data/catalog/coco_catalog.h · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/backend/data/catalog/coco_catalog.h.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/backend/data/catalog/coco_catalog.h.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/backend/data/catalog/coco_catalog.h.html#breadcrumbs"},"description":"Declarations and implementations in src/backend/data/catalog/coco_catalog.h.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/backend/data/catalog/coco_catalog.h.html#article"},"name":"src/backend/data/catalog/coco_catalog.h · MMLTK API","url":"https://mmltk.github.io/api/src/backend/data/catalog/coco_catalog.h.html"},{"@id":"https://mmltk.github.io/api/src/backend/data/catalog/coco_catalog.h.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/backend/data/catalog/coco_catalog.h.","headline":"src/backend/data/catalog/coco_catalog.h","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/backend/data/catalog/coco_catalog.h.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/backend/data/catalog/coco_catalog.h.html"},{"@id":"https://mmltk.github.io/api/src/backend/data/catalog/coco_catalog.h.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/backend/data/","name":"src/backend/data","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/backend/data/catalog/coco_catalog.h.html","name":"coco_catalog.h","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/backend/data/">src/backend/data</a> / coco_catalog.h<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>coco_catalog.h</h1><div class="source-entry" id="s-b8978cce4e72fb11" data-pagefind-ignore><a href="/api/datasets/cococategory.html#s-26865e9c46446cc6">mmltk::backend::data::catalog::CocoCategory</a> <small>· struct · line 10</small></div><div class="source-entry" id="s-6e5105f340aa0700" data-pagefind-ignore><a href="/api/datasets/cococategory.html#s-ee8e54ff08798c34">mmltk::backend::data::catalog::CocoCategory::source_id</a> <small>· field · line 12</small></div><div class="source-entry" id="s-fc2f2303c80c104e" data-pagefind-ignore><a href="/api/datasets/cococategory.html#s-17c25a9b73e62175">mmltk::backend::data::catalog::CocoCategory::name</a> <small>· field · line 14</small></div><span id="s-ee37b1cd8beaa631"></span><details class="member"><summary><code>kCocoCategories</code> Lists supported COCO categories in foreground order without filling unused source IDs.</summary><article id="s-cde2ca8eb930c5e9" data-symbol-id="native-910cb5fda9fb4e63a65a04f03a7018d5"><h2><a href="#s-cde2ca8eb930c5e9">mmltk::<wbr>backend::<wbr>data::<wbr>catalog::<wbr>kCocoCategories</a></h2><p class="brief">Lists supported COCO categories in foreground order without filling unused source IDs.</p><pre class="signature"><code>inline constexpr std::array&lt;<a href="/api/datasets/cococategory.html">CocoCategory</a>, 80&gt; kCocoCategories{{
+  {1, "person"},         {2, "bicycle"},       {3, "car"},
+  {4, "motorcycle"},     {5, "airplane"},      {6, "bus"},
+  {7, "train"},          {8, "truck"},         {9, "boat"},
+  {10, "traffic light"}, {11, "fire hydrant"}, {13, "stop sign"},
+  {14, "parking meter"}, {15, "bench"},        {16, "bird"},
+  {17, "cat"},           {18, "dog"},          {19, "horse"},
+  {20, "sheep"},         {21, "cow"},          {22, "elephant"},
+  {23, "bear"},          {24, "zebra"},        {25, "giraffe"},
+  {27, "backpack"},      {28, "umbrella"},     {31, "handbag"},
+  {32, "tie"},           {33, "suitcase"},     {34, "frisbee"},
+  {35, "skis"},          {36, "snowboard"},    {37, "sports ball"},
+  {38, "kite"},          {39, "baseball bat"}, {40, "baseball glove"},
+  {41, "skateboard"},    {42, "surfboard"},    {43, "tennis racket"},
+  {44, "bottle"},        {46, "wine glass"},   {47, "cup"},
+  {48, "fork"},          {49, "knife"},        {50, "spoon"},
+  {51, "bowl"},          {52, "banana"},       {53, "apple"},
+  {54, "sandwich"},      {55, "orange"},       {56, "broccoli"},
+  {57, "carrot"},        {58, "hot dog"},      {59, "pizza"},
+  {60, "donut"},         {61, "cake"},         {62, "chair"},
+  {63, "couch"},         {64, "potted plant"}, {65, "bed"},
+  {67, "dining table"},  {70, "toilet"},       {72, "tv"},
+  {73, "laptop"},        {74, "mouse"},        {75, "remote"},
+  {76, "keyboard"},      {77, "cell phone"},   {78, "microwave"},
+  {79, "oven"},          {80, "toaster"},      {81, "sink"},
+  {82, "refrigerator"},  {84, "book"},         {85, "clock"},
+  {86, "vase"},          {87, "scissors"},     {88, "teddy bear"},
+  {89, "hair drier"},    {90, "toothbrush"},
+}};</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/catalog/coco_catalog.h#L18">src/backend/data/catalog/coco_catalog.h:18</a></p></article></details><span id="s-a98657546f464c46"></span><details class="member"><summary><code>kCocoNames</code> Derives the compact foreground name array in category table order.</summary><article id="s-b743a22776f10872" data-symbol-id="native-09f5ddbe1415a1c1399dfeef62fc4c6b"><h2><a href="#s-b743a22776f10872">mmltk::<wbr>backend::<wbr>data::<wbr>catalog::<wbr>kCocoNames</a></h2><p class="brief">Derives the compact foreground name array in category table order.</p><pre class="signature"><code>inline constexpr <span class="keyword">auto</span> kCocoNames = [] {
+  std::array&lt;std::string_view, kCocoCategories.size()&gt; names{};
+  for (std::size_t index = 0; index &lt; names.size(); ++index)
+    names[index] = kCocoCategories[index].name;
+  return names;
+}();</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/catalog/coco_catalog.h#L48">src/backend/data/catalog/coco_catalog.h:48</a></p></article></details><div class="source-entry" id="s-197b15b70d4b0b49" data-pagefind-ignore><a href="/api/datasets/coco_foreground_index.html#s-c7112c67ab614bf8">mmltk::backend::data::catalog::coco_foreground_index</a> <small>· function · line 56</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/catalog/coco_catalog.h">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

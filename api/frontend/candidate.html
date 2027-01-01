@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candidate · struct · Browser and frontend · MMLTK API</title>
+<meta name="description" content="Decision and formatted geometry of an inspected detection.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/frontend/candidate.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Candidate · struct · Browser and frontend · MMLTK API">
+<meta property="og:description" content="Decision and formatted geometry of an inspected detection.">
+<meta property="og:url" content="https://mmltk.github.io/api/frontend/candidate.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Candidate · struct · Browser and frontend · MMLTK API">
+<meta name="twitter:description" content="Decision and formatted geometry of an inspected detection.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/frontend/candidate.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/frontend/candidate.html#breadcrumbs"},"description":"Decision and formatted geometry of an inspected detection.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/frontend/candidate.html#article"},"name":"Candidate · struct · Browser and frontend · MMLTK API","url":"https://mmltk.github.io/api/frontend/candidate.html"},{"@id":"https://mmltk.github.io/api/frontend/candidate.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Decision and formatted geometry of an inspected detection.","headline":"Candidate · struct · Browser and frontend","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/frontend/candidate.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/frontend/candidate.html"},{"@id":"https://mmltk.github.io/api/frontend/candidate.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/","name":"Browser and frontend","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/dataset-views/","name":"Dataset views","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/candidate.html","name":"Candidate","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><div class="topics"><a href="/api/frontend/protocol/">Protocol</a><a href="/api/frontend/views/">Views</a><a href="/api/frontend/live-controls/">Live controls</a><a href="/api/frontend/dataset-views/" aria-current="location">Dataset views</a><a href="/api/frontend/workflow-views/">Workflow views</a><a href="/api/frontend/shared-controls/">Shared controls</a><a href="/api/frontend/workspace-state/">Workspace state</a><a href="/api/frontend/inspection-and-automation/">Inspection and automation</a><a href="/api/frontend/studio/">Studio</a><a href="/api/frontend/application-state/">Application state</a></div><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/frontend/">Browser and frontend</a> / <a href="/api/frontend/dataset-views/">Dataset views</a> / Candidate<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">Candidate</h1><div class="kind" data-pagefind-meta="kind">Rust · struct · Browser and frontend</div><article id="s-476d9f5173f45278" data-symbol-id="source-d9be2a9d56fe9ddf80b5d03702505b98"><h2><a href="#s-476d9f5173f45278">src/frontend/iced/src/view/annotation/review.rs::<wbr>Candidate</a></h2><p class="brief">Decision and formatted geometry of an inspected detection.</p><pre class="signature"><code><span class="keyword">pub</span>(crate) <span class="keyword">struct</span> Candidate&lt;'a&gt;</code></pre><p class="meta" data-pagefind-ignore>Rust · struct · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/annotation/review.rs#L623">src/frontend/iced/src/view/annotation/review.rs:623</a></p></article><h2 id="fields">Fields</h2><details class="member"><summary><code>decision</code> Model decision borrowed from the returned candidate.</summary><article id="s-788ea8098f1e7e2b" data-symbol-id="source-6babbfbe3e849b90e0943b3a9badcc01"><h2><a href="#s-788ea8098f1e7e2b">src/frontend/iced/src/view/annotation/review.rs::<wbr>Candidate::<wbr>decision</a></h2><p class="brief">Model decision borrowed from the returned candidate.</p><pre class="signature"><code><span class="keyword">pub</span>(crate) decision: &amp;'a LiveDecision</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/annotation/review.rs#L625">src/frontend/iced/src/view/annotation/review.rs:625</a></p></article></details><details class="member"><summary><code>class_name</code> Catalog label when the class reference resolves.</summary><article id="s-d1ddb261eba4c8dd" data-symbol-id="source-803ac3adba663150da75167e2cacd0fd"><h2><a href="#s-d1ddb261eba4c8dd">src/frontend/iced/src/view/annotation/review.rs::<wbr>Candidate::<wbr>class_name</a></h2><p class="brief">Catalog label when the class reference resolves.</p><pre class="signature"><code><span class="keyword">pub</span>(crate) class_name: Option&lt;&amp;'a str&gt;</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/annotation/review.rs#L627">src/frontend/iced/src/view/annotation/review.rs:627</a></p></article></details><details class="member"><summary><code>proposal</code> Proposed box coordinates before visibility clipping.</summary><article id="s-cbb8fda7b9672a50" data-symbol-id="source-d57079b0b89f79dadaadcd78157b4f20"><h2><a href="#s-cbb8fda7b9672a50">src/frontend/iced/src/view/annotation/review.rs::<wbr>Candidate::<wbr>proposal</a></h2><p class="brief">Proposed box coordinates before visibility clipping.</p><pre class="signature"><code><span class="keyword">pub</span>(crate) proposal: String</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/annotation/review.rs#L629">src/frontend/iced/src/view/annotation/review.rs:629</a></p></article></details><details class="member"><summary><code>visible</code> Candidate box coordinates after visibility clipping.</summary><article id="s-f4ac49eb64d36d9a" data-symbol-id="source-20c32fee9b432f9c5341373ae4b6af64"><h2><a href="#s-f4ac49eb64d36d9a">src/frontend/iced/src/view/annotation/review.rs::<wbr>Candidate::<wbr>visible</a></h2><p class="brief">Candidate box coordinates after visibility clipping.</p><pre class="signature"><code><span class="keyword">pub</span>(crate) visible: String</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/annotation/review.rs#L631">src/frontend/iced/src/view/annotation/review.rs:631</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/application-wire.html">Handbook · Application protocol</a></li><li><a href="/api/src/frontend/iced/src/view/annotation/review.rs.html">src/frontend/iced/src/view/annotation/review.rs</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-476d9f5173f45278">Declaration</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

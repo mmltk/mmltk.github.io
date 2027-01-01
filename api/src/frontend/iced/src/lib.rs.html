@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/frontend/iced/src/lib.rs · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/frontend/iced/src/lib.rs.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/frontend/iced/src/lib.rs.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/frontend/iced/src/lib.rs · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/frontend/iced/src/lib.rs.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/frontend/iced/src/lib.rs.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/frontend/iced/src/lib.rs · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/frontend/iced/src/lib.rs.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/lib.rs.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/lib.rs.html#breadcrumbs"},"description":"Declarations and implementations in src/frontend/iced/src/lib.rs.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/lib.rs.html#article"},"name":"src/frontend/iced/src/lib.rs · MMLTK API","url":"https://mmltk.github.io/api/src/frontend/iced/src/lib.rs.html"},{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/lib.rs.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/frontend/iced/src/lib.rs.","headline":"src/frontend/iced/src/lib.rs","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/lib.rs.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/frontend/iced/src/lib.rs.html"},{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/lib.rs.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/frontend/iced/","name":"src/frontend/iced","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/frontend/iced/src/lib.rs.html","name":"lib.rs","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/frontend/iced/">src/frontend/iced</a> / lib.rs<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>lib.rs</h1><span id="s-0adc1cd1f29b3b96"></span><details class="member"><summary><code>app</code> Iced application lifecycle, message routing and workflow coordination.</summary><article id="s-f416f6db17eaf25f" data-symbol-id="source-61cbef01ede11ad821d829ff79f69edf"><h2><a href="#s-f416f6db17eaf25f">src/frontend/iced/src/lib.rs::<wbr>app</a></h2><p class="brief">Iced application lifecycle, message routing and workflow coordination.</p><pre class="signature"><code>mod app;</code></pre><p class="meta" data-pagefind-ignore>Rust · module · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/lib.rs#L3">src/frontend/iced/src/lib.rs:3</a></p></article></details><span id="s-3241187ea22226dc"></span><details class="member"><summary><code>application_codec</code> Typed conversions to and from native application payloads.</summary><article id="s-6050b4ae52e0924a" data-symbol-id="source-eb41ee4ecf9580b843540b8b20abe4b7"><h2><a href="#s-6050b4ae52e0924a">src/frontend/iced/src/lib.rs::<wbr>application_codec</a></h2><p class="brief">Typed conversions to and from native application payloads.</p><pre class="signature"><code><span class="keyword">pub</span> mod application_codec;</code></pre><p class="meta" data-pagefind-ignore>Rust · module · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/lib.rs#L5">src/frontend/iced/src/lib.rs:5</a></p></article></details><span id="s-ef1e16cc3b620586"></span><details class="member"><summary><code>decoration</code> A decoration may constrain or paint one existing element.</summary><article id="s-066ca11e78407b47" data-symbol-id="source-a529069435c36191dbc824bab4b4002d"><h2><a href="#s-066ca11e78407b47">src/frontend/iced/src/lib.rs::<wbr>decoration</a></h2><p class="brief">A decoration may constrain or paint one existing element. Preserve the child's
+own layout node and forward its events, focus operations and overlays in place.</p><pre class="signature"><code>mod decoration;</code></pre><p class="meta" data-pagefind-ignore>Rust · module · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/lib.rs#L7">src/frontend/iced/src/lib.rs:7</a></p></article></details><span id="s-da30721a25905559"></span><details class="member"><summary><code>fluent_theme</code> Application palette and shared Fluent widget styles.</summary><article id="s-0e42b3ff9b220f6f" data-symbol-id="source-e7891da835c80cf8e6d7f8a6e427fc5f"><h2><a href="#s-0e42b3ff9b220f6f">src/frontend/iced/src/lib.rs::<wbr>fluent_theme</a></h2><p class="brief">Application palette and shared Fluent widget styles.</p><pre class="signature"><code>mod fluent_theme;</code></pre><p class="meta" data-pagefind-ignore>Rust · module · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/lib.rs#L10">src/frontend/iced/src/lib.rs:10</a></p></article></details><span id="s-cb40abea45267d73"></span><details class="member"><summary><code>generated</code> Requests consume one native payload and bind it to one operation.</summary><article id="s-7701f1c1ad5f0c52" data-symbol-id="source-fbe00ef56fc28267d819c912d1ec6607"><h2><a href="#s-7701f1c1ad5f0c52">src/frontend/iced/src/lib.rs::<wbr>generated</a></h2><p class="brief">Requests consume one native payload and bind it to one operation.</p><pre class="signature"><code><span class="keyword">pub</span> mod generated;</code></pre><p class="description">```compile_fail,E0308
+use mmltk_browser_app::generated::{request, SettingsResetRequest};
+let _ = request::DatasetCompile(SettingsResetRequest {});
+```
+
+```compile_fail,E0308
+use mmltk_browser_app::generated::{request, Train};
+fn start(_: request::TrainingStart) {}
+start(request::DatasetCompile(Train {}));
+```
+
+```compile_fail,E0382
+use mmltk_browser_app::generated::request::{Intent, DatasetStop};
+let stop = DatasetStop;
+let first = stop.encode(1);
+let second = stop.encode(2);
+```
+
+```compile_fail,E0277
+use mmltk_browser_app::generated::*;
+struct WrongEncoder;
+impl request::Intent for WrongEncoder {
+    const ENDPOINT: ApplicationIntentEndpoint = ApplicationIntentEndpoint::DatasetStop;
+    fn encode(self, id: u64) -&gt; EncodedApplicationIntent { encode_validation_Stop(id) }
+}
+```
+
+Each projection must handle every case for its owner.
+
+```compile_fail,E0004
+use mmltk_browser_app::generated::DatasetApplicationReply;
+fn project(reply: DatasetApplicationReply) {
+    match reply { DatasetApplicationReply::Compile(_) =&gt; {} }
+}
+```
+
+```compile_fail,E0004
+use mmltk_browser_app::generated::DatasetApplicationEvent;
+fn project(event: DatasetApplicationEvent) {
+    match event { DatasetApplicationEvent::DatasetChanged(_) =&gt; {} }
+}
+```
+
+Only owners whose every intent returns their snapshot have a consuming conversion.
+
+```compile_fail,E0599
+use mmltk_browser_app::generated::TrainingApplicationReply;
+fn snapshot(reply: TrainingApplicationReply) { let _ = reply.into_snapshot(); }
+```
+
+Drafts bind fields by owner. Only writable leaves admit edits, and
+structured recipe changes go through their native transaction.
+
+```compile_fail,E0277
+use mmltk_browser_app::generated::settings_access::*;
+fn bind(draft: &amp;ValidateDraft&lt;'_&gt;) {
+    let _ = draft.bind(field_workflows::field_train::field_request::field_epochs::FIELD);
+}
+```
+
+```compile_fail,E0599
+use mmltk_browser_app::generated::settings_access::*;
+fn change(draft: &amp;TrainDraft&lt;'_&gt;) {
+    let _ = draft.bind(field_workflows::field_train::field_request::field_output_dir::FIELD).edit(String::new());
+}
+```
+
+```compile_fail,E0599
+use mmltk_browser_app::generated::settings_access::*;
+fn change(draft: &amp;TrainDraft&lt;'_&gt;) {
+    let _ = draft.bind(field_workflows::field_train::field_request::field_recipe::field_lr::FIELD).edit(0.1);
+}
+```
+
+```compile_fail,E0308
+use mmltk_browser_app::generated::settings_access::*;
+fn change(draft: &amp;TrainDraft&lt;'_&gt;) {
+    let _ = draft.bind(field_workflows::field_train::field_request::field_epochs::FIELD).edit(4.5);
+}
+```</p><p class="meta" data-pagefind-ignore>Rust · module · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/lib.rs#L12">src/frontend/iced/src/lib.rs:12</a></p></article></details><span id="s-8a337d5318cc3261"></span><details class="member"><summary><code>gui_inspector</code> Opt-in, on-demand Iced operation tree.</summary><article id="s-6fae7152a66c9b83" data-symbol-id="source-184fc44dd6f4ed7a4416afbd2e2abbc2"><h2><a href="#s-6fae7152a66c9b83">src/frontend/iced/src/lib.rs::<wbr>gui_inspector</a></h2><p class="brief">Opt-in, on-demand Iced operation tree. No work is collected during redraws.</p><pre class="signature"><code>mod gui_inspector;</code></pre><p class="meta" data-pagefind-ignore>Rust · module · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/lib.rs#L14">src/frontend/iced/src/lib.rs:14</a></p></article></details><span id="s-2d6c3c6a09438a41"></span><details class="member"><summary><code>integration_control</code> Optional integration scenarios and observations of the running application.</summary><article id="s-690503c07397c1c7" data-symbol-id="source-867078fb5284d8ae68355038c7044cee"><h2><a href="#s-690503c07397c1c7">src/frontend/iced/src/lib.rs::<wbr>integration_control</a></h2><p class="brief">Optional integration scenarios and observations of the running application.</p><pre class="signature"><code>mod integration_control;</code></pre><p class="meta" data-pagefind-ignore>Rust · module · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/lib.rs#L17">src/frontend/iced/src/lib.rs:17</a></p></article></details><span id="s-57d0b6b8e42c82dd"></span><details class="member"><summary><code>message</code> Events routed through the top-level application reducer.</summary><article id="s-6d2a6f79abbf85c3" data-symbol-id="source-dd70df4f81560b415e3937d27747e2e1"><h2><a href="#s-6d2a6f79abbf85c3">src/frontend/iced/src/lib.rs::<wbr>message</a></h2><p class="brief">Events routed through the top-level application reducer.</p><pre class="signature"><code>mod message;</code></pre><p class="meta" data-pagefind-ignore>Rust · module · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/lib.rs#L20">src/frontend/iced/src/lib.rs:20</a></p></article></details><span id="s-81a415b2a49109e4"></span><details class="member"><summary><code>presentation_surface</code> Presentation samples and their WebGPU drawing lifecycle.</summary><article id="s-82e9c754f3b27d3f" data-symbol-id="source-81c57ff31340b4b2365400fd33b76623"><h2><a href="#s-82e9c754f3b27d3f">src/frontend/iced/src/lib.rs::<wbr>presentation_surface</a></h2><p class="brief">Presentation samples and their WebGPU drawing lifecycle.</p><pre class="signature"><code>mod presentation_surface;</code></pre><p class="meta" data-pagefind-ignore>Rust · module · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/lib.rs#L23">src/frontend/iced/src/lib.rs:23</a></p></article></details><span id="s-29137d501f34bace"></span><details class="member"><summary><code>protocol</code> Decode native records for the presentation model and encode outbound requests.</summary><article id="s-05bc0c2067abf010" data-symbol-id="source-b4d40a50859e7c8cf10ca838ffac360d"><h2><a href="#s-05bc0c2067abf010">src/frontend/iced/src/lib.rs::<wbr>protocol</a></h2><p class="brief">Decode native records for the presentation model and encode outbound requests.
+Views receive typed state after the model installs the decoded data.</p><pre class="signature"><code><span class="keyword">pub</span> mod protocol;</code></pre><p class="meta" data-pagefind-ignore>Rust · module · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/lib.rs#L24">src/frontend/iced/src/lib.rs:24</a></p></article></details><span id="s-4293a962aca96e32"></span><details class="member"><summary><code>studio</code> Primitive boundary between compiled site markup and Iced.</summary><article id="s-5c8b515e485f3993" data-symbol-id="source-f63763e8c0102a7ac5426b8023c2a478"><h2><a href="#s-5c8b515e485f3993">src/frontend/iced/src/lib.rs::<wbr>studio</a></h2><p class="brief">Primitive boundary between compiled site markup and Iced. The generated
+module references only typed capabilities, values, and ordinary widgets.</p><pre class="signature"><code>mod studio;</code></pre><p class="meta" data-pagefind-ignore>Rust · module · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/lib.rs#L26">src/frontend/iced/src/lib.rs:26</a></p></article></details><span id="s-5480f53bd1ebea86"></span><details class="member"><summary><code>transport</code> Browser peer subscription and message transport configuration.</summary><article id="s-32a8d216d9a27bb7" data-symbol-id="source-24be4d32b13ee290fa63edaa89b96ea9"><h2><a href="#s-32a8d216d9a27bb7">src/frontend/iced/src/lib.rs::<wbr>transport</a></h2><p class="brief">Browser peer subscription and message transport configuration.</p><pre class="signature"><code>mod transport;</code></pre><p class="meta" data-pagefind-ignore>Rust · module · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/lib.rs#L31">src/frontend/iced/src/lib.rs:31</a></p></article></details><span id="s-8e98193c79008341"></span><details class="member"><summary><code>transport_connection</code> Outbound queue access and connection state for application requests.</summary><article id="s-a95d152df9b16aaf" data-symbol-id="source-e09ce6da5c52c5d7fa366b9e10fd823c"><h2><a href="#s-a95d152df9b16aaf">src/frontend/iced/src/lib.rs::<wbr>transport_connection</a></h2><p class="brief">Outbound queue access and connection state for application requests.</p><pre class="signature"><code>mod transport_connection;</code></pre><p class="meta" data-pagefind-ignore>Rust · module · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/lib.rs#L34">src/frontend/iced/src/lib.rs:34</a></p></article></details><span id="s-01a66c862cf3a32f"></span><details class="member"><summary><code>view</code> Retained workspace components and presentation of application state.</summary><article id="s-a89b07a8758d8299" data-symbol-id="source-2e32db5b59cae5d15b7304f0cfc9051b"><h2><a href="#s-a89b07a8758d8299">src/frontend/iced/src/lib.rs::<wbr>view</a></h2><p class="brief">Retained workspace components and presentation of application state.</p><pre class="signature"><code>mod view;</code></pre><p class="meta" data-pagefind-ignore>Rust · module · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/lib.rs#L37">src/frontend/iced/src/lib.rs:37</a></p></article></details><span id="s-f75bf208101ff19f"></span><details class="member"><summary><code>view_model</code> Application projections, pending intents and native event reduction.</summary><article id="s-efee1c18adae08c9" data-symbol-id="source-aabe9123a507524d84c2dbe7f703c7b9"><h2><a href="#s-efee1c18adae08c9">src/frontend/iced/src/lib.rs::<wbr>view_model</a></h2><p class="brief">Application projections, pending intents and native event reduction.</p><pre class="signature"><code>mod view_model;</code></pre><p class="meta" data-pagefind-ignore>Rust · module · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/lib.rs#L40">src/frontend/iced/src/lib.rs:40</a></p></article></details><span id="s-4d97849253785745"></span><details class="member"><summary><code>workspace_fps</code> Component-local product state; queue submission and GPU settlement are distinct.</summary><article id="s-28b389479da93c23" data-symbol-id="source-20c861385ae31430e8f66d4b3a08267a"><h2><a href="#s-28b389479da93c23">src/frontend/iced/src/lib.rs::<wbr>workspace_fps</a></h2><p class="brief">Component-local product state; queue submission and GPU settlement are distinct.</p><pre class="signature"><code>mod workspace_fps;</code></pre><p class="meta" data-pagefind-ignore>Rust · module · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/lib.rs#L42">src/frontend/iced/src/lib.rs:42</a></p></article></details><span id="s-ec24ce78a1b841df"></span><details class="member"><summary><code>workspace_input</code> Input translation for interactive workspace surfaces.</summary><article id="s-7c4a8ee830a45337" data-symbol-id="source-2b68f2e2345d777aa70a84648d44391c"><h2><a href="#s-7c4a8ee830a45337">src/frontend/iced/src/lib.rs::<wbr>workspace_input</a></h2><p class="brief">Input translation for interactive workspace surfaces.</p><pre class="signature"><code>mod workspace_input;</code></pre><p class="meta" data-pagefind-ignore>Rust · module · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/lib.rs#L45">src/frontend/iced/src/lib.rs:45</a></p></article></details><span id="s-ac78be7b849deaca"></span><details class="member"><summary><code>load_studio_values</code> Consume the optional Studio bootstrap record once and surface invalid or duplicate data before startup.</summary><article id="s-0779bf33bdfcdea5" data-symbol-id="source-eef94053425246ea812b6e4ef732f7fc"><h2><a href="#s-0779bf33bdfcdea5">src/frontend/iced/src/lib.rs::<wbr>load_studio_values</a></h2><p class="brief">Consume the optional Studio bootstrap record once and surface invalid or duplicate data before
+startup.</p><pre class="signature"><code><span class="keyword">fn</span> load_studio_values()</code></pre><p class="meta" data-pagefind-ignore>Rust · function · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/lib.rs#L50">src/frontend/iced/src/lib.rs:50</a></p></article></details><div class="source-entry" id="s-81bf7cbb915dc1e5" data-pagefind-ignore><a href="/api/frontend/run.html#s-79160f47875233b7">src/frontend/iced/src/lib.rs::run</a> <small>· function · line 87</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/lib.rs">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/controller/services/diagnostics/runtime_diagnostic_span.h · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/controller/services/diagnostics/runtime_diagnostic_span.h.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/controller/services/diagnostics/runtime_diagnostic_span.h.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/controller/services/diagnostics/runtime_diagnostic_span.h · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/controller/services/diagnostics/runtime_diagnostic_span.h.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/controller/services/diagnostics/runtime_diagnostic_span.h.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/controller/services/diagnostics/runtime_diagnostic_span.h · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/controller/services/diagnostics/runtime_diagnostic_span.h.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/controller/services/diagnostics/runtime_diagnostic_span.h.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/controller/services/diagnostics/runtime_diagnostic_span.h.html#breadcrumbs"},"description":"Declarations and implementations in src/controller/services/diagnostics/runtime_diagnostic_span.h.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/controller/services/diagnostics/runtime_diagnostic_span.h.html#article"},"name":"src/controller/services/diagnostics/runtime_diagnostic_span.h · MMLTK API","url":"https://mmltk.github.io/api/src/controller/services/diagnostics/runtime_diagnostic_span.h.html"},{"@id":"https://mmltk.github.io/api/src/controller/services/diagnostics/runtime_diagnostic_span.h.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/controller/services/diagnostics/runtime_diagnostic_span.h.","headline":"src/controller/services/diagnostics/runtime_diagnostic_span.h","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/controller/services/diagnostics/runtime_diagnostic_span.h.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/controller/services/diagnostics/runtime_diagnostic_span.h.html"},{"@id":"https://mmltk.github.io/api/src/controller/services/diagnostics/runtime_diagnostic_span.h.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/controller/services/","name":"src/controller/services","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/controller/services/diagnostics/runtime_diagnostic_span.h.html","name":"runtime_diagnostic_span.h","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/controller/services/">src/controller/services</a> / runtime_diagnostic_span.h<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>runtime_diagnostic_span.h</h1><div class="source-entry" id="s-9c32b6b8a9aef6cd" data-pagefind-ignore><a href="/api/application/diagnosticspanids.html#s-ae324ae9e106e416">mmltk::controller::services::DiagnosticSpanIds</a> <small>· class · line 14</small></div><div class="source-entry" id="s-5fdbae60780dbaad" data-pagefind-ignore><a href="/api/application/diagnosticspanids/next.html#s-2088b79227caad9a">mmltk::controller::services::DiagnosticSpanIds::Next</a> <small>· function · line 17</small></div><div class="source-entry" id="s-b18b53db7e891ff8" data-pagefind-ignore><a href="/api/application/diagnosticspanids/issued.html#s-7713efe5c6864fd6">mmltk::controller::services::DiagnosticSpanIds::issued</a> <small>· function · line 29</small></div><div class="source-entry" id="s-e3ff8675708c6a58" data-pagefind-ignore><a href="/api/application/diagnosticspanids.html#s-b9e99c98fe7ed425">mmltk::controller::services::DiagnosticSpanIds::sequence_</a> <small>· variable · line 35</small></div><div class="source-entry" id="s-50136b9933f1c2b0" data-pagefind-ignore><a href="/api/application/runtimediagnosticspan.html#s-100b8ffbbb77662f">mmltk::controller::services::RuntimeDiagnosticSpan</a> <small>· class · line 40</small></div><div class="source-entry" id="s-6f53531b0ef203c9" data-pagefind-ignore><a href="/api/application/runtimediagnosticspan/runtimediagnosticspan.html#s-fb98386369332733">mmltk::controller::services::RuntimeDiagnosticSpan::RuntimeDiagnosticSpan</a> <small>· function · line 49</small></div><div class="source-entry" id="s-5a3b81d9764b6741" data-pagefind-ignore><a href="/api/application/runtimediagnosticspan/runtimediagnosticspan.html#s-ac45e13fa8f322c0">mmltk::controller::services::RuntimeDiagnosticSpan::RuntimeDiagnosticSpan</a> <small>· function · line 72</small></div><div class="source-entry" id="s-4105735c3f50aca0" data-pagefind-ignore><a href="/api/application/runtimediagnosticspan/operator.html#s-007817b99d4fd8a1">mmltk::controller::services::RuntimeDiagnosticSpan::operator=</a> <small>· function · line 74</small></div><div class="source-entry" id="s-7565aab47c79c337" data-pagefind-ignore><a href="/api/application/runtimediagnosticspan/destroy-runtimediagnosticspan.html#s-c85eb1eb20154907">mmltk::controller::services::RuntimeDiagnosticSpan::~RuntimeDiagnosticSpan</a> <small>· function · line 77</small></div><div class="source-entry" id="s-9d67fec25b32cc62" data-pagefind-ignore><a href="/api/application/runtimediagnosticspan/finish.html#s-ae7339a21e26dab9">mmltk::controller::services::RuntimeDiagnosticSpan::Finish</a> <small>· function · line 85</small></div><div class="source-entry" id="s-ce8f2e69b46c6944" data-pagefind-ignore><a href="/api/application/runtimediagnosticspan/link.html#s-0fb2c81c82df240f">mmltk::controller::services::RuntimeDiagnosticSpan::link</a> <small>· function · line 101</small></div><div class="source-entry" id="s-d9b97f60a7948678" data-pagefind-ignore><a href="/api/application/runtimediagnosticspan/finishwith.html#s-d92b1f0892635208">mmltk::controller::services::RuntimeDiagnosticSpan::FinishWith</a> <small>· function · line 107</small></div><div class="source-entry" id="s-623630612c090f64" data-pagefind-ignore><a href="/api/application/runtimediagnosticspan.html#s-4af5390b9fa21afa">mmltk::controller::services::RuntimeDiagnosticSpan::sink_</a> <small>· field · line 129</small></div><div class="source-entry" id="s-521eb569e7aaa326" data-pagefind-ignore><a href="/api/application/runtimediagnosticspan.html#s-e9b5e864616283cc">mmltk::controller::services::RuntimeDiagnosticSpan::ended_</a> <small>· field · line 131</small></div><div class="source-entry" id="s-e7e61bd34b3ea028" data-pagefind-ignore><a href="/api/application/runtimediagnosticspan.html#s-fc6b5db7eb58bf56">mmltk::controller::services::RuntimeDiagnosticSpan::started_</a> <small>· field · line 133</small></div><div class="source-entry" id="s-1814c6a2a819c065" data-pagefind-ignore><a href="/api/application/runtimediagnosticspan.html#s-9bb4acd76775ad45">mmltk::controller::services::RuntimeDiagnosticSpan::exceptions_</a> <small>· field · line 135</small></div><div class="source-entry" id="s-c309682aa0850989" data-pagefind-ignore><a href="/api/application/runtimediagnosticspan-s-7fea2ef7b952289f.html#s-c4932ee8f5e62d40">mmltk::controller::services::RuntimeDiagnosticSpan</a> <small>· function · line 138</small></div><div class="source-entry" id="s-280d7f70710793de" data-pagefind-ignore><a href="/api/application/runtimediagnosticspan-s-7fea2ef7b952289f.html#s-dbb4f32ecf80fa96">mmltk::controller::services::RuntimeDiagnosticSpan</a> <small>· function · line 142</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/services/diagnostics/runtime_diagnostic_span.h">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

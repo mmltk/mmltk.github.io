@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tools/driver/mmltk_container_commands.cpp · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in tools/driver/mmltk_container_commands.cpp.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/tools/driver/mmltk_container_commands.cpp.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="tools/driver/mmltk_container_commands.cpp · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in tools/driver/mmltk_container_commands.cpp.">
+<meta property="og:url" content="https://mmltk.github.io/api/tools/driver/mmltk_container_commands.cpp.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="tools/driver/mmltk_container_commands.cpp · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in tools/driver/mmltk_container_commands.cpp.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/tools/driver/mmltk_container_commands.cpp.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/tools/driver/mmltk_container_commands.cpp.html#breadcrumbs"},"description":"Declarations and implementations in tools/driver/mmltk_container_commands.cpp.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/tools/driver/mmltk_container_commands.cpp.html#article"},"name":"tools/driver/mmltk_container_commands.cpp · MMLTK API","url":"https://mmltk.github.io/api/tools/driver/mmltk_container_commands.cpp.html"},{"@id":"https://mmltk.github.io/api/tools/driver/mmltk_container_commands.cpp.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in tools/driver/mmltk_container_commands.cpp.","headline":"tools/driver/mmltk_container_commands.cpp","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/tools/driver/mmltk_container_commands.cpp.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/tools/driver/mmltk_container_commands.cpp.html"},{"@id":"https://mmltk.github.io/api/tools/driver/mmltk_container_commands.cpp.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/tools/driver/","name":"tools/driver","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/tools/driver/mmltk_container_commands.cpp.html","name":"mmltk_container_commands.cpp","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><div class="topics"><a href="/api/tools/testing/">Testing</a><a href="/api/tools/diagnostics/">Diagnostics</a><a href="/api/tools/documentation/">Documentation</a><a href="/api/tools/build-and-maintenance/">Build and maintenance</a></div><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/tools/driver/">tools/driver</a> / mmltk_container_commands.cpp<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>mmltk_container_commands.cpp</h1><span id="s-d3ec3c40fefa2f8e"></span><details class="member"><summary><code>mmltk.tools.container_commands</code> Supply container command text and launch options to the native host wrapper.</summary><article id="s-cb6ae78accd66817" data-symbol-id="native-d9184d09441f11e2057b933929c7d39c"><h2><a href="#s-cb6ae78accd66817">mmltk.tools.container_commands</a></h2><p class="brief">Supply container command text and launch options to the native host wrapper.</p><pre class="signature"><code>export module mmltk.tools.container_commands;</code></pre><p class="meta" data-pagefind-ignore>C++ · module · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L6">tools/driver/mmltk_container_commands.cpp:6</a></p></article></details><span id="s-e25a85673f0d3817"></span><details class="member"><summary><code>mmltk::container_commands</code> Keep workspace execution recipes alongside the commands that invoke them.</summary><article id="s-a4aff416d3911ac4" data-symbol-id="native-b8cbd02f6dd3c9b9e2e764c7a03e2180"><h2><a href="#s-a4aff416d3911ac4">mmltk::<wbr>container_commands</a></h2><p class="brief">Keep workspace execution recipes alongside the commands that invoke them.</p><pre class="signature"><code>namespace mmltk::container_commands</code></pre><p class="meta" data-pagefind-ignore>C++ · namespace · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L11">tools/driver/mmltk_container_commands.cpp:11</a></p></article></details><span id="s-5427b2b147281fd1"></span><details class="member"><summary><code>tool</code> Quote a registered tool invocation using the mounted workspace executable.</summary><article id="s-ae5e02fe9d6d9cf3" data-symbol-id="native-341ab56d7db8094737905a822e727f16"><h2><a href="#s-ae5e02fe9d6d9cf3">mmltk::<wbr>container_commands::<wbr>tool</a></h2><p class="brief">Quote a registered tool invocation using the mounted workspace executable.</p><pre class="signature"><code>inline std::string tool(<a href="/api/tools/internal/command.html">tools::command::Command</a> selected)</code></pre><h3>Parameters</h3><dl><dt data-argument="selected"><code><a href="/api/tools/internal/command.html">tools::command::Command</a> selected</code></dt></dl><h3>Returns</h3><code class="result">std::string</code><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L13">tools/driver/mmltk_container_commands.cpp:13</a></p></article></details><span id="s-26063f232bc90bcc"></span><details class="member"><summary><code>Command</code> Select the native helper before constructing its shell command.</summary><article id="s-239c109c1dbf3bec" data-symbol-id="native-5406f974c162383675458ec4ad226e2e"><h2><a href="#s-239c109c1dbf3bec">mmltk::<wbr>container_commands::<wbr>Command</a></h2><p class="brief">Select the native helper before constructing its shell command.</p><pre class="signature"><code>using <a href="/api/tools/internal/command.html">tools::command::Command</a>;</code></pre><p class="meta" data-pagefind-ignore>C++ · using · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L18">tools/driver/mmltk_container_commands.cpp:18</a></p></article></details><span id="s-0d42b5126b2f16a4"></span><details class="member"><summary><code>compiler_devices</code> Grant devices required by compilation, graphical execution and supervised capture.</summary><article id="s-82f36441fd626dfb" data-symbol-id="native-4eb8a8b2fe56152a7a20546e1cadffd1"><h2><a href="#s-82f36441fd626dfb">mmltk::<wbr>container_commands::<wbr>compiler_devices</a></h2><p class="brief">Grant devices required by compilation, graphical execution and supervised capture.</p><pre class="signature"><code>inline <span class="keyword">void</span> compiler_devices(std::vector&lt;std::string&gt;&amp; args, <span class="keyword">bool</span> graphical, <span class="keyword">bool</span> capture_rt,
+                               <span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; raw_endpoints, <span class="keyword">bool</span> uvc,
+                               <span class="keyword">bool</span> usb_vram = false, <span class="keyword">bool</span> ordinary = false)</code></pre><h3>Parameters</h3><dl><dt data-argument="args"><code>std::vector&lt;std::string&gt;&amp; args</code></dt><dt data-argument="graphical"><code><span class="keyword">bool</span> graphical</code></dt><dt data-argument="capture_rt"><code><span class="keyword">bool</span> capture_rt</code></dt><dt data-argument="raw_endpoints"><code><span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; raw_endpoints</code></dt><dt data-argument="uvc"><code><span class="keyword">bool</span> uvc</code></dt><dt data-argument="usb_vram"><code><span class="keyword">bool</span> usb_vram = false</code></dt><dt data-argument="ordinary"><code><span class="keyword">bool</span> ordinary = false</code></dt></dl><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L21">tools/driver/mmltk_container_commands.cpp:21</a></p></article></details><span id="s-2869fa9d7132092b"></span><details class="member"><summary><code>workspace_uses_compositor</code> Require the private compositor for headless execution except test listing.</summary><article id="s-f7e6ee20fb4dc133" data-symbol-id="native-0c4fd0a4dda27c48928972edabce922e"><h2><a href="#s-f7e6ee20fb4dc133">mmltk::<wbr>container_commands::<wbr>workspace_uses_compositor</a></h2><p class="brief">Require the private compositor for headless execution except test listing.</p><pre class="signature"><code>inline <span class="keyword">bool</span> workspace_uses_compositor(<span class="keyword">bool</span> headless, <span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; arguments)</code></pre><h3>Parameters</h3><dl><dt data-argument="headless"><code><span class="keyword">bool</span> headless</code></dt><dt data-argument="arguments"><code><span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; arguments</code></dt></dl><h3>Returns</h3><code class="result"><span class="keyword">bool</span></code><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L56">tools/driver/mmltk_container_commands.cpp:56</a></p></article></details><span id="s-59868683b494286d"></span><details class="member"><summary><code>workspace_test_command</code> Construct the packaged workspace test invocation for the selected display mode.</summary><article id="s-6d71160f23ecd81d" data-symbol-id="native-b453be1ddf96ac70f69851684c27a020"><h2><a href="#s-6d71160f23ecd81d">mmltk::<wbr>container_commands::<wbr>workspace_test_command</a></h2><p class="brief">Construct the packaged workspace test invocation for the selected display mode.</p><pre class="signature"><code>inline std::vector&lt;std::string&gt; workspace_test_command(
+      <span class="keyword">bool</span> headless, <span class="keyword">const</span> std::string&amp; executable, <span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; arguments,
+      <span class="keyword">const</span> std::string&amp; runtime_image, <span class="keyword">const</span> std::string&amp; validation_image,
+      <span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; prefix = {}, <span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; batch = {})</code></pre><h3>Parameters</h3><dl><dt data-argument="headless"><code><span class="keyword">bool</span> headless</code></dt><dt data-argument="executable"><code><span class="keyword">const</span> std::string&amp; executable</code></dt><dt data-argument="arguments"><code><span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; arguments</code></dt><dt data-argument="runtime_image"><code><span class="keyword">const</span> std::string&amp; runtime_image</code></dt><dt data-argument="validation_image"><code><span class="keyword">const</span> std::string&amp; validation_image</code></dt><dt data-argument="prefix"><code><span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; prefix = {</code></dt><dt data-argument="batch"><code><span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; batch = {</code></dt></dl><h3>Returns</h3><code class="result">std::vector&lt;std::string&gt;</code><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L61">tools/driver/mmltk_container_commands.cpp:61</a></p></article></details><span id="s-88ff3adb2595acb3"></span><details class="member"><summary><code>configure_release</code> Configure the cached Release graph from container build inputs.</summary><article id="s-a50858c6854882c0" data-symbol-id="native-f39dcb7e8f89acdde8311f566d64058f"><h2><a href="#s-a50858c6854882c0">mmltk::<wbr>container_commands::<wbr>configure_release</a></h2><p class="brief">Configure the cached Release graph from container build inputs.</p><pre class="signature"><code>inline <span class="keyword">const</span> std::string configure_release =
+      R"MMLTK(         )MMLTK" + tool(Command::configure_cmake_graph) + R"MMLTK( \
+             release "${MMLTK_CONTAINER_CACHE_ROOT}/cmake/release" \
+             -DBUILD_MMLTK_BROWSER_HOST=ON \
+             -DBUILD_MMLTK_FIREFOX_RUNTIME=ON \
+             -DMMLTK_CPU_TARGET="${MMLTK_CPU_TARGET}" \
+             -DMMLTK_BUILD_JOBS="${MMLTK_JOBS}" \
+             -DMMLTK_FIREFOX_CACHE_ROOT="${MMLTK_FIREFOX_CACHE_ROOT}"
+)MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L87">tools/driver/mmltk_container_commands.cpp:87</a></p></article></details><span id="s-8dfa994d9dbc3016"></span><details class="member"><summary><code>format_iced</code> Format selected Iced packages and supporting frontend sources.</summary><article id="s-abf078209b6bbac0" data-symbol-id="native-cc15712ae3910885b79478d4870fd036"><h2><a href="#s-abf078209b6bbac0">mmltk::<wbr>container_commands::<wbr>format_iced</a></h2><p class="brief">Format selected Iced packages and supporting frontend sources.</p><pre class="signature"><code>inline <span class="keyword">const</span> std::string format_iced = tool(Command::run_traced_command) +
+                                         R"MMLTK( cargo_fmt_iced_aw \
+             cargo fmt --manifest-path /workspace/third_party/iced_aw/Cargo.toml
+         )MMLTK" + tool(Command::run_traced_command) +
+                                         R"MMLTK( cargo_fmt_frontend_iced \
+             cargo fmt --manifest-path /workspace/src/frontend/iced/Cargo.toml --package mmltk-browser-app --package mmltk-studio-compiler --package mmltk-phone
+)MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L97">tools/driver/mmltk_container_commands.cpp:97</a></p></article></details><span id="s-b1707d02f5da0f6e"></span><details class="member"><summary><code>release_ninja</code> Build the Release graph through Ninja and check toolchain invariants.</summary><article id="s-7c14b893a9ec463f" data-symbol-id="native-ffe878c028afc89ce8831193c9ac1896"><h2><a href="#s-7c14b893a9ec463f">mmltk::<wbr>container_commands::<wbr>release_ninja</a></h2><p class="brief">Build the Release graph through Ninja and check toolchain invariants.</p><pre class="signature"><code>inline <span class="keyword">const</span> std::string release_ninja = R"MMLTK(set -euo pipefail
+         capture_compiler_cache_stats() {
+             if [[ -n "${MMLTK_CCACHE_STATS_FILE:-}" ]]; then
+                 ccache --show-stats &gt;"${MMLTK_CCACHE_STATS_FILE}" 2&gt;&amp;1 || true
+             fi
+             if [[ -n "${MMLTK_FIREFOX_SCCACHE_STATS_FILE:-}" ]]; then
+                 sccache_bin="${MOZBUILD_STATE_PATH}/sccache/sccache"
+                 if [[ -x "${sccache_bin}" ]]; then
+                     "${sccache_bin}" --show-stats \
+                         &gt;"${MMLTK_FIREFOX_SCCACHE_STATS_FILE}" 2&gt;&amp;1 || true
+                 fi
+             fi
+         }
+         trap capture_compiler_cache_stats EXIT
+         if [[ -n "${MMLTK_CCACHE_STATS_FILE:-}" ]]; then
+             ccache --zero-stats
+         fi
+         sccache_bin="${MOZBUILD_STATE_PATH}/sccache/sccache"
+         if [[ -x "${sccache_bin}" &amp;&amp; -n "${MMLTK_FIREFOX_SCCACHE_STATS_FILE:-}" ]]; then
+             "${sccache_bin}" --zero-stats || true
+         fi
+         )MMLTK" + format_iced + configure_release +
+                                           R"MMLTK(         )MMLTK" +
+                                           tool(Command::run_traced_command) +
+                                           R"MMLTK( ninja_build \
+             cmake --build "${MMLTK_CONTAINER_CACHE_ROOT}/cmake/release" \
+             --parallel "${MMLTK_JOBS}"
+         )MMLTK" + tool(Command::check_toolchain_invariants) +
+                                           R"MMLTK( \
+             --repo-root /workspace --build-dir "${MMLTK_CONTAINER_CACHE_ROOT}/cmake/release")MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L105">tools/driver/mmltk_container_commands.cpp:105</a></p></article></details><span id="s-171660a5762631cf"></span><details class="member"><summary><code>protocol</code> Generate protocol outputs and their validation fixtures.</summary><article id="s-cf6eccabb100a447" data-symbol-id="native-879c08f064c3f66ce705870ab9f679ee"><h2><a href="#s-cf6eccabb100a447">mmltk::<wbr>container_commands::<wbr>protocol</a></h2><p class="brief">Generate protocol outputs and their validation fixtures.</p><pre class="signature"><code>inline <span class="keyword">const</span> std::string protocol =
+      R"MMLTK(set -euo pipefail
+         cargo fetch --locked \
+             --manifest-path /workspace/src/frontend/iced/Cargo.toml \
+             --target x86_64-unknown-linux-gnu
+)MMLTK" +
+      configure_release +
+      R"MMLTK(         cmake --build "${MMLTK_CONTAINER_CACHE_ROOT}/cmake/release" \
+             --parallel "${MMLTK_JOBS}" \
+             --target mmltk_protocol_v17_generation
+         )MMLTK" +
+      tool(Command::check_toolchain_invariants) +
+      R"MMLTK( \
+             --repo-root /workspace --build-dir "${MMLTK_CONTAINER_CACHE_ROOT}/cmake/release")MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L136">tools/driver/mmltk_container_commands.cpp:136</a></p></article></details><span id="s-a04ba13970766c87"></span><details class="member"><summary><code>bindings</code> Build application bindings in the dedicated Release graph.</summary><article id="s-53e62f0101926a9a" data-symbol-id="native-3415f5e0b18598b4a68e856d9fa48502"><h2><a href="#s-53e62f0101926a9a">mmltk::<wbr>container_commands::<wbr>bindings</a></h2><p class="brief">Build application bindings in the dedicated Release graph.</p><pre class="signature"><code>inline <span class="keyword">const</span> std::string bindings = R"MMLTK(set -euo pipefail
+         cargo fetch --locked \
+             --manifest-path /workspace/src/frontend/iced/Cargo.toml \
+             --target x86_64-unknown-linux-gnu
+         )MMLTK" + tool(Command::configure_cmake_graph) +
+                                      R"MMLTK( \
+             release "${MMLTK_CONTAINER_CACHE_ROOT}/cmake/application-bindings-release" \
+             -DBUILD_MMLTK_BROWSER_HOST=OFF \
+             -DBUILD_MMLTK_FIREFOX_RUNTIME=OFF \
+             -DMMLTK_BUILD_JOBS="${MMLTK_JOBS}" \
+             -DMMLTK_FIREFOX_CACHE_ROOT="${MMLTK_FIREFOX_CACHE_ROOT}"
+         cmake --build "${MMLTK_CONTAINER_CACHE_ROOT}/cmake/application-bindings-release" \
+             --parallel "${MMLTK_JOBS}" \
+             --target mmltk_protocol_v17_generation
+         )MMLTK" + tool(Command::check_toolchain_invariants) +
+                                      R"MMLTK( \
+             --repo-root /workspace --build-dir "${MMLTK_CONTAINER_CACHE_ROOT}/cmake/application-bindings-release")MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L151">tools/driver/mmltk_container_commands.cpp:151</a></p></article></details><span id="s-74f13dbb273761dc"></span><details class="member"><summary><code>shiftlut</code> Export or verify ShiftLUT artifacts using the mounted source tree.</summary><article id="s-320c3986da9a400b" data-symbol-id="native-af9c57e5a2e5398fdeb9745640c7a679"><h2><a href="#s-320c3986da9a400b">mmltk::<wbr>container_commands::<wbr>shiftlut</a></h2><p class="brief">Export or verify ShiftLUT artifacts using the mounted source tree.</p><pre class="signature"><code>inline <span class="keyword">const</span> std::string shiftlut = R"MMLTK(set -euo pipefail
+         build="${MMLTK_CONTAINER_CACHE_ROOT}/cmake/shiftlut-export"
+         if [[ "${MMLTK_SHIFTLUT_MODE}" == "--export-only" ]]; then
+             )MMLTK" + tool(Command::configure_cmake_graph) +
+                                      R"MMLTK( release "${build}" \
+                 -DBUILD_MMLTK_BROWSER_HOST=OFF -DBUILD_MMLTK_FIREFOX_RUNTIME=OFF \
+                 -DMMLTK_BUILD_JOBS="${MMLTK_JOBS}"
+             cmake --build "${build}" --parallel "${MMLTK_JOBS}" \
+                 --target mmltk_shiftlut_model_generator
+         fi
+         if [[ "${MMLTK_SHIFTLUT_MODE}" == "--verify-only" ]]; then
+             build="${MMLTK_CONTAINER_CACHE_ROOT}/cmake/release"
+         fi
+         python3 /workspace/src/backend/imaging/upscale/export_shiftlut_lut_onnx.py \
+             --source /shiftlut-source \
+             --generator "${build}/mmltk_shiftlut_model_generator" \
+             --output /workspace/src/backend/imaging/upscale/assets/ShiftLUT_fp32.onnx \
+             --validation /workspace/build/validation/atlas-viewer-residency/shiftlut \
+             "${MMLTK_SHIFTLUT_MODE}")MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L169">tools/driver/mmltk_container_commands.cpp:169</a></p></article></details><span id="s-ed23b30b9ac06cf7"></span><details class="member"><summary><code>firefox_format</code> Format the Firefox integration files touched by the workspace.</summary><article id="s-3c844742bf213447" data-symbol-id="native-00db8618db851fc7127a993b02e7e0d0"><h2><a href="#s-3c844742bf213447">mmltk::<wbr>container_commands::<wbr>firefox_format</a></h2><p class="brief">Format the Firefox integration files touched by the workspace.</p><pre class="signature"><code>inline <span class="keyword">const</span> std::string firefox_format = R"MMLTK(set -euo pipefail
+         )MMLTK" + tool(Command::run_traced_command) +
+                                            R"MMLTK( rustfmt_firefox_wgpu \
+             rustfmt --edition 2021 \
+             /workspace/third_party/firefox/gfx/wgpu_bindings/src/server.rs \
+             /workspace/third_party/firefox/gfx/wgpu_bindings/src/mmltk_workspace_channel.rs)MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L189">tools/driver/mmltk_container_commands.cpp:189</a></p></article></details><span id="s-0773d8042fe3798b"></span><details class="member"><summary><code>gui_build</code> Build and validate the graphical bundle in its dedicated graph.</summary><article id="s-5b37cba53beae61d" data-symbol-id="native-1e2d84caf487a3c905634df83bc564ca"><h2><a href="#s-5b37cba53beae61d">mmltk::<wbr>container_commands::<wbr>gui_build</a></h2><p class="brief">Build and validate the graphical bundle in its dedicated graph.</p><pre class="signature"><code>inline <span class="keyword">const</span> std::string gui_build =
+      R"MMLTK(set -euo pipefail
+         cargo fetch --locked \
+             --manifest-path /workspace/src/frontend/iced/Cargo.toml \
+             --target wasm32-unknown-unknown
+         )MMLTK" +
+      tool(Command::configure_cmake_graph) +
+      R"MMLTK( \
+             gui "${MMLTK_CONTAINER_CACHE_ROOT}/cmake/gui"
+         )MMLTK" +
+      format_iced + R"MMLTK(         cmake --build "${MMLTK_CONTAINER_CACHE_ROOT}/cmake/gui" \
+             --parallel "${MMLTK_JOBS}" --target mmltk_frontend_iced_check mmltk_frontend_iced_bundle
+         )MMLTK" +
+      tool(Command::check_toolchain_invariants) +
+      R"MMLTK( \
+             --repo-root /workspace --build-dir "${MMLTK_CONTAINER_CACHE_ROOT}/cmake/gui")MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L196">tools/driver/mmltk_container_commands.cpp:196</a></p></article></details><span id="s-212ddda0239c65c9"></span><details class="member"><summary><code>package</code> Install Release outputs into the requested staging location.</summary><article id="s-a683dccb253b0a8e" data-symbol-id="native-d34f9fe85ce1a48bba774a41c06ef9e7"><h2><a href="#s-a683dccb253b0a8e">mmltk::<wbr>container_commands::<wbr>package</a></h2><p class="brief">Install Release outputs into the requested staging location.</p><pre class="signature"><code>inline <span class="keyword">const</span> std::string package = R"MMLTK(set -euo pipefail
+         next_stage="${MMLTK_CONTAINER_RELEASE_STAGE_ROOT}.next"
+         rm -rf -- "${next_stage}"
+         cmake --install "${MMLTK_CONTAINER_CACHE_ROOT}/cmake/release" \
+             --prefix "${next_stage}"
+         printf "%s\n" "${MMLTK_PACKAGE_FINGERPRINT}" &gt;"${next_stage}/.mmltk-package-fingerprint")MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L213">tools/driver/mmltk_container_commands.cpp:213</a></p></article></details><span id="s-86c344e3a5f3f317"></span><details class="member"><summary><code>shutdown</code> Signal the browser host and allow the requested shutdown grace period.</summary><article id="s-6ae5d5d8e548575c" data-symbol-id="native-85ecfc65a65df71f455718313c0048c6"><h2><a href="#s-6ae5d5d8e548575c">mmltk::<wbr>container_commands::<wbr>shutdown</a></h2><p class="brief">Signal the browser host and allow the requested shutdown grace period.</p><pre class="signature"><code>inline <span class="keyword">const</span> std::string shutdown =
+      R"MMLTK(milliseconds_duration() { printf '%s.%03ds' "$(( $1 / 1000 ))" "$(( $1 % 1000 ))"; }
+
+        signal_name="$1"
+        grace_ticks="$2"
+        runtime_pid="$(pgrep -o -f "[/]opt/mmltk/bin/mmltk-browser-host" 2&gt;/dev/null || true)"
+        if [ -z "${runtime_pid}" ]; then
+            exit 0
+        fi
+
+        signal_runtime() {
+            signal_name="$1"
+            kill "-${signal_name}" "${runtime_pid}" 2&gt;/dev/null || true
+        }
+
+        wait_runtime() {
+            wait_ticks="$1"
+            wait_milliseconds=$((wait_ticks * 100))
+            if ! pgrep -f "[/]opt/mmltk/bin/mmltk-browser-host" &gt;/dev/null 2&gt;&amp;1; then
+                return 0
+            fi
+            if timeout --foreground --signal=KILL "$(milliseconds_duration "${wait_milliseconds}")" \
+                    pidwait -o -f "[/]opt/mmltk/bin/mmltk-browser-host"; then
+                return 0
+            fi
+            ! pgrep -f "[/]opt/mmltk/bin/mmltk-browser-host" &gt;/dev/null 2&gt;&amp;1
+        }
+
+        signal_runtime "${signal_name}"
+        if wait_runtime "${grace_ticks}"; then
+            exit 0
+        fi
+        signal_runtime TERM
+        if wait_runtime 10; then
+            exit 0
+        fi
+        signal_runtime KILL
+        wait_runtime 10 || true
+        exit 1
+    )MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L220">tools/driver/mmltk_container_commands.cpp:220</a></p></article></details><span id="s-00d66e97a5e309b7"></span><details class="member"><summary><code>contract</code> Check packaged executables, frontend entry page and protocol marker before launch.</summary><article id="s-2a70f750e9d47891" data-symbol-id="native-cc3ca21317fe1f55600141734ed65304"><h2><a href="#s-2a70f750e9d47891">mmltk::<wbr>container_commands::<wbr>contract</a></h2><p class="brief">Check packaged executables, frontend entry page and protocol marker before launch.</p><pre class="signature"><code>inline <span class="keyword">const</span> std::string contract = R"MMLTK(
+        test -x /opt/mmltk/bin/mmltk-browser-host &amp;&amp;
+        test -x /opt/mmltk/bin/mmltk-browser-bundle-contract &amp;&amp;
+        test -x /opt/mmltk/lib/mmltk/firefox/firefox &amp;&amp;
+        test -r "$1/index.html" &amp;&amp;
+        test -s "$1/browser_protocol.marker"
+    )MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L261">tools/driver/mmltk_container_commands.cpp:261</a></p></article></details><span id="s-7312cf55c2abe422"></span><details class="member"><summary><code>firefox_lock</code> Refresh dependency resolution inside the Firefox checkout.</summary><article id="s-390a1353d742d514" data-symbol-id="native-88ccbf953137d3b58b0fda6a16589b68"><h2><a href="#s-390a1353d742d514">mmltk::<wbr>container_commands::<wbr>firefox_lock</a></h2><p class="brief">Refresh dependency resolution inside the Firefox checkout.</p><pre class="signature"><code>inline <span class="keyword">const</span> std::string firefox_lock = R"MMLTK(set -euo pipefail
+             cd /workspace/third_party/firefox
+             cargo --config .cargo/config.toml.in metadata \
+                 --manifest-path Cargo.toml --offline \
+                 --format-version 1 &gt;/dev/null)MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L269">tools/driver/mmltk_container_commands.cpp:269</a></p></article></details><span id="s-347e9dc909e46ced"></span><details class="member"><summary><code>gui_lock</code> Update the frontend Cargo dependency lock.</summary><article id="s-0d0b76cee487e70b" data-symbol-id="native-0d3a54eb210227fc7f7ff405e5c715b4"><h2><a href="#s-0d0b76cee487e70b">mmltk::<wbr>container_commands::<wbr>gui_lock</a></h2><p class="brief">Update the frontend Cargo dependency lock.</p><pre class="signature"><code>inline <span class="keyword">const</span> std::string gui_lock = R"MMLTK(set -euo pipefail
+             cargo fetch \
+                 --manifest-path /workspace/src/frontend/iced/Cargo.toml \
+                 --target x86_64-unknown-linux-gnu)MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L275">tools/driver/mmltk_container_commands.cpp:275</a></p></article></details><span id="s-c64fce763d872118"></span><details class="member"><summary><code>test_help</code> Document test selection, runtime prerequisites and opt-in workflows.</summary><article id="s-b94c3cdd8ab8c6f3" data-symbol-id="native-fca1ff19ebbea609c0cb07a3885f81d9"><h2><a href="#s-b94c3cdd8ab8c6f3">mmltk::<wbr>container_commands::<wbr>test_help</a></h2><p class="brief">Document test selection, runtime prerequisites and opt-in workflows.</p><pre class="signature"><code>inline <span class="keyword">const</span> std::string test_help =
+      R"MMLTK(Test suites
+  application-systems  Independent application system suites
+  application-contracts  Isolated application domain and service contract suite
+  transport  Isolated browser physical transport and attachment suite
+  browser-runtime  Isolated Firefox process-owner and shell shutdown suite
+  workspace-wayland  Opt-in packaged Wayland/NVIDIA browser hardware suite
+  cuda-vulkan     Standalone CUDA/Vulkan FD, timeline, pixel and process-exit diagnostic (no browser)
+  headless-compositor  Verify the NVIDIA headless Wayland compositor and protocols
+  headless-compositor-tool  Headless session ownership and failure-handling fixture suite
+  browser-app  Iced client protocol, state, and transport unit suite
+  cleanup-tool  <a href="/api/gpu/systemimageworker/cleanup.html">Cleanup</a>, <a href="/api/application/field/declaration.html">declaration</a> classification, and formatter fixture suite
+  log-query-tool  Runtime log parser, query, correlation, and output fixture suite
+  core    Core dataset/runtime/compiler Catch2 suite
+  gui     Unavailable in the native Catch2 suite
+  tsan    Unavailable in the native Catch2 suite
+  rfdetr  RF-DETR native/model Catch2 suite
+  rfdetr-profile  Training profile (dev); --executable mmltk_rfdetr_profile_runner for inference (release)
+  data-profile    Opt-in CPU compile/resample and CUDA loader profile runner
+  build   Build every available native release test target without running tests
+  all     Build native targets; run ordinary native, browser-app, cleanup-tool, log-query, and compositor suites
+
+Use: ./mmltk --test &lt;suite&gt; [test options] [-- &lt;Catch2 args...&gt;]
+For browser-app, arguments after -- are Cargo test arguments.
+  Prefix --js-test-name-pattern &lt;pattern&gt; to select JavaScript cases, or
+  --rust-package &lt;package&gt; to run one Rust package without JavaScript.
+For cleanup-tool, use -- --test-name-pattern PATTERN to rerun selected native cases.
+For log-query-tool, arguments after -- select Class.test_method cases.
+Use ./mmltk --test log-query-tool --tools-ownership for the focused cold tools
+ownership fixture with root UID/GID handoff capabilities; normal cases keep
+their restricted container permissions.
+For headless-compositor, arguments after -- run a command in the private compositor.
+For cuda-vulkan, arguments after -- are width height allocation-pairs transfers validation context-mode memory-owner process-mode; use -- --help.
+Native executables and private Wayland sessions run one at a time by default. Rust uses up to four test threads.
+  Set MMLTK_TEST_JOBS to a positive worker count to <span class="keyword">override</span> these defaults. Headless Wayland supports up to
+  four isolated compositor groups. Retry distinct workflow sections together with
+  --test workspace-wayland --headless-compositor -- workspace_wayland_workflows -c live-screen-masks,live-screen-refused
+Test options:
+  --with-upstream             Opt in to RF-DETR upstream references and historical-session preparation (may exceed 1 TiB)
+  --with-upstream=quantization  <a href="/api/application/localrun/prepare.html">Prepare</a> deployment precision references on the separately pinned exporter
+  --with-upstream=encoder-pretraining  <a href="/api/application/localrun/prepare.html">Prepare</a> only base encoder initialization evidence; no detector inventory or historical session
+  --executable &lt;target&gt;       Build and run one executable owned by the suite
+  --config &lt;release|dev&gt;      Select the containerized CMake graph
+  --env &lt;NAME[=VALUE]&gt;        Forward an additional environment variable
+  --headless-compositor      Run workspace-wayland in a private NVIDIA GL Weston session
+  --capture-usb=ROUTE        Supervise )MMLTK" +
+      [] {
+        /// Derive supported supervised routes from the camera transport <a href="/api/application/field/declaration.html">declaration</a>.
+        using <a href="/api/live/internal/capturetransport.html">backend::media::capture::CaptureTransport</a>;
+        std::string routes;
+        for (<span class="keyword">const</span> <span class="keyword">auto</span> entry : frameworks::reflection::enum_entries&lt;CaptureTransport&gt;()) {
+          if (entry.value == CaptureTransport::V4l2 || entry.value == CaptureTransport::Auto)
+            continue;
+          if (!routes.empty())
+            routes += ", ";
+          routes += entry.name;
+        }
+        return routes;
+      }() +
+      R"MMLTK(. Comparisons use isolated V4L2 as baseline.
+  --capture-rt[=NUMA_NODE]   Supervise isolated active camera readiness
+  --qualify-capture          <a href="/api/training/trainingrunobservation/attempt.html">Attempt</a> one explicitly selected VRAM transport without granting persistent admission
+  Packaged strict desktop pixels use --test workspace-wayland --headless-compositor [typed_desktop] --capture-desktop=DesktopVramDma --qualify-capture
+  Benchmarks are opt-in. Use --test core --executable mmltk_backend_data_tests -- [dma_throughput]
+  or --test workspace-wayland --headless-compositor -- workspace_wayland_performance for the full sweeps.
+  Loaded PCIe path and one-way publication measurements use --test rfdetr --executable mmltk_backend_models_rfdetr_training_tests -- [dma_p2p]
+  Native USB qualification uses --test application-systems --executable mmltk_backend_media_live_tests
+    --env MMLTK_LIVE_CAMERA_PATH=/dev/videoN --capture-usb=UsbVramDma --qualify-capture -- '[usb_vram_physical]'
+    Append [usb_independent] to the filter for ordinary Start alone or ~[usb_independent] for qualification alone.
+  Native warmed acquisition uses the same executable and camera with [usb_acquisition] --capture-usb=ROUTE
+    and --qualify-capture for UsbVramDma; reports three five-second windows without inference or presentation.
+  --compare-rfdetr-selection=1|3  Compare stable and bounded selection on one or three crops with --compare-runtime ID (same image allowed)
+  --compare-runtime ID       Five interleaved packaged performance pairs with the local sha256 baseline (requires headless)
+  --resume-comparison DIR    Retain qualified pairs and immutable images from DIR; repeat the original treatment options and model path
+Packaged studio parity requires --test workspace-wayland --headless-compositor.
+Use ./mmltk --runtime-id to identify the local image, then select it with MMLTK_IMAGE.
+  --studio-reference DIR     Capture and seal a new reference below build/validation
+  --studio-smoke             Capture just the seven uninstrumented tabs with --studio-reference
+  --studio-compare DIR       Compare against a sealed reference and write a separate sibling result
+  --studio-case NAME         Retry one exact manifest case with --studio-compare (repeatable)
+Choose one studio mode. Smoke and focused results never certify the full matrix.
+Studio parity owns its launch environment and rejects --env, --compare-runtime, camera options and Catch2 filters.
+  --gdb                       Run the selected executable through containerized GDB
+  --gdb-command &lt;command&gt;     Add an ordered GDB command (repeatable)
+Ordinary all/rfdetr runs never generate upstream references or historical sessions.
+Their external-evidence cases skip unless --with-upstream or an <span class="keyword">explicit</span> --env evidence path is supplied.
+)MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L280">tools/driver/mmltk_container_commands.cpp:280</a></p></article></details><span id="s-ff78fe8a01ec52d3"></span><details class="member"><summary><code>CaptureTransport</code> Derive supported supervised routes from the camera transport declaration.</summary><article id="s-5fae36794ca39c08" data-symbol-id="native-04d7865c7d24b242238b016162bf9a01"><h2><a href="#s-5fae36794ca39c08">mmltk::<wbr>container_commands::<wbr>CaptureTransport</a></h2><p class="brief">Derive supported supervised routes from the camera transport declaration.</p><pre class="signature"><code>using <a href="/api/live/internal/capturetransport.html">backend::media::capture::CaptureTransport</a>;</code></pre><p class="meta" data-pagefind-ignore>C++ · using · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L328">tools/driver/mmltk_container_commands.cpp:328</a></p></article></details><span id="s-f9af815d6488589f"></span><details class="member"><summary><code>oracle_help</code> Describe upstream reference preparation and comparison controls.</summary><article id="s-3e56136843804a9f" data-symbol-id="native-a61c63bc517aa674768fa1cf8a4e2a33"><h2><a href="#s-3e56136843804a9f">mmltk::<wbr>container_commands::<wbr>oracle_help</a></h2><p class="brief">Describe upstream reference preparation and comparison controls.</p><pre class="signature"><code>inline <span class="keyword">const</span> std::string oracle_help =
+      R"MMLTK(Usage: ./mmltk --diagnose-rfdetr-upstream [--upstream PATH] [--plus-upstream PATH] [--output PATH] [--inventory-only] [--sdpa default|math]
+       ./mmltk --diagnose-rfdetr-upstream --quantization-only [--upstream DEPLOYMENT_CHECKOUT] [--output PATH]
+       ./mmltk --diagnose-rfdetr-upstream --encoder-pretraining-only [--output PATH]
+       ./mmltk --diagnose-rfdetr-upstream --case ID [--output PATH] [--sdpa default|math]
+       ./mmltk --diagnose-rfdetr-upstream --build-only
+--build-only builds the isolated native oracle image without weights, upstream checkout, or numerical execution.
+--encoder-pretraining-only verifies the three canonical base encoder assets and produces FP32 initialization references only.
+It excludes --inventory-only, --case, --backward-operators and --export-reference; it never acquires detector weights or prepares historical sessions.
+Compare explicitly with --env MMLTK_RFDETR_ENCODER_PRETRAINING_DIR=PATH and [encoder_pretraining_oracle].
+Quantization uses the deployment and Plus pins, the private deployment overlay and COCO validation images.
+Compare with --env MMLTK_RFDETR_QUANTIZATION_DIR=PATH.
+Other modes require clean core and Plus source pins from tools/oracle/rfdetr_sources.json.
+Omitted source paths use managed pinned checkouts; omitted output uses the capability-addressed evidence cache.
+--inventory-only verifies/downloads the catalog's official assets through the pinned upstream registries,
+then records topology, <span class="keyword">class</span> evidence, active joint masks and tensor metadata. No product build,
+forward, training or numerical comparisons run. Only the managed weights cache and evidence are writable.
+Numerical execution requires CUDA FP32/FP16 and includes BF16 when the current device supports it.
+Builds a validation-only cached image from the pinned full NGC donor.
+Generates full-stock FP32 and controlled FP32/FP16/supported-BF16 evidence for the complete pinned catalog,
+then runs core, training, inference and export [upstream_oracle] cases against that shared reference.
+--sdpa math selects ATen math attention on both sides; default retains accelerated backend selection.
+Gates matched-state forward/objectives, complete derivative vectors and identical-gradient AdamW.
+Reports per-tensor and independent-trajectory differences separately; success does not certify accuracy or identical training trajectories.
+Exit zero requires both stages. References, comparison JSONL and wrapper.log survive comparison failures.
+Completed matching evidence is reused; incompatible provenance is rejected. Each comparison attempt has distinct receipts.
+This is opt-in validation; ordinary test runs do not generate these archives. Full references can exceed 1 TiB.
+--case ID prepares exactly one named case and stops before native comparisons; selected references never certify the full matrix.
+--backward-operators adds bounded intermediate gradient diagnostics to --case; it is disabled by default.
+--export-reference includes CPU/CUDA controls and an actual upstream ONNX export for one controlled FP32 batch-one --case; it is disabled by default.
+Retry comparisons with --test ... --env MMLTK_RFDETR_UPSTREAM_ORACLE_DIR=PATH.
+MMLTK_RFDETR_ORACLE_TRACE=1 enables opt-in JSONL producer stages.
+The source mounts are read-only. Producer timeout: 48 hours (172800 seconds); signals use bounded wrapper cancellation.
+)MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L368">tools/driver/mmltk_container_commands.cpp:368</a></p></article></details><span id="s-bc14a79faf9d6c2d"></span><details class="member"><summary><code>gpu_dma_help</code> Present package, enrollment and qualification commands for host DMA.</summary><article id="s-c6493898e839dbc9" data-symbol-id="native-ebef43ed291f17e0443de1a8c35fc1aa"><h2><a href="#s-c6493898e839dbc9">mmltk::<wbr>container_commands::<wbr>gpu_dma_help</a></h2><p class="brief">Present package, enrollment and qualification commands for host DMA.</p><pre class="signature"><code>inline constexpr std::string_view gpu_dma_help =
+      R"MMLTK(Usage: ./mmltk --gpu-dma status|preflight|build|check|install|activate|verify|restore|qualify
+       ./mmltk --gpu-dma enroll MANIFEST_SHA256 [BROWSER_HOST_SHA256]
+       ./mmltk --gpu-dma peer-path SOURCE_BDF DESTINATION_BDF
+       ./mmltk --gpu-dma capture-prerequisite
+       ./mmltk --gpu-dma storage
+       ./mmltk --gpu-dma admit-raw-target PARTUUID
+Storage checks the configured filesystems without writing.
+For file shards use absolute host directories or their /host equivalents.
+For raw shards select only a user-owned enrolled /dev/mmltk-nvme-&lt;PARTUUID&gt;.
+Reopen the GUI after enrollment to refresh its scoped device set. Dedicated partition admission
+requires separate root authority, a live verified producer and its exact private allowlist.
+Preflight checks the pinned files without changing host settings. Build prepares a private package.
+Enroll requires root and the reviewed package digest. For production capture include the reviewed
+staged bin/mmltk-browser-host digest at enrollment. Install stages a separate boot entry.
+Activate selects the DMA entry as the persistent default and leaves stock available in GRUB. No command reboots or unloads DRM.
+Restore selects the stock default and revokes admission.
+Retry interrupted enrollment or installation with the same digest and verified stock boot.
+Verify and qualify run the GPU memory tests directly. Neither changes boot settings or authorizes a device.
+)MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L403">tools/driver/mmltk_container_commands.cpp:403</a></p></article></details><span id="s-b7355252ac7a80bc"></span><details class="member"><summary><code>gpu_environment_help</code> Explain which installed image environments may be inspected.</summary><article id="s-c7f4718e88e68f12" data-symbol-id="native-0283d7b49d85f7690e64d76a0697f567"><h2><a href="#s-c7f4718e88e68f12">mmltk::<wbr>container_commands::<wbr>gpu_environment_help</a></h2><p class="brief">Explain which installed image environments may be inspected.</p><pre class="signature"><code>inline <span class="keyword">const</span> std::string gpu_environment_help =
+      R"MMLTK(Usage: ./mmltk --diagnose-gpu-environment [runtime|wayland-validation|development]
+Default: runtime (MMLTK_IMAGE). Other selections reuse existing wrapper images.
+Print bounded JSON for the container, kernel, NVIDIA driver/GPU identities,
+CUDA/Vulkan libraries and ICD manifests, and <span class="keyword">explicit</span> virtualization evidence.
+Read-only, no network, no image builds/pulls, no application or GPU workload.
+)MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L424">tools/driver/mmltk_container_commands.cpp:424</a></p></article></details><span id="s-930252a31fcb569c"></span><details class="member"><summary><code>process_help</code> Describe process selection and supported container diagnostics.</summary><article id="s-416c031806bf0dca" data-symbol-id="native-9ec5954e579384cf5e76b17c51a7ab4b"><h2><a href="#s-416c031806bf0dca">mmltk::<wbr>container_commands::<wbr>process_help</a></h2><p class="brief">Describe process selection and supported container diagnostics.</p><pre class="signature"><code>inline <span class="keyword">const</span> std::string process_help =
+      R"MMLTK(Usage: ./mmltk --diagnose-processes [WRAPPER_MODE] [--backtrace EXECUTABLE | --terminate EXECUTABLE | --read-file EXECUTABLE --file CONTAINER_PATH] [--pid CONTAINER_PID]
+       ./mmltk --diagnose-processes test --follow-log
+Read-only process snapshots for running wrapper containers owned by this repository.
+Shows process names, elapsed/CPU time, CPU/memory use, state and wait channel; omits arguments and environment.
+Default snapshots do not alter containers; each daemon query has a 15-second deadline.
+--follow-log streams the single active test container's retained output through shutdown. Its exit status belongs to the stream. Check the test summary for results.
+--backtrace briefly attaches GDB to one exact native executable, prints thread stacks, and detaches.
+--gdb-command COMMAND adds an ordered GDB command before the stacks; repeatable, with the same 35-second attach limit.
+--read-file prints an escaped, bounded retained artifact from that process container; maximum 4 MiB.
+--pid selects one container PID when the exact executable has several workers.
+--comm NAME additionally matches the Linux process name (at most 15 bytes); Firefox is also an accepted executable.
+--terminate sends SIGTERM to that exact executable so a stuck test can fail and the suite can continue.
+)MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L432">tools/driver/mmltk_container_commands.cpp:432</a></p></article></details><span id="s-f1ef768743105c4f"></span><details class="member"><summary><code>symbols_help</code> Explain symbol filters and address resolution options.</summary><article id="s-5dc19435183da5d7" data-symbol-id="native-21228421e276e8faa938eb74a92ffcf2"><h2><a href="#s-5dc19435183da5d7">mmltk::<wbr>container_commands::<wbr>symbols_help</a></h2><p class="brief">Explain symbol filters and address resolution options.</p><pre class="signature"><code>inline <span class="keyword">const</span> std::string symbols_help =
+      R"MMLTK(Usage: ./mmltk --diagnose-native-symbols [--match REGEX] [--limit N] [--address HEX ...] ARTIFACT...
+Inspect repository-relative or installed /opt dependency .a/.o files with the existing development image GCC nm.
+Repeat --address HEX with one ELF artifact to resolve crash addresses using addr2line.
+--elf-layout reports ELF load segments and build identity for runtime-address translation.
+Read-only JSONL, no builds, pulls, network, or GPU execution; 120-second deadline.
+)MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L447">tools/driver/mmltk_container_commands.cpp:447</a></p></article></details><span id="s-cf55a9893ce51d5f"></span><details class="member"><summary><code>link_help</code> Describe executable link replay and intermediate output selection.</summary><article id="s-4b2ce1eae6e9af2c" data-symbol-id="native-8d6c402f71c3a4b21dc3dc7f83665216"><h2><a href="#s-4b2ce1eae6e9af2c">mmltk::<wbr>container_commands::<wbr>link_help</a></h2><p class="brief">Describe executable link replay and intermediate output selection.</p><pre class="signature"><code>inline <span class="keyword">const</span> std::string link_help =
+      R"MMLTK(Usage: ./mmltk --diagnose-native-link [--graph release|analysis] [--no-save-temps] [--linker-directory DIR] [--trace-symbol SYMBOL] TARGET
+Repeat one cached native link with saved LTO intermediates and a linker map (default: release).
+Uses the existing development image; repository remains read-only.
+Artifacts go under build/diagnostics; no image builds, pulls, or network; 120-second deadline.
+)MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L455">tools/driver/mmltk_container_commands.cpp:455</a></p></article></details><span id="s-a791076c04ace32d"></span><details class="member"><summary><code>gpu_program_help</code> Explain how to compile and run a standalone GPU probe.</summary><article id="s-b6114c77700432ef" data-symbol-id="native-7eea64177f4e01e26c3f9c0a1d4d5544"><h2><a href="#s-b6114c77700432ef">mmltk::<wbr>container_commands::<wbr>gpu_program_help</a></h2><p class="brief">Explain how to compile and run a standalone GPU probe.</p><pre class="signature"><code>inline <span class="keyword">const</span> std::string gpu_program_help =
+      R"MMLTK(Usage: ./mmltk --diagnose-gpu-program [--no-gpu] [--torch] [--onnx] [--input PATH]... SOURCE.cpp [PROGRAM_ARGS...]
+Build one standalone C++26 CUDA-driver/Vulkan diagnostic in the existing development image.
+--no-gpu omits NVIDIA injection and graphics linking for CPU-only diagnostics; incompatible with --torch.
+--torch adds the pinned PyTorch headers, ABI setting, and native libraries.
+--onnx adds the pinned native ONNX and system protobuf headers and libraries.
+Each --input mounts one regular file read-only at /diagnostic/input/0, /diagnostic/input/1, and so on.
+Pass these paths as PROGRAM_ARGS where the diagnostic expects them.
+Run it in the existing Wayland validation image, without starting the application or compositor.
+Artifacts go under build/diagnostics; no image builds, pulls, or network.
+Compilation and execution each have a 120-second deadline.
+)MMLTK";</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp#L462">tools/driver/mmltk_container_commands.cpp:462</a></p></article></details></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/mmltk_container_commands.cpp">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

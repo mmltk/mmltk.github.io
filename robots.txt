@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mmltk.github.io/sitemap.xml

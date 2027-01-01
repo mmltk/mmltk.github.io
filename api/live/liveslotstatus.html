@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiveSlotStatus · struct · Live capture · MMLTK API</title>
+<meta name="description" content="Reports preparation and admission independently for one model slot.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/live/liveslotstatus.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="LiveSlotStatus · struct · Live capture · MMLTK API">
+<meta property="og:description" content="Reports preparation and admission independently for one model slot.">
+<meta property="og:url" content="https://mmltk.github.io/api/live/liveslotstatus.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LiveSlotStatus · struct · Live capture · MMLTK API">
+<meta name="twitter:description" content="Reports preparation and admission independently for one model slot.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/live/liveslotstatus.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/live/liveslotstatus.html#breadcrumbs"},"description":"Reports preparation and admission independently for one model slot.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/live/liveslotstatus.html#article"},"name":"LiveSlotStatus · struct · Live capture · MMLTK API","url":"https://mmltk.github.io/api/live/liveslotstatus.html"},{"@id":"https://mmltk.github.io/api/live/liveslotstatus.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Reports preparation and admission independently for one model slot.","headline":"LiveSlotStatus · struct · Live capture","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/live/liveslotstatus.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/live/liveslotstatus.html"},{"@id":"https://mmltk.github.io/api/live/liveslotstatus.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/live/","name":"Live capture","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/live/session-control/","name":"Session control","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/live/liveslotstatus.html","name":"LiveSlotStatus","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><div class="topics"><a href="/api/live/session-control/" aria-current="location">Session control</a><a href="/api/live/capture/">Capture</a><a href="/api/live/analysis-and-samples/">Analysis and samples</a><a href="/api/live/phone-camera/">Phone camera</a></div><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/live/">Live capture</a> / <a href="/api/live/session-control/">Session control</a> / LiveSlotStatus<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">LiveSlotStatus</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Live capture</div><article id="s-b067148a5fe9a4a1" data-symbol-id="native-0036302e921d924d9804ed82dd75372b"><h2><a href="#s-b067148a5fe9a4a1">mmltk::<wbr>controller::<wbr>LiveSlotStatus</a></h2><p class="brief">Reports preparation and admission independently for one model slot.</p><pre class="signature"><code><span class="keyword">struct</span> LiveSlotStatus <span class="keyword">final</span></code></pre><p class="meta" data-pagefind-ignore>C++ · record · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/live/live_system.h#L291">src/controller/subsystems/live/live_system.h:291</a></p></article><h2 id="fields">Fields</h2><details class="member"><summary><code>slot</code> Identifies the zero-based analysis slot associated with this status.</summary><article id="s-77c501283dbfccf9" data-symbol-id="native-eaa01374d394eaa023f6207c6894fea1"><h2><a href="#s-77c501283dbfccf9">mmltk::<wbr>controller::<wbr>LiveSlotStatus::<wbr>slot</a></h2><p class="brief">Identifies the zero-based analysis slot associated with this status.</p><pre class="signature"><code>std::uint32_t slot{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/live/live_system.h#L293">src/controller/subsystems/live/live_system.h:293</a></p></article></details><details class="member"><summary><code>phase</code> Starts disabled and tracks preparation through admission or failure.</summary><article id="s-129fe0289aec135f" data-symbol-id="native-52e5fc7944427886178df25e044ba44a"><h2><a href="#s-129fe0289aec135f">mmltk::<wbr>controller::<wbr>LiveSlotStatus::<wbr>phase</a></h2><p class="brief">Starts disabled and tracks preparation through admission or failure.</p><pre class="signature"><code><a href="/api/live/livemodelphase.html">LiveModelPhase</a> phase = LiveModelPhase::Disabled;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/live/live_system.h#L295">src/controller/subsystems/live/live_system.h:295</a></p></article></details><details class="member"><summary><code>progress</code> Exposes model loading progress for this slot.</summary><article id="s-7f99cbbf1c21b50f" data-symbol-id="native-d23bac3e1bf6f7509e7729ff1c159fed"><h2><a href="#s-7f99cbbf1c21b50f">mmltk::<wbr>controller::<wbr>LiveSlotStatus::<wbr>progress</a></h2><p class="brief">Exposes model loading progress for this slot.</p><pre class="signature"><code><a href="/api/application/modelprogress.html">contracts::ModelProgress</a> progress{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/live/live_system.h#L297">src/controller/subsystems/live/live_system.h:297</a></p></article></details><details class="member"><summary><code>error</code> Preserves the slot failure within the visual diagnostic byte limit.</summary><article id="s-cf89801f93a80418" data-symbol-id="native-6d1ba601179f35d892b7aba6c5801adf"><h2><a href="#s-cf89801f93a80418">mmltk::<wbr>controller::<wbr>LiveSlotStatus::<wbr>error</a></h2><p class="brief">Preserves the slot failure within the visual diagnostic byte limit.</p><pre class="signature"><code>MMLTK_MAX_BYTES(kVisualFailureByteCapacity) std::string error {};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/live/live_system.h#L299">src/controller/subsystems/live/live_system.h:299</a></p></article></details><details class="member"><summary><code>admitted_model</code> Describes the model installed for this slot when available.</summary><article id="s-508277269ee30feb" data-symbol-id="native-dca1fd74bf87119c2e5fd2b21a2a0083"><h2><a href="#s-508277269ee30feb">mmltk::<wbr>controller::<wbr>LiveSlotStatus::<wbr>admitted_model</a></h2><p class="brief">Describes the model installed for this slot when available.</p><pre class="signature"><code>std::optional&lt;<a href="/api/live/livereadymodel.html">LiveReadyModel</a>&gt; admitted_model{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/live/live_system.h#L301">src/controller/subsystems/live/live_system.h:301</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/live-samples.html">Handbook · Collect Live samples</a></li><li><a href="/api/src/controller/subsystems/live/live_system.h.html">src/controller/subsystems/live/live_system.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-b067148a5fe9a4a1">Declaration</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

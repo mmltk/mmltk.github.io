@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parameter · struct · Developer tooling · MMLTK API</title>
+<meta name="description" content="Documentation for a named formal argument in declaration order.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/tools/internal/parameter.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Parameter · struct · Developer tooling · MMLTK API">
+<meta property="og:description" content="Documentation for a named formal argument in declaration order.">
+<meta property="og:url" content="https://mmltk.github.io/api/tools/internal/parameter.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Parameter · struct · Developer tooling · MMLTK API">
+<meta name="twitter:description" content="Documentation for a named formal argument in declaration order.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/tools/internal/parameter.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/tools/internal/parameter.html#breadcrumbs"},"description":"Documentation for a named formal argument in declaration order.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/tools/internal/parameter.html#article"},"name":"Parameter · struct · Developer tooling · MMLTK API","url":"https://mmltk.github.io/api/tools/internal/parameter.html"},{"@id":"https://mmltk.github.io/api/tools/internal/parameter.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Documentation for a named formal argument in declaration order.","headline":"Parameter · struct · Developer tooling","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/tools/internal/parameter.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/tools/internal/parameter.html"},{"@id":"https://mmltk.github.io/api/tools/internal/parameter.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/tools/","name":"Developer tooling","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/tools/documentation/","name":"Documentation","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/tools/internal/parameter.html","name":"Parameter","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><div class="topics"><a href="/api/tools/testing/">Testing</a><a href="/api/tools/diagnostics/">Diagnostics</a><a href="/api/tools/documentation/" aria-current="location">Documentation</a><a href="/api/tools/build-and-maintenance/">Build and maintenance</a></div><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/tools/">Developer tooling</a> / <a href="/api/tools/documentation/">Documentation</a> / Parameter<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">Parameter</h1><div class="kind" data-pagefind-meta="kind">Rust · struct · Developer tooling · Implementation detail</div><article id="s-0f3d1fdcc8728649" data-symbol-id="source-62602de94ee125df2b91c15dfbc89477"><h2><a href="#s-0f3d1fdcc8728649">tools/docs/site/src/api.rs::<wbr>Parameter</a></h2><p class="brief">Documentation for a named formal argument in declaration order.</p><pre class="signature"><code><span class="keyword">struct</span> Parameter</code></pre><p class="meta" data-pagefind-ignore>Rust · struct · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/docs/site/src/api.rs#L38">tools/docs/site/src/api.rs:38</a></p></article><h2 id="implementation-details">Implementation details</h2><details><summary>Show 2 members</summary><details class="member"><summary><code>name</code> Source spelling of the argument.</summary><article id="s-7f6da600425a291b" data-symbol-id="source-e678def891b18a71ef6c7d8d3c126233"><h2><a href="#s-7f6da600425a291b">tools/docs/site/src/api.rs::<wbr>Parameter::<wbr>name</a></h2><p class="brief">Source spelling of the argument.</p><pre class="signature"><code>name: String</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/docs/site/src/api.rs#L40">tools/docs/site/src/api.rs:40</a></p></article></details><details class="member"><summary><code>description</code> Meaning, units and constraints provided by the author.</summary><article id="s-186f0e13dc67a195" data-symbol-id="source-f3d54d63b723c7a86920f06f4ba19c0e"><h2><a href="#s-186f0e13dc67a195">tools/docs/site/src/api.rs::<wbr>Parameter::<wbr>description</a></h2><p class="brief">Meaning, units and constraints provided by the author.</p><pre class="signature"><code>description: String</code></pre><p class="meta" data-pagefind-ignore>Rust · struct_field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/docs/site/src/api.rs#L42">tools/docs/site/src/api.rs:42</a></p></article></details></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/commands.html">Handbook · Command reference</a></li><li><a href="/api/tools/docs/site/src/api.rs.html">tools/docs/site/src/api.rs</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-0f3d1fdcc8728649">Declaration</a><a href="#implementation-details">Implementation details</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

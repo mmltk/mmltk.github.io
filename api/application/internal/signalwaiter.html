@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignalWaiter · class · Application and presentation · MMLTK API</title>
+<meta name="description" content="Wait for process signals or a diagnostic terminal without blocking the active shell.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/application/internal/signalwaiter.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="SignalWaiter · class · Application and presentation · MMLTK API">
+<meta property="og:description" content="Wait for process signals or a diagnostic terminal without blocking the active shell.">
+<meta property="og:url" content="https://mmltk.github.io/api/application/internal/signalwaiter.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SignalWaiter · class · Application and presentation · MMLTK API">
+<meta name="twitter:description" content="Wait for process signals or a diagnostic terminal without blocking the active shell.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/application/internal/signalwaiter.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/application/internal/signalwaiter.html#breadcrumbs"},"description":"Wait for process signals or a diagnostic terminal without blocking the active shell.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/application/internal/signalwaiter.html#article"},"name":"SignalWaiter · class · Application and presentation · MMLTK API","url":"https://mmltk.github.io/api/application/internal/signalwaiter.html"},{"@id":"https://mmltk.github.io/api/application/internal/signalwaiter.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Wait for process signals or a diagnostic terminal without blocking the active shell.","headline":"SignalWaiter · class · Application and presentation","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/application/internal/signalwaiter.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/application/internal/signalwaiter.html"},{"@id":"https://mmltk.github.io/api/application/internal/signalwaiter.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/application/","name":"Application and presentation","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/application/composition/","name":"Composition","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/application/internal/signalwaiter.html","name":"SignalWaiter","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><div class="topics"><a href="/api/application/composition/" aria-current="location">Composition</a><a href="/api/application/presentation/">Presentation</a><a href="/api/application/services/">Services</a><a href="/api/application/settings/">Settings</a><a href="/api/application/workflow-contracts/">Workflow contracts</a><a href="/api/application/requests-and-state/">Requests and state</a></div><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/application/">Application and presentation</a> / <a href="/api/application/composition/">Composition</a> / SignalWaiter<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">SignalWaiter</h1><div class="kind" data-pagefind-meta="kind">C++ · class · Application and presentation · Implementation detail</div><article id="s-eb95d9aa1fcbe988" data-symbol-id="native-ad921c6a8f7f4dd1d97a7d5be5fd7e14"><h2><a href="#s-eb95d9aa1fcbe988">mmltk::<wbr>entrypoints::<wbr>desktop::<wbr>(anonymous namespace)::<wbr>SignalWaiter</a></h2><p class="brief">Wait for process signals or a diagnostic terminal without blocking the active shell.</p><pre class="signature"><code><span class="keyword">class</span> SignalWaiter <span class="keyword">final</span></code></pre><p class="meta" data-pagefind-ignore>C++ · record · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/desktop/browser_runtime_entry.cpp#L109">src/entrypoints/desktop/browser_runtime_entry.cpp:109</a></p></article><h2 id="construction-and-destruction">Construction and destruction</h2><details class="member"><summary><code>SignalWaiter</code> Start a stop-aware listener borrowing the shell and optional diagnostic terminal descriptor.</summary><article id="s-804bd0cf8c406cb5" data-symbol-id="native-eaa359665b96d43589bd396a266cdc8d"><h2><a href="#s-804bd0cf8c406cb5">mmltk::<wbr>entrypoints::<wbr>desktop::<wbr>(anonymous namespace)::<wbr>SignalWaiter::<wbr>SignalWaiter</a></h2><p class="brief">Start a stop-aware listener borrowing the shell and optional diagnostic terminal descriptor.</p><pre class="signature"><code><span class="keyword">explicit</span> <a href="/api/application/internal/signalwaiter.html">SignalWaiter</a>(<a href="/api/application/applicationshell.html">mmltk::controller::shell::ApplicationShell</a>&amp; shell,
+                        <span class="keyword">const</span> <span class="keyword">int</span> diagnostics_terminal)
+      : thread_([&amp;shell, diagnostics_terminal](<span class="keyword">const</span> std::stop_token stop) {
+          sigset_t signals{};
+          if (!mmltk::controller::services::browser_runtime_signal_set(signals)) {
+            shell.request_shutdown(
+                mmltk::controller::shell::ApplicationShutdownReason::InfrastructureFailure);
+            return;
+          }
+          <a href="/api/shared/scopedfd.html">mmltk::common::io::ScopedFd</a> signal_fd{::signalfd(-1, &amp;signals, SFD_CLOEXEC)};
+          pollfd events[]{{.fd = signal_fd.get(), .events = POLLIN, .revents = 0},
+                          {.fd = diagnostics_terminal, .events = POLLIN, .revents = 0}};
+          <span class="keyword">const</span> <span class="keyword">int</span> ready = signal_fd.get() &gt;= 0 ? mmltk::common::io::poll_descriptors(events) : -1;
+          if (stop.stop_requested())
+            return;
+          signalfd_siginfo signal{};
+          if (ready &lt; 0 || events[1].revents != 0 ||
+              ::read(signal_fd.get(), &amp;signal, sizeof(signal)) !=
+                  static_cast&lt;ssize_t&gt;(sizeof(signal))) {
+            shell.request_shutdown(
+                mmltk::controller::shell::ApplicationShutdownReason::InfrastructureFailure);
+            return;
+          }
+          shell.request_shutdown(
+              signal.ssi_signo == SIGINT
+                  ? mmltk::controller::shell::ApplicationShutdownReason::SignalInterrupt
+                  : mmltk::controller::shell::ApplicationShutdownReason::SignalTerminate);
+        })</code></pre><h3>Parameters</h3><dl><dt data-argument="shell"><code><a href="/api/application/applicationshell.html">mmltk::controller::shell::ApplicationShell</a>&amp; shell</code></dt><dt data-argument="diagnostics_terminal"><code><span class="keyword">const</span> <span class="keyword">int</span> diagnostics_terminal</code></dt></dl><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/desktop/browser_runtime_entry.cpp#L112">src/entrypoints/desktop/browser_runtime_entry.cpp:112</a></p></article></details><details class="member"><summary><code>~SignalWaiter</code> Request stop and wake a waiting listener before its thread joins.</summary><article id="s-7c699930bfc35538" data-symbol-id="native-ff0b1c6190e7ec42d1560f768ad31905"><h2><a href="#s-7c699930bfc35538">mmltk::<wbr>entrypoints::<wbr>desktop::<wbr>(anonymous namespace)::<wbr>SignalWaiter::<wbr>~SignalWaiter</a></h2><p class="brief">Request stop and wake a waiting listener before its thread joins.</p><pre class="signature"><code>~<a href="/api/application/internal/signalwaiter.html">SignalWaiter</a>()</code></pre><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/desktop/browser_runtime_entry.cpp#L142">src/entrypoints/desktop/browser_runtime_entry.cpp:142</a></p></article></details><details class="member"><summary><code>SignalWaiter</code> Disallow duplicating the signal consumer.</summary><article id="s-b81c2ab5599b80b4" data-symbol-id="native-faffa6501fa5e8734df16c7e4b153d5a"><h2><a href="#s-b81c2ab5599b80b4">mmltk::<wbr>entrypoints::<wbr>desktop::<wbr>(anonymous namespace)::<wbr>SignalWaiter::<wbr>SignalWaiter</a></h2><p class="brief">Disallow duplicating the signal consumer.</p><pre class="signature"><code><a href="/api/application/internal/signalwaiter.html">SignalWaiter</a>(<span class="keyword">const</span> <a href="/api/application/internal/signalwaiter.html">SignalWaiter</a>&amp;) = delete;</code></pre><h3>Parameters</h3><dl><dt data-argument=""><code><span class="keyword">const</span> <a href="/api/application/internal/signalwaiter.html">SignalWaiter</a>&amp;</code></dt></dl><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/desktop/browser_runtime_entry.cpp#L149">src/entrypoints/desktop/browser_runtime_entry.cpp:149</a></p></article></details><h2 id="methods">Methods</h2><details class="member"><summary><code>operator=</code> Keep the listener bound to its original application shell.</summary><article id="s-716f1443f48985cc" data-symbol-id="native-c94007824a283d5b2f7354170b6dcc06"><h2><a href="#s-716f1443f48985cc">mmltk::<wbr>entrypoints::<wbr>desktop::<wbr>(anonymous namespace)::<wbr>SignalWaiter::<wbr>operator=</a></h2><p class="brief">Keep the listener bound to its original application shell.</p><pre class="signature"><code><a href="/api/application/internal/signalwaiter.html">SignalWaiter</a>&amp; operator=(<span class="keyword">const</span> <a href="/api/application/internal/signalwaiter.html">SignalWaiter</a>&amp;) = delete;</code></pre><h3>Parameters</h3><dl><dt data-argument=""><code><span class="keyword">const</span> <a href="/api/application/internal/signalwaiter.html">SignalWaiter</a>&amp;</code></dt></dl><h3>Returns</h3><code class="result"><a href="/api/application/internal/signalwaiter.html">SignalWaiter</a>&amp;</code><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/desktop/browser_runtime_entry.cpp#L151">src/entrypoints/desktop/browser_runtime_entry.cpp:151</a></p></article></details><h2 id="implementation-details">Implementation details</h2><details><summary>Show 1 members</summary><details class="member"><summary><code>thread_</code> Owned waiting thread joined before the shell reference expires.</summary><article id="s-14fd8bf94c65f5a3" data-symbol-id="native-982866094322ae307040c314048ea4b8"><h2><a href="#s-14fd8bf94c65f5a3">mmltk::<wbr>entrypoints::<wbr>desktop::<wbr>(anonymous namespace)::<wbr>SignalWaiter::<wbr>thread_</a></h2><p class="brief">Owned waiting thread joined before the shell reference expires.</p><pre class="signature"><code>std::jthread thread_;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/desktop/browser_runtime_entry.cpp#L155">src/entrypoints/desktop/browser_runtime_entry.cpp:155</a></p></article></details></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/architecture.html">Handbook · Source guide</a></li><li><a href="/api/src/entrypoints/desktop/browser_runtime_entry.cpp.html">src/entrypoints/desktop/browser_runtime_entry.cpp</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-eb95d9aa1fcbe988">Declaration</a><a href="#construction-and-destruction">Construction and destruction</a><a href="#methods">Methods</a><a href="#implementation-details">Implementation details</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

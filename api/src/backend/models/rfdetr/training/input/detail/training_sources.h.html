@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/backend/models/rfdetr/training/input/detail/training_sources.h · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/backend/models/rfdetr/training/input/detail/training_sources.h.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/detail/training_sources.h.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/backend/models/rfdetr/training/input/detail/training_sources.h · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/backend/models/rfdetr/training/input/detail/training_sources.h.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/detail/training_sources.h.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/backend/models/rfdetr/training/input/detail/training_sources.h · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/backend/models/rfdetr/training/input/detail/training_sources.h.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/detail/training_sources.h.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/detail/training_sources.h.html#breadcrumbs"},"description":"Declarations and implementations in src/backend/models/rfdetr/training/input/detail/training_sources.h.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/detail/training_sources.h.html#article"},"name":"src/backend/models/rfdetr/training/input/detail/training_sources.h · MMLTK API","url":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/detail/training_sources.h.html"},{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/detail/training_sources.h.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/backend/models/rfdetr/training/input/detail/training_sources.h.","headline":"src/backend/models/rfdetr/training/input/detail/training_sources.h","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/detail/training_sources.h.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/detail/training_sources.h.html"},{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/detail/training_sources.h.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/backend/models/","name":"src/backend/models","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/detail/training_sources.h.html","name":"training_sources.h","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/backend/models/">src/backend/models</a> / training_sources.h<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>training_sources.h</h1><div class="source-entry" id="s-024860a54f273f60" data-pagefind-ignore><a href="/api/training/internal/trainingsourceadmission.html#s-9c48876fe0779b57">mmltk::backend::models::rfdetr::TrainingSourceAdmission</a> <small>· class · line 24</small></div><div class="source-entry" id="s-5c6793140bd4480b" data-pagefind-ignore><a href="/api/training/internal/trainingsourceadmission/proof.html#s-e7aade7a9b7f8539">mmltk::backend::models::rfdetr::TrainingSourceAdmission::Proof</a> <small>· class · line 28</small></div><div class="source-entry" id="s-882e81d419ca517a" data-pagefind-ignore><a href="/api/training/internal/trainingsourceadmission/proof.html#s-74608e5d251352cd">mmltk::backend::models::rfdetr::TrainingSourceAdmission::Proof::require_unchanged</a> <small>· function · line 31</small></div><div class="source-entry" id="s-fbbc8b1c8bd70254" data-pagefind-ignore><a href="/api/training/internal/trainingsourceadmission/proof.html#s-c9011418aba7a511">mmltk::backend::models::rfdetr::TrainingSourceAdmission::Proof::Proof</a> <small>· function · line 37</small></div><div class="source-entry" id="s-51cac59d5e18bf71" data-pagefind-ignore><a href="/api/training/internal/trainingsourceadmission/proof.html#s-f65fe682e55cab52">mmltk::backend::models::rfdetr::TrainingSourceAdmission::Proof::path_</a> <small>· field · line 39</small></div><div class="source-entry" id="s-d0b24f24cd53b979" data-pagefind-ignore><a href="/api/training/internal/trainingsourceadmission/proof.html#s-0ce40cf2b3910492">mmltk::backend::models::rfdetr::TrainingSourceAdmission::Proof::snapshot_</a> <small>· field · line 41</small></div><div class="source-entry" id="s-066507f257c8bb63" data-pagefind-ignore><a href="/api/training/internal/trainingsourceadmission/proof.html#s-c117008da489abb6">mmltk::backend::models::rfdetr::TrainingSourceAdmission::Proof::dataset_</a> <small>· field · line 43</small></div><div class="source-entry" id="s-f2b2958c5b8f1789" data-pagefind-ignore><a href="/api/training/internal/trainingsourceadmission/proof.html#s-28531ca281face91">mmltk::backend::models::rfdetr::TrainingSourceAdmission::Proof::legacy_</a> <small>· field · line 45</small></div><div class="source-entry" id="s-e122578f505a05b1" data-pagefind-ignore><a href="/api/training/internal/trainingsourceadmission.html#s-792ac81610c7110f">mmltk::backend::models::rfdetr::TrainingSourceAdmission::TrainingSourceAdmission</a> <small>· function · line 50</small></div><div class="source-entry" id="s-df2922dd03847d14" data-pagefind-ignore><a href="/api/training/internal/trainingsourceadmission.html#s-992be1819774f71c">mmltk::backend::models::rfdetr::TrainingSourceAdmission::calibration</a> <small>· function · line 53</small></div><div class="source-entry" id="s-fa79c7f589f66185" data-pagefind-ignore><a href="/api/training/internal/trainingsourceadmission.html#s-3b1c416655943104">mmltk::backend::models::rfdetr::TrainingSourceAdmission::open</a> <small>· function · line 56</small></div><div class="source-entry" id="s-55badc7a85522e50" data-pagefind-ignore><a href="/api/training/internal/trainingsourceadmission.html#s-5273e0ff6dfff2d9">mmltk::backend::models::rfdetr::TrainingSourceAdmission::inspect</a> <small>· function · line 60</small></div><div class="source-entry" id="s-980afc33e54c91b3" data-pagefind-ignore><a href="/api/training/internal/trainingsourceadmission.html#s-33785e8204edb8c8">mmltk::backend::models::rfdetr::TrainingSourceAdmission::snapshot</a> <small>· function · line 62</small></div><div class="source-entry" id="s-03051e5ebf6f6058" data-pagefind-ignore><a href="/api/training/internal/trainingsourceadmission.html#s-9b7157b1df5a6fdf">mmltk::backend::models::rfdetr::TrainingSourceAdmission::require_unchanged</a> <small>· function · line 64</small></div><div class="source-entry" id="s-cfeb25fa494a6d79" data-pagefind-ignore><a href="/api/training/internal/trainingsourceadmission.html#s-176b138f9d8aaf3d">mmltk::backend::models::rfdetr::TrainingSourceAdmission::position</a> <small>· function · line 68</small></div><div class="source-entry" id="s-747fec32455f2cda" data-pagefind-ignore><a href="/api/training/internal/trainingsourceadmission.html#s-ceba0fb86fba5bc9">mmltk::backend::models::rfdetr::TrainingSourceAdmission::files_</a> <small>· field · line 72</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/input/detail/training_sources.h">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

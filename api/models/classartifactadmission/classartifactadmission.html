@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassArtifactAdmission::ClassArtifactAdmission · function · Models · MMLTK API</title>
+<meta name="description" content="Reuse or compute artifact digests and admit matching metadata, optionally including MD5.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/models/classartifactadmission/classartifactadmission.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="ClassArtifactAdmission::ClassArtifactAdmission · function · Models · MMLTK API">
+<meta property="og:description" content="Reuse or compute artifact digests and admit matching metadata, optionally including MD5.">
+<meta property="og:url" content="https://mmltk.github.io/api/models/classartifactadmission/classartifactadmission.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ClassArtifactAdmission::ClassArtifactAdmission · function · Models · MMLTK API">
+<meta name="twitter:description" content="Reuse or compute artifact digests and admit matching metadata, optionally including MD5.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/models/classartifactadmission/classartifactadmission.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/models/classartifactadmission/classartifactadmission.html#breadcrumbs"},"description":"Reuse or compute artifact digests and admit matching metadata, optionally including MD5.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/models/classartifactadmission/classartifactadmission.html#article"},"name":"ClassArtifactAdmission::ClassArtifactAdmission · function · Models · MMLTK API","url":"https://mmltk.github.io/api/models/classartifactadmission/classartifactadmission.html"},{"@id":"https://mmltk.github.io/api/models/classartifactadmission/classartifactadmission.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Reuse or compute artifact digests and admit matching metadata, optionally including MD5.","headline":"ClassArtifactAdmission::ClassArtifactAdmission · function · Models","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/models/classartifactadmission/classartifactadmission.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/models/classartifactadmission/classartifactadmission.html"},{"@id":"https://mmltk.github.io/api/models/classartifactadmission/classartifactadmission.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/","name":"Models","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/rf-detr/","name":"RF-DETR","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/classartifactadmission.html","name":"ClassArtifactAdmission","position":5},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/classartifactadmission/classartifactadmission.html","name":"ClassArtifactAdmission","position":6}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><div class="topics"><a href="/api/models/selection/">Selection</a><a href="/api/models/rf-detr/" aria-current="location">RF-DETR</a><a href="/api/models/configuration-and-presets/">Configuration and presets</a><a href="/api/models/checkpoints-and-weights/">Checkpoints and weights</a><a href="/api/models/neural-network-layers/">Neural network layers</a></div><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/models/">Models</a> / <a href="/api/models/rf-detr/">RF-DETR</a> / <a href="/api/models/classartifactadmission.html">ClassArtifactAdmission</a> / ClassArtifactAdmission<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">ClassArtifactAdmission::<wbr>ClassArtifactAdmission</h1><div class="kind" data-pagefind-meta="kind">C++ · method · Models</div><h2 id="overloads">Overloads</h2><ol class="overloads"><li><code><a href="#s-15488d1089475957">explicit ClassArtifactAdmission(
+      const std::filesystem::path&amp; artifact, const std::filesystem::path&amp; descriptor = {},
+      std::shared_ptr&lt;const mmltk::common::io::FileDigests&gt; admitted_file = {},
+      std::stop_token stop = {}, bool include_md5 = false);</a></code></li><li><code><a href="#s-6577974f8a2bd1ce">ClassArtifactAdmission(mmltk::common::io::FileDigests file, const std::filesystem::path&amp; artifact,
+                         const std::optional&lt;mmltk::common::io::DigestedFileContents&gt;&amp; companion,
+                         std::stop_token stop);</a></code></li></ol><article id="s-15488d1089475957" data-symbol-id="native-7e5a7fd202c49686ccf982313af44a93"><h2><a href="#s-15488d1089475957">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>ClassArtifactAdmission::<wbr>ClassArtifactAdmission</a></h2><p class="brief">Reuse or compute artifact digests and admit matching metadata, optionally including MD5.</p><pre class="signature"><code><span class="keyword">explicit</span> <a href="/api/models/classartifactadmission.html">ClassArtifactAdmission</a>(
+      <span class="keyword">const</span> std::filesystem::path&amp; artifact, <span class="keyword">const</span> std::filesystem::path&amp; descriptor = {},
+      std::shared_ptr&lt;<span class="keyword">const</span> <a href="/api/shared/filedigests.html">mmltk::common::io::FileDigests</a>&gt; admitted_file = {},
+      std::stop_token stop = {}, <span class="keyword">bool</span> include_md5 = false);</code></pre><h3>Parameters</h3><dl><dt data-argument="artifact"><code><span class="keyword">const</span> std::filesystem::path&amp; artifact</code></dt><dt data-argument="descriptor"><code><span class="keyword">const</span> std::filesystem::path&amp; descriptor = {</code></dt><dt data-argument="admitted_file"><code>std::shared_ptr&lt;<span class="keyword">const</span> <a href="/api/shared/filedigests.html">mmltk::common::io::FileDigests</a>&gt; admitted_file = {</code></dt><dt data-argument="stop"><code>std::stop_token stop = {</code></dt><dt data-argument="include_md5"><code><span class="keyword">bool</span> include_md5 = false</code></dt></dl><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/core/class_artifact.h#L59">src/backend/models/rfdetr/core/class_artifact.h:59</a></p><small>Implementation · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/core/artifacts/class_artifact.cpp#L247">src/backend/models/rfdetr/core/artifacts/class_artifact.cpp:247</a></small></article><article id="s-6577974f8a2bd1ce" data-symbol-id="native-79dc5056fc576e1389b8fce754ff55f3"><h2><a href="#s-6577974f8a2bd1ce">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>ClassArtifactAdmission::<wbr>ClassArtifactAdmission</a></h2><p class="brief">Recheck freshly installed primary and companion evidence without selecting another descriptor.
+Absence of a companion is also verified.</p><pre class="signature"><code><a href="/api/models/classartifactadmission.html">ClassArtifactAdmission</a>(<a href="/api/shared/filedigests.html">mmltk::common::io::FileDigests</a> file, <span class="keyword">const</span> std::filesystem::path&amp; artifact,
+                         <span class="keyword">const</span> std::optional&lt;<a href="/api/shared/digestedfilecontents.html">mmltk::common::io::DigestedFileContents</a>&gt;&amp; companion,
+                         std::stop_token stop);</code></pre><h3>Parameters</h3><dl><dt data-argument="file"><code><a href="/api/shared/filedigests.html">mmltk::common::io::FileDigests</a> file</code></dt><dt data-argument="artifact"><code><span class="keyword">const</span> std::filesystem::path&amp; artifact</code></dt><dt data-argument="companion"><code><span class="keyword">const</span> std::optional&lt;<a href="/api/shared/digestedfilecontents.html">mmltk::common::io::DigestedFileContents</a>&gt;&amp; companion</code></dt><dt data-argument="stop"><code>std::stop_token stop</code></dt></dl><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/core/class_artifact.h#L65">src/backend/models/rfdetr/core/class_artifact.h:65</a></p><small>Implementation · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/core/artifacts/class_artifact.cpp#L264">src/backend/models/rfdetr/core/artifacts/class_artifact.cpp:264</a></small></article><h2 id="see-also">See also</h2><ul><li><a href="/api/models/classartifactadmission.html">ClassArtifactAdmission</a></li><li><a href="/docs/rfdetr-workflows.html">Handbook · RF-DETR workflows</a></li><li><a href="/api/src/backend/models/rfdetr/core/class_artifact.h.html">src/backend/models/rfdetr/core/class_artifact.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#overloads">Overloads</a><small><a href="#s-15488d1089475957">Overload 1</a></small><small><a href="#s-6577974f8a2bd1ce">Overload 2</a></small><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

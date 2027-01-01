@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RF-DETR workflows and artifacts · MMLTK</title>
+<meta name="description" content="Train or resume RF-DETR, evaluate predictions, process images and video, then export the selected weights to ONNX and TensorRT.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/rfdetr-workflows.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="RF-DETR workflows and artifacts · MMLTK">
+<meta property="og:description" content="Train or resume RF-DETR, evaluate predictions, process images and video, then export the selected weights to ONNX and TensorRT.">
+<meta property="og:url" content="https://mmltk.github.io/docs/rfdetr-workflows.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RF-DETR workflows and artifacts · MMLTK">
+<meta name="twitter:description" content="Train or resume RF-DETR, evaluate predictions, process images and video, then export the selected weights to ONNX and TensorRT.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/rfdetr-workflows.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/rfdetr-workflows.html#breadcrumbs"},"description":"Train or resume RF-DETR, evaluate predictions, process images and video, then export the selected weights to ONNX and TensorRT.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/rfdetr-workflows.html#article"},"name":"RF-DETR workflows and artifacts · MMLTK","url":"https://mmltk.github.io/docs/rfdetr-workflows.html"},{"@id":"https://mmltk.github.io/docs/rfdetr-workflows.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Workspaces","description":"Train or resume RF-DETR, evaluate predictions, process images and video, then export the selected weights to ONNX and TensorRT.","headline":"RF-DETR workflows and artifacts","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/rfdetr-workflows.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/rfdetr-workflows.html"},{"@id":"https://mmltk.github.io/docs/rfdetr-workflows.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/rfdetr-workflows.html","name":"RF-DETR workflows","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html" aria-current="page">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / RF-DETR workflows<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="rf-detr-workflows-and-artifacts">RF-DETR workflows and artifacts</h1>
+<p><a href="/docs/README.html">Handbook</a> · <a href="/docs/commands.html">CLI</a> · <a href="/docs/datasets.html">Data</a> · <a href="/docs/rfdetr-training.html">Training</a></p>
+<p>Choose a model, inputs and <a href="/docs/gpu-execution.html#workflow-device-selection">device</a>
+in the <a href="/docs/gui-interaction.html#training-validation-and-prediction">workspace</a>.
+Start captures the settings, prepares the artifact and checks the inputs.
+Preparation has its own progress and cancellation. Check
+<a href="/docs/gui-interaction.html#session-status">Status</a> if the run never starts.</p>
+<h2 id="shared-weights-selection">Shared weights selection</h2>
+<p>Choose a preset or browse for one model file. Each workspace keeps its
+selection. Changing custom weights clears unrelated class descriptors and
+turns off Scratch.</p>
+<table><thead><tr><th>Action</th><th>Start with</th></tr></thead><tbody>
+<tr><td>Train</td><td><code>.pt</code>, <code>.pth</code>, <code>.ckpt</code>, <code>.safetensors</code> or a saved <code>session.json</code></td></tr>
+<tr><td>Validate, Predict, Live</td><td>Weights, <code>.onnx</code>, <code>.engine</code> or <code>.trt</code></td></tr>
+<tr><td>Export</td><td><code>.pt</code> weights or floating-point ONNX</td></tr>
+</tbody></table>
+<p>Validate and Predict use supplied graphs and engines as they are unless
+you request <a href="#deployment-precision">deployment</a>. Each of the four
+<a href="/docs/live-samples.html">Live slots</a> can prepare its own backend on the capture GPU.</p>
+<h2 id="training-initialization">Training initialization</h2>
+<table><thead><tr><th>Choice</th><th>Use when</th><th>What carries over</th></tr></thead><tbody>
+<tr><td>Scratch</td><td>Teaching a new detector with a <a href="/docs/rfdetr-training.html#pretrained-encoder-initialization">verified encoder</a></td><td>Encoder tensors only. The preset sets topology and losses. Compiled splits supply meaning and resolution.</td></tr>
+<tr><td>Transfer</td><td>Reusing detector weights on a new task or dataset</td><td>Compatible tensors, with classes and joints matched by name. Unmatched destinations keep their initialization.</td></tr>
+<tr><td>Resume</td><td>Continuing the same run</td><td>The <a href="/docs/model-merging.html#whole-session-resume">complete session</a> with the same class order and joint layout</td></tr>
+</tbody></table>
+<p>For Scratch, clear detector weights, Resume and class overrides. Allow
+preparation to populate the <a href="/docs/build.html#model-asset-cache">encoder cache</a>.
+Use the resulting detector for inference or export.</p>
+<h2 id="run-output-directories">Run output directories</h2>
+<p>Auto output reserves a fresh numbered directory under <code>./output/</code>, starting
+at <code>run-0001</code> and advancing past the highest suffix. A training profile
+replaces <code>run</code> with its key. Watch <strong>Next output</strong> for the next destination.</p>
+<table><thead><tr><th>Root under <code>./output/</code></th><th>Products</th></tr></thead><tbody>
+<tr><td><code>train/</code></td><td>Session, progress, measurements, selected weights and evaluation samples</td></tr>
+<tr><td><code>validate/</code></td><td><code>report.json</code> and annotated PNGs</td></tr>
+<tr><td><code>predict/</code></td><td>Optional JSON or media</td></tr>
+<tr><td><code>export/</code></td><td><code>model.onnx</code>, <code>model.engine</code> or both with class companions</td></tr>
+<tr><td><code>explore/</code></td><td>Filtered <a href="/docs/datasets.html#directory-datasets-exported-by-explore">Directory dataset</a> under <code>dataset/</code></td></tr>
+</tbody></table>
+<p><strong>Browse output</strong> uses a new or empty directory directly and reserves a
+numbered child of a populated one. Explore always reserves a child. A run
+needs write access for its exclusive claim even with saving disabled.
+Switching to Auto clears the manual path and leaves files in place.
+CLI runs use explicit destinations.</p>
+<h2 id="learning-profiles">Learning profiles</h2>
+<p>A profile ties a square native crop to a detector and an ordered foreground
+catalog. Train, Annotate, Live and <code>./mmltk project</code> share the catalog.</p>
+<h3 id="add-a-profile">Add a profile</h3>
+<p>Save <code>training-profiles/crosswalk.json</code> alongside the
+<a href="https://github.com/rlewkowicz/mmltk/tree/main/training-profiles">supplied profiles</a>. This example uses a 480-pixel
+capture crop with a 384-pixel detector input.</p>
+<pre><code><span class="source json"><span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>label<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>Crosswalk<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>preset_name<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>rf-detr-nano<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>crop_size<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="constant numeric json">480</span><span class="punctuation separator dictionary pair json">,</span></span>
+  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>classes<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure array json"><span class="punctuation section array begin json">[</span><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>person<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator array json">,</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>bicycle<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation section array end json">]</span></span>
+</span><span class="punctuation section dictionary end json">}</span></span>
+</span></code></pre>
+<ol>
+<li>Use the filename stem as the key. Omit <code>key</code> and <code>legacy_id</code>. Choose
+a distinct crop size and use exact class spelling and order.</li>
+<li>Restart and open <strong>Train → Dataset → Training profile</strong>. Check the
+warning there for <a href="/api/src/backend/models/rfdetr/contract/learning_profile.h.html">invalid entries</a>.
+The first existing directory wins, in order from <code>./training-profiles/</code>
+to <code>$MMLTK_REPO_ROOT/training-profiles/</code> to installed
+<code>share/mmltk/training-profiles/</code>. Hidden files and symlinks are skipped.</li>
+<li>Choose <strong>Crosswalk</strong>. For a fresh run, place a
+<a href="/docs/datasets.html#compile-and-inspect">Directory dataset</a> in <code>./dataset/crosswalk/</code>
+and click <strong>Compile Dataset</strong>, or supply <code>train.bin</code> and <code>val.bin</code>
+in <code>./compiled-xbox/crosswalk/</code>. Use a Directory dataset to train both
+classes. <a href="/docs/datasets.html#projected-training-splits">Projection</a> with
+<code>--profile crosswalk</code> keeps labels for the first class only.</li>
+</ol>
+<h3 id="select-a-profile">Select a profile</h3>
+<ul>
+<li><strong>Train</strong> enables Auto output and looks for the newest compatible session
+under <code>./output/train/&lt;key&gt;-NNNN/</code> or <code>./output/train/&lt;key&gt;/run-NNNN/</code>.
+A match selects Resume and restores the saved request. Otherwise check the
+inferred splits and preset weights. Compilation and training each need a click.</li>
+<li><strong>Annotate</strong> independently sets the preset and <code>./annotated-scenes/&lt;key&gt;/</code>
+for new images. Imports map matching classes and joints into profile order.
+The open document stays unchanged.</li>
+<li><strong>Live</strong> uses the first exact square size match for a
+<a href="/docs/live-samples.html#collect-keep-or-review">numbered sample</a>. Check for
+duplicate sizes if a crop opens with the wrong classes.</li>
+</ul>
+<h2 id="training-inputs-and-output-destination">Training inputs and output destination</h2>
+<p>Infer <code>train.bin</code> and <code>val.bin</code> under <strong>Compiled output</strong>, or disable
+inference and enter individual paths. Both splits need matching ordered
+classes and joint schemas. Clear the optional test path explicitly to omit
+final testing. Validate follows Train's validation split until you set an
+<strong>Open Dataset</strong> override. Clear the override to follow Train again.</p>
+<p>Resume appends in a matching manual directory or automatic profile run.
+Other Resume destinations get a numbered child. Check the run before
+starting if you intend to extend its history.</p>
+<h2 id="checkpoints-and-continuation">Checkpoints and continuation</h2>
+<p>Open <code>session.json</code> or browse to its run, wait for inspection and choose
+<strong>Resume</strong>. Increase <strong>Epochs</strong> to the desired total after selection.
+Start rechecks the files and restores split paths and loader settings.
+For the <a href="/docs/commands.html#training-request-selection">CLI</a>, supply matching inputs.</p>
+<p>A native weights file inside a run offers two distinct choices. Transfer
+reads the exact file. Resume reads the newest complete generation, even
+if you selected older weights. Reselect the file to retry inspection.
+Keep the manifest and generation together when moving a run.</p>
+<h2 id="live-training-progress">Live training progress</h2>
+<p>Training counts global images in complete accumulation windows. Check the
+distribution for unused tails. Each evaluation pass resets its counters
+and includes the final partial batch. A full image counter can precede
+metric reduction, sample writes and release of borrowed weights.</p>
+<p>The <a href="/docs/gui-interaction.html#training-and-validation-progress">dashboard</a>
+distinguishes scheduled validation, selection trials on validation data
+and final testing of the frozen selection. Compare the same model and
+weight kind across epochs.</p>
+<h2 id="saved-history-and-plots">Saved history and plots</h2>
+<p>Open a run with <strong>Browse output</strong>. Charts require <code>run.json</code> and append-only
+<code>metrics.jsonl</code>. A valid session can resume without charts. Read
+<code>progress.json</code> for the latest update, <code>log.txt</code> for epoch summaries and
+<code>results.json</code> for the final result.</p>
+<p>Training curves break across attempts and missing steps. Scheduled
+validation can connect consecutive epochs across Resume. Missing epochs,
+unavailable measurements and changed recall caps break those curves.
+Selection trials and final tests stay separate. Use total loss to compare
+objectives because individual components can overlap.</p>
+<h2 id="local-training-failures">Local training failures</h2>
+<p><strong>Stop</strong> waits for <a href="/docs/gpu-execution.html#local-training-workers">worker release</a>
+before another start. The last published checkpoint may precede the last
+visible step. A history write failure can leave gaps while training continues.
+A checkpoint failure ends the run.</p>
+<p>For an explicit CUDA out-of-memory failure, reduce batch size or lanes
+and retry manually. Check the <a href="/docs/logging.html#local-training-failures">reported worker cause</a>
+for other exits and signals.</p>
+<h2 id="evaluation-metrics-and-retained-samples">Evaluation metrics and retained samples</h2>
+<p>Validate or CLI <code>evaluate</code> runs one backend. Use CLI <code>validate</code> for an
+ordered comparison against the same compiled ground truth.</p>
+<table><thead><tr><th>Measurement</th><th>Reading</th></tr></thead><tbody>
+<tr><td>Box and mask AP</td><td>101-point interpolated precision over IoU 0.50 through 0.95 in 0.05 steps</td></tr>
+<tr><td>Box and mask AR</td><td>Caps 1, 10 and 500 by default. Set <code>--eval-max-dets</code> independently of ranking.</td></tr>
+<tr><td>Keypoint AP and AR</td><td>Schema-based OKS over the same thresholds, capped at 20. Small area is unavailable.</td></tr>
+<tr><td>Precision, recall and F1</td><td>At IoU or OKS 0.50, first threshold maximizing macro F1 across classes with ground truth</td></tr>
+</tbody></table>
+<p>A dash means unavailable. Crowd matches can absorb detections without
+adding positives. Mask evaluation needs a mask for every target, even
+an empty one. Check <a href="/docs/benchmark-datasets.html#optional-dropped-mask-recovery">source area and mask recovery</a>
+before comparing metrics. <a href="/docs/gui-interaction.html#display-confidence">Display confidence</a>
+filters the preview independently.</p>
+<h3 id="sample-output">Sample output</h3>
+<p>Validate captures up to six distinct random images and saves
+<code>samples/sample-&lt;dataset-index&gt;.png</code> using the display choices at Start.
+A failed write leaves completed PNGs and the report available. Scheduled
+training validation writes <code>eval_samples/epoch_N.png</code> with one-based epochs
+under the run or model weight directory. Selection and final testing
+produce metrics only.</p>
+<h2 id="incremental-prediction">Incremental prediction</h2>
+<p>Desktop Predict takes a compiled split, single image or local video at
+batch size one. Adjust lanes for concurrency. CLI prediction takes a
+compiled split or repeatable <code>--image</code> and supports <code>--batch-size</code>.</p>
+<p>The preview follows the newest result. For images and compiled data,
+<strong>Prediction JSON</strong> independently publishes <code>predictions.json</code> on success.
+A cancelled run preserves existing JSON. Video produces media only.</p>
+<h2 id="prediction-samples-and-full-video">Prediction samples and Full video</h2>
+<table><thead><tr><th>Source</th><th>Default</th><th>Product</th></tr></thead><tbody>
+<tr><td>Image</td><td>Save sample</td><td><code>sample.png</code></td></tr>
+<tr><td>Compiled</td><td>Uniform 10%, rounded up</td><td><code>samples/sample-&lt;dataset-index&gt;.png</code></td></tr>
+<tr><td>Video</td><td>Full, or choose Samples for six frames by default</td><td><code>prediction.mkv</code> or <code>samples/frame-&lt;decoded-index&gt;.png</code></td></tr>
+</tbody></table>
+<p>Keep a compiled sample total within the inference limit. Video Samples
+draws uniformly as frames arrive and keeps available frames for short clips.
+Full writes H.264 with original timing and admitted audio. After drain and
+trailer completion, it renames <code>prediction.partial.mkv</code>. Stop or failure
+retains partial output. Buffered frames may be lost and a short fragment
+may be unplayable.</p>
+<h2 id="export-formats">Export formats</h2>
+<p>Select ONNX, TensorRT or both. Export prepares one graph and builds the
+engine from those bytes. TensorRT alone uses a private intermediate.
+If engine compilation fails, a published ONNX remains available.
+<a href="/docs/commands.html#rf-detr-deployment-commands">CLI examples</a></p>
+<h3 id="deployment-precision">Deployment precision</h3>
+<p>Start with weights or an admitted FP32 ONNX baseline. Weights trace from
+a <a href="/docs/rfdetr-training.html#fulltrace-and-export">private snapshot</a>. Select FP32
+for a baseline or FP16 for the default conversion. Mixed INT8/FP16 uses
+calibrated, explicit quantization on eligible paths and requires a fixed
+batch and FP32 input.</p>
+<p><a href="/docs/gpu-execution.html#model-artifact-inspection">Inspect the artifact</a> for
+the deployment record, graph precision, recipe and calibration evidence.
+An FP32 binding alone leaves internal arithmetic unknown. Check
+<a href="/docs/gpu-execution.html#model-backend-precision">runtime precision</a> separately.</p>
+<h3 id="choosing-calibration-data">Choosing calibration data</h3>
+<p>Choose one representative source for mixed preparation. Use training data
+to keep validation and test evidence independent. Only training CLI can
+select the admitted training split without a path.</p>
+<table><thead><tr><th>Source</th><th>Rows</th></tr></thead><tbody>
+<tr><td>Image directory</td><td>First 100 sorted JPEG, PNG, BMP or WebP files by default, without recursion. Images stretch and normalize once.</td></tr>
+<tr><td>Normalized <code>.npy</code></td><td>All finite floating-point NCHW rows matching the model, already normalized</td></tr>
+<tr><td>Compiled split</td><td>First 100 eligible slots in stored order by default. Planar RGB geometry must match.</td></tr>
+</tbody></table>
+<p>Adjust image and compiled limits as needed. A short last batch repeats
+its final row for fixed bindings. Averaged statistics count real rows only.</p>
+<h2 id="class-identity-and-model-admission">Class identity and model admission</h2>
+<p>Keep dataset category IDs, dense foreground references, physical classifier
+slots and external output IDs distinct. A model may reserve unused or
+background slots. Raw unresolved slots can display but cannot enter
+semantic evaluation.</p>
+<p>Keep <code>&lt;artifact&gt;.classes.json</code> beside its artifact. Engines depend on that
+companion or an explicit <code>--class-layout</code> descriptor. The digest binds the
+file to the artifact. Embedded and supplied records must agree. Check
+<a href="/docs/model-merging.html#artifact-layout-and-formats">persisted layouts</a> when a
+matching filename fails admission.</p>
+<h2 id="model-input-and-detection-selection">Model input and detection selection</h2>
+<pre><code><span class="text plain">raw RGB -&gt; resize or stored geometry -&gt; ImageNet normalization
+        -&gt; model -&gt; rank physical scores -&gt; filter slots -&gt; confidence
+</span></code></pre>
+<p>Unused and background slots leave holes in the ranking budget. Lowering a
+threshold cannot refill them. Use <code>--candidate-count 0</code> for model defaults
+during evaluation. Predict defaults to <code>--max-dets-per-image 500</code>, with
+zero choosing the model count. Evaluation caps apply separately.</p>
+<h2 id="add-a-model-variant">Add a model variant</h2>
+<ol>
+<li>For an existing task and backbone, follow Nano in the
+<a href="/api/src/backend/models/rfdetr/contract/preset_catalog.h.html">preset catalog</a>.
+Append a unique name, upstream class, verified filename, URL, MD5,
+license, class layout, topology and training defaults. The first row sets
+desktop defaults. The first per task supplies stock loss coefficients.</li>
+<li>Check resolution divisibility by patch size times window count, classifier
+width against weights and selection against total queries. New topology
+also needs loader, execution and export support.</li>
+<li><a href="/docs/build.html#generated-bindings-and-dependency-maintenance">Regenerate bindings</a>.
+The registries, controls and oracle consume the catalog. Check admission,
+class mapping, training, Resume, inference and export against independent
+asset facts and the <a href="/docs/validation.html#independent-upstream-diagnostic">upstream diagnostic</a>.</li>
+</ol>
+<h2 id="training-and-query-limits">Training and query limits</h2>
+<p>Every target reaches assignment, but each group can match only as many as
+it has queries. Check resolved counts in <code>run.json</code>. Resume keeps saved
+limits. A vanished raster mask can still leave a valid box. Crowd stays
+available for evaluation and out of foreground training. Keypoints and
+zero-decoder Atto require Hungarian supervision without denoising.</p>
+<h2 id="backend-ownership">Backend ownership</h2>
+<p>The desktop captures intent and reserves output. The <a href="/docs/architecture.html#native-domain-work">native backend</a>
+checks artifact meaning and owns model execution. Follow
+<a href="/docs/rfdetr-training.html">training</a> for updates and supervision,
+<a href="/docs/model-merging.html">selection and continuation</a> for durable state, and
+<a href="/docs/gpu-execution.html">GPU execution</a> for resource lifetime.</p>
+<h2>API reference</h2><ul><li><a href="/api/models/">Models</a></li><li><a href="/api/validation/">Validation</a></li><li><a href="/api/prediction/">Prediction</a></li><li><a href="/api/deployment/">Deployment and export</a></li></ul></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/rfdetr-workflows.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#shared-weights-selection">Shared weights selection</a><a href="#training-initialization">Training initialization</a><a href="#run-output-directories">Run output directories</a><a href="#learning-profiles">Learning profiles</a><small><a href="#add-a-profile">Add a profile</a></small><small><a href="#select-a-profile">Select a profile</a></small><a href="#training-inputs-and-output-destination">Training inputs and output destination</a><a href="#checkpoints-and-continuation">Checkpoints and continuation</a><a href="#live-training-progress">Live training progress</a><a href="#saved-history-and-plots">Saved history and plots</a><a href="#local-training-failures">Local training failures</a><a href="#evaluation-metrics-and-retained-samples">Evaluation metrics and retained samples</a><small><a href="#sample-output">Sample output</a></small><a href="#incremental-prediction">Incremental prediction</a><a href="#prediction-samples-and-full-video">Prediction samples and Full video</a><a href="#export-formats">Export formats</a><small><a href="#deployment-precision">Deployment precision</a></small><small><a href="#choosing-calibration-data">Choosing calibration data</a></small><a href="#class-identity-and-model-admission">Class identity and model admission</a><a href="#model-input-and-detection-selection">Model input and detection selection</a><a href="#add-a-model-variant">Add a model variant</a><a href="#training-and-query-limits">Training and query limits</a><a href="#backend-ownership">Backend ownership</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

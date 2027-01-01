@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/entrypoints/desktop/browser_runtime_options.h · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/entrypoints/desktop/browser_runtime_options.h.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/entrypoints/desktop/browser_runtime_options.h.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/entrypoints/desktop/browser_runtime_options.h · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/entrypoints/desktop/browser_runtime_options.h.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/entrypoints/desktop/browser_runtime_options.h.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/entrypoints/desktop/browser_runtime_options.h · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/entrypoints/desktop/browser_runtime_options.h.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/entrypoints/desktop/browser_runtime_options.h.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/entrypoints/desktop/browser_runtime_options.h.html#breadcrumbs"},"description":"Declarations and implementations in src/entrypoints/desktop/browser_runtime_options.h.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/entrypoints/desktop/browser_runtime_options.h.html#article"},"name":"src/entrypoints/desktop/browser_runtime_options.h · MMLTK API","url":"https://mmltk.github.io/api/src/entrypoints/desktop/browser_runtime_options.h.html"},{"@id":"https://mmltk.github.io/api/src/entrypoints/desktop/browser_runtime_options.h.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/entrypoints/desktop/browser_runtime_options.h.","headline":"src/entrypoints/desktop/browser_runtime_options.h","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/entrypoints/desktop/browser_runtime_options.h.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/entrypoints/desktop/browser_runtime_options.h.html"},{"@id":"https://mmltk.github.io/api/src/entrypoints/desktop/browser_runtime_options.h.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/entrypoints/desktop/","name":"src/entrypoints/desktop","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/entrypoints/desktop/browser_runtime_options.h.html","name":"browser_runtime_options.h","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/entrypoints/desktop/">src/entrypoints/desktop</a> / browser_runtime_options.h<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>browser_runtime_options.h</h1><span id="s-cd6e2d6c69d81b55"></span><details class="member"><summary><code>mmltk::entrypoints::desktop</code> Configure and run the native host for the browser workspace.</summary><article id="s-871c3b6459623d78" data-symbol-id="native-66b156b4f30790ab7b8d68a4913ba4d8"><h2><a href="#s-871c3b6459623d78">mmltk::<wbr>entrypoints::<wbr>desktop</a></h2><p class="brief">Configure and run the native host for the browser workspace.</p><pre class="signature"><code>namespace mmltk::entrypoints::desktop</code></pre><p class="meta" data-pagefind-ignore>C++ · namespace · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/desktop/browser_runtime_options.h#L14">src/entrypoints/desktop/browser_runtime_options.h:14</a></p></article></details><div class="source-entry" id="s-881305ef3be52e90" data-pagefind-ignore><a href="/api/application/internal/browserpresentationconfig.html#s-1c4e460036086b12">mmltk::entrypoints::desktop::BrowserPresentationConfig</a> <small>· type alias · line 16</small></div><div class="source-entry" id="s-11839477229703d6" data-pagefind-ignore><a href="/api/application/internal/browserruntimeconfig.html#s-ecfcba56ac5f15d0">mmltk::entrypoints::desktop::BrowserRuntimeConfig</a> <small>· struct · line 20</small></div><div class="source-entry" id="s-5cab5ff64f86a70d" data-pagefind-ignore><a href="/api/application/internal/browserruntimeconfig.html#s-61214a4544c3c227">mmltk::entrypoints::desktop::BrowserRuntimeConfig::presentation</a> <small>· field · line 22</small></div><div class="source-entry" id="s-fa925904ea38fb86" data-pagefind-ignore><a href="/api/application/internal/browserruntimeconfig.html#s-70eabd1406ba3a37">mmltk::entrypoints::desktop::BrowserRuntimeConfig::source_transfer</a> <small>· field · line 24</small></div><span id="s-5ae098d2ccd958c9"></span><details class="member"><summary><code>materialized_field_policies</code> MMLTK_REFLECT_FIELDS(BrowserRuntimeConfig)</summary><article id="s-bfca070abd5727c1" data-symbol-id="native-0b770b5163eacde3d1f46540ae445c9c"><h2><a href="#s-bfca070abd5727c1">mmltk::<wbr>entrypoints::<wbr>desktop::<wbr>materialized_field_policies</a></h2><pre class="signature"><code>MMLTK_REFLECT_FIELDS(<a href="/api/application/internal/browserruntimeconfig.html">BrowserRuntimeConfig</a>)</code></pre><h3>Registered type and macro</h3><ul><li><a href="/api/application/internal/browserruntimeconfig.html#s-ecfcba56ac5f15d0">BrowserRuntimeConfig</a></li><li><a href="/api/src/frameworks/reflection/reflected_field_policy.h.html#s-f7bb1423be3f4568">MMLTK_REFLECT_FIELDS</a></li></ul><p class="meta" data-pagefind-ignore>C++ · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/desktop/browser_runtime_options.h#L26">src/entrypoints/desktop/browser_runtime_options.h:26</a></p></article></details><div class="source-entry" id="s-3572d03c8533f1fc" data-pagefind-ignore><a href="/api/application/internal/browserpresentation.html#s-b1b956206e544a8f">mmltk::entrypoints::desktop::BrowserPresentation</a> <small>· type alias · line 28</small></div><span id="s-a8e803199d452d23"></span><details class="member"><summary><code>kBrowserExecutionOptions</code> Options accepted by the native desktop host after process-wide flags have been removed.</summary><article id="s-454122a5e25ec17a" data-symbol-id="native-bc5c8b4d8a81f06cbb0b8a4d904db95b"><h2><a href="#s-454122a5e25ec17a">mmltk::<wbr>entrypoints::<wbr>desktop::<wbr>kBrowserExecutionOptions</a></h2><p class="brief">Options accepted by the native desktop host after process-wide flags have been removed.</p><pre class="signature"><code>inline constexpr std::array kBrowserExecutionOptions{
+  MMLTK_CLI_NAMED(<a href="/api/application/internal/browserpresentation.html">BrowserPresentation</a>, cuda_device_index, "--device-id",
+                  "CUDA-visible visual device", "Execution", "--gpu"),
+  MMLTK_CLI_OPTION(<a href="/api/application/internal/browserpresentation.html">BrowserPresentation</a>, numa_node,
+                   "GPU-local NUMA node (-1 selects automatic locality)", "Execution"),
+  source_transfer_option&lt;<a href="/api/application/internal/browserruntimeconfig.html">BrowserRuntimeConfig</a>&gt;()};</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/desktop/browser_runtime_options.h#L31">src/entrypoints/desktop/browser_runtime_options.h:31</a></p></article></details><span id="s-00c9fef6e9f69f31"></span><details class="member"><summary><code>parse_browser_runtime_options</code> Parse the execution request or throw when an argument cannot be bound to a supported option.</summary><article id="s-f5a493e1651b94c1" data-symbol-id="native-c46a8d09d74220dc74e0a90af0e58eba"><h2><a href="#s-f5a493e1651b94c1">mmltk::<wbr>entrypoints::<wbr>desktop::<wbr>parse_browser_runtime_options</a></h2><p class="brief">Parse the execution request or throw when an argument cannot be bound to a supported option.</p><pre class="signature"><code>[[nodiscard]] inline <a href="/api/application/internal/browserruntimeconfig.html">BrowserRuntimeConfig</a> parse_browser_runtime_options(
+    std::span&lt;<span class="keyword">const</span> std::string_view&gt; arguments)</code></pre><h3>Parameters</h3><dl><dt data-argument="arguments"><code>std::span&lt;<span class="keyword">const</span> std::string_view&gt; arguments</code></dt></dl><h3>Returns</h3><code class="result"><a href="/api/application/internal/browserruntimeconfig.html">BrowserRuntimeConfig</a></code><p class="meta" data-pagefind-ignore>C++ · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/desktop/browser_runtime_options.h#L39">src/entrypoints/desktop/browser_runtime_options.h:39</a></p></article></details></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/desktop/browser_runtime_options.h">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FieldMaterializationInput · class · Shared infrastructure · MMLTK API</title>
+<meta name="description" content="Keep direct fields and base classes separate so the policy controls inheritance traversal.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/shared/internal/fieldmaterializationinput.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="FieldMaterializationInput · class · Shared infrastructure · MMLTK API">
+<meta property="og:description" content="Keep direct fields and base classes separate so the policy controls inheritance traversal.">
+<meta property="og:url" content="https://mmltk.github.io/api/shared/internal/fieldmaterializationinput.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FieldMaterializationInput · class · Shared infrastructure · MMLTK API">
+<meta name="twitter:description" content="Keep direct fields and base classes separate so the policy controls inheritance traversal.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/shared/internal/fieldmaterializationinput.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/shared/internal/fieldmaterializationinput.html#breadcrumbs"},"description":"Keep direct fields and base classes separate so the policy controls inheritance traversal.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/shared/internal/fieldmaterializationinput.html#article"},"name":"FieldMaterializationInput · class · Shared infrastructure · MMLTK API","url":"https://mmltk.github.io/api/shared/internal/fieldmaterializationinput.html"},{"@id":"https://mmltk.github.io/api/shared/internal/fieldmaterializationinput.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Keep direct fields and base classes separate so the policy controls inheritance traversal.","headline":"FieldMaterializationInput · class · Shared infrastructure","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/shared/internal/fieldmaterializationinput.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/shared/internal/fieldmaterializationinput.html"},{"@id":"https://mmltk.github.io/api/shared/internal/fieldmaterializationinput.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/shared/","name":"Shared infrastructure","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/shared/reflection/","name":"Reflection","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/shared/internal/fieldmaterializationinput.html","name":"FieldMaterializationInput","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><div class="topics"><a href="/api/shared/concurrency/">Concurrency</a><a href="/api/shared/reflection/" aria-current="location">Reflection</a><a href="/api/shared/serialization/">Serialization</a><a href="/api/shared/system-facilities/">System facilities</a></div><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/shared/">Shared infrastructure</a> / <a href="/api/shared/reflection/">Reflection</a> / FieldMaterializationInput<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">FieldMaterializationInput</h1><div class="kind" data-pagefind-meta="kind">C++ · class · Shared infrastructure · Implementation detail</div><article id="s-2fb409eb2662f3d3" data-symbol-id="native-7573ea325cc9a19bb11542deb3985ebb"><h2><a href="#s-2fb409eb2662f3d3">mmltk::<wbr>frameworks::<wbr>reflection::<wbr>detail::<wbr>FieldMaterializationInput</a></h2><p class="brief">Keep direct fields and base classes separate so the policy controls inheritance traversal.</p><pre class="signature"><code><span class="keyword">template</span> &lt;<span class="keyword">class</span> Owner&gt;
+  requires(!opaque_relation_storage_owner&lt;Owner&gt;())
+<span class="keyword">struct</span> FieldMaterializationInput <span class="keyword">final</span></code></pre><p class="meta" data-pagefind-ignore>C++ · record · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/reflection/include/mmltk/frameworks/reflection/materializer.h#L52">src/frameworks/reflection/include/mmltk/frameworks/reflection/materializer.h:52</a></p></article><h2 id="other-members">Other members</h2><details class="member"><summary><code>members</code> Nonstatic data members in declaration order, including private fields.</summary><article id="s-afe88ef5af212102" data-symbol-id="native-2dda9d04ea021569d1d8fe93f3834812"><h2><a href="#s-afe88ef5af212102">mmltk::<wbr>frameworks::<wbr>reflection::<wbr>detail::<wbr>FieldMaterializationInput::<wbr>members</a></h2><p class="brief">Nonstatic data members in declaration order, including private fields.</p><pre class="signature"><code>inline <span class="keyword">static</span> constexpr <span class="keyword">auto</span> members = std::define_static_array(
+      std::meta::nonstatic_data_members_of(^^Owner, std::meta::access_context::unchecked()));</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/reflection/include/mmltk/frameworks/reflection/materializer.h#L56">src/frameworks/reflection/include/mmltk/frameworks/reflection/materializer.h:56</a></p></article></details><details class="member"><summary><code>bases</code> Direct base specifiers for recovering base types and their order.</summary><article id="s-f26ce67dfe6d118a" data-symbol-id="native-075da720fe9dc6d0ad8d0ee450048d37"><h2><a href="#s-f26ce67dfe6d118a">mmltk::<wbr>frameworks::<wbr>reflection::<wbr>detail::<wbr>FieldMaterializationInput::<wbr>bases</a></h2><p class="brief">Direct base specifiers for recovering base types and their order.</p><pre class="signature"><code>inline <span class="keyword">static</span> constexpr <span class="keyword">auto</span> bases = std::define_static_array(
+      std::meta::bases_of(^^Owner, std::meta::access_context::unchecked()));</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/reflection/include/mmltk/frameworks/reflection/materializer.h#L59">src/frameworks/reflection/include/mmltk/frameworks/reflection/materializer.h:59</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/architecture.html">Handbook · Source guide</a></li><li><a href="/api/src/frameworks/reflection/include/mmltk/frameworks/reflection/materializer.h.html">src/frameworks/reflection/include/mmltk/frameworks/reflection/materializer.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-2fb409eb2662f3d3">Declaration</a><a href="#other-members">Other members</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

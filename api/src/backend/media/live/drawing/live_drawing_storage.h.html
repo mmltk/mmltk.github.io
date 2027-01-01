@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/backend/media/live/drawing/live_drawing_storage.h · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/backend/media/live/drawing/live_drawing_storage.h.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/backend/media/live/drawing/live_drawing_storage.h.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/backend/media/live/drawing/live_drawing_storage.h · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/backend/media/live/drawing/live_drawing_storage.h.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/backend/media/live/drawing/live_drawing_storage.h.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/backend/media/live/drawing/live_drawing_storage.h · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/backend/media/live/drawing/live_drawing_storage.h.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/backend/media/live/drawing/live_drawing_storage.h.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/backend/media/live/drawing/live_drawing_storage.h.html#breadcrumbs"},"description":"Declarations and implementations in src/backend/media/live/drawing/live_drawing_storage.h.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/backend/media/live/drawing/live_drawing_storage.h.html#article"},"name":"src/backend/media/live/drawing/live_drawing_storage.h · MMLTK API","url":"https://mmltk.github.io/api/src/backend/media/live/drawing/live_drawing_storage.h.html"},{"@id":"https://mmltk.github.io/api/src/backend/media/live/drawing/live_drawing_storage.h.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/backend/media/live/drawing/live_drawing_storage.h.","headline":"src/backend/media/live/drawing/live_drawing_storage.h","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/backend/media/live/drawing/live_drawing_storage.h.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/backend/media/live/drawing/live_drawing_storage.h.html"},{"@id":"https://mmltk.github.io/api/src/backend/media/live/drawing/live_drawing_storage.h.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/backend/media/","name":"src/backend/media","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/backend/media/live/drawing/live_drawing_storage.h.html","name":"live_drawing_storage.h","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/backend/media/">src/backend/media</a> / live_drawing_storage.h<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>live_drawing_storage.h</h1><div class="source-entry" id="s-0ac5d736d1ad8ebb" data-pagefind-ignore><a href="/api/live/livedrawingidentity.html#s-08887e5fecfb693d">mmltk::backend::media::live::LiveDrawingIdentity</a> <small>· struct · line 14</small></div><div class="source-entry" id="s-97614b9767bfa6dd" data-pagefind-ignore><a href="/api/live/livedrawingidentity.html#s-10361d27f080e70c">mmltk::backend::media::live::LiveDrawingIdentity::source</a> <small>· field · line 16</small></div><div class="source-entry" id="s-29fb3c54321f959c" data-pagefind-ignore><a href="/api/live/livedrawingidentity.html#s-7f70ff1ccea508c1">mmltk::backend::media::live::LiveDrawingIdentity::decisions</a> <small>· field · line 18</small></div><div class="source-entry" id="s-05d8e6255872a11a" data-pagefind-ignore><a href="/api/live/livedrawingidentity/samesource.html#s-5bafe61754dba03d">mmltk::backend::media::live::LiveDrawingIdentity::SameSource</a> <small>· function · line 20</small></div><div class="source-entry" id="s-fe70acf69ef23c8f" data-pagefind-ignore><a href="/api/live/livedrawingidentity/samedecisions.html#s-18aca36e428ad9c2">mmltk::backend::media::live::LiveDrawingIdentity::SameDecisions</a> <small>· function · line 23</small></div><div class="source-entry" id="s-bf61a9983ae11789" data-pagefind-ignore><a href="/api/live/livedrawingstorage.html#s-954aae53e9b33c62">mmltk::backend::media::live::LiveDrawingStorage</a> <small>· class · line 28</small></div><div class="source-entry" id="s-51f813caf8c01385" data-pagefind-ignore><a href="/api/live/livedrawingstorage/pinned.html#s-b63252eb8e7fb4c2">mmltk::backend::media::live::LiveDrawingStorage::Pinned</a> <small>· function · line 31</small></div><div class="source-entry" id="s-f4eb47f48078821d" data-pagefind-ignore><a href="/api/live/livedrawingstorage/fits.html#s-7ea8751a2ef6fff0">mmltk::backend::media::live::LiveDrawingStorage::Fits</a> <small>· function · line 33</small></div><div class="source-entry" id="s-2fa3063cd506ccc6" data-pagefind-ignore><a href="/api/live/livedrawingstorage/preparedevice.html#s-1af6883615ddbed2">mmltk::backend::media::live::LiveDrawingStorage::PrepareDevice</a> <small>· function · line 35</small></div><div class="source-entry" id="s-7665215330f632e1" data-pagefind-ignore><a href="/api/live/livedrawingstorage/host.html#s-53a616af283ec1ae">mmltk::backend::media::live::LiveDrawingStorage::Host</a> <small>· function · line 39</small></div><div class="source-entry" id="s-02a98f15af32f3ae" data-pagefind-ignore><a href="/api/live/livedrawingstorage/device.html#s-9bebb5a313fd1f0a">mmltk::backend::media::live::LiveDrawingStorage::Device</a> <small>· function · line 47</small></div><div class="source-entry" id="s-fa27c2792e12a47d" data-pagefind-ignore><a href="/api/live/livedrawingstorage/enqueue.html#s-94cfe3fdbd6725a0">mmltk::backend::media::live::LiveDrawingStorage::Enqueue</a> <small>· function · line 55</small></div><div class="source-entry" id="s-93fa438b0450f8b7" data-pagefind-ignore><a href="/api/live/livedrawingstorage/releasehost.html#s-109d03e9f467f42b">mmltk::backend::media::live::LiveDrawingStorage::ReleaseHost</a> <small>· function · line 57</small></div><div class="source-entry" id="s-26627d3ba25d7b93" data-pagefind-ignore><a href="/api/live/livedrawingstorage/releasedevice.html#s-018e016cfd755a53">mmltk::backend::media::live::LiveDrawingStorage::ReleaseDevice</a> <small>· function · line 59</small></div><div class="source-entry" id="s-c692ae9c2a1da297" data-pagefind-ignore><a href="/api/live/livedrawingstorage.html#s-cd8f5eed9a9f8795">mmltk::backend::media::live::LiveDrawingStorage::host_</a> <small>· field · line 63</small></div><div class="source-entry" id="s-6e951b3de09e8552" data-pagefind-ignore><a href="/api/live/livedrawingstorage.html#s-c81db4a640d57e90">mmltk::backend::media::live::LiveDrawingStorage::device_</a> <small>· field · line 65</small></div><div class="source-entry" id="s-7a46fa0dad08b309" data-pagefind-ignore><a href="/api/live/livedrawingstorage.html#s-60eb422c335e5788">mmltk::backend::media::live::LiveDrawingStorage::capacity_</a> <small>· field · line 67</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/live/drawing/live_drawing_storage.h">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

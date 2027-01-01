@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built-in benchmark datasets · MMLTK</title>
+<meta name="description" content="Choose a COCO or COCONut recipe, check validation membership, recover dropped masks and reuse downloaded sources across benchmark builds.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/benchmark-datasets.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Built-in benchmark datasets · MMLTK">
+<meta property="og:description" content="Choose a COCO or COCONut recipe, check validation membership, recover dropped masks and reuse downloaded sources across benchmark builds.">
+<meta property="og:url" content="https://mmltk.github.io/docs/benchmark-datasets.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Built-in benchmark datasets · MMLTK">
+<meta name="twitter:description" content="Choose a COCO or COCONut recipe, check validation membership, recover dropped masks and reuse downloaded sources across benchmark builds.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/benchmark-datasets.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/benchmark-datasets.html#breadcrumbs"},"description":"Choose a COCO or COCONut recipe, check validation membership, recover dropped masks and reuse downloaded sources across benchmark builds.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/benchmark-datasets.html#article"},"name":"Built-in benchmark datasets · MMLTK","url":"https://mmltk.github.io/docs/benchmark-datasets.html"},{"@id":"https://mmltk.github.io/docs/benchmark-datasets.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Data and training","description":"Choose a COCO or COCONut recipe, check validation membership, recover dropped masks and reuse downloaded sources across benchmark builds.","headline":"Built-in benchmark datasets","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/benchmark-datasets.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/benchmark-datasets.html"},{"@id":"https://mmltk.github.io/docs/benchmark-datasets.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/benchmark-datasets.html","name":"Benchmark datasets","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html" aria-current="page">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Benchmark datasets<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="built-in-benchmark-datasets">Built-in benchmark datasets</h1>
+<p>Choose a recipe in <a href="/docs/gui-interaction.html#dataset-compilation-controls">Dataset</a>
+or compile COCO mix from the CLI. Give <a href="/docs/commands.html#benchmark-cache-selection">the cache</a>
+and compiled output separate locations.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> rfdetr compile<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>compile-benchmark-dataset</span> 432 <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>output-dir</span> ./compiled<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>cache-dir</span> ./.cache/benchmark-dataset/v1</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> info<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>compiled</span> ./compiled/train.bin</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> info<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>compiled</span> ./compiled/val.bin</span>
+</span></code></pre>
+<p>Compare both counts with <code>benchmark_manifest.json</code>. Record the recipe,
+validation labels, recovery choice and <a href="/docs/datasets.html#resize-geometry">resize policy</a>
+when comparing training runs.</p>
+<h2 id="recipes-and-validation-membership">Recipes and validation membership</h2>
+<p>All recipes map foreground classes to COCO80. Pick validation membership
+before comparing metrics.</p>
+<table><thead><tr><th>Goal</th><th>Training</th><th>Validation</th></tr></thead><tbody>
+<tr><td>COCO 2017</td><td>Stock or COCONut masks on train2017, optional extras</td><td>Stock or relabeled val2017, independently selected</td></tr>
+<tr><td>COCO mix</td><td>COCO plus deterministic Objects365 v2 and Open Images v7 samples</td><td>Stock val2017</td></tr>
+<tr><td>Full COCONut</td><td>B, Large and unique XL extensions</td><td>Stock or relabeled val2017, or relabeled val2017 with the Objects365 extension</td></tr>
+</tbody></table>
+<p>With enhanced COCO training masks, <strong>COCO unlabeled</strong> selects B instead
+of S. <strong>Objects365</strong> adds Large and XL. Training extras leave validation
+unchanged. Large takes precedence over XL for a repeated image.
+Consult the <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/coconut/coconut_catalog.cpp">release catalog</a>
+for source files, sizes and integrity checks, and the
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/benchmark_custom_recipe.cpp">mix recipe</a>
+for sampling and class mapping.</p>
+<h2 id="native-import-and-provenance">Native import and provenance</h2>
+<pre><code><span class="text plain">archive → physical image ──┐
+                           ├─ match source, image, generation and geometry
+labels  → normalized rows ─┘       → select membership → publish split
+</span></code></pre>
+<p>The join uses physical identity. A row number or filename fragment can
+identify the wrong image. Keep original IDs, mask support, box, area, crowd
+and ignore decisions independent of the mapped class. Equal boxes can
+represent different objects. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/coconut/coconut_recipe.cpp">importer</a>
+excludes validation images from training.</p>
+<h3 id="rejections-and-incomplete-ordinals">Rejections and incomplete ordinals</h3>
+<p>A valid background requires evidence that the image has no foreground.
+Retain healthy labels when only some fail. If all required foreground fails,
+geometry disagrees or pixels remain unreadable, the sample is excluded.</p>
+<ul>
+<li>Check the manifest for current omissions and <code>incomplete_ordinal_images</code>.
+If an earlier source extent is unknown, later annotation positions are
+local to the known extent.</li>
+<li>Look for <code>failed.txt</code> at the nearest <code>.cache</code> ancestor or custom cache
+root. It appends rejection details across attempts. Match by release,
+member and image identity before drawing conclusions.</li>
+<li>Run the <a href="/docs/commands.html#benchmark-image-geometry">image diagnostic</a> to
+compare original labels, pixels and compiled geometry.</li>
+</ul>
+<h2 id="optional-dropped-mask-recovery">Optional dropped-mask recovery</h2>
+<p>Enable <strong>Recover missing masks</strong> and recompile to recover eligible COCO
+training or validation masks before resizing. This option is off by default.
+It requires the matching stock instances split. Unlabeled and Objects365
+images have no stock COCO recovery source.</p>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/coconut/annotations/coconut_mask_recovery.cpp">Recovery</a>
+targets declared foreground without support or a box. A boxed empty mask
+already has meaning. Within one category, crowd and ignore group, survivors
+must match distinct originals unambiguously and the remaining originals
+must fill the dropped slots exactly. Recovery retains segment identities
+and subtracts restored pixels from surviving masks to avoid double labeling.</p>
+<p>If optional originals are unavailable, check the warning and retry with the
+same cache. Selecting stock masks makes those originals required.</p>
+<h2 id="overlapping-acquisition-labels-and-pixels">Overlapping acquisition, labels, and pixels</h2>
+<p>Acquisition, normalization and image conversion overlap on a
+<a href="/docs/compile-execution.html#owners-and-ready-work">shared worker pool</a>. A completed
+pixel can wait for labels or a replacement claim. A failed source withdraws
+only dependent work. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/pipeline/benchmark_writer.cpp">writer</a>
+keeps the physical slot stable when a higher priority claim arrives.</p>
+<h2 id="persistent-cache-and-publication">Persistent cache and publication</h2>
+<p>Keep downloads, extracted images, normalized indexes and locks across
+retries. Keep source, cache, shards, staging and final output disjoint.
+Both splits need healthy samples. A failed or cancelled compile preserves
+previously published output. Review <a href="/docs/compile-execution.html#filesystem-publication">publication boundaries</a>
+before replacing a destination.</p>
+<h3 id="reuse-and-repair">Reuse and repair</h3>
+<ol>
+<li>Retry with the same cache. A valid normalized index can avoid reacquiring
+annotations. A valid image inventory can avoid archive traversal.</li>
+<li>If an image is missing, check the selected group's proof and the
+retained archive. The compiler verifies pinned inputs before replacement.
+A matching artifact can contain a locally unusable row.</li>
+<li>Allow bounded repair to finish. COCONut limits archive admissions to
+three. COCO mix can quarantine a member. Check the manifest for actual
+omissions. Address storage, permission and capacity failures before retrying.</li>
+</ol>
+<h3 id="generation-and-reader-lifetime">Generation and reader lifetime</h3>
+<p>Readers keep the bytes of their admitted generation through completion.
+Repair settles affected borrowers and invalidates dependent proofs before
+reuse. Leave locks and staged files to the owner. Replacing an archive
+manually while it is open can separate labels from their image generation.</p>
+<h3 id="recovery-derived-annotation-caches">Recovery-derived annotation caches</h3>
+<p>A recovery result binds its base inputs, physical namespace, policy and
+stock annotation identity. Changing a dependency selects a fresh derived
+index. Base images and valid original indexes remain reusable.</p>
+<h2 id="reading-compilation-progress">Reading compilation progress</h2>
+<table><thead><tr><th>Track</th><th>Read it as</th></tr></thead><tbody>
+<tr><td>Acquisition</td><td>Bytes transferred or admitted from cache. Directory sources skip acquisition.</td></tr>
+<tr><td>Labels and masks</td><td>Import or sampling work for a recipe, prepared images for a Directory source</td></tr>
+<tr><td>Pixels</td><td>Completed image slots across the requested splits</td></tr>
+</tbody></table>
+<p>Totals stay unknown while any contributing extent is unresolved. Repair
+can withdraw completed work. If one track stands still, check the others,
+then inspect <a href="/docs/logging.html#benchmark-compilation-traces">compilation traces</a>
+for resource waits or <a href="/docs/compile-execution.html#file-preparation-and-settlement">final synchronization</a>.</p>
+<h2 id="cache-formats-and-capacity">Cache formats and capacity</h2>
+<p>Budget for downloads, expanded images, annotation indexes, intermediate
+writes and final <a href="/docs/datasets.html#compiled-binary-format">compiled storage</a>.
+RGB alone takes <code>12 × width × height</code> bytes per compiled image before
+alignment. Include the previous generation during replacement. Treat
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/benchmark/annotations/benchmark_annotations.cpp">normalized records</a>
+and <a href="/api/src/backend/data/benchmark/coconut/inventory/coconut_inventory.h.html">inventory proofs</a>
+as compiler-owned data. Rebuild incompatible entries from admitted inputs.</p>
+</div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/benchmark-datasets.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#recipes-and-validation-membership">Recipes and validation membership</a><a href="#native-import-and-provenance">Native import and provenance</a><small><a href="#rejections-and-incomplete-ordinals">Rejections and incomplete ordinals</a></small><a href="#optional-dropped-mask-recovery">Optional dropped-mask recovery</a><a href="#overlapping-acquisition-labels-and-pixels">Overlapping acquisition, labels, and pixels</a><a href="#persistent-cache-and-publication">Persistent cache and publication</a><small><a href="#reuse-and-repair">Reuse and repair</a></small><small><a href="#generation-and-reader-lifetime">Generation and reader lifetime</a></small><small><a href="#recovery-derived-annotation-caches">Recovery-derived annotation caches</a></small><a href="#reading-compilation-progress">Reading compilation progress</a><a href="#cache-formats-and-capacity">Cache formats and capacity</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

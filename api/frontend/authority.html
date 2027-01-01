@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authority · enum · Browser and frontend · MMLTK API</title>
+<meta name="description" content="Scope supplying the value of a declared input.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/frontend/authority.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Authority · enum · Browser and frontend · MMLTK API">
+<meta property="og:description" content="Scope supplying the value of a declared input.">
+<meta property="og:url" content="https://mmltk.github.io/api/frontend/authority.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Authority · enum · Browser and frontend · MMLTK API">
+<meta name="twitter:description" content="Scope supplying the value of a declared input.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/frontend/authority.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/frontend/authority.html#breadcrumbs"},"description":"Scope supplying the value of a declared input.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/frontend/authority.html#article"},"name":"Authority · enum · Browser and frontend · MMLTK API","url":"https://mmltk.github.io/api/frontend/authority.html"},{"@id":"https://mmltk.github.io/api/frontend/authority.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Scope supplying the value of a declared input.","headline":"Authority · enum · Browser and frontend","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/frontend/authority.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/frontend/authority.html"},{"@id":"https://mmltk.github.io/api/frontend/authority.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/","name":"Browser and frontend","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/studio/","name":"Studio","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/frontend/authority.html","name":"Authority","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><div class="topics"><a href="/api/frontend/protocol/">Protocol</a><a href="/api/frontend/views/">Views</a><a href="/api/frontend/live-controls/">Live controls</a><a href="/api/frontend/dataset-views/">Dataset views</a><a href="/api/frontend/workflow-views/">Workflow views</a><a href="/api/frontend/shared-controls/">Shared controls</a><a href="/api/frontend/workspace-state/">Workspace state</a><a href="/api/frontend/inspection-and-automation/">Inspection and automation</a><a href="/api/frontend/studio/" aria-current="location">Studio</a><a href="/api/frontend/application-state/">Application state</a></div><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/frontend/">Browser and frontend</a> / <a href="/api/frontend/studio/">Studio</a> / Authority<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">Authority</h1><div class="kind" data-pagefind-meta="kind">Rust · enum · Browser and frontend</div><article id="s-b30ec90db293a1f2" data-symbol-id="source-52c9322b96179d620bc7945839ad071b"><h2><a href="#s-b30ec90db293a1f2">src/frontend/iced/studio-compiler/src/parser.rs::<wbr>Authority</a></h2><p class="brief">Scope supplying the value of a declared input.</p><pre class="signature"><code><span class="keyword">pub</span> <span class="keyword">enum</span> Authority</code></pre><p class="meta" data-pagefind-ignore>Rust · enum · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/studio-compiler/src/parser.rs#L141">src/frontend/iced/studio-compiler/src/parser.rs:141</a></p></article><h2 id="values">Values</h2><details class="member"><summary><code>Workflow</code> Read from the active workflow.</summary><article id="s-8553a03fe4940ed3" data-symbol-id="source-39e97938ae1794545fa6b17293636db3"><h2><a href="#s-8553a03fe4940ed3">src/frontend/iced/studio-compiler/src/parser.rs::<wbr>Authority::<wbr>Workflow</a></h2><p class="brief">Read from the active workflow.</p><pre class="signature"><code><a href="/api/frontend/workflow.html">Workflow</a></code></pre><p class="meta" data-pagefind-ignore>Rust · variant · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/studio-compiler/src/parser.rs#L143">src/frontend/iced/studio-compiler/src/parser.rs:143</a></p></article></details><details class="member"><summary><code>Page</code> Resolve the input against the current page.</summary><article id="s-6144955c30bfe227" data-symbol-id="source-707c1b9506dfa20fc6d90bc317b602e6"><h2><a href="#s-6144955c30bfe227">src/frontend/iced/studio-compiler/src/parser.rs::<wbr>Authority::<wbr>Page</a></h2><p class="brief">Resolve the input against the current page.</p><pre class="signature"><code>Page</code></pre><p class="meta" data-pagefind-ignore>Rust · variant · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/studio-compiler/src/parser.rs#L145">src/frontend/iced/studio-compiler/src/parser.rs:145</a></p></article></details><details class="member"><summary><code>Global</code> Use an application-wide input shared across pages.</summary><article id="s-3f35394f72dc0243" data-symbol-id="source-b6648923986b3d14df2dbf345df7e127"><h2><a href="#s-3f35394f72dc0243">src/frontend/iced/studio-compiler/src/parser.rs::<wbr>Authority::<wbr>Global</a></h2><p class="brief">Use an application-wide input shared across pages.</p><pre class="signature"><code><a href="/api/frontend/global.html">Global</a></code></pre><p class="meta" data-pagefind-ignore>Rust · variant · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/studio-compiler/src/parser.rs#L147">src/frontend/iced/studio-compiler/src/parser.rs:147</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/application-wire.html">Handbook · Application protocol</a></li><li><a href="/api/src/frontend/iced/studio-compiler/src/parser.rs.html">src/frontend/iced/studio-compiler/src/parser.rs</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-b30ec90db293a1f2">Declaration</a><a href="#values">Values</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

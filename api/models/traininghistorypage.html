@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrainingHistoryPage · struct · Models · MMLTK API</title>
+<meta name="description" content="Returns complete training records and a continuation position.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/models/traininghistorypage.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="TrainingHistoryPage · struct · Models · MMLTK API">
+<meta property="og:description" content="Returns complete training records and a continuation position.">
+<meta property="og:url" content="https://mmltk.github.io/api/models/traininghistorypage.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TrainingHistoryPage · struct · Models · MMLTK API">
+<meta name="twitter:description" content="Returns complete training records and a continuation position.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/models/traininghistorypage.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/models/traininghistorypage.html#breadcrumbs"},"description":"Returns complete training records and a continuation position.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/models/traininghistorypage.html#article"},"name":"TrainingHistoryPage · struct · Models · MMLTK API","url":"https://mmltk.github.io/api/models/traininghistorypage.html"},{"@id":"https://mmltk.github.io/api/models/traininghistorypage.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Returns complete training records and a continuation position.","headline":"TrainingHistoryPage · struct · Models","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/models/traininghistorypage.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/models/traininghistorypage.html"},{"@id":"https://mmltk.github.io/api/models/traininghistorypage.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/","name":"Models","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/configuration-and-presets/","name":"Configuration and presets","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/traininghistorypage.html","name":"TrainingHistoryPage","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><div class="topics"><a href="/api/models/selection/">Selection</a><a href="/api/models/rf-detr/">RF-DETR</a><a href="/api/models/configuration-and-presets/" aria-current="location">Configuration and presets</a><a href="/api/models/checkpoints-and-weights/">Checkpoints and weights</a><a href="/api/models/neural-network-layers/">Neural network layers</a></div><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/models/">Models</a> / <a href="/api/models/configuration-and-presets/">Configuration and presets</a> / TrainingHistoryPage<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">TrainingHistoryPage</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Models</div><article id="s-fa42a7c71851550e" data-symbol-id="native-e00a57a38c3b83907824966ba2be587e"><h2><a href="#s-fa42a7c71851550e">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>TrainingHistoryPage</a></h2><p class="brief">Returns complete training records and a continuation position.</p><pre class="signature"><code><span class="keyword">struct</span> TrainingHistoryPage <span class="keyword">final</span></code></pre><p class="meta" data-pagefind-ignore>C++ · record · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/contract/training_metrics.h#L623">src/backend/models/rfdetr/contract/training_metrics.h:623</a></p></article><h2 id="fields">Fields</h2><details class="member"><summary><code>generation</code> Directory generation against which this page was read.</summary><article id="s-97b42c6c6fb9f603" data-symbol-id="native-3d733740b03cde19a01be14ff70e7340"><h2><a href="#s-97b42c6c6fb9f603">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>TrainingHistoryPage::<wbr>generation</a></h2><p class="brief">Directory generation against which this page was read.</p><pre class="signature"><code>std::uint64_t generation = 0;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/contract/training_metrics.h#L625">src/backend/models/rfdetr/contract/training_metrics.h:625</a></p></article></details><details class="member"><summary><code>next_cursor</code> Byte position immediately after the last consumed history line.</summary><article id="s-5ce721e649110c73" data-symbol-id="native-5c91cf7eb0fb255ff03b90ddffa18b2a"><h2><a href="#s-5ce721e649110c73">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>TrainingHistoryPage::<wbr>next_cursor</a></h2><p class="brief">Byte position immediately after the last consumed history line.</p><pre class="signature"><code>std::uint64_t next_cursor = 0;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/contract/training_metrics.h#L627">src/backend/models/rfdetr/contract/training_metrics.h:627</a></p></article></details><details class="member"><summary><code>more</code> Additional history can be requested using the returned cursor.</summary><article id="s-88e6226a41dec8e0" data-symbol-id="native-5a4a202f86d6d2d4cae3182304f09510"><h2><a href="#s-88e6226a41dec8e0">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>TrainingHistoryPage::<wbr>more</a></h2><p class="brief">Additional history can be requested using the returned cursor.</p><pre class="signature"><code><span class="keyword">bool</span> more = false;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/contract/training_metrics.h#L629">src/backend/models/rfdetr/contract/training_metrics.h:629</a></p></article></details><details class="member"><summary><code>records</code> Up to 32 decoded entries in persisted order.</summary><article id="s-de7bd0b566356b14" data-symbol-id="native-e459ba7a1f6a0fbe0c56cefdbe9d24e6"><h2><a href="#s-de7bd0b566356b14">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>TrainingHistoryPage::<wbr>records</a></h2><p class="brief">Up to 32 decoded entries in persisted order.</p><pre class="signature"><code>MMLTK_MAX_ITEMS(kTrainingHistoryPageSize) std::vector&lt;<a href="/api/models/trainingrecord.html">TrainingRecord</a>&gt; records;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/contract/training_metrics.h#L631">src/backend/models/rfdetr/contract/training_metrics.h:631</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/rfdetr-workflows.html">Handbook · RF-DETR workflows</a></li><li><a href="/api/src/backend/models/rfdetr/contract/training_metrics.h.html">src/backend/models/rfdetr/contract/training_metrics.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-fa42a7c71851550e">Declaration</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/frontend/iced/src/view/annotation/timeline.rs · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/frontend/iced/src/view/annotation/timeline.rs.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/frontend/iced/src/view/annotation/timeline.rs.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/frontend/iced/src/view/annotation/timeline.rs · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/frontend/iced/src/view/annotation/timeline.rs.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/frontend/iced/src/view/annotation/timeline.rs.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/frontend/iced/src/view/annotation/timeline.rs · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/frontend/iced/src/view/annotation/timeline.rs.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/view/annotation/timeline.rs.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/view/annotation/timeline.rs.html#breadcrumbs"},"description":"Declarations and implementations in src/frontend/iced/src/view/annotation/timeline.rs.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/view/annotation/timeline.rs.html#article"},"name":"src/frontend/iced/src/view/annotation/timeline.rs · MMLTK API","url":"https://mmltk.github.io/api/src/frontend/iced/src/view/annotation/timeline.rs.html"},{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/view/annotation/timeline.rs.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/frontend/iced/src/view/annotation/timeline.rs.","headline":"src/frontend/iced/src/view/annotation/timeline.rs","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/view/annotation/timeline.rs.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/frontend/iced/src/view/annotation/timeline.rs.html"},{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/view/annotation/timeline.rs.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/frontend/iced/","name":"src/frontend/iced","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/frontend/iced/src/view/annotation/timeline.rs.html","name":"timeline.rs","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/frontend/iced/">src/frontend/iced</a> / timeline.rs<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>timeline.rs</h1><div class="source-entry" id="s-5eead0ee51835941" data-pagefind-ignore><a href="/api/frontend/annotationtimeline.html#s-2d4691e889167227">src/frontend/iced/src/view/annotation/timeline.rs::AnnotationTimeline</a> <small>· struct · line 6</small></div><div class="source-entry" id="s-266260ed72239e99" data-pagefind-ignore><a href="/api/frontend/annotationtimeline.html#s-8e394a5d2a380c65">src/frontend/iced/src/view/annotation/timeline.rs::AnnotationTimeline::state</a> <small>· field · line 8</small></div><div class="source-entry" id="s-b7c3089515d2fe88" data-pagefind-ignore><a href="/api/frontend/annotationtimeline.html#s-5705555ef43ef6ad">src/frontend/iced/src/view/annotation/timeline.rs::AnnotationTimeline::available</a> <small>· field · line 10</small></div><div class="source-entry" id="s-8bbff6111a1a7eca" data-pagefind-ignore><a href="/api/frontend/annotationtimeline.html#s-e4c719f06e2bb5f3">src/frontend/iced/src/view/annotation/timeline.rs::impl crate::studio::Page for AnnotationTimeline&lt;'_&gt;::FEATURE</a> <small>· assoc_const · line 15</small></div><div class="source-entry" id="s-84c26aff1bf50ff2" data-pagefind-ignore><a href="/api/frontend/timelineaction.html#s-dd0a02502937314f">src/frontend/iced/src/view/annotation/timeline.rs::TimelineAction</a> <small>· struct · line 19</small></div><div class="source-entry" id="s-b7d9cbb930f31a17" data-pagefind-ignore><a href="/api/frontend/timelineaction.html#s-999e95954499cb6b">src/frontend/iced/src/view/annotation/timeline.rs::TimelineAction::id</a> <small>· field · line 21</small></div><div class="source-entry" id="s-338114b23af271fa" data-pagefind-ignore><a href="/api/frontend/timelineaction.html#s-5159afc2de2da19e">src/frontend/iced/src/view/annotation/timeline.rs::TimelineAction::action</a> <small>· field · line 23</small></div><div class="source-entry" id="s-38a1bb1c78c88a34" data-pagefind-ignore><a href="/api/frontend/annotationtimeline/iter.html#s-c372ec2a9d5e56d0">src/frontend/iced/src/view/annotation/timeline.rs::impl AnnotationTimeline&lt;'_&gt;::iter</a> <small>· function · line 28</small></div><div class="source-entry" id="s-b07370fa3807563f" data-pagefind-ignore><a href="/api/frontend/message-s-4f46769bdf48aac9.html#s-66b555f343cdfb1d">src/frontend/iced/src/view/annotation/timeline.rs::Message</a> <small>· enum · line 41</small></div><div class="source-entry" id="s-4a2fe78d57f953c2" data-pagefind-ignore><a href="/api/frontend/message-s-4f46769bdf48aac9.html#s-cfc4af9a5b51d983">src/frontend/iced/src/view/annotation/timeline.rs::Message::Action</a> <small>· value · line 43</small></div><div class="source-entry" id="s-22cff30d7674e325" data-pagefind-ignore><a href="/api/frontend/message-s-4f46769bdf48aac9.html#s-98cc154ee9ff12df">src/frontend/iced/src/view/annotation/timeline.rs::Message::Action::0</a> <small>· field · line 45</small></div><div class="source-entry" id="s-209ce963a6ef4a60" data-pagefind-ignore><a href="/api/frontend/internal/outcome-s-2b93ece6b085059e.html#s-5e0a80685eff0d3d">src/frontend/iced/src/view/annotation/timeline.rs::Outcome</a> <small>· enum · line 51</small></div><div class="source-entry" id="s-9f2b8292de14f94d" data-pagefind-ignore><a href="/api/frontend/internal/outcome-s-2b93ece6b085059e.html#s-bec378b7558737c4">src/frontend/iced/src/view/annotation/timeline.rs::Outcome::EditRequested</a> <small>· value · line 53</small></div><div class="source-entry" id="s-2ef04d47bb0b2008" data-pagefind-ignore><a href="/api/frontend/internal/outcome-s-2b93ece6b085059e.html#s-7aa8185eeb79adc2">src/frontend/iced/src/view/annotation/timeline.rs::Outcome::EditRequested::0</a> <small>· field · line 55</small></div><div class="source-entry" id="s-b8ca61071d8e348b" data-pagefind-ignore><a href="/api/frontend/internal/component-s-9edcd1ea6a3bc365.html#s-458084783371ac2a">src/frontend/iced/src/view/annotation/timeline.rs::Component</a> <small>· struct · line 61</small></div><div class="source-entry" id="s-d212857db9ba99f1" data-pagefind-ignore><a href="/api/frontend/internal/component-s-9edcd1ea6a3bc365.html#s-d284222d3e3817f8">src/frontend/iced/src/view/annotation/timeline.rs::impl Component::update</a> <small>· function · line 65</small></div><div class="source-entry" id="s-8f48dc5557745af4" data-pagefind-ignore><a href="/api/frontend/internal/component-s-9edcd1ea6a3bc365.html#s-eeeaa53f47c80627">src/frontend/iced/src/view/annotation/timeline.rs::impl Component::view</a> <small>· function · line 78</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/annotation/timeline.rs">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

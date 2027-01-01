@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop controls and presentation · MMLTK</title>
+<meta name="description" content="Choose a workspace layout, configure training, read the dashboard, edit capture regions and inspect predictions in the MMLTK desktop.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/gui-interaction.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Desktop controls and presentation · MMLTK">
+<meta property="og:description" content="Choose a workspace layout, configure training, read the dashboard, edit capture regions and inspect predictions in the MMLTK desktop.">
+<meta property="og:url" content="https://mmltk.github.io/docs/gui-interaction.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Desktop controls and presentation · MMLTK">
+<meta name="twitter:description" content="Choose a workspace layout, configure training, read the dashboard, edit capture regions and inspect predictions in the MMLTK desktop.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/gui-interaction.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/gui-interaction.html#breadcrumbs"},"description":"Choose a workspace layout, configure training, read the dashboard, edit capture regions and inspect predictions in the MMLTK desktop.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/gui-interaction.html#article"},"name":"Desktop controls and presentation · MMLTK","url":"https://mmltk.github.io/docs/gui-interaction.html"},{"@id":"https://mmltk.github.io/docs/gui-interaction.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Workspaces","description":"Choose a workspace layout, configure training, read the dashboard, edit capture regions and inspect predictions in the MMLTK desktop.","headline":"Desktop controls and presentation","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/gui-interaction.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/gui-interaction.html"},{"@id":"https://mmltk.github.io/docs/gui-interaction.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/gui-interaction.html","name":"Desktop controls","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html" aria-current="page">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Desktop controls<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="desktop-controls-and-presentation">Desktop controls and presentation</h1>
+<p>Use the <a href="/docs/layout.html">workspace atlas</a> to locate a pane and
+<a href="/docs/gui-inspection.html">GUI inspection</a> to check a running workspace. For
+the training and deployment choices behind the controls, see
+<a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a>.</p>
+<h2 id="workflow-layout-and-navigation">Workflow layout and navigation</h2>
+<p>Open <strong>Settings → Workspace layout</strong>. Choose Dock for persistent setup,
+Sheet for a navigation rail or Stage for a larger work area with a Setup
+drawer. All seven destinations remain available. Layout and theme save
+independently. Check the footer for the save outcome before closing.</p>
+<p><a href="/api/src/controller/contracts/workflow/view_state.h.html">UI scale</a> changes the
+logical space available to every pane. Release the slider or enter a
+percentage to apply it. At narrow widths scroll the body horizontally.
+On Live and Annotate scroll the side panes while keeping the canvas in
+view. In Stage close Setup to return input to the work area.</p>
+<h3 id="file-and-folder-selection">File and folder selection</h3>
+<p>Use <strong>Location → Go</strong>, breadcrumbs or a folder row to navigate within
+the mounted launch scope. <strong>Show hidden</strong> includes dotfiles. Page through
+long directories with <strong>Previous</strong> and <strong>Next</strong>.</p>
+<ul>
+<li>For a file, select a row or enter its name. Confirm <strong>Replace</strong> when saving
+over an existing file.</li>
+<li>For a folder, leave the path blank to select the current directory.
+<strong>New folder → Create</strong> opens the new child.</li>
+<li>Escape or <strong>Cancel</strong> leaves the original selection intact. For a rejected
+path, check access and <a href="/docs/application-wire.html#file-dialog-observations">picker scope</a>.</li>
+</ul>
+<h2 id="training-validation-and-prediction">Training, validation, and prediction</h2>
+<ol>
+<li>Choose a task and preset or load an artifact. Select the dataset or
+prediction source.</li>
+<li>Set <strong>Output</strong> and <strong>Compute</strong> in the inspector. Check the destination
+before starting. Validate and Predict retain the saving choices made
+at Start even if the viewer changes later.</li>
+<li>Start once. Settings may need to settle and weights may need preparation
+before work begins. Check the current operation and <a href="#session-status">Status</a>
+if an action stays unavailable.</li>
+</ol>
+<h3 id="learning-profiles-in-setup">Learning profiles in Setup</h3>
+<p>Choose a <a href="/docs/rfdetr-workflows.html#learning-profiles">learning profile</a> to pair
+ordered classes with a preset and native crop size. Check the restored
+checkpoint and saved history. Profile selection leaves training idle.</p>
+<h3 id="training-and-validation-progress">Training and validation progress</h3>
+<p>Read the active pass alongside the selected run. The progress display
+can advance while charts show a saved run. During evaluation, compare the
+pass purpose and selected weights before interpreting a metric change.
+A missing evaluation produces a gap in the chart.</p>
+<h3 id="scratch-and-continuation-controls">Scratch and continuation controls</h3>
+<table><thead><tr><th>Goal</th><th>Choose</th></tr></thead><tbody>
+<tr><td>Begin a new training trajectory</td><td>Scratch, then choose the initialization policy</td></tr>
+<tr><td>Bring weights into a different run</td><td>Transfer and check the class mapping</td></tr>
+<tr><td>Continue the same optimizer and session</td><td>Resume and confirm the complete session selected by inspection</td></tr>
+</tbody></table>
+<p>Selecting weights from a saved run can offer Resume from its latest
+complete session. Check the continuation source before starting.
+<a href="/docs/model-merging.html">Checkpoint selection</a></p>
+<h3 id="lane-and-recipe-controls">Lane and recipe controls</h3>
+<p>Choose whether lanes share gradients or train independent models. Set
+global batch, accumulation and worker placement. Compare the effective
+batch per update with images per session round. A change in admitted
+physical capacity need not change the logical update.</p>
+<p>Use <strong>Recipe scope</strong> for global defaults or a particular model. Existing
+overrides can survive an optimizer switch. <strong>Use optimizer defaults</strong>
+resets overrides within that scope. Check <a href="/docs/rfdetr-training.html">training semantics</a>
+before changing merge cadence, sampling or supervision.</p>
+<h3 id="augmentation-controls">Augmentation controls</h3>
+<p>Open <strong>Data sampling and augmentation</strong>. Check the GPU augmentation switch,
+the final epochs without augmentation and each effect's probability and
+strength interval. A zero probability disables the effect. Turning off
+the group keeps the individual settings for later.</p>
+<h3 id="precision-selection">Precision selection</h3>
+<p>For native execution choose a supported precision in Compute. Training
+validation uses the training choice. A supplied engine constrains execution.
+When preparing a new graph choose precision in Deployment. Mixed INT8/FP16
+also needs calibration input. To deploy desktop training results, open
+the selected weights in <a href="/docs/rfdetr-workflows.html#deployment-precision">Export</a>.</p>
+<h3 id="gpu-selection">GPU selection</h3>
+<p>Train uses the order in which devices were added as rank order. Retain
+at least one device. Validate, Predict, Export and Live each select one.
+If a saved GPU appears unavailable, check the current inventory and
+choose an available device before starting.
+<a href="/api/src/frontend/iced/src/view/workflow/gpu.rs.html">Device controls</a></p>
+<h3 id="dataset-compilation-controls">Dataset compilation controls</h3>
+<p>Check the compiled path first. To build a split, open <strong>Compile dataset</strong>,
+choose the source, destination, dimensions and storage, then verify split
+membership and overwrite policy. Check <a href="/docs/benchmark-datasets.html">benchmark choices</a>
+for optional sources and mask recovery. Wait for publication before
+opening the new <a href="/docs/datasets.html">compiled dataset</a>.</p>
+<h2 id="system-info">System Info</h2>
+<p>Open <strong>System Info</strong> to compare available devices, memory and transfer
+capabilities with the route actually admitted at Start. A capability
+alone cannot prove that a particular frame used it. Check <strong>Status</strong> for
+a downgrade and use the <a href="/docs/gpu-dma.html">DMA guide</a> before requesting host
+changes.</p>
+<h2 id="live-capture-and-analysis">Live capture and analysis</h2>
+<p>Choose the GPU and source before <strong>Start Live</strong>. For Screen authorize
+one monitor. For Video choose an available camera. For Phone follow
+<a href="/docs/phone-camera.html">pairing</a>. Start with a raw preview to verify the source
+and framing, then enable a model. Stop before changing the capture device
+or GPU.</p>
+<h3 id="models-and-crops">Models and crops</h3>
+<ol>
+<li>Use <strong>Add model</strong> to prepare up to four slots on the capture GPU.
+Choose the artifact, engine and confidence for each active slot.</li>
+<li>Open the crop editor. Inference pauses while the full input stays visible.
+Assign a slot and optional class filter to each region. Crops using the
+same slot need disjoint interiors. Different slots may overlap.</li>
+<li>Apply a valid layout or cancel to retain the previous mapping. Applying
+an empty layout restores full-source processing. If a saved crop no longer
+fits, correct its position and size before applying it.</li>
+</ol>
+<p>See <a href="/docs/live-samples.html">sample collection</a> for a multi-crop setup, class
+rules, mask assists and clean training output.</p>
+<h3 id="run-and-inspect-models">Run and inspect models</h3>
+<p>Watch raw capture while a model prepares. A failed slot leaves its regions
+without inference. Other ready slots can continue, but automatic collection
+needs a complete analysis. Compare engine and precision with the requested
+artifact before changing thresholds.</p>
+<h3 id="stitching-and-tracking">Stitching and tracking</h3>
+<p>Live rejoins detections in source coordinates and suppresses duplicates.
+Enable tracking to follow identities across crop boundaries. Smoothing
+changes displayed geometry. Inspect original observations when deciding
+which samples to keep.</p>
+<h3 id="edit-while-capturing">Edit while capturing</h3>
+<p>Adjust confidence or an assist layer, then release the slider or apply the
+edit. A pending pixel selection needs the exact displayed image. If it
+expires, select again. Use Retry or Cancel on failed delivery. Check the
+active class and scope if a layer preview disappears.</p>
+<h3 id="frame-pacing">Frame pacing</h3>
+<p>Enable <strong>Smooth boxes and masks</strong>, choose at least two smoothing frames,
+then select <strong>Frame pace to annotations</strong>. Live gradually adds delay to
+align the image with centered observations while smoothed detections
+remain visible. Compare annotation delay with total display age.</p>
+<h3 id="hold-and-annotate">Hold and annotate</h3>
+<p><strong>Hold frame</strong> keeps the drawn result. <strong>Hold next</strong> waits for the next
+analysis. Capture continues. On a held frame, choose <strong>Annotate</strong> to edit
+the visible objects and masks. While following an analyzed stream, choose
+<strong>Hold and annotate</strong> to open the next eligible analysis.</p>
+<p>Use <strong>Refine</strong> for a training selection whose proposal
+decisions must survive editing. Save the reviewed revision explicitly.</p>
+<h3 id="review-the-last-frame">Review the last frame</h3>
+<p><strong>Stop Live</strong> clears the viewer. If Live retained a processed frame, choose
+<strong>Show last frame</strong> to inspect, annotate or upscale it. <strong>Hide frame</strong> or
+leaving Live ends review. A new capture waits for its own images.</p>
+<h3 id="reading-live-ttd">Reading Live TTD</h3>
+<p>Open <strong>Frame timing</strong> in the inspector. Clear <strong>2s update</strong> for the latest
+completed measurements. Use the <a href="/api/src/frontend/iced/src/view/live/performance.rs.html">timing view</a>
+to distinguish unavailable, estimated and confirmed times.</p>
+<pre><code><span class="text plain">usable arrival → detector starts → last crop finishes → product → screen
+               preparation       inference             post      display
+</span></code></pre>
+<p>Compare source interval with the elapsed time at each stage. A negative
+budget means that stage finished after the next expected arrival. Concurrent
+crops share the first-to-last detector interval. <strong>Display frames behind</strong>
+counts newer arrivals. <strong>Source to display</strong> includes intentional pacing.
+Check <a href="/docs/gpu-execution.html">GPU execution</a> before attributing display age
+to inference.</p>
+<h2 id="session-status">Session Status</h2>
+<p>Open <strong>Status</strong> even over a dialog. Check the source, operation and latest
+detail. Copy the message and verify the clipboard outcome. The warning
+and error history is bounded, in memory and survives a transport reconnect.
+Use <a href="/docs/logging.html">logs</a> for durable evidence.</p>
+<h3 id="browser-recovery">Browser recovery</h3>
+<p>If the canvas fails, use the browser's recovery page. Reconnecting installs
+current native snapshots. A replacement browser can lose local drafts
+while native operations and committed documents continue. Verify the
+operation before submitting it again.</p>
+<h2 id="shared-form-expansion-and-dividers">Shared form expansion and dividers</h2>
+<p>Expand a section before looking for its fields. At narrow widths, check
+the pane scroller and wrapping before changing application scale.
+<a href="/docs/studio-css.html#responsive-forms">Responsive forms</a></p>
+<h2 id="compact-operational-text">Compact operational text</h2>
+<p>Enable tooltips to read shortened values. Use the underlying path or
+full selection when comparing two similar display names.</p>
+<h2 id="shared-primary-actions">Shared primary actions</h2>
+<p>Dock keeps the main action below setup. Sheet and Stage put it in the
+command row. Wait for acceptance or cancellation before starting again.
+A stop request can arrive before workers and writers finish.</p>
+<h2 id="validation-workspace-and-shared-viewer">Validation workspace and shared viewer</h2>
+<p>Compare results with retained samples. Toggle Ground truth and Detections
+separately, then choose labels, boxes, masks or skeletons. A layer retains
+its choices when hidden. Annotation import uses the sample's ground truth.</p>
+<h3 id="display-confidence">Display confidence</h3>
+<p>Adjust <strong>Display confidence (preview only)</strong> to change the visible
+detections. Lowering it can reveal retained predictions without rerunning
+inference. Metrics, reports and ground truth stay unchanged.</p>
+<h2 id="original-view-and-annotation-import">Original view and annotation import</h2>
+<p>Use Fit for the full image and Original to inspect source detail. Open
+the displayed sample in Annotation and check geometry before editing.
+Derived display sizes and zoom must preserve the source mapping.</p>
+<h2 id="training-dashboard">Training dashboard</h2>
+<p>Select a live or saved source and choose charts under <strong>Plots</strong>. A waiting
+tile has no measurement yet. If the panel is empty, check that a chart
+is selected and the chosen run has history.</p>
+<h3 id="reading-and-navigating-the-plots">Reading and navigating the plots</h3>
+<ul>
+<li>Click a title to expand its tile. Click again or use <strong>Back to charts</strong>.</li>
+<li>Open <strong>Legend</strong> to toggle curves. Hover or click to inspect a point.
+Escape clears picks.</li>
+<li>Drag to pan, right-drag to zoom and double-click to fit. The wheel scrolls
+the center pane. Ctrl-wheel zooms an expanded plot.</li>
+<li>Compare <strong>Latest readings</strong> with the last plotted point. Sampling and
+evaluation cadence can make their steps differ.</li>
+</ul>
+<h3 id="plot-settings-and-history">Plot settings and history</h3>
+<p>Use <strong>Epoch axis</strong> for fractional progress or switch to optimizer steps.
+<strong>Step frequency</strong> controls sampling. Log loss and outlier fitting change
+the view while retaining the measurements. A gap can mean no evaluation
+ran in the corresponding segment. See <a href="/docs/architecture.html#training-plots">plot ownership</a>.</p>
+<h2 id="numeric-editing">Numeric editing</h2>
+<p>A partially typed value can survive a redraw without changing the accepted
+number. Complete the entry and wait for an edit to settle. Compare the
+persisted result separately. Integer fields preserve exact seeds and
+indices. See <a href="/api/src/frontend/iced/src/view/workflow/fields.rs.html">field handling</a>.</p>
+<h2 id="typed-application-boundary">Typed application boundary</h2>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/tree/main/src/frontend/iced/src/view_model">presentation model</a> owns drafts
+and routes typed actions. Native systems admit work. Follow the
+<a href="/docs/application-wire.html">application protocol</a> when a control updates locally
+but the operation never starts.</p>
+<h2 id="shared-immediate-workspace-input">Shared immediate workspace input</h2>
+<p>Use the image and transform that were actually drawn. An input belongs to
+that source and peer. A drag can continue across frame updates with the
+same mapping. A new source or document ends it.</p>
+<h2 id="ordered-annotation-input-and-retained-storage">Ordered annotation input and retained storage</h2>
+<p><a href="https://github.com/rlewkowicz/mmltk/tree/main/src/controller/subsystems/annotation">Annotation</a> serializes document
+edits. Undo and redo use retained edit history. Changing an overlay leaves
+the underlying objects intact. Keep clean pixels available for export
+while the workspace draws the edited result.</p>
+<h2 id="document-commands-and-settlement">Document commands and settlement</h2>
+<p>Finish a stroke before switching documents. Check the active revision
+when saving and wait for the outcome. A successful edit and a successful
+file write are separate decisions.</p>
+<h2 id="reduction-publication-and-source-changes">Reduction, publication, and source changes</h2>
+<p>Logical state and displayed pixels can arrive at different times. A new
+source needs a matching publication. Use attached image metadata for
+selection and captions until that publication arrives.</p>
+<h2 id="native-gpu-custody-and-completion">Native GPU custody and completion</h2>
+<p>A borrowed image stays live through the last physical GPU read. Replacing
+a browser or cancelling work cannot release it early. See
+<a href="/docs/CONTRACT.html#gpu-buffer-flow">graphics ownership</a>.</p>
+<h2 id="explore-gallery-and-displayed-geometry">Explore gallery and displayed geometry</h2>
+<p>Open a split, choose filters and ordering, then set the column count.
+The gallery uses the available area to request a viewport. With the
+filmstrip visible, scroll to a row and inspect its featured image.</p>
+<h3 id="check-gallery-readiness">Check gallery readiness</h3>
+<p>Check dataset admission, a nonempty result, usable pane dimensions and
+a matching publication. A collapsed pane can leave an open request waiting
+for geometry. A newer filter count can arrive before its preview.</p>
+<h3 id="select-the-displayed-sample">Select the displayed sample</h3>
+<p>Select a tile in the visible atlas. The image's metadata supplies the
+sample identity even if a new viewport is pending. Return from Detail to
+check the restored scroll position and selected sample.</p>
+<h3 id="export-visible-classes">Export visible classes</h3>
+<ol>
+<li>Settle the gallery filters and order. <strong>Included classes</strong> selects the
+image population. <strong>Visible classes</strong> chooses which objects to retain.</li>
+<li>Select at least one annotation type. Each retained object needs every
+selected type. Labels control on-screen captions.</li>
+<li>Choose a destination and <strong>Export visible classes</strong>. The job captures
+the full filtered order. Browsing can continue independently.</li>
+</ol>
+<p>Check the published <a href="/docs/datasets.html">Directory dataset</a>. An empty result
+publishes nothing. Cancel before publication to withdraw the job. Stop
+closes the dataset after the writer and active reads settle.</p>
+<h2 id="browser-draw-eligibility-and-retained-fallback">Browser draw eligibility and retained fallback</h2>
+<p>The browser can keep drawing the last completed image while a new one is
+pending. Compare the visible sample, current source and actual presentation
+before assuming the producer stopped.</p>
+<h2 id="browser-redraws-and-fps">Browser redraws and FPS</h2>
+<p>Enable workspace FPS in Settings to inspect redraw cadence. Compare it
+with capture and detector measurements separately. Idle views can stay
+quiet while native work continues.</p>
+<h2 id="diagnostics-and-acceptance">Diagnostics and acceptance</h2>
+<p>Use <a href="/docs/gui-inspection.html">inspection</a> to check focus, bounds and input.
+For a visual change verify the <a href="/docs/validation.html#studio-parity">packaged workspace</a>
+in both themes and at narrow and wide widths.</p>
+<h2>API reference</h2><ul><li><a href="/api/annotation/">Annotation and exploration</a></li></ul></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/gui-interaction.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#workflow-layout-and-navigation">Workflow layout and navigation</a><small><a href="#file-and-folder-selection">File and folder selection</a></small><a href="#training-validation-and-prediction">Training, validation, and prediction</a><small><a href="#learning-profiles-in-setup">Learning profiles in Setup</a></small><small><a href="#training-and-validation-progress">Training and validation progress</a></small><small><a href="#scratch-and-continuation-controls">Scratch and continuation controls</a></small><small><a href="#lane-and-recipe-controls">Lane and recipe controls</a></small><small><a href="#augmentation-controls">Augmentation controls</a></small><small><a href="#precision-selection">Precision selection</a></small><small><a href="#gpu-selection">GPU selection</a></small><small><a href="#dataset-compilation-controls">Dataset compilation controls</a></small><a href="#system-info">System Info</a><a href="#live-capture-and-analysis">Live capture and analysis</a><small><a href="#models-and-crops">Models and crops</a></small><small><a href="#run-and-inspect-models">Run and inspect models</a></small><small><a href="#stitching-and-tracking">Stitching and tracking</a></small><small><a href="#edit-while-capturing">Edit while capturing</a></small><small><a href="#frame-pacing">Frame pacing</a></small><small><a href="#hold-and-annotate">Hold and annotate</a></small><small><a href="#review-the-last-frame">Review the last frame</a></small><small><a href="#reading-live-ttd">Reading Live TTD</a></small><a href="#session-status">Session Status</a><small><a href="#browser-recovery">Browser recovery</a></small><a href="#shared-form-expansion-and-dividers">Shared form expansion and dividers</a><a href="#compact-operational-text">Compact operational text</a><a href="#shared-primary-actions">Shared primary actions</a><a href="#validation-workspace-and-shared-viewer">Validation workspace and shared viewer</a><small><a href="#display-confidence">Display confidence</a></small><a href="#original-view-and-annotation-import">Original view and annotation import</a><a href="#training-dashboard">Training dashboard</a><small><a href="#reading-and-navigating-the-plots">Reading and navigating the plots</a></small><small><a href="#plot-settings-and-history">Plot settings and history</a></small><a href="#numeric-editing">Numeric editing</a><a href="#typed-application-boundary">Typed application boundary</a><a href="#shared-immediate-workspace-input">Shared immediate workspace input</a><a href="#ordered-annotation-input-and-retained-storage">Ordered annotation input and retained storage</a><a href="#document-commands-and-settlement">Document commands and settlement</a><a href="#reduction-publication-and-source-changes">Reduction, publication, and source changes</a><a href="#native-gpu-custody-and-completion">Native GPU custody and completion</a><a href="#explore-gallery-and-displayed-geometry">Explore gallery and displayed geometry</a><small><a href="#check-gallery-readiness">Check gallery readiness</a></small><small><a href="#select-the-displayed-sample">Select the displayed sample</a></small><small><a href="#export-visible-classes">Export visible classes</a></small><a href="#browser-draw-eligibility-and-retained-fallback">Browser draw eligibility and retained fallback</a><a href="#browser-redraws-and-fps">Browser redraws and FPS</a><a href="#diagnostics-and-acceptance">Diagnostics and acceptance</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

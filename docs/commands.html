@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command reference · MMLTK</title>
+<meta name="description" content="Find MMLTK commands for the desktop and CLI, from compiling datasets and training RF-DETR to exporting a model or checking a camera.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/commands.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Command reference · MMLTK">
+<meta property="og:description" content="Find MMLTK commands for the desktop and CLI, from compiling datasets and training RF-DETR to exporting a model or checking a camera.">
+<meta property="og:url" content="https://mmltk.github.io/docs/commands.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Command reference · MMLTK">
+<meta name="twitter:description" content="Find MMLTK commands for the desktop and CLI, from compiling datasets and training RF-DETR to exporting a model or checking a camera.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/commands.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/commands.html#breadcrumbs"},"description":"Find MMLTK commands for the desktop and CLI, from compiling datasets and training RF-DETR to exporting a model or checking a camera.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/commands.html#article"},"name":"Command reference · MMLTK","url":"https://mmltk.github.io/docs/commands.html"},{"@id":"https://mmltk.github.io/docs/commands.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Getting started","description":"Find MMLTK commands for the desktop and CLI, from compiling datasets and training RF-DETR to exporting a model or checking a camera.","headline":"Command reference","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/commands.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/commands.html"},{"@id":"https://mmltk.github.io/docs/commands.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/commands.html","name":"Command reference","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html" aria-current="page">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Command reference<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="command-reference">Command reference</h1>
+<p><a href="/docs/README.html">Handbook</a> · <a href="/docs/build.html#native-tools-and-checkout-bootstrap">Bootstrap</a> · <a href="/docs/validation.html">Tests</a> · <a href="/docs/logging.html">Logs</a></p>
+<p>Run examples from the checkout root. The wrapper manages containers and
+mounts. Use <a href="#native-cli">native commands</a> for data and model work.</p>
+<table><thead><tr><th>Path context</th><th>Resolution</th></tr></thead><tbody>
+<tr><td>Build or test</td><td>Checkout mounted at <code>/workspace</code></td></tr>
+<tr><td>Supported runtime argument</td><td>Relative to the caller, translated under <code>/host</code></td></tr>
+<tr><td>JSON request or test <code>--env</code></td><td>Supply a path already visible in the container</td></tr>
+</tbody></table>
+<h2 id="wrapper-operations">Wrapper operations</h2>
+<p>Put the operation first. Run builds, tests, analysis and diagnostics as
+separate commands. For current arguments use the operation's help.</p>
+<h3 id="build-and-launch">Build and launch</h3>
+<table><thead><tr><th>Run</th><th>When</th></tr></thead><tbody>
+<tr><td><code>./mmltk --build-tools</code></td><td>Publish changed <a href="/docs/build.html#standalone-tools-module-graph">standalone tools</a></td></tr>
+<tr><td><code>./mmltk --build</code></td><td>Refresh tools and package the <a href="/docs/build.html#release-builds">Release runtime</a></td></tr>
+<tr><td><code>./mmltk --build-gui</code></td><td>Check the <a href="/docs/build.html#studio-site-compiler">browser bundle</a> in its own graph</td></tr>
+<tr><td><code>./mmltk --runtime-id</code></td><td>Record the local runtime image before a change</td></tr>
+<tr><td><code>./mmltk --gui</code></td><td><a href="#gui-session-replacement">Replace the session</a> and launch the packaged desktop</td></tr>
+<tr><td><code>./mmltk --prepare-gui-container</code></td><td>Prepare the runtime without starting the application</td></tr>
+<tr><td><code>./mmltk --exec [--no-gpu] PROGRAM [ARGS...]</code></td><td>Run a program installed inside the runtime with normal mounts</td></tr>
+<tr><td><code>./mmltk --generate-application-bindings</code></td><td>Regenerate <a href="/docs/build.html#generated-bindings-and-dependency-maintenance">cross-language outputs</a> independently</td></tr>
+<tr><td><code>./mmltk --gpu-dma --help</code></td><td>Review <a href="/docs/gpu-dma.html#install-and-use">DMA setup and recovery</a></td></tr>
+</tbody></table>
+<h3 id="documentation">Documentation</h3>
+<p><a href="/docs/build.html#documentation-site">Build the handbook</a> under <code>build/docs/site/</code>.
+Use <code>./mmltk --docs --help</code> for all operations.</p>
+<table><thead><tr><th>Run after <code>./mmltk --docs</code></th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>preview</code>, then <code>serve</code></td><td>Reuse available records and browse <a href="http://127.0.0.1:8080/">http://127.0.0.1:8080/</a></td></tr>
+<tr><td><code>scripts</code></td><td>Replace preview records with script and platform declarations</td></tr>
+<tr><td><code>inspect</code></td><td>Exercise the rendered site at mobile and desktop widths</td></tr>
+<tr><td><code>adapter</code>, then <code>inventory</code></td><td>Prepare compiler graphs and count source locations</td></tr>
+<tr><td><code>build</code>, then <code>coverage</code></td><td>Extract and render the reference, then inspect omissions</td></tr>
+<tr><td><code>check</code></td><td>Require a fresh build with <a href="/docs/validation.html#documentation-coverage">complete coverage</a></td></tr>
+<tr><td><code>publish</code></td><td><a href="/docs/build.html#publish-the-site">Publish to GitHub Pages</a> and update the submodule pin</td></tr>
+</tbody></table>
+<h3 id="analysis-and-tests">Analysis and tests</h3>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>tidy</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>format-only</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>file</span> src/common/system/cpu_affinity.cpp</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>tidy</span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>cleanup-report</span> all</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> list</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> browser-app</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>test</span> workspace-wayland<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>headless-compositor</span></span>
+</span></code></pre>
+<p><strong>Starting <code>./mmltk --test all</code>, even with filters, replaces earlier tests
+in this checkout.</strong> Use <a href="/docs/validation.html#native-test-execution">focused suites</a>
+for retries. Check <a href="/docs/validation.html#shiftlut-reference-images">image inputs</a>
+and <a href="/docs/validation.html#live-camera-capture">physical cameras</a> before a full run.
+<a href="/docs/validation.html#independent-upstream-diagnostic">Upstream tensors</a> and
+<a href="/docs/validation.html#timing-benchmarks">timing benchmarks</a> require explicit selection.</p>
+<h3 id="diagnostics">Diagnostics</h3>
+<table><thead><tr><th>Question</th><th>Start here</th></tr></thead><tbody>
+<tr><td>What failed?</td><td><code>./mmltk --logs --help</code> and <a href="/docs/logging.html#wrapper-build-test-and-tidy-transcripts">transcripts</a></td></tr>
+<tr><td>Which view owns this control?</td><td><code>./mmltk --gui-inspect layout</code> and <a href="/docs/gui-inspection.html">snapshots</a></td></tr>
+<tr><td>Which process is busy?</td><td><a href="#process-snapshots">Process snapshots</a></td></tr>
+<tr><td>Can the machine read this split?</td><td><code>./mmltk --diagnose-io FILE</code></td></tr>
+<tr><td>Is the driver visible?</td><td><code>./mmltk --diagnose-gpu-environment runtime</code> and <a href="/docs/gpu-execution.html#read-only-capability-inspection">capabilities</a></td></tr>
+<tr><td>Which binary, symbol or link?</td><td><a href="/docs/validation.html#native-symbol-and-link-diagnostics">Native diagnostics</a></td></tr>
+<tr><td>Which model or device path?</td><td><a href="/docs/gpu-execution.html#model-artifact-inspection">Model inspection</a> and <a href="/docs/validation.html#standalone-cudavulkan-diagnostic">GPU programs</a></td></tr>
+</tbody></table>
+<h3 id="native-tool-entrypoints">Native tool entrypoints</h3>
+<p>Use public operations for container setup, locks and transcripts. The
+<a href="/docs/build.html#composition-and-fixture-isolation">driver</a> dispatches internal
+tools as <code>./mmltk --tool COMMAND -- ARGS...</code>. <a href="/docs/build.html#isolated-build-timing">Isolated build timing</a>
+uses this route. <a href="/docs/validation.html#native-tool-fixtures">Tool fixtures</a> run separately.</p>
+<h3 id="gui-session-replacement">GUI session replacement</h3>
+<p><code>--gui</code> retires this checkout's previous GUI and raw application sessions.
+Save active work first. While the GUI owns the runtime, packaged CLI
+commands including help, <code>--exec</code> and container preparation cannot start.</p>
+<p>For a <a href="/docs/studio.html#add-a-workspace-layout">local Studio preview</a> use a
+canonical absolute directory without symlinks.</p>
+<pre><code><span class="source shell bash"><span class="variable other readwrite assignment shell">MMLTK_STUDIO_SITE</span><span class="keyword operator assignment shell">=</span><span class="string unquoted shell"><span class="string quoted double shell"><span class="punctuation definition string begin shell">&quot;</span><span class="meta group expansion parameter shell"><span class="punctuation definition variable shell">$</span><span class="variable other readwrite shell">PWD</span></span>/src/frontend/iced/site<span class="punctuation definition string end shell">&quot;</span></span></span> <span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gui</span></span>
+</span></code></pre>
+<p>Directory checks precede replacement. The installed compiler checks source
+after admission, so a syntax error can leave the old GUI closed. Fix the
+source and relaunch or omit the override.</p>
+<h3 id="supervised-camera-capture">Supervised camera capture</h3>
+<p>Inspect the actual device before opening a stream.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>diagnose-usb</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>video</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>device</span> /dev/video0</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>diagnose-usb</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>ports</span></span>
+</span></code></pre>
+<p>Compare controller sharing, negotiated USB speed, V4L2 mode and delivery
+rate. A fast link alone cannot confirm new frames at that rate.</p>
+<p><strong>Supervision can temporarily change the host.</strong> Close competing camera
+users. Automatic selection can request supervision when the supported card
+and direct producer are present. Choose <strong>V4l2</strong> in System Info for ordinary
+camera capture. See <a href="/docs/gpu-dma.html#camera-and-desktop-admission">transport admission</a>.</p>
+<table><thead><tr><th>Option on <code>./mmltk --gui</code></th><th>Use</th></tr></thead><tbody>
+<tr><td><code>--capture-rt[=NODE]</code></td><td>Isolate V4L2 readiness, optionally on a particular NUMA node</td></tr>
+<tr><td><code>--capture-usb=UsbVramDma</code></td><td>Require direct USB to VRAM</td></tr>
+<tr><td><code>--capture-usb=UsbDmaRows</code> or <code>--capture-usb=UsbDmaChannels</code></td><td>Compare row uploads with BGR3 channel uploads</td></tr>
+<tr><td><code>--capture-usb=UsbGdrRows</code></td><td>Compare GDRCopy writes with <code>GDRCOPY_USE_DMABUF_MMAP=0</code></td></tr>
+<tr><td><code>--capture-desktop=DesktopVramDma</code></td><td>Require direct monitor capture separately</td></tr>
+</tbody></table>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/runtime/capture_isolation.cpp">supervisor</a> needs the host
+lease, a usable cgroup v2 cpuset partition, four complete local physical
+cores and spare capacity. Check competing <code>irqbalance</code> and xHCI interrupt
+routing on refusal. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/runtime/capture_host_policy.cpp">host policy</a>
+can change CPU, IRQ, power and GPU controls. Direct USB may detach the
+video driver. Wait for restoration on Stop. Preserve the
+<a href="/docs/logging.html#capture-supervisor-custody">lease and transcript</a> on conflicts.</p>
+<h3 id="process-snapshots">Process snapshots</h3>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>diagnose-processes</span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>diagnose-processes</span> test<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>follow-log</span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>diagnose-processes</span> gui<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>backtrace</span> firefox<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>comm</span> firefox</span>
+</span></code></pre>
+<p>The optional mode filters this checkout's running containers. Follow one
+test from another terminal. Check the exit status and any
+<a href="/docs/validation.html#native-test-execution">batch receipt</a> for the outcome.
+A successful stream only confirms log delivery.</p>
+<p>Actions require one container. Snapshots report host PIDs. <code>--pid</code> selects
+a <strong>container PID</strong>. Narrow ambiguous names with <code>--comm</code>. Backtrace
+attaches GDB as root. <code>--read-file NAME --file PATH</code> reads a regular file
+in the process root. <code>--terminate NAME</code> sends SIGTERM and can fail the job.</p>
+<h3 id="benchmark-image-geometry">Benchmark image geometry</h3>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>diagnose-benchmark-image</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>image-id</span> 2212 <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>index</span> .cache/benchmark-dataset/v1/indexes/coco/train2017.normalized.bin <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>export-mask-runs</span></span>
+</span></code></pre>
+<p>Use checkout-relative paths. Compare normalized rows with the source
+image, archive or panoptic data. For compiled input use <code>--compiled PATH --sample N</code> with the zero-based physical slot. Header geometry cannot
+establish decodability. Exported evidence goes under
+<code>build/validation/benchmark-image/</code>. <a href="/docs/build.html#benchmark-diagnostic-builds">Helper builds</a>
+leave source caches intact. <a href="/docs/benchmark-datasets.html#optional-dropped-mask-recovery">Mask recovery</a>
+is a separate operation.</p>
+<h2 id="native-cli">Native CLI</h2>
+<p>Close the GUI first. Use <code>./mmltk --help</code>, <code>./mmltk compile --help</code> or
+<code>./mmltk rfdetr train --help</code> to list commands and option spellings. Help follows
+the <a href="/api/src/entrypoints/cli/cli_options.h.html">dataset</a> and
+<a href="/api/src/entrypoints/cli/rfdetr_cli_options.h.html">RF-DETR</a> declarations.
+Use one spelling per option unless help permits repeats.</p>
+<h3 id="project-or-export-a-class">Project or export a class</h3>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> project<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>source</span> ./compiled-xbox/source640<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>output</span> ./compiled-xbox/scope<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>profile</span> scope</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> export-dataset<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>compiled</span> compiled/train.bin<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>output</span> output/person <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>class</span> person<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>boxes</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>masks</span></span>
+</span></code></pre>
+<p><a href="/docs/datasets.html#projected-training-splits">Projection</a> reuses a Stretch Tensor13
+source with both train and validation splits. Keep that source available.
+<a href="/docs/datasets.html#directory-datasets-exported-by-explore">Export</a> writes clean
+images and selected annotations independently. Use exact class names and
+new destinations.</p>
+<h3 id="predict-and-select-a-gpu">Predict and select a GPU</h3>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> rfdetr predict<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gpu</span> 0<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>compiled</span> compiled/val.bin <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>weights</span> checkpoints/model.pt<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>output</span> predictions.json</span>
+</span></code></pre>
+<p>Use a CUDA-visible index. For <a href="/docs/gpu-execution.html#workflow-device-selection">multi-GPU training</a>
+use <code>--device-ids 0,1</code> and omit the single-device selector. Tests have
+<a href="/docs/validation.html#device-and-storage-selection">independent selections</a>.</p>
+<h3 id="common-options">Common options</h3>
+<p>Choose <a href="/docs/datasets.html#compile-and-inspect">resize policy</a> during compilation.
+Existing splits retain their geometry. <code>--workers</code> controls a shared CPU
+budget. Measure compilation with <a href="/docs/validation.html#data-compilation-and-resampling-profiles">data-profile</a>
+and loading with <code>bench</code>. Use <a href="/docs/logging.html#activation-and-quiet-execution">logging</a>
+for detailed diagnostics.</p>
+<h3 id="rf-detr-deployment-commands">RF-DETR deployment commands</h3>
+<p>Prepare a graph, compile its declared types, then validate against a
+separate split at the model resolution. Create the output directory first.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> rfdetr export-onnx<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>weights</span> checkpoints/model.pt <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>precision</span> MixedInt8Float16<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>calibration-source</span> CompiledDataset <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>calibration-path</span> compiled/train.bin<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>output</span> output/model.onnx</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> rfdetr build-engine<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>onnx</span> output/model.onnx<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>as-supplied</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>output</span> output/model.engine</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> rfdetr validate<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>compiled</span> compiled/val.bin<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>tensorrt</span> output/model.engine <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>eval-order</span> tensorrt<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>batch-size</span> 1<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>report-json</span> output/engine-validation.json</span>
+</span></code></pre>
+<p>When requesting a build from Train, Predict or Validate, use
+<code>--deployment-precision</code>. Their <code>--precision</code> governs native execution.
+See <a href="/docs/rfdetr-workflows.html#deployment-precision">calibration and deployment</a>.</p>
+<h3 id="training-request-selection">Training request selection</h3>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> rfdetr train<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>from-scratch</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>preset</span> rf-detr-atto <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>train-compiled</span> compiled/train.bin<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>val-compiled</span> compiled/val.bin <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>output-dir</span> output/train/scratch</span>
+</span></code></pre>
+<p>Choose one <a href="/docs/rfdetr-workflows.html#training-initialization">initialization</a>
+path. Scratch can download a verified base encoder. <code>--weights PATH</code>
+starts from weights. <code>--resume PATH</code> takes a <a href="/docs/model-merging.html#whole-session-resume">whole-session manifest</a>
+and matching inputs, recipes and policies.</p>
+<p><code>--batch-size</code> counts global microbatch images. Check <a href="/docs/rfdetr-training.html#logical-lanes-and-global-batch">effective batch</a>
+before changing lanes or accumulation. List devices in placement order
+and rank options in worker order, comma-separated without spaces. Use
+<code>--request-json JSON</code> alone for complete model recipes, merge policy or
+sparse sampling. Supply container-visible paths inside JSON.</p>
+<h3 id="benchmark-cache-selection">Benchmark cache selection</h3>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> rfdetr compile<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>compile-benchmark-dataset</span> 432 <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>output-dir</span> ./compiled<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>cache-dir</span> ./.cache/benchmark-dataset/v1</span>
+</span></code></pre>
+<p>This selects COCO mix at the requested square resolution. The explicit
+cache directory wins over the container's benchmark cache setting. For a
+shared default see <a href="/docs/build.html#cache-and-output-locations">cache locations</a>.
+Keep <a href="/docs/benchmark-datasets.html#persistent-cache-and-publication">source cache and output</a>
+separate. <code>--overwrite</code> replaces compiled output. Choose other recipes and
+recovery in <a href="/docs/gui-interaction.html#dataset-compilation-controls">Dataset</a>.</p>
+<h2 id="desktop-options-and-environment">Desktop options and environment</h2>
+<p>Run <code>./mmltk --gui --gpu 0 --numa-node -1</code> from the active Wayland session.
+The desktop device, saved workflow devices and Firefox's Wayland graphics
+device have <a href="/docs/gpu-execution.html#workflow-device-selection">independent roles</a>.
+Check <code>XDG_RUNTIME_DIR</code> and <code>WAYLAND_DISPLAY</code> if the desktop cannot open.
+Live Screen also needs the session bus, ScreenCast portal and PipeWire.</p>
+<p>The file picker starts at the checkout. Relative entries use the displayed
+directory. <a href="/docs/phone-camera.html">Phone pairing</a> uses private user storage.
+Set <code>MMLTK_IMAGE</code> to select another runtime or <code>MMLTK_BUILD_IMAGE</code> to
+select another build image.</p>
+<h2 id="shiftlut-model-tooling">ShiftLUT model tooling</h2>
+<p>Use <a href="/docs/validation.html#shiftlut-reference-images">verification</a> to prepare test
+inputs. <strong>Regeneration replaces the production model and updates its digest.</strong>
+Only for that purpose, run <code>./mmltk --export-shiftlut --source ../ShiftLUT --export-only</code>
+with the <a href="https://github.com/Sailor-t/ShiftLUT">upstream checkout</a> available
+read-only to the <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/upscale/export_shiftlut_lut_onnx.py">loader</a>.</p>
+<h2>API reference</h2><ul><li><a href="/api/tools/">Developer tooling</a></li></ul></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/commands.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#wrapper-operations">Wrapper operations</a><small><a href="#build-and-launch">Build and launch</a></small><small><a href="#documentation">Documentation</a></small><small><a href="#analysis-and-tests">Analysis and tests</a></small><small><a href="#diagnostics">Diagnostics</a></small><small><a href="#native-tool-entrypoints">Native tool entrypoints</a></small><small><a href="#gui-session-replacement">GUI session replacement</a></small><small><a href="#supervised-camera-capture">Supervised camera capture</a></small><small><a href="#process-snapshots">Process snapshots</a></small><small><a href="#benchmark-image-geometry">Benchmark image geometry</a></small><a href="#native-cli">Native CLI</a><small><a href="#project-or-export-a-class">Project or export a class</a></small><small><a href="#predict-and-select-a-gpu">Predict and select a GPU</a></small><small><a href="#common-options">Common options</a></small><small><a href="#rf-detr-deployment-commands">RF-DETR deployment commands</a></small><small><a href="#training-request-selection">Training request selection</a></small><small><a href="#benchmark-cache-selection">Benchmark cache selection</a></small><a href="#desktop-options-and-environment">Desktop options and environment</a><a href="#shiftlut-model-tooling">ShiftLUT model tooling</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

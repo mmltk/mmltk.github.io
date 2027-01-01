@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/backend/media/live/ingress/live_raw_frame_cache.cpp · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/backend/media/live/ingress/live_raw_frame_cache.cpp.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/backend/media/live/ingress/live_raw_frame_cache.cpp.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/backend/media/live/ingress/live_raw_frame_cache.cpp · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/backend/media/live/ingress/live_raw_frame_cache.cpp.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/backend/media/live/ingress/live_raw_frame_cache.cpp.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/backend/media/live/ingress/live_raw_frame_cache.cpp · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/backend/media/live/ingress/live_raw_frame_cache.cpp.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/backend/media/live/ingress/live_raw_frame_cache.cpp.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/backend/media/live/ingress/live_raw_frame_cache.cpp.html#breadcrumbs"},"description":"Declarations and implementations in src/backend/media/live/ingress/live_raw_frame_cache.cpp.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/backend/media/live/ingress/live_raw_frame_cache.cpp.html#article"},"name":"src/backend/media/live/ingress/live_raw_frame_cache.cpp · MMLTK API","url":"https://mmltk.github.io/api/src/backend/media/live/ingress/live_raw_frame_cache.cpp.html"},{"@id":"https://mmltk.github.io/api/src/backend/media/live/ingress/live_raw_frame_cache.cpp.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/backend/media/live/ingress/live_raw_frame_cache.cpp.","headline":"src/backend/media/live/ingress/live_raw_frame_cache.cpp","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/backend/media/live/ingress/live_raw_frame_cache.cpp.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/backend/media/live/ingress/live_raw_frame_cache.cpp.html"},{"@id":"https://mmltk.github.io/api/src/backend/media/live/ingress/live_raw_frame_cache.cpp.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/backend/media/","name":"src/backend/media","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/backend/media/live/ingress/live_raw_frame_cache.cpp.html","name":"live_raw_frame_cache.cpp","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/backend/media/">src/backend/media</a> / live_raw_frame_cache.cpp<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>live_raw_frame_cache.cpp</h1><div class="source-entry" id="s-4729bfdf48447a84" data-pagefind-ignore><a href="/api/live/internal/liverawframecache/readback.html#s-d29ae7c6cf95a5a9">mmltk::backend::media::live::LiveRawFrameCache::Readback</a> <small>· struct · line 15</small></div><div class="source-entry" id="s-31d9d2a4be7ac8f0" data-pagefind-ignore><a href="/api/live/internal/liverawframecache/readback.html#s-883f4a5f8fe3c71f">mmltk::backend::media::live::LiveRawFrameCache::Readback::input</a> <small>· field · line 17</small></div><div class="source-entry" id="s-36cd2e661bdb9715" data-pagefind-ignore><a href="/api/live/internal/liverawframecache/readback.html#s-b53d2eefd10b54fd">mmltk::backend::media::live::LiveRawFrameCache::Readback::bytes</a> <small>· field · line 19</small></div><div class="source-entry" id="s-64aa64ca307ce728" data-pagefind-ignore><a href="/api/live/internal/liverawframecache/readback.html#s-5a7298363b055133">mmltk::backend::media::live::LiveRawFrameCache::Readback::capacity</a> <small>· field · line 21</small></div><div class="source-entry" id="s-961dc67185293e38" data-pagefind-ignore><a href="/api/live/internal/liverawframecache/readback.html#s-880b232d25f07ac6">mmltk::backend::media::live::LiveRawFrameCache::Readback::output</a> <small>· field · line 23</small></div><div class="source-entry" id="s-c97dffebd20af96d" data-pagefind-ignore><a href="/api/live/internal/liverawframecache/readback.html#s-23080fba5a5ed6be">mmltk::backend::media::live::LiveRawFrameCache::Readback::stream</a> <small>· field · line 25</small></div><div class="source-entry" id="s-ab89ed0f37105652" data-pagefind-ignore><a href="/api/live/internal/liverawframecache/readback.html#s-268012b7865dab4b">mmltk::backend::media::live::LiveRawFrameCache::Readback::pinned</a> <small>· field · line 27</small></div><div class="source-entry" id="s-f6281c15e556ff1a" data-pagefind-ignore><a href="/api/live/internal/liverawframecache/readback.html#s-5a9e359133568063">mmltk::backend::media::live::LiveRawFrameCache::Readback::complete</a> <small>· field · line 29</small></div><div class="source-entry" id="s-d7484c7ba4e71265" data-pagefind-ignore><a href="/api/live/internal/liverawframecache/readback.html#s-cc8a03c7a9a0abd8">mmltk::backend::media::live::LiveRawFrameCache::Readback::mutex</a> <small>· field · line 31</small></div><div class="source-entry" id="s-62be17db2b7b4d2e" data-pagefind-ignore><a href="/api/live/internal/liverawframecache/readback.html#s-5732458478958c20">mmltk::backend::media::live::LiveRawFrameCache::Readback::ready</a> <small>· field · line 33</small></div><div class="source-entry" id="s-805eab849691a43b" data-pagefind-ignore><a href="/api/live/internal/reader.html#s-2ac5bfca8fc97bf8">mmltk::backend::media::live::LiveRawFrameCache::retain()::Reader</a> <small>· struct · line 87</small></div><div class="source-entry" id="s-7fd5424bf088f484" data-pagefind-ignore><a href="/api/live/internal/reader.html#s-8f24112e172af52f">mmltk::backend::media::live::LiveRawFrameCache::retain()::Reader::origin</a> <small>· field · line 89</small></div><div class="source-entry" id="s-4990db2d9cd8eb95" data-pagefind-ignore><a href="/api/live/internal/reader.html#s-f9a250b2fae32ad5">mmltk::backend::media::live::LiveRawFrameCache::retain()::Reader::source</a> <small>· field · line 91</small></div><div class="source-entry" id="s-217b5b1510eb0bf3" data-pagefind-ignore><a href="/api/live/internal/reader.html#s-23d4244608ac1a02">mmltk::backend::media::live::LiveRawFrameCache::retain()::Reader::view</a> <small>· field · line 93</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/live/ingress/live_raw_frame_cache.cpp">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

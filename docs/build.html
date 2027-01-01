@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build and reuse artifacts · MMLTK</title>
+<meta name="description" content="Set up Docker and NVIDIA GPU access on Linux, bootstrap the MMLTK wrapper, build the Wayland desktop and reuse compiler and model caches.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/build.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Build and reuse artifacts · MMLTK">
+<meta property="og:description" content="Set up Docker and NVIDIA GPU access on Linux, bootstrap the MMLTK wrapper, build the Wayland desktop and reuse compiler and model caches.">
+<meta property="og:url" content="https://mmltk.github.io/docs/build.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Build and reuse artifacts · MMLTK">
+<meta name="twitter:description" content="Set up Docker and NVIDIA GPU access on Linux, bootstrap the MMLTK wrapper, build the Wayland desktop and reuse compiler and model caches.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/build.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/build.html#breadcrumbs"},"description":"Set up Docker and NVIDIA GPU access on Linux, bootstrap the MMLTK wrapper, build the Wayland desktop and reuse compiler and model caches.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/build.html#article"},"name":"Build and reuse artifacts · MMLTK","url":"https://mmltk.github.io/docs/build.html"},{"@id":"https://mmltk.github.io/docs/build.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Getting started","description":"Set up Docker and NVIDIA GPU access on Linux, bootstrap the MMLTK wrapper, build the Wayland desktop and reuse compiler and model caches.","headline":"Build and reuse artifacts","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/build.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/build.html"},{"@id":"https://mmltk.github.io/docs/build.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/build.html","name":"Build and install","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html" aria-current="page">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Build and install<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="build-and-reuse-artifacts">Build and reuse artifacts</h1>
+<p><a href="/docs/README.html">Handbook</a> · <a href="https://github.com/rlewkowicz/mmltk/blob/main/README.md#build">Quick start</a> · <a href="/docs/commands.html">Commands</a> · <a href="/docs/validation.html">Validation</a></p>
+<h2 id="host-and-container-boundary">Host and container boundary</h2>
+<p>Use the <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/mmltk.cpp">native wrapper</a> from a Linux checkout. The host
+supplies container access, the GPU driver and a Wayland session. Containers
+supply compilers and dependencies. Runtime and Wayland checks use privileged
+containers with host mounts. Use a trusted checkout.</p>
+<pre><code><span class="text plain">Bootstrap → native tools → Release graph → staged package → runtime
+                               ├─ C++ and CUDA
+                               ├─ bindings + Studio → Iced and Wasm
+                               └─ graphics ABI → Firefox
+</span></code></pre>
+<h3 id="fresh-ubuntu-host">Fresh Ubuntu host</h3>
+<ol>
+<li>Use the account that owns the checkout and can write its root, <code>.git</code>,
+<code>.cache/</code> and <code>build/</code>. Install Git, CA certificates, curl, Docker and
+Buildx. The bootstrap uses Bash and standard Linux utilities.</li>
+<li>Install a compatible NVIDIA driver and NVIDIA Container Toolkit.
+Configure Docker with <code>sudo nvidia-ctk runtime configure --runtime=docker</code>.
+Restart the daemon when safe to interrupt containers. Docker control
+grants administrative access.</li>
+<li>Allow the build to pull base images and the <a href="https://github.com/rlewkowicz/mmltk/blob/main/docker/nvidia-payload.json">pinned donor</a>.
+Bootstrap below and build the runtime. For the desktop, check the
+<a href="/docs/commands.html#desktop-options-and-environment">Wayland environment</a>.
+<a href="/docs/gpu-dma.html#install-and-use">Host DMA setup</a> is separate.</li>
+</ol>
+<p>If CUDA works but Vulkan reports <code>VK_ERROR_INCOMPATIBLE_DRIVER</code>, compare
+<code>./mmltk --diagnose-gpu-environment development</code> with
+<code>./mmltk --diagnose-gpu-environment runtime</code>. Check NVIDIA library resolution
+and ICD manifests. These <a href="/docs/gpu-execution.html#read-only-capability-inspection">diagnostics</a>
+inspect existing images. Use <a href="/docs/validation.html#packaged-wayland-acceptance">application acceptance</a>
+to exercise Vulkan.</p>
+<h2 id="native-tools-and-checkout-bootstrap">Native tools and checkout bootstrap</h2>
+<p>If <code>./mmltk</code> is missing, run once from the checkout root.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./tools/bootstrap/bootstrap_mmltk.sh</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>launch</span> <span class="string quoted double shell"><span class="punctuation definition string begin shell">&quot;</span><span class="meta group expansion parameter shell"><span class="punctuation definition variable shell">$</span><span class="variable other readwrite shell">PWD</span></span><span class="punctuation definition string end shell">&quot;</span></span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>build-tools</span></span>
+</span></code></pre>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/bootstrap/bootstrap_mmltk.sh">Bootstrap</a> builds the driver and
+its libraries in the <a href="https://github.com/rlewkowicz/mmltk/blob/main/docker/Dockerfile.tools">tools image</a>. Use
+<code>./mmltk --build-tools</code> after tool edits. A full build refreshes stale
+tools. <a href="/docs/validation.html#native-tool-analysis">Tools tidy</a> checks them separately.</p>
+<p>Publication switches <code>build/tools</code> to a complete generation under
+<code>build/.tools-generations/</code> and atomically replaces the root executable.
+Keep older generations while their processes run. When adding shared product
+dependencies update <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/cmake/driver-shared-inputs.txt">driver inputs</a>
+so build membership and freshness checks agree.</p>
+<h2 id="documentation-site">Documentation site</h2>
+<p>From a bootstrapped checkout, render the guides and start a local server.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>docs</span> preview</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>docs</span> serve</span>
+</span></code></pre>
+<p>Open <a href="http://127.0.0.1:8080/">http://127.0.0.1:8080/</a>. Press <code>/</code> to search and Escape to close
+search. Stop the server with Ctrl+C before regenerating. Preview reuses the
+last API records, which may be incomplete or out of date. To explore a small
+reference without a native build, use <code>./mmltk --docs scripts</code> before serving.</p>
+<p>Edit the <a href="https://github.com/rlewkowicz/mmltk/blob/main/website/index.md">introduction</a> or a guide under <code>docs/</code>.
+Add new guides to the <a href="https://github.com/rlewkowicz/mmltk/blob/main/website/navigation.json">navigation</a> and the
+<a href="/docs/README.html">task index</a>. Use relative Markdown links and ordinary heading
+anchors. The <a href="https://github.com/rlewkowicz/mmltk/tree/main/tools/docs/site">renderer</a> resolves local guides, copies
+screenshots and fonts, and writes static HTML. Pagefind indexes this tree.
+The favicon and organization avatar come from the <a href="https://github.com/rlewkowicz/mmltk/blob/main/website/assets/mark.svg">app mark</a>.</p>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/website/api.json">API map</a> pairs each capability with a guide, a
+workflow and a set of topics. The longest matching source prefix selects
+the topic. Members follow their declaring type. In a flow, <code>@key</code> links
+to a capability and <code>#Type</code> links to a declaration. Qualify ambiguous names.
+Keep signatures, member lists and examples in source. The renderer reads
+example excerpts from their owning tests.</p>
+<p>Keep raw captures in <code>build/validation/</code>. Save a full-resolution WebP under
+<code>docs/screenshots/</code> for each published image. Start at quality 88 with sharp
+YUV conversion and compare the smallest text and colored edges at 100% zoom.
+Try lossless WebP for screens with mostly text and flat colors. The site
+build creates smaller inline versions. Clicking through opens the original.</p>
+<p>Run <code>./mmltk --docs build</code> for a fresh reference. The first run builds
+MrDocs and its pinned LLVM dependencies. Separate CMake graphs under
+<code>.cache/cmake/docs-*</code> supply compiler commands, module inputs and generated
+Rust bindings. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/docker/Dockerfile.docs">documentation container</a>
+keeps these tools out of the application runtime.</p>
+<h3 id="publish-the-site">Publish the site</h3>
+<p>The <a href="https://mmltk.github.io/">public site</a> has its own <a href="https://github.com/rlewkowicz/mmltk/blob/main/.gitmodules">submodule</a>.
+Initialize it with <code>git submodule update --init website/published</code>. Publish
+from the application's <code>main</code> branch. Both checkouts must be clean and match
+their respective remote <code>main</code> revisions. The submodule can have a detached
+HEAD. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/docs/publish">publisher</a> verifies both origins, commit
+identities and SSH signatures.</p>
+<p><code>./mmltk --docs publish</code> runs <a href="/docs/validation.html#documentation-coverage"><code>check</code> and <code>inspect</code></a>
+before promoting <code>build/docs/site/</code>. If the site changed, it signs and
+verifies both commits, pushes the Pages site, then pushes the updated
+submodule pin to the application repository.</p>
+<h2 id="standalone-tools-module-graph">Standalone tools module graph</h2>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/CMakeLists.txt">Tools CMake</a> builds the driver independently of
+the product. Keep command selection in the driver and implementations
+in the owning module. Register dependencies directly in CMake.</p>
+<h3 id="composition-and-fixture-isolation">Composition and fixture isolation</h3>
+<pre><code><span class="text plain">mmltk ────────────┐
+                  ├→ production dispatch → modules → support
+mmltk-tests ──────┘
+    └→ private fixture dispatch
+</span></code></pre>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/tool_command.cpp">Command names</a> and
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/tool_dispatch.cpp">production dispatch</a> share a typed
+vocabulary. Only the <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/tests/tool_dispatch.cpp">fixture runner</a>
+needs test implementations. <a href="/api/tools/driver/native_test_program.h.html">Test registration</a>
+describes membership and storage needs. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/driver/native_test_batch.cpp">scheduler</a>
+owns processes and <a href="/docs/validation.html#native-test-execution">receipts</a>.</p>
+<h3 id="standard-library-provider-and-textual-boundaries">Standard-library provider and textual boundaries</h3>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/cmake/StdModules.cmake">standard module gate</a> applies before
+compiler discovery. <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/cmake/Toolchain.cmake">Toolchain settings</a>
+select the matching standard module per target. Import <code>std</code> in tools
+modules. Include C, vendor and ordinary product headers directly where
+needed. For an import error compare <code>compile_commands.json</code>, the target's
+<code>.ddi</code> files and <code>CXXModules.json</code>. Keep compiled module artifacts in
+their owning graph.</p>
+<h3 id="isolated-process-and-plugin-owners">Isolated process and plugin owners</h3>
+<p>Keep package-specific dependencies with their consumers. The
+<a href="#benchmark-diagnostic-builds">image helpers</a> need product libraries, the
+<a href="#upstream-reference-image">upstream producer</a> needs donor Python and the
+<a href="/docs/headless-wayland.html#validation-input-seat">validation seat</a> needs Weston.
+The host driver can start without initializing any of them.</p>
+<h2 id="dma-package">DMA package</h2>
+<p><code>./mmltk --gpu-dma build</code> stages a private package under <code>build/gpu-dma</code>.
+Review the <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/sources.lock.json">source lock</a>,
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/gpu-unlock.lock.json">unlock inputs</a> and
+<a href="/docs/gpu-dma.html#package-selection">package selection</a>. Ordinary Release builds
+leave kernel installation and boot selection alone. Follow the separate
+<a href="/docs/gpu-dma.html#enroll-activate-and-restore">enrollment and recovery procedure</a>.</p>
+<h2 id="release-builds">Release builds</h2>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>build</span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>runtime-id</span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gui</span></span>
+</span></code></pre>
+<p>The default CPU target requires x86-64-v3, including AVX2 and FMA. For
+local tuning set <code>MMLTK_CPU_TARGET=native</code> consistently for builds and tests.
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/toolchain/product_cpu.cpp">CPU selection</a> separates tuned compiler
+and Firefox caches.</p>
+<p>The wrapper builds native code, Firefox and the browser bundle in parallel
+as their inputs become available. It checks the <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/toolchain/runtime_package.cpp">package inventory</a>
+before switching the stage and assembling the runtime. The browser host
+needs its sibling CLI for local training. Rebuild after changing native
+contracts, bundled assets or packaged <a href="https://github.com/rlewkowicz/mmltk/tree/main/training-profiles">learning profiles</a>.</p>
+<h3 id="studio-site-compiler">Studio site compiler</h3>
+<p><code>./mmltk --build-gui</code> checks Iced and publishes
+<code>.cache/cmake/gui/frontend/iced/dist</code>. Use <code>./mmltk --build</code> to update
+the installed bundle. <a href="/docs/studio.html#preview-local-values">Local previews</a>
+use the installed compiler and its matching prepared graph.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>exec</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>no-gpu</span> /opt/mmltk/bin/mmltk-studio-compiler<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>reference</span></span>
+</span></code></pre>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/CMakeLists.txt">frontend rules</a> track templates,
+styles, layouts and assets from <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/site/App.studio.html">App.studio.html</a>
+and standalone mounts. Unreachable files can fail compilation. Check
+<code>studio.inputs.json</code> for import paths and <code>studio.map.json</code> for source
+positions under the graph's <code>generated/frontend/iced/</code>. Fix the
+<a href="/docs/studio.html#diagnose-an-edit">authored input</a> and regenerate the entire set.</p>
+<h2 id="toolchain-and-image-inputs">Toolchain and image inputs</h2>
+<table><thead><tr><th>Boundary</th><th>Source of truth</th></tr></thead><tbody>
+<tr><td>CMake and Ninja</td><td><a href="https://github.com/rlewkowicz/mmltk/blob/main/CMakeLists.txt">Project</a>, <a href="https://github.com/rlewkowicz/mmltk/blob/main/CMakePresets.json">presets</a> and <a href="https://github.com/rlewkowicz/mmltk/blob/main/cmake/MmltkToolchain.cmake">product toolchain</a></td></tr>
+<tr><td>Native code</td><td>GCC 16.2 and C++26 reflection. NVCC 13.5 uses CUDA C++23 with the same host compiler.</td></tr>
+<tr><td>Development and runtime</td><td>Independent Ubuntu 24.04 bases using the <a href="https://github.com/rlewkowicz/mmltk/blob/main/docker/nvidia-payload.json">NVIDIA payload</a> for paths, libraries, dependencies and notices</td></tr>
+<tr><td>Desktop</td><td><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/Cargo.toml">Iced workspace</a>, Wasm and <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/desktop/firefox_runtime_files.txt">Firefox runtime manifest</a></td></tr>
+</tbody></table>
+<p>To locate a missing public NVIDIA header, compare the pinned donor with
+the existing development image. Pass filenames without directory prefixes.
+The donor command builds a diagnostic stage. The development command
+inspects the local image and fails if it is absent.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>diagnose-nvidia-payload</span> donor cudalibxt.h cufftXt.h</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>diagnose-nvidia-payload</span> development cudalibxt.h cufftXt.h</span>
+</span></code></pre>
+<h3 id="numerical-compilation-policy">Numerical compilation policy</h3>
+<p>Compare actual compile commands for optimization and per-source exclusions.
+Check runtime compilation separately. Fused multiply-add alone tells you
+nothing about flush-to-zero or division policy. See <a href="/docs/rfdetr-training.html#native-selective-compilation">selective compilation</a>.</p>
+<h3 id="upstream-reference-image">Upstream reference image</h3>
+<p><code>./mmltk --diagnose-rfdetr-upstream --build-only</code> checks the <a href="https://github.com/rlewkowicz/mmltk/blob/main/docker/Dockerfile.rfdetr-oracle">validation image</a>
+without acquiring weights. It embeds donor Python in a separate producer.
+Keep <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/oracle/rfdetr_sources.json">source pins</a>, <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/cmake/oracle-shared-inputs.txt">shared inputs</a>
+and image copies aligned. <a href="/docs/validation.html#independent-upstream-diagnostic">Numerical validation</a>
+owns explicit reference preparation and reuse.</p>
+<h3 id="native-parquet-dependency">Native Parquet dependency</h3>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/docker/Dockerfile.dependencies">Dependencies</a> verify and build static
+Arrow and Parquet for <a href="/docs/benchmark-datasets.html#native-import-and-provenance">COCONut import</a>.
+On upgrades check the <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/CMakeLists.txt">Data target</a>,
+the exact version under <code>/opt/arrow</code> and packaged dependency notices.</p>
+<h3 id="native-caption-and-video-assets">Native caption and video assets</h3>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/CMakeLists.txt">Raster</a> embeds the caption
+font during configuration. <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/video/CMakeLists.txt">Video</a>
+uses FFmpeg. Check development headers and runtime codecs together for
+<a href="/docs/rfdetr-workflows.html#prediction-samples-and-full-video">video output</a>.</p>
+<h3 id="live-screen-capture-dependencies">Live screen capture dependencies</h3>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/capture/CMakeLists.txt">Capture</a> uses the session bus
+and PipeWire. <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/live/CMakeLists.txt">Live</a> imports
+compatible DMA-BUFs on the GPU. Verify the DRM render node and GBM backend
+with the <a href="/docs/validation.html#live-screen-capture">private producer</a> before testing
+<a href="/docs/headless-wayland.html#live-monitor-consent">desktop consent</a>.</p>
+<h2 id="target-declarations-and-precompiled-headers">Target declarations and precompiled headers</h2>
+<ol>
+<li>Register sources, visibility and header sets with the owning
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/cmake/MmltkComponent.cmake">component</a>. Include neighboring headers
+locally and use paths rooted at <code>src/</code> across components.</li>
+<li><a href="https://github.com/rlewkowicz/mmltk/blob/main/cmake/MmltkSourceRegistration.cmake">Propagate declaration requirements</a>
+through compile-only dependencies. Link execution dependencies only
+where used. This keeps the <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/browser/CMakeLists.txt">binding generator</a>
+independent of running systems.</li>
+<li>Enable header isolation. Each registered header compiles alone under the
+owner's settings without a precompiled header or module scan. Register
+retained modules and importers separately so Ninja orders providers.</li>
+<li>Add a target-local PCH after source registration for groups of at least
+two ordinary C++ sources. Declaration headers, CUDA, C, module providers
+and importers keep direct includes.</li>
+</ol>
+<p>For mismatches inspect <code>CMakeFiles/&lt;target&gt;.dir/mmltk-pch-policy.txt</code>
+and the compiler's forced include in every context. Run the
+<a href="/docs/validation.html#pch-include-audit">include audit</a> before applying changes.</p>
+<h2 id="cache-and-output-locations">Cache and output locations</h2>
+<p>Keep caches for incremental work. <code>MMLTK_CACHE_ROOT</code> must stay inside
+<code>.cache/</code> and <code>MMLTK_RELEASE_STAGE_ROOT</code> below <code>build/</code>. Relative settings
+start at the checkout. The wrapper serializes mutations of shared state.</p>
+<table><thead><tr><th>Default path</th><th>Contents</th></tr></thead><tbody>
+<tr><td><code>.cache/cmake/</code></td><td>Separate tools, release, dev, GUI, analysis and generation graphs</td></tr>
+<tr><td><code>.cache/ccache/</code>, <code>.cache/cargo/</code>, <code>.cache/firefox/</code></td><td>Reusable compiler results, Cargo artifacts, Firefox objects, Clang and sysroot</td></tr>
+<tr><td><code>.cache/buildkit/</code>, <code>.cache/image-fingerprints/</code></td><td>Image layers and verified identities</td></tr>
+<tr><td><code>.cache/benchmark-dataset/v1/</code></td><td><a href="/docs/benchmark-datasets.html#persistent-cache-and-publication">Persistent source inputs</a></td></tr>
+<tr><td><code>build/release/</code></td><td>Staged application and <code>share/mmltk/browser-app</code></td></tr>
+<tr><td><code>build/validation/</code>, <code>build/logs/</code>, <code>build/diagnostics/</code></td><td>Acceptance evidence, <a href="/docs/logging.html#wrapper-build-test-and-tidy-transcripts">transcripts</a> and diagnostics</td></tr>
+<tr><td><code>output/</code></td><td><a href="/docs/rfdetr-workflows.html#run-output-directories">Workflow results</a></td></tr>
+</tbody></table>
+<h3 id="model-asset-cache">Model asset cache</h3>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/services/artifact_store.cpp">artifact store</a> shares
+<code>.cache/mmltk/weights/</code> across GUI and CLI independently of build-cache
+overrides. It verifies cached weights and <a href="/api/src/backend/models/rfdetr/contract/encoder_pretraining.h.html">original encoder files</a>
+before reuse. A cancelled download cannot publish a partial asset.</p>
+<p>Export and Live share prepared bundles under <code>.cache/mmltk/engines/</code>.
+Keep graph, external tensors, class companion and integrity information
+together. Changes to inputs, calibration or device compatibility can force
+a rebuild. Active readers retain their installed generation. Keep
+<a href="/docs/validation.html#encoder-pretraining-evidence">generated comparison evidence</a>
+separate from reusable model assets.</p>
+<h3 id="benchmark-diagnostic-builds">Benchmark diagnostic builds</h3>
+<p><a href="/docs/commands.html#benchmark-image-geometry">Image inspection</a> uses published
+tools for headers and indexes. Compiled samples and Parquet or panoptic
+masks trigger separate <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/tools/CMakeLists.txt">native helpers</a>
+in <code>.cache/cmake/benchmark-image-release</code>. Preparation writes to stderr
+and the read-only inspection writes JSONL to stdout.</p>
+<h2 id="generated-bindings-and-dependency-maintenance">Generated bindings and dependency maintenance</h2>
+<table><thead><tr><th>Operation</th><th>Choice</th></tr></thead><tbody>
+<tr><td><code>./mmltk --generate-application-bindings</code></td><td>Dedicated <code>.cache/cmake/application-bindings-release</code> without Firefox</td></tr>
+<tr><td><code>./mmltk --generate-protocol</code></td><td>Shared <code>.cache/cmake/release</code> graph</td></tr>
+<tr><td><code>./mmltk --update-gui-lock</code></td><td>Refresh the browser-test Cargo lock</td></tr>
+<tr><td><code>./mmltk --update-firefox-lock</code></td><td>Refresh offline metadata against Firefox's vendored sources</td></tr>
+</tbody></table>
+<p>Both generators publish under <code>generated/frontend/iced/</code> in their own graph.
+For <a href="/docs/application-wire.html#connection-compatibility-and-failure-behavior">wire compatibility</a>
+compare bindings, protocol marker, both direction fixtures and the graphics
+ABI. A marker alone cannot reveal a changed schema. Fix declarations or
+generation rules and regenerate. Keep generated Rust in the build tree.</p>
+<p>Firefox reuse depends on source, toolchain, manifest and generated ABI.
+Keep the matching <code>.cache/firefox/obj-minimal-opt/dist/bin/libxul.so.debug</code>
+for <a href="/docs/validation.html#native-symbol-and-link-diagnostics">symbol lookup</a>.
+Exercise Firefox through first-party checks and packaged acceptance.</p>
+<h2 id="isolated-build-timing">Isolated build timing</h2>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>tool</span> build-time-trace<span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> --cache-key comparison --label cold</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>tool</span> build-time-trace<span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> --cache-key comparison --warm-rebuild --label warm</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>tool</span> build-time-trace<span class="keyword operator end-of-options shell"> --</span></span><span class="meta function-call arguments shell"> --cache-key comparison --no-op --label noop</span>
+</span></code></pre>
+<p>Choose a new key for a cold build. Warm mode removes only that key's
+CMake graph, Firefox objects and stage. No-op mode keeps the outputs too.
+Both require a successful run under the same key. Compare
+<code>build/time-trace/&lt;key&gt;/runs</code>. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/profiling/build_time_trace.cpp">profiler</a>
+keeps reusable state in <code>.cache/build-time-trace/&lt;key&gt;</code>.</p>
+</div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/build.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#host-and-container-boundary">Host and container boundary</a><small><a href="#fresh-ubuntu-host">Fresh Ubuntu host</a></small><a href="#native-tools-and-checkout-bootstrap">Native tools and checkout bootstrap</a><a href="#documentation-site">Documentation site</a><small><a href="#publish-the-site">Publish the site</a></small><a href="#standalone-tools-module-graph">Standalone tools module graph</a><small><a href="#composition-and-fixture-isolation">Composition and fixture isolation</a></small><small><a href="#standard-library-provider-and-textual-boundaries">Standard-library provider and textual boundaries</a></small><small><a href="#isolated-process-and-plugin-owners">Isolated process and plugin owners</a></small><a href="#dma-package">DMA package</a><a href="#release-builds">Release builds</a><small><a href="#studio-site-compiler">Studio site compiler</a></small><a href="#toolchain-and-image-inputs">Toolchain and image inputs</a><small><a href="#numerical-compilation-policy">Numerical compilation policy</a></small><small><a href="#upstream-reference-image">Upstream reference image</a></small><small><a href="#native-parquet-dependency">Native Parquet dependency</a></small><small><a href="#native-caption-and-video-assets">Native caption and video assets</a></small><small><a href="#live-screen-capture-dependencies">Live screen capture dependencies</a></small><a href="#target-declarations-and-precompiled-headers">Target declarations and precompiled headers</a><a href="#cache-and-output-locations">Cache and output locations</a><small><a href="#model-asset-cache">Model asset cache</a></small><small><a href="#benchmark-diagnostic-builds">Benchmark diagnostic builds</a></small><a href="#generated-bindings-and-dependency-maintenance">Generated bindings and dependency maintenance</a><a href="#isolated-build-timing">Isolated build timing</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

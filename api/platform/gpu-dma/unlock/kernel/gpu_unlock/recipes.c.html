@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c.">
+<meta property="og:url" content="https://mmltk.github.io/api/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c.html#breadcrumbs"},"description":"Declarations and implementations in platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c.html#article"},"name":"platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c · MMLTK API","url":"https://mmltk.github.io/api/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c.html"},{"@id":"https://mmltk.github.io/api/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c.","headline":"platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c.html"},{"@id":"https://mmltk.github.io/api/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/platform/gpu-dma/","name":"platform/gpu-dma","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c.html","name":"recipes.c","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/platform/gpu-dma/">platform/gpu-dma</a> / recipes.c<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>recipes.c</h1><span id="s-aae76dca7bbb40dc"></span><details class="member"><summary><code>ga102_words</code> static const struct gu_payload_word ga102_words[] = {
+ {0x1100, 0x00000007},
+ {0xf93c, 0x00006140}, /* 0x686 pop: r3 canary pointer, write 1 */
+ {0xf950, 0x00001110}, /* write 1: r0=address, r1=value */
+ {0xf954, 0x00006140}, /* frame 1: r3 for write 2 */
+ {0xf968, 0x00001110}, /* frame 1: ret -&gt; write 2 */
+ {0xf96c, 0x00006140}, /* frame 2: r3 for write 3 */
+ {0xf980, 0x00001110}, /* frame 2: ret -&gt; write 3 */
+ {0xf984, 0x00006140}, /* frame 3: r3 for write 4 */
+ {0xf998, 0x00001110}, /* frame 3: ret -&gt; write 4 */
+ {0xf99c, 0x00006140}, /* frame 4: r3 for write 5 */
+ {0xf9b0, 0x00001110}, /* frame 4: ret -&gt; write 5 */
+ {0xf9b4, 0x00006140}, /* frame 5: r3 for write 6 */
+ {0xf9c8, 0x00001110}, /* frame 5: ret -&gt; write 6 */
+ {0xf9cc, 0x00006140}, /* frame 6: r3 (unused by cleanup) */
+ {0xf9d8, 0x00000003}, /* frame 6: r0 = 3 for 0xd52 */
+ {0xf9e0, 0x0000576b}, /* frame 6: ret -&gt; SE/CSB handshake */
+ {0xf9e4, 0x000084c8}, /* cleanup: r10 = r0 = 3, ret 0xd52 */
+ {0xf9f0, 0x00000d52}, /* cleanup: final pass */
+ {0xf9f4, 0x000081ee}, /* HS clean exit */
+};</summary><article id="s-cc2056222f108012" data-symbol-id="source-47cb222fab5355674047d42b75a299b1"><h2><a href="#s-cc2056222f108012">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>ga102_words</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_payload_word ga102_words[] = {
+ {0x1100, 0x00000007},
+ {0xf93c, 0x00006140}, /* 0x686 pop: r3 canary pointer, write 1 */
+ {0xf950, 0x00001110}, /* write 1: r0=address, r1=value */
+ {0xf954, 0x00006140}, /* frame 1: r3 for write 2 */
+ {0xf968, 0x00001110}, /* frame 1: ret -&gt; write 2 */
+ {0xf96c, 0x00006140}, /* frame 2: r3 for write 3 */
+ {0xf980, 0x00001110}, /* frame 2: ret -&gt; write 3 */
+ {0xf984, 0x00006140}, /* frame 3: r3 for write 4 */
+ {0xf998, 0x00001110}, /* frame 3: ret -&gt; write 4 */
+ {0xf99c, 0x00006140}, /* frame 4: r3 for write 5 */
+ {0xf9b0, 0x00001110}, /* frame 4: ret -&gt; write 5 */
+ {0xf9b4, 0x00006140}, /* frame 5: r3 for write 6 */
+ {0xf9c8, 0x00001110}, /* frame 5: ret -&gt; write 6 */
+ {0xf9cc, 0x00006140}, /* frame 6: r3 (unused by cleanup) */
+ {0xf9d8, 0x00000003}, /* frame 6: r0 = 3 for 0xd52 */
+ {0xf9e0, 0x0000576b}, /* frame 6: ret -&gt; SE/CSB handshake */
+ {0xf9e4, 0x000084c8}, /* cleanup: r10 = r0 = 3, ret 0xd52 */
+ {0xf9f0, 0x00000d52}, /* cleanup: <span class="keyword">final</span> pass */
+ {0xf9f4, 0x000081ee}, /* HS clean exit */
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L24">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:24</a></p></article></details><span id="s-4d3e2752c7e2f344"></span><details class="member"><summary><code>ga102_slots</code> static const struct gu_payload_slot ga102_slots[] = {
+ {0xf944, 0xf948},
+ {0xf95c, 0xf960},
+ {0xf974, 0xf978},
+ {0xf98c, 0xf990},
+ {0xf9a4, 0xf9a8},
+ {0xf9bc, 0xf9c0},
+};</summary><article id="s-fb63678fc0112f0f" data-symbol-id="source-04c8e43b2b7cced69f6f85ad919000ae"><h2><a href="#s-fb63678fc0112f0f">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>ga102_slots</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_payload_slot ga102_slots[] = {
+ {0xf944, 0xf948},
+ {0xf95c, 0xf960},
+ {0xf974, 0xf978},
+ {0xf98c, 0xf990},
+ {0xf9a4, 0xf9a8},
+ {0xf9bc, 0xf9c0},
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L45">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:45</a></p></article></details><span id="s-c652fdbc0ea3b806"></span><details class="member"><summary><code>GU_PAYLOAD_V67</code> #define GU_PAYLOAD_V67(label)                                 \
+ {                                                            \
+  .name = label,                                              \
+  .size = 0xfa00,                                             \
+  .fill = 0x0000019c,                                         \
+  .slots = ga102_slots,                                       \
+  .writes = sizeof(ga102_slots) / sizeof(ga102_slots[0]),     \
+  .words = ga102_words,                                       \
+  .word_count = sizeof(ga102_words) / sizeof(ga102_words[0]), \
+  .completion = GU_PAYLOAD_HALT_RESET_PLM,                    \
+ }</summary><article id="s-3e6edf666b0086b0" data-symbol-id="source-9d8cfc9862ba7f1b2a34436a64549d9c"><h2><a href="#s-3e6edf666b0086b0">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>GU_PAYLOAD_V67</a></h2><pre class="signature"><code>#define GU_PAYLOAD_V67(label)                                 \
+ {                                                            \
+  .name = label,                                              \
+  .size = 0xfa00,                                             \
+  .fill = 0x0000019c,                                         \
+  .slots = ga102_slots,                                       \
+  .writes = sizeof(ga102_slots) / sizeof(ga102_slots[0]),     \
+  .words = ga102_words,                                       \
+  .word_count = sizeof(ga102_words) / sizeof(ga102_words[0]), \
+  .completion = GU_PAYLOAD_HALT_RESET_PLM,                    \
+ }</code></pre><p class="meta" data-pagefind-ignore>C · preproc_function_def · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L53">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:53</a></p></article></details><span id="s-456bc46d245284e3"></span><details class="member"><summary><code>ga102_v67</code> static const struct gu_payload ga102_v67 = GU_PAYLOAD_V67(&quot;ga102-v67&quot;);</summary><article id="s-fe9c740ce61fa371" data-symbol-id="source-497853b6e298554ef41e3863d47ceca8"><h2><a href="#s-fe9c740ce61fa371">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>ga102_v67</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_payload ga102_v67 = GU_PAYLOAD_V67("ga102-v67");</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L64">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:64</a></p></article></details><span id="s-b0cf4d2668e25942"></span><details class="member"><summary><code>ga100_v67</code> static const struct gu_payload ga100_v67 = GU_PAYLOAD_V67(&quot;ga100-v67&quot;);</summary><article id="s-6e5c470fdbc26e77" data-symbol-id="source-74790554453f4b9f59f5da3832c6e421"><h2><a href="#s-6e5c470fdbc26e77">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>ga100_v67</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_payload ga100_v67 = GU_PAYLOAD_V67("ga100-v67");</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L67">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:67</a></p></article></details><span id="s-523bf7a017554229"></span><details class="member"><summary><code>ad102_v67_slots</code> static const struct gu_payload_slot ad102_v67_slots[] = {
+ {0xf944, 0xf948},
+ {0xf95c, 0xf960},
+ {0xf974, 0xf978},
+ {0xf98c, 0xf990},
+ {0xf9a4, 0xf9a8},
+ {0xf9bc, 0xf9c0},
+};</summary><article id="s-70f16caadaff4e07" data-symbol-id="source-dcaad697ec60854dbe495c77ce4f2158"><h2><a href="#s-70f16caadaff4e07">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>ad102_v67_slots</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_payload_slot ad102_v67_slots[] = {
+ {0xf944, 0xf948},
+ {0xf95c, 0xf960},
+ {0xf974, 0xf978},
+ {0xf98c, 0xf990},
+ {0xf9a4, 0xf9a8},
+ {0xf9bc, 0xf9c0},
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L83">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:83</a></p></article></details><span id="s-f4be11ec68808930"></span><details class="member"><summary><code>ad102_v67_words</code> static const struct gu_payload_word ad102_v67_words[] = {
+ {0x1100, 0x00000007},
+ {0xf93c, 0x00005f50}, /* 0x1e02 pop: r3 canary pointer, write 1 */
+ {0xf950, 0x0000257e}, /* write 1: r0=address, r1=value */
+ {0xf954, 0x00005f50}, /* frame 1: r3 for write 2 */
+ {0xf968, 0x0000257e}, /* frame 1: ret -&gt; write 2 */
+ {0xf96c, 0x00005f50}, /* frame 2: r3 for write 3 */
+ {0xf980, 0x0000257e}, /* frame 2: ret -&gt; write 3 */
+ {0xf984, 0x00005f50}, /* frame 3: r3 for write 4 */
+ {0xf998, 0x0000257e}, /* frame 3: ret -&gt; write 4 */
+ {0xf99c, 0x00005f50}, /* frame 4: r3 for write 5 */
+ {0xf9b0, 0x0000257e}, /* frame 4: ret -&gt; write 5 */
+ {0xf9b4, 0x00005f50}, /* frame 5: r3 for write 6 */
+ {0xf9c8, 0x0000257e}, /* frame 5: ret -&gt; write 6 */
+ {0xf9cc, 0x00005f50}, /* frame 6: r3 (unused by cleanup) */
+ {0xf9d8, 0x67b00001}, /* frame 6: r0 = completion marker */
+ {0xf9e0, 0x00007a02}, /* frame 6: ret -&gt; marker gadget */
+ {0xf9ec, 0x000031b5}, /* marker gadget: publish I[0x1000] */
+ {0xf9f0, 0x0000771e}, /* HS clean exit */
+};</summary><article id="s-f5dfb8893c5baa31" data-symbol-id="source-760b17fda5ce1587d2b7c18bbf16bb38"><h2><a href="#s-f5dfb8893c5baa31">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>ad102_v67_words</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_payload_word ad102_v67_words[] = {
+ {0x1100, 0x00000007},
+ {0xf93c, 0x00005f50}, /* 0x1e02 pop: r3 canary pointer, write 1 */
+ {0xf950, 0x0000257e}, /* write 1: r0=address, r1=value */
+ {0xf954, 0x00005f50}, /* frame 1: r3 for write 2 */
+ {0xf968, 0x0000257e}, /* frame 1: ret -&gt; write 2 */
+ {0xf96c, 0x00005f50}, /* frame 2: r3 for write 3 */
+ {0xf980, 0x0000257e}, /* frame 2: ret -&gt; write 3 */
+ {0xf984, 0x00005f50}, /* frame 3: r3 for write 4 */
+ {0xf998, 0x0000257e}, /* frame 3: ret -&gt; write 4 */
+ {0xf99c, 0x00005f50}, /* frame 4: r3 for write 5 */
+ {0xf9b0, 0x0000257e}, /* frame 4: ret -&gt; write 5 */
+ {0xf9b4, 0x00005f50}, /* frame 5: r3 for write 6 */
+ {0xf9c8, 0x0000257e}, /* frame 5: ret -&gt; write 6 */
+ {0xf9cc, 0x00005f50}, /* frame 6: r3 (unused by cleanup) */
+ {0xf9d8, 0x67b00001}, /* frame 6: r0 = completion marker */
+ {0xf9e0, 0x00007a02}, /* frame 6: ret -&gt; marker gadget */
+ {0xf9ec, 0x000031b5}, /* marker gadget: publish I[0x1000] */
+ {0xf9f0, 0x0000771e}, /* HS clean exit */
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L91">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:91</a></p></article></details><span id="s-ef8f399e0b369160"></span><details class="member"><summary><code>ad102_v67</code> static const struct gu_payload ad102_v67 = {
+ .name = &quot;ad102-v67&quot;,
+ .size = 0xfa00,
+ .fill = 0x0000019c,
+ .slots = ad102_v67_slots,
+ .writes = sizeof(ad102_v67_slots) / sizeof(ad102_v67_slots[0]),
+ .words = ad102_v67_words,
+ .word_count = sizeof(ad102_v67_words) / sizeof(ad102_v67_words[0]),
+ .completion = GU_PAYLOAD_HALT_RESET_PLM_MARKER,
+ .marker = 0x67b00001,
+};</summary><article id="s-466bd8db2621348c" data-symbol-id="source-2961e6de5897b3fad83fc6c65b2b2ade"><h2><a href="#s-466bd8db2621348c">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>ad102_v67</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_payload ad102_v67 = {
+ .name = "ad102-v67",
+ .size = 0xfa00,
+ .fill = 0x0000019c,
+ .slots = ad102_v67_slots,
+ .writes = sizeof(ad102_v67_slots) / sizeof(ad102_v67_slots[0]),
+ .words = ad102_v67_words,
+ .word_count = sizeof(ad102_v67_words) / sizeof(ad102_v67_words[0]),
+ .completion = GU_PAYLOAD_HALT_RESET_PLM_MARKER,
+ .marker = 0x67b00001,
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L111">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:111</a></p></article></details><span id="s-90d15b972b35097f"></span><details class="member"><summary><code>tu102_slots</code> static const struct gu_payload_slot tu102_slots[] = {
+ {0xf940, 0xf944},
+ {0xf958, 0xf95c},
+ {0xf970, 0xf974},
+ {0xf988, 0xf98c},
+ {0xf9a0, 0xf9a4},
+ {0xf9b8, 0xf9bc},
+};</summary><article id="s-320d51543f2edcc2" data-symbol-id="source-6a68c5920aafcb864d05f2b4e1e028bc"><h2><a href="#s-320d51543f2edcc2">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>tu102_slots</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_payload_slot tu102_slots[] = {
+ {0xf940, 0xf944},
+ {0xf958, 0xf95c},
+ {0xf970, 0xf974},
+ {0xf988, 0xf98c},
+ {0xf9a0, 0xf9a4},
+ {0xf9b8, 0xf9bc},
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L133">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:133</a></p></article></details><span id="s-39e71cc348c8213a"></span><details class="member"><summary><code>tu102_words</code> static const struct gu_payload_word tu102_words[] = {
+ {0x1100, 0x00000007},
+ {0xf938, 0x00006140}, /* 0x10b9 pop: r3 canary pointer, write 1 */
+ {0xf94c, 0x000010b9}, /* write 1: r0=address, r1=value */
+ {0xf950, 0x00006140}, /* frame 1: r3 for write 2 */
+ {0xf964, 0x000010b9}, /* frame 1: ret -&gt; write 2 */
+ {0xf968, 0x00006140}, /* frame 2: r3 for write 3 */
+ {0xf97c, 0x000010b9}, /* frame 2: ret -&gt; write 3 */
+ {0xf980, 0x00006140}, /* frame 3: r3 for write 4 */
+ {0xf994, 0x000010b9}, /* frame 3: ret -&gt; write 4 */
+ {0xf998, 0x00006140}, /* frame 4: r3 for write 5 */
+ {0xf9ac, 0x000010b9}, /* frame 4: ret -&gt; write 5 */
+ {0xf9b0, 0x00006140}, /* frame 5: r3 for write 6 */
+ {0xf9c4, 0x000010b9}, /* frame 5: ret -&gt; write 6 */
+ {0xf9c8, 0x00006140}, /* frame 6: r3 (unused by cleanup) */
+ {0xf9d4, 0x00000003}, /* frame 6: r0 = 3 for 0xccb */
+ {0xf9dc, 0x00006521}, /* frame 6: ret -&gt; SE/CSB handshake */
+ {0xf9e0, 0x00007f27}, /* cleanup gadget */
+ {0xf9ec, 0x00000ccb}, /* cleanup: final pass */
+ {0xf9f0, 0x00007ea4}, /* HS clean exit */
+};</summary><article id="s-2f8cf74647fc701f" data-symbol-id="source-1ebc4b202be3825d345da75a65bbcb85"><h2><a href="#s-2f8cf74647fc701f">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>tu102_words</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_payload_word tu102_words[] = {
+ {0x1100, 0x00000007},
+ {0xf938, 0x00006140}, /* 0x10b9 pop: r3 canary pointer, write 1 */
+ {0xf94c, 0x000010b9}, /* write 1: r0=address, r1=value */
+ {0xf950, 0x00006140}, /* frame 1: r3 for write 2 */
+ {0xf964, 0x000010b9}, /* frame 1: ret -&gt; write 2 */
+ {0xf968, 0x00006140}, /* frame 2: r3 for write 3 */
+ {0xf97c, 0x000010b9}, /* frame 2: ret -&gt; write 3 */
+ {0xf980, 0x00006140}, /* frame 3: r3 for write 4 */
+ {0xf994, 0x000010b9}, /* frame 3: ret -&gt; write 4 */
+ {0xf998, 0x00006140}, /* frame 4: r3 for write 5 */
+ {0xf9ac, 0x000010b9}, /* frame 4: ret -&gt; write 5 */
+ {0xf9b0, 0x00006140}, /* frame 5: r3 for write 6 */
+ {0xf9c4, 0x000010b9}, /* frame 5: ret -&gt; write 6 */
+ {0xf9c8, 0x00006140}, /* frame 6: r3 (unused by cleanup) */
+ {0xf9d4, 0x00000003}, /* frame 6: r0 = 3 for 0xccb */
+ {0xf9dc, 0x00006521}, /* frame 6: ret -&gt; SE/CSB handshake */
+ {0xf9e0, 0x00007f27}, /* cleanup gadget */
+ {0xf9ec, 0x00000ccb}, /* cleanup: <span class="keyword">final</span> pass */
+ {0xf9f0, 0x00007ea4}, /* HS clean exit */
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L141">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:141</a></p></article></details><span id="s-588069c99cfe1f41"></span><details class="member"><summary><code>tu102_v67</code> static const struct gu_payload tu102_v67 = {
+ .name = &quot;tu102-v67&quot;,
+ .size = 0xfa00,
+ .fill = 0x000004a7,
+ .slots = tu102_slots,
+ .writes = sizeof(tu102_slots) / sizeof(tu102_slots[0]),
+ .words = tu102_words,
+ .word_count = sizeof(tu102_words) / sizeof(tu102_words[0]),
+ .completion = GU_PAYLOAD_HALT_RESET_PLM_ZERO,
+};</summary><article id="s-0a06b4f0d66b2ed8" data-symbol-id="source-0aa649fd419e62c9752a3733c8b45733"><h2><a href="#s-0a06b4f0d66b2ed8">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>tu102_v67</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_payload tu102_v67 = {
+ .name = "tu102-v67",
+ .size = 0xfa00,
+ .fill = 0x000004a7,
+ .slots = tu102_slots,
+ .writes = sizeof(tu102_slots) / sizeof(tu102_slots[0]),
+ .words = tu102_words,
+ .word_count = sizeof(tu102_words) / sizeof(tu102_words[0]),
+ .completion = GU_PAYLOAD_HALT_RESET_PLM_ZERO,
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L162">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:162</a></p></article></details><span id="s-b768c24bf3669ac8"></span><details class="member"><summary><code>tu102_plm</code> static const struct gu_reg_write tu102_plm[] = {
+ {GU_WPR_CFG_PLM_OFFSET, 0xfffff0ff},
+ {GU_TU102_FEAT_PLM_OFFSET, 0xffffffff},
+};</summary><article id="s-766e67fd597fee1d" data-symbol-id="source-966a9c1f6265d42d32228aff105456d0"><h2><a href="#s-766e67fd597fee1d">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>tu102_plm</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_reg_write tu102_plm[] = {
+ {GU_WPR_CFG_PLM_OFFSET, 0xfffff0ff},
+ {GU_TU102_FEAT_PLM_OFFSET, 0xffffffff},
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L176">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:176</a></p></article></details><span id="s-7ef6a2617ad88fb5"></span><details class="member"><summary><code>tu102_selectors</code> static const struct gu_reg_write tu102_selectors[] = {
+ {GU_TU102_FEAT_SS0_OFFSET, GU_SS0_UNLOCK},
+ {GU_TU102_FEAT_SS1_OFFSET, GU_SS1_UNLOCK},
+};</summary><article id="s-6e81ed32af0a3a2e" data-symbol-id="source-4e1fe8f02aff6888e4faab8f894b2bc7"><h2><a href="#s-6e81ed32af0a3a2e">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>tu102_selectors</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_reg_write tu102_selectors[] = {
+ {GU_TU102_FEAT_SS0_OFFSET, GU_SS0_UNLOCK},
+ {GU_TU102_FEAT_SS1_OFFSET, GU_SS1_UNLOCK},
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L180">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:180</a></p></article></details><span id="s-468826862aef07e2"></span><details class="member"><summary><code>ad102_plm</code> static const struct gu_reg_write ad102_plm[] = {
+ {GU_WPR_CFG_PLM_OFFSET, 0xfffff0ff},
+ {GU_FBPA_PLM_OFFSET, 0xffffffff, 0xffffff0f, true},
+ {GU_WPR_PLM_OFFSET, 0xffffffff},
+ {GU_FEAT_PLM_OFFSET, 0xffffffff},
+};</summary><article id="s-4d4f5e9811fda244" data-symbol-id="source-7a2f91f8dc9906741fac51c462ddae1b"><h2><a href="#s-4d4f5e9811fda244">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>ad102_plm</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_reg_write ad102_plm[] = {
+ {GU_WPR_CFG_PLM_OFFSET, 0xfffff0ff},
+ {GU_FBPA_PLM_OFFSET, 0xffffffff, 0xffffff0f, true},
+ {GU_WPR_PLM_OFFSET, 0xffffffff},
+ {GU_FEAT_PLM_OFFSET, 0xffffffff},
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L187">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:187</a></p></article></details><span id="s-430685a8c9b3c699"></span><details class="member"><summary><code>ga10x_plm</code> static const struct gu_reg_write ga10x_plm[] = {
+ {GU_WPR_CFG_PLM_OFFSET, 0xfffff0ff},
+ {GU_FEAT_PLM_OFFSET, 0xffffffff},
+};</summary><article id="s-8a490a603a350466" data-symbol-id="source-a1dc3a5251fd8066363186268836cbdc"><h2><a href="#s-8a490a603a350466">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>ga10x_plm</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_reg_write ga10x_plm[] = {
+ {GU_WPR_CFG_PLM_OFFSET, 0xfffff0ff},
+ {GU_FEAT_PLM_OFFSET, 0xffffffff},
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L194">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:194</a></p></article></details><span id="s-06f01f4f586c8f11"></span><details class="member"><summary><code>ga100_plm</code> static const struct gu_reg_write ga100_plm[] = {
+ {GU_WPR_CFG_PLM_OFFSET, 0xfffff0ff},
+ {GU_FBPA_PLM_OFFSET, 0xffffffff},
+ {GU_WPR_PLM_OFFSET, 0xffffffff},
+ {GU_FEAT_PLM_OFFSET, 0xffffffff},
+ {GU_XVE_PLM_OFFSET, 0xffffffff},
+ {GU_XVE_B_PLM_OFFSET, 0xffffffff},
+ {GU_XVE_C_PLM_OFFSET, 0xffffffff},
+ {GU_FEAT2_PLM_OFFSET, 0xffffffff},
+ {GU_OPT_PLM_OFFSET, 0xffffffff},
+ {GU_RECONFIG_PLM_OFFSET, 0xffffffff},
+ {GU_PJTAG_PLM_OFFSET, 0xffffffff},
+ {GU_PJTAG_SEC_PLM_OFFSET, 0xffffffff},
+};</summary><article id="s-226182a3f4586740" data-symbol-id="source-49c0e7bfdd3236088e3b47330f5375fe"><h2><a href="#s-226182a3f4586740">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>ga100_plm</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_reg_write ga100_plm[] = {
+ {GU_WPR_CFG_PLM_OFFSET, 0xfffff0ff},
+ {GU_FBPA_PLM_OFFSET, 0xffffffff},
+ {GU_WPR_PLM_OFFSET, 0xffffffff},
+ {GU_FEAT_PLM_OFFSET, 0xffffffff},
+ {GU_XVE_PLM_OFFSET, 0xffffffff},
+ {GU_XVE_B_PLM_OFFSET, 0xffffffff},
+ {GU_XVE_C_PLM_OFFSET, 0xffffffff},
+ {GU_FEAT2_PLM_OFFSET, 0xffffffff},
+ {GU_OPT_PLM_OFFSET, 0xffffffff},
+ {GU_RECONFIG_PLM_OFFSET, 0xffffffff},
+ {GU_PJTAG_PLM_OFFSET, 0xffffffff},
+ {GU_PJTAG_SEC_PLM_OFFSET, 0xffffffff},
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L202">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:202</a></p></article></details><span id="s-869fbb059a62a05f"></span><details class="member"><summary><code>selectors</code> static const struct gu_reg_write selectors[] = {
+ {GU_FEAT_SS0_OFFSET, GU_SS0_UNLOCK},
+ {GU_FEAT_SS1_OFFSET, GU_SS1_UNLOCK},
+};</summary><article id="s-cc9c411f99850de8" data-symbol-id="source-ea533ec07d2c2def6893cff861184973"><h2><a href="#s-cc9c411f99850de8">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>selectors</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_reg_write selectors[] = {
+ {GU_FEAT_SS0_OFFSET, GU_SS0_UNLOCK},
+ {GU_FEAT_SS1_OFFSET, GU_SS1_UNLOCK},
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L217">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:217</a></p></article></details><span id="s-5218e7e37a55cf08"></span><details class="member"><summary><code>sec2_ga100</code> static const struct gu_booter sec2_ga100 = {
+ .file = GU_FW_BOOTER_GA100,
+ .launch = GU_SEC2_DIRECT,
+ .payload = &amp;ga100_v67,
+ .expect = {
+  .image_size = 60160,
+  .num_sigs = 1,
+  .sig_bytes = 384,
+  .os_data_off = 34560,
+  .os_data_size = 25600,
+  .app_code_size = 34304,
+  .patch_loc = 35072,
+  .ucode_id = 3,
+ },
+};</summary><article id="s-dccbad4a1d47abb3" data-symbol-id="source-267135a7186e353b2fbae44287c03a06"><h2><a href="#s-dccbad4a1d47abb3">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>sec2_ga100</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_booter sec2_ga100 = {
+ .file = GU_FW_BOOTER_GA100,
+ .launch = GU_SEC2_DIRECT,
+ .payload = &amp;ga100_v67,
+ .expect = {
+  .image_size = 60160,
+  .num_sigs = 1,
+  .sig_bytes = 384,
+  .os_data_off = 34560,
+  .os_data_size = 25600,
+  .app_code_size = 34304,
+  .patch_loc = 35072,
+  .ucode_id = 3,
+ },
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L221">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:221</a></p></article></details><span id="s-576bfd796555ec5b"></span><details class="member"><summary><code>sec2_ga102</code> static const struct gu_booter sec2_ga102 = {
+ .file = GU_FW_BOOTER_GA102,
+ .launch = GU_SEC2_HS,
+ .payload = &amp;ga102_v67,
+ .expect = {
+  .image_size = 60416,
+  .num_sigs = 2,
+  .sig_bytes = 768,
+  .os_data_off = 35328,
+  .os_data_size = 25088,
+  .app_code_size = 35072,
+  .patch_loc = 35344,
+  .ucode_id = 3,
+ },
+};</summary><article id="s-47502370750b0d38" data-symbol-id="source-56e6cb72a30442890d20ac205f6adcf8"><h2><a href="#s-47502370750b0d38">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>sec2_ga102</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_booter sec2_ga102 = {
+ .file = GU_FW_BOOTER_GA102,
+ .launch = GU_SEC2_HS,
+ .payload = &amp;ga102_v67,
+ .expect = {
+  .image_size = 60416,
+  .num_sigs = 2,
+  .sig_bytes = 768,
+  .os_data_off = 35328,
+  .os_data_size = 25088,
+  .app_code_size = 35072,
+  .patch_loc = 35344,
+  .ucode_id = 3,
+ },
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L237">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:237</a></p></article></details><span id="s-25066705319fbc89"></span><details class="member"><summary><code>sec2_ad102</code> static const struct gu_booter sec2_ad102 = {
+ .file = GU_FW_BOOTER_AD102,
+ .launch = GU_SEC2_HS,
+ .payload = &amp;ad102_v67,
+ .expect = {
+  .image_size = 0xde00,
+  .num_sigs = 2,
+  .sig_bytes = 768,
+  .os_data_off = 0x7e00,
+  .os_data_size = 0x6000,
+  .app_code_size = 0x7d00,
+  .patch_loc = 0x7e10,
+  .ucode_id = 3,
+ },
+};</summary><article id="s-30187bf0d75d1b94" data-symbol-id="source-3abc20fa2b23a39b5dc0c5e0b85eeccb"><h2><a href="#s-30187bf0d75d1b94">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>sec2_ad102</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_booter sec2_ad102 = {
+ .file = GU_FW_BOOTER_AD102,
+ .launch = GU_SEC2_HS,
+ .payload = &amp;ad102_v67,
+ .expect = {
+  .image_size = 0xde00,
+  .num_sigs = 2,
+  .sig_bytes = 768,
+  .os_data_off = 0x7e00,
+  .os_data_size = 0x6000,
+  .app_code_size = 0x7d00,
+  .patch_loc = 0x7e10,
+  .ucode_id = 3,
+ },
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L252">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:252</a></p></article></details><span id="s-e753df7e2bc93b7f"></span><details class="member"><summary><code>sec2_tu102</code> static const struct gu_booter sec2_tu102 = {
+ .file = GU_FW_BOOTER_TU102,
+ .launch = GU_SEC2_DIRECT,
+ .payload = &amp;tu102_v67,
+ .expect = {
+  .image_size = 59136,
+  .num_sigs = 1,
+  .sig_bytes = 16,
+  .os_data_off = 34048,
+  .os_data_size = 25088,
+  .app_code_size = 33792,
+  .patch_loc = 34560,
+  .ucode_id = 13,
+ },
+};</summary><article id="s-7f7f2d6a0163b195" data-symbol-id="source-4fc65d0b73572ec424f658a997432f13"><h2><a href="#s-7f7f2d6a0163b195">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>sec2_tu102</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_booter sec2_tu102 = {
+ .file = GU_FW_BOOTER_TU102,
+ .launch = GU_SEC2_DIRECT,
+ .payload = &amp;tu102_v67,
+ .expect = {
+  .image_size = 59136,
+  .num_sigs = 1,
+  .sig_bytes = 16,
+  .os_data_off = 34048,
+  .os_data_size = 25088,
+  .app_code_size = 33792,
+  .patch_loc = 34560,
+  .ucode_id = 13,
+ },
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L267">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:267</a></p></article></details><span id="s-2694f3ea914572ac"></span><details class="member"><summary><code>ga100_fw</code> static const struct gu_fw_desc ga100_fw = {
+ .gsp = GU_FW_GSP_GA100,
+ .boot = GU_FW_BOOT_GA100,
+ .desc = GU_FW_DESC_GA100,
+ .signature_section = &quot;.fwsignature_ga100&quot;,
+ .boot_size = 4096,
+};</summary><article id="s-617c1d4520e2bfc7" data-symbol-id="source-f77348c5c572da73e4b409e6ce8a6a85"><h2><a href="#s-617c1d4520e2bfc7">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>ga100_fw</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_fw_desc ga100_fw = {
+ .gsp = GU_FW_GSP_GA100,
+ .boot = GU_FW_BOOT_GA100,
+ .desc = GU_FW_DESC_GA100,
+ .signature_section = ".fwsignature_ga100",
+ .boot_size = 4096,
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L282">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:282</a></p></article></details><span id="s-e646ba459c512dee"></span><details class="member"><summary><code>ga10x_fw</code> static const struct gu_fw_desc ga10x_fw = {
+ .gsp = GU_FW_GSP_GA10X,
+ .boot = GU_FW_BOOT_GA102,
+ .desc = GU_FW_DESC_GA102,
+ .signature_section = &quot;.fwsignature_ga10x&quot;,
+ .boot_size = 24576,
+};</summary><article id="s-decc3da5a4dde514" data-symbol-id="source-92db8afe5e36f9d9a701a838aa152ee2"><h2><a href="#s-decc3da5a4dde514">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>ga10x_fw</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_fw_desc ga10x_fw = {
+ .gsp = GU_FW_GSP_GA10X,
+ .boot = GU_FW_BOOT_GA102,
+ .desc = GU_FW_DESC_GA102,
+ .signature_section = ".fwsignature_ga10x",
+ .boot_size = 24576,
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L289">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:289</a></p></article></details><span id="s-65379cba3fa2604c"></span><details class="member"><summary><code>ad102_fw</code> static const struct gu_fw_desc ad102_fw = {
+ .gsp = GU_FW_GSP_GA10X,
+ .boot = GU_FW_BOOT_AD102,
+ .desc = GU_FW_DESC_AD102,
+ .signature_section = &quot;.fwsignature_ad10x&quot;,
+ .boot_size = 36864,
+};</summary><article id="s-7af6f4e133d41b48" data-symbol-id="source-76f0871508800b9cd38c5e210f81ab17"><h2><a href="#s-7af6f4e133d41b48">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>ad102_fw</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_fw_desc ad102_fw = {
+ .gsp = GU_FW_GSP_GA10X,
+ .boot = GU_FW_BOOT_AD102,
+ .desc = GU_FW_DESC_AD102,
+ .signature_section = ".fwsignature_ad10x",
+ .boot_size = 36864,
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L296">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:296</a></p></article></details><span id="s-5493d64841ea8e6d"></span><details class="member"><summary><code>tu102_fw</code> static const struct gu_fw_desc tu102_fw = {
+ .gsp = GU_FW_GSP_GA100,
+ .boot = GU_FW_BOOT_TU102,
+ .desc = GU_FW_DESC_TU102,
+ .signature_section = &quot;.fwsignature_tu10x&quot;,
+ .boot_size = 4096,
+};</summary><article id="s-c74be30de2f0bb86" data-symbol-id="source-2a232b4dd6c63abff05d77653337f519"><h2><a href="#s-c74be30de2f0bb86">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>tu102_fw</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_fw_desc tu102_fw = {
+ .gsp = GU_FW_GSP_GA100,
+ .boot = GU_FW_BOOT_TU102,
+ .desc = GU_FW_DESC_TU102,
+ .signature_section = ".fwsignature_tu10x",
+ .boot_size = 4096,
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L303">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:303</a></p></article></details><span id="s-9dc914a50b273ed4"></span><details class="member"><summary><code>ga100</code> static const struct gu_family ga100 = {
+ .name = &quot;GA100&quot;,
+ .privileged = GU_WRITE_TABLE(ga100_plm),
+ .host = GU_WRITE_TABLE(selectors),
+ .fw = &amp;ga100_fw,
+ .booter = &amp;sec2_ga100,
+ .loader = GU_FW_LOADER,
+ .fwsec_version = 2,
+ .feat_plm = GU_FEAT_PLM_OFFSET,
+ .feat_ss0 = GU_FEAT_SS0_OFFSET,
+ .feat_ss1 = GU_FEAT_SS1_OFFSET,
+};</summary><article id="s-50855d89741f5b8f" data-symbol-id="source-31a03badd56352f93dd89d48c0296a3f"><h2><a href="#s-50855d89741f5b8f">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>ga100</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_family ga100 = {
+ .name = "GA100",
+ .privileged = GU_WRITE_TABLE(ga100_plm),
+ .host = GU_WRITE_TABLE(selectors),
+ .fw = &amp;ga100_fw,
+ .booter = &amp;sec2_ga100,
+ .loader = GU_FW_LOADER,
+ .fwsec_version = 2,
+ .feat_plm = GU_FEAT_PLM_OFFSET,
+ .feat_ss0 = GU_FEAT_SS0_OFFSET,
+ .feat_ss1 = GU_FEAT_SS1_OFFSET,
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L310">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:310</a></p></article></details><span id="s-bb1bcae7f16227ea"></span><details class="member"><summary><code>ga10x</code> static const struct gu_family ga10x = {
+ .name = &quot;GA102/GA103/GA104/GA106&quot;,
+ .privileged = GU_WRITE_TABLE(ga10x_plm),
+ .host = GU_WRITE_TABLE(selectors),
+ .fw = &amp;ga10x_fw,
+ .booter = &amp;sec2_ga102,
+ .loader = NULL,
+ .fwsec_version = 3,
+ .feat_plm = GU_FEAT_PLM_OFFSET,
+ .feat_ss0 = GU_FEAT_SS0_OFFSET,
+ .feat_ss1 = GU_FEAT_SS1_OFFSET,
+};</summary><article id="s-43665326af1f3d98" data-symbol-id="source-d851ebb1436bb474751151033069122a"><h2><a href="#s-43665326af1f3d98">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>ga10x</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_family ga10x = {
+ .name = "GA102/GA103/GA104/GA106",
+ .privileged = GU_WRITE_TABLE(ga10x_plm),
+ .host = GU_WRITE_TABLE(selectors),
+ .fw = &amp;ga10x_fw,
+ .booter = &amp;sec2_ga102,
+ .loader = NULL,
+ .fwsec_version = 3,
+ .feat_plm = GU_FEAT_PLM_OFFSET,
+ .feat_ss0 = GU_FEAT_SS0_OFFSET,
+ .feat_ss1 = GU_FEAT_SS1_OFFSET,
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L322">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:322</a></p></article></details><span id="s-1d03e961426e883e"></span><details class="member"><summary><code>ad10x</code> static const struct gu_family ad10x = {
+ .name = &quot;AD102/AD103/AD104/AD106/AD107&quot;,
+ .privileged = GU_WRITE_TABLE(ad102_plm),
+ .host = GU_WRITE_TABLE(selectors),
+ .fw = &amp;ad102_fw,
+ .booter = &amp;sec2_ad102,
+ .loader = NULL,
+ .fwsec_version = 3,
+ .feat_plm = GU_FEAT_PLM_OFFSET,
+ .feat_ss0 = GU_FEAT_SS0_OFFSET,
+ .feat_ss1 = GU_FEAT_SS1_OFFSET,
+};</summary><article id="s-000511b2e41b7cd3" data-symbol-id="source-1351e0307e7d73b7e51b241cf6776dff"><h2><a href="#s-000511b2e41b7cd3">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>ad10x</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_family ad10x = {
+ .name = "AD102/AD103/AD104/AD106/AD107",
+ .privileged = GU_WRITE_TABLE(ad102_plm),
+ .host = GU_WRITE_TABLE(selectors),
+ .fw = &amp;ad102_fw,
+ .booter = &amp;sec2_ad102,
+ .loader = NULL,
+ .fwsec_version = 3,
+ .feat_plm = GU_FEAT_PLM_OFFSET,
+ .feat_ss0 = GU_FEAT_SS0_OFFSET,
+ .feat_ss1 = GU_FEAT_SS1_OFFSET,
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L334">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:334</a></p></article></details><span id="s-44cf140a26f78ab0"></span><details class="member"><summary><code>tu102</code> static const struct gu_family tu102 = {
+ .name = &quot;TU102/TU104/TU106&quot;,
+ .privileged = GU_WRITE_TABLE(tu102_plm),
+ .host = GU_WRITE_TABLE(tu102_selectors),
+ .fw = &amp;tu102_fw,
+ .booter = &amp;sec2_tu102,
+ .loader = GU_FW_SEC2_BL_TU102,
+ .fwsec_version = 2,
+ .feat_plm = GU_TU102_FEAT_PLM_OFFSET,
+ .feat_ss0 = GU_TU102_FEAT_SS0_OFFSET,
+ .feat_ss1 = GU_TU102_FEAT_SS1_OFFSET,
+ .turing_layout = true,
+};</summary><article id="s-6f36bfee3b13655a" data-symbol-id="source-4f7c9629ee5beb7a8e163bd5b77e8903"><h2><a href="#s-6f36bfee3b13655a">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>tu102</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_family tu102 = {
+ .name = "TU102/TU104/TU106",
+ .privileged = GU_WRITE_TABLE(tu102_plm),
+ .host = GU_WRITE_TABLE(tu102_selectors),
+ .fw = &amp;tu102_fw,
+ .booter = &amp;sec2_tu102,
+ .loader = GU_FW_SEC2_BL_TU102,
+ .fwsec_version = 2,
+ .feat_plm = GU_TU102_FEAT_PLM_OFFSET,
+ .feat_ss0 = GU_TU102_FEAT_SS0_OFFSET,
+ .feat_ss1 = GU_TU102_FEAT_SS1_OFFSET,
+ .turing_layout = true,
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L346">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:346</a></p></article></details><span id="s-ac0745135fb3d197"></span><details class="member"><summary><code>AD102</code> #define AD102(id) {id, 0x192, &amp;ad10x}</summary><article id="s-2de5e7c873c183ce" data-symbol-id="source-ec1e41a145e224a08424c5d91d7f8ab0"><h2><a href="#s-2de5e7c873c183ce">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>AD102</a></h2><pre class="signature"><code>#define AD102(id) {id, 0x192, &amp;ad10x}</code></pre><p class="meta" data-pagefind-ignore>C · preproc_function_def · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L359">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:359</a></p></article></details><span id="s-050e6e51c12a2ea8"></span><details class="member"><summary><code>AD103</code> #define AD103(id) {id, 0x193, &amp;ad10x}</summary><article id="s-2b37f24301eb00ef" data-symbol-id="source-f1d9dad11def5e92e348320668720e1d"><h2><a href="#s-2b37f24301eb00ef">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>AD103</a></h2><pre class="signature"><code>#define AD103(id) {id, 0x193, &amp;ad10x}</code></pre><p class="meta" data-pagefind-ignore>C · preproc_function_def · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L360">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:360</a></p></article></details><span id="s-c702c4c236b0b04a"></span><details class="member"><summary><code>AD104</code> #define AD104(id) {id, 0x194, &amp;ad10x}</summary><article id="s-03974e1d04645e54" data-symbol-id="source-717d4d62cc129b58f72f46f16280fdda"><h2><a href="#s-03974e1d04645e54">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>AD104</a></h2><pre class="signature"><code>#define AD104(id) {id, 0x194, &amp;ad10x}</code></pre><p class="meta" data-pagefind-ignore>C · preproc_function_def · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L361">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:361</a></p></article></details><span id="s-ba1a3c56481ed97e"></span><details class="member"><summary><code>AD106</code> #define AD106(id) {id, 0x196, &amp;ad10x}</summary><article id="s-b6498b81a9c7a02a" data-symbol-id="source-d19b0936f6f4cdd3644e80c0b50fcf4e"><h2><a href="#s-b6498b81a9c7a02a">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>AD106</a></h2><pre class="signature"><code>#define AD106(id) {id, 0x196, &amp;ad10x}</code></pre><p class="meta" data-pagefind-ignore>C · preproc_function_def · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L362">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:362</a></p></article></details><span id="s-4e80bfb5cfb3601c"></span><details class="member"><summary><code>AD107</code> #define AD107(id) {id, 0x197, &amp;ad10x}</summary><article id="s-aabd289c31a0c5bb" data-symbol-id="source-0c11d450d81fefd251c5a759ed84b817"><h2><a href="#s-aabd289c31a0c5bb">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>AD107</a></h2><pre class="signature"><code>#define AD107(id) {id, 0x197, &amp;ad10x}</code></pre><p class="meta" data-pagefind-ignore>C · preproc_function_def · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L363">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:363</a></p></article></details><span id="s-5984eb9ebc1d9822"></span><details class="member"><summary><code>TU102</code> #define TU102(id) {id, 0x162, &amp;tu102}</summary><article id="s-a9441119ce17b81b" data-symbol-id="source-1ac65c2dedf199c8f98117c67e6e54f0"><h2><a href="#s-a9441119ce17b81b">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>TU102</a></h2><pre class="signature"><code>#define TU102(id) {id, 0x162, &amp;tu102}</code></pre><p class="meta" data-pagefind-ignore>C · preproc_function_def · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L364">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:364</a></p></article></details><span id="s-e16f9dd0111c74f1"></span><details class="member"><summary><code>TU104</code> #define TU104(id) {id, 0x164, &amp;tu102}</summary><article id="s-aa500ada586fb1f9" data-symbol-id="source-c5bebe3413bffa5526c57e610aa913b0"><h2><a href="#s-aa500ada586fb1f9">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>TU104</a></h2><pre class="signature"><code>#define TU104(id) {id, 0x164, &amp;tu102}</code></pre><p class="meta" data-pagefind-ignore>C · preproc_function_def · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L365">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:365</a></p></article></details><span id="s-9d031b9d569a8e30"></span><details class="member"><summary><code>TU106</code> #define TU106(id) {id, 0x166, &amp;tu102}</summary><article id="s-eca6254c93485a67" data-symbol-id="source-8e0f4c0b897c17358f55c16b7c1be6e9"><h2><a href="#s-eca6254c93485a67">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>TU106</a></h2><pre class="signature"><code>#define TU106(id) {id, 0x166, &amp;tu102}</code></pre><p class="meta" data-pagefind-ignore>C · preproc_function_def · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L366">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:366</a></p></article></details><span id="s-4b86fe8060bcad10"></span><details class="member"><summary><code>GA100</code> #define GA100(id) {id, 0x170, &amp;ga100}</summary><article id="s-000c7883453cb933" data-symbol-id="source-18fe6a635d621a6cec0f9c704450157d"><h2><a href="#s-000c7883453cb933">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>GA100</a></h2><pre class="signature"><code>#define GA100(id) {id, 0x170, &amp;ga100}</code></pre><p class="meta" data-pagefind-ignore>C · preproc_function_def · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L367">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:367</a></p></article></details><span id="s-c53685aabed2e8b4"></span><details class="member"><summary><code>GA102</code> #define GA102(id) {id, 0x172, &amp;ga10x}</summary><article id="s-30f1efe020336fed" data-symbol-id="source-554265967956a5c311a4045d51d819fb"><h2><a href="#s-30f1efe020336fed">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>GA102</a></h2><pre class="signature"><code>#define GA102(id) {id, 0x172, &amp;ga10x}</code></pre><p class="meta" data-pagefind-ignore>C · preproc_function_def · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L368">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:368</a></p></article></details><span id="s-3f9f53722c6414c0"></span><details class="member"><summary><code>GA103</code> #define GA103(id) {id, 0x173, &amp;ga10x}</summary><article id="s-7f2cb8a92b3f900c" data-symbol-id="source-3cc8ffc6a40afc406edf313a623b640f"><h2><a href="#s-7f2cb8a92b3f900c">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>GA103</a></h2><pre class="signature"><code>#define GA103(id) {id, 0x173, &amp;ga10x}</code></pre><p class="meta" data-pagefind-ignore>C · preproc_function_def · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L369">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:369</a></p></article></details><span id="s-9cec6416a76c8f0d"></span><details class="member"><summary><code>GA104</code> #define GA104(id) {id, 0x174, &amp;ga10x}</summary><article id="s-37e4e77d7197162f" data-symbol-id="source-8f99bc51836611f4c40714e55e5ea2b2"><h2><a href="#s-37e4e77d7197162f">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>GA104</a></h2><pre class="signature"><code>#define GA104(id) {id, 0x174, &amp;ga10x}</code></pre><p class="meta" data-pagefind-ignore>C · preproc_function_def · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L370">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:370</a></p></article></details><span id="s-db356b9d83cce2f2"></span><details class="member"><summary><code>GA106</code> #define GA106(id) {id, 0x176, &amp;ga10x}</summary><article id="s-97bdc4af0ab0ddc1" data-symbol-id="source-0a4b3e4b73331c5bfaafe7e19bff8d68"><h2><a href="#s-97bdc4af0ab0ddc1">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>GA106</a></h2><pre class="signature"><code>#define GA106(id) {id, 0x176, &amp;ga10x}</code></pre><p class="meta" data-pagefind-ignore>C · preproc_function_def · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L371">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:371</a></p></article></details><span id="s-ecaf6be96773677c"></span><details class="member"><summary><code>cards</code> static const struct gu_card cards[] = {
+ /* TU102: RTX 2080 Ti, Titan RTX */
+ TU102(0x1e03),
+ TU102(0x1e04),
+ TU102(0x1e07),
+ TU102(0x1e2d),
+ TU102(0x1e2e),
+ /* TU104: RTX 2080 SUPER, RTX 2070 SUPER, RTX 2080, RTX 2070 */
+ TU104(0x1e81),
+ TU104(0x1e82),
+ TU104(0x1e84),
+ TU104(0x1e87),
+ TU104(0x1e89),
+ TU104(0x1ec2),
+ TU104(0x1ec7),
+ /* TU106: RTX 2070, RTX 2060 SUPER, RTX 2060 */
+ TU106(0x1f02),
+ TU106(0x1f03),
+ TU106(0x1f06),
+ TU106(0x1f07),
+ TU106(0x1f08),
+ TU106(0x1f42),
+ TU106(0x1f47),
+ /* AD102: RTX 4090, RTX 4090 D, RTX 4070 Ti SUPER */
+ AD102(0x2684),
+ AD102(0x2685),
+ AD102(0x2689),
+ /* AD103: RTX 4080 SUPER, RTX 4080, RTX 4070 Ti SUPER, RTX 4070,
+  * RTX 4090 Laptop */
+ AD103(0x2702),
+ AD103(0x2704),
+ AD103(0x2705),
+ AD103(0x2709),
+ AD103(0x2757),
+ /* AD104: RTX 4070 Ti, RTX 4070 SUPER, RTX 4070 */
+ AD104(0x2782),
+ AD104(0x2783),
+ AD104(0x2786),
+ /* AD106: RTX 4060 Ti, RTX 4060 Ti 16GB */
+ AD106(0x2803),
+ AD106(0x2805),
+ /* AD107: RTX 4060, RTX 4060 Laptop, RTX 4060 Mobile, RTX 4050 Mobile */
+ AD107(0x2882),
+ AD107(0x28a0),
+ AD107(0x28e0),
+ AD107(0x28e1),
+ GA102(0x2200),
+ GA102(0x2203),
+ GA102(0x2204),
+ GA102(0x2205),
+ GA102(0x2206),
+ GA102(0x2207),
+ GA102(0x2208),
+ GA102(0x220a),
+ GA102(0x220d),
+ GA102(0x2216),
+ GA102(0x222b),
+ GA102(0x222f),
+ GA103(0x2414),
+ GA104(0x2480),
+ GA104(0x2482),
+ GA104(0x2483),
+ GA104(0x2484),
+ GA104(0x2486),
+ GA104(0x2487),
+ GA104(0x2488),
+ GA104(0x2489),
+ GA104(0x248a),
+ GA104(0x248c),
+ GA104(0x248d),
+ GA104(0x248e),
+ GA104(0x249c),
+ GA104(0x249d),
+ GA104(0x249f),
+ GA104(0x24a0),
+ GA104(0x24a4),
+ GA104(0x24ac),
+ GA104(0x24ad),
+ GA104(0x24af),
+ GA104(0x24bf),
+ GA104(0x24c0),
+ GA104(0x24c7),
+ GA104(0x24c8),
+ GA104(0x24c9),
+ GA104(0x24dc),
+ GA104(0x24dd),
+ GA104(0x24df),
+ GA104(0x24e0),
+ GA106(0x2501),
+ GA106(0x2503),
+ GA106(0x2504),
+ GA106(0x2505),
+ GA106(0x2507),
+ GA106(0x2508),
+ GA106(0x2509),
+ GA106(0x252f),
+ GA106(0x2544),
+};</summary><article id="s-14e60664c315b494" data-symbol-id="source-f435182b0253caf287629e32b9f3969d"><h2><a href="#s-14e60664c315b494">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c::<wbr>cards</a></h2><pre class="signature"><code><span class="keyword">static</span> <span class="keyword">const</span> <span class="keyword">struct</span> gu_card cards[] = {
+ /* TU102: RTX 2080 Ti, Titan RTX */
+ TU102(0x1e03),
+ TU102(0x1e04),
+ TU102(0x1e07),
+ TU102(0x1e2d),
+ TU102(0x1e2e),
+ /* TU104: RTX 2080 SUPER, RTX 2070 SUPER, RTX 2080, RTX 2070 */
+ TU104(0x1e81),
+ TU104(0x1e82),
+ TU104(0x1e84),
+ TU104(0x1e87),
+ TU104(0x1e89),
+ TU104(0x1ec2),
+ TU104(0x1ec7),
+ /* TU106: RTX 2070, RTX 2060 SUPER, RTX 2060 */
+ TU106(0x1f02),
+ TU106(0x1f03),
+ TU106(0x1f06),
+ TU106(0x1f07),
+ TU106(0x1f08),
+ TU106(0x1f42),
+ TU106(0x1f47),
+ /* AD102: RTX 4090, RTX 4090 D, RTX 4070 Ti SUPER */
+ AD102(0x2684),
+ AD102(0x2685),
+ AD102(0x2689),
+ /* AD103: RTX 4080 SUPER, RTX 4080, RTX 4070 Ti SUPER, RTX 4070,
+  * RTX 4090 Laptop */
+ AD103(0x2702),
+ AD103(0x2704),
+ AD103(0x2705),
+ AD103(0x2709),
+ AD103(0x2757),
+ /* AD104: RTX 4070 Ti, RTX 4070 SUPER, RTX 4070 */
+ AD104(0x2782),
+ AD104(0x2783),
+ AD104(0x2786),
+ /* AD106: RTX 4060 Ti, RTX 4060 Ti 16GB */
+ AD106(0x2803),
+ AD106(0x2805),
+ /* AD107: RTX 4060, RTX 4060 Laptop, RTX 4060 Mobile, RTX 4050 Mobile */
+ AD107(0x2882),
+ AD107(0x28a0),
+ AD107(0x28e0),
+ AD107(0x28e1),
+ GA102(0x2200),
+ GA102(0x2203),
+ GA102(0x2204),
+ GA102(0x2205),
+ GA102(0x2206),
+ GA102(0x2207),
+ GA102(0x2208),
+ GA102(0x220a),
+ GA102(0x220d),
+ GA102(0x2216),
+ GA102(0x222b),
+ GA102(0x222f),
+ GA103(0x2414),
+ GA104(0x2480),
+ GA104(0x2482),
+ GA104(0x2483),
+ GA104(0x2484),
+ GA104(0x2486),
+ GA104(0x2487),
+ GA104(0x2488),
+ GA104(0x2489),
+ GA104(0x248a),
+ GA104(0x248c),
+ GA104(0x248d),
+ GA104(0x248e),
+ GA104(0x249c),
+ GA104(0x249d),
+ GA104(0x249f),
+ GA104(0x24a0),
+ GA104(0x24a4),
+ GA104(0x24ac),
+ GA104(0x24ad),
+ GA104(0x24af),
+ GA104(0x24bf),
+ GA104(0x24c0),
+ GA104(0x24c7),
+ GA104(0x24c8),
+ GA104(0x24c9),
+ GA104(0x24dc),
+ GA104(0x24dd),
+ GA104(0x24df),
+ GA104(0x24e0),
+ GA106(0x2501),
+ GA106(0x2503),
+ GA106(0x2504),
+ GA106(0x2505),
+ GA106(0x2507),
+ GA106(0x2508),
+ GA106(0x2509),
+ GA106(0x252f),
+ GA106(0x2544),
+};</code></pre><p class="meta" data-pagefind-ignore>C · declaration · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c#L372">platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c:372</a></p></article></details></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/platform/gpu-dma/unlock/kernel/gpu_unlock/recipes.c">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

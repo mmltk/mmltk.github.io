@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompileAdmission::Eligibility · struct · Datasets · MMLTK API</title>
+<meta name="description" content="Explain whether a request fits and how much offered capacity it needs.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/datasets/internal/compileadmission/eligibility.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="CompileAdmission::Eligibility · struct · Datasets · MMLTK API">
+<meta property="og:description" content="Explain whether a request fits and how much offered capacity it needs.">
+<meta property="og:url" content="https://mmltk.github.io/api/datasets/internal/compileadmission/eligibility.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CompileAdmission::Eligibility · struct · Datasets · MMLTK API">
+<meta name="twitter:description" content="Explain whether a request fits and how much offered capacity it needs.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/datasets/internal/compileadmission/eligibility.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/datasets/internal/compileadmission/eligibility.html#breadcrumbs"},"description":"Explain whether a request fits and how much offered capacity it needs.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/datasets/internal/compileadmission/eligibility.html#article"},"name":"CompileAdmission::Eligibility · struct · Datasets · MMLTK API","url":"https://mmltk.github.io/api/datasets/internal/compileadmission/eligibility.html"},{"@id":"https://mmltk.github.io/api/datasets/internal/compileadmission/eligibility.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Explain whether a request fits and how much offered capacity it needs.","headline":"CompileAdmission::Eligibility · struct · Datasets","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/datasets/internal/compileadmission/eligibility.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/datasets/internal/compileadmission/eligibility.html"},{"@id":"https://mmltk.github.io/api/datasets/internal/compileadmission/eligibility.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/datasets/","name":"Datasets","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/datasets/compilation/","name":"Compilation","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/datasets/internal/compileadmission.html","name":"CompileAdmission","position":5},{"@type":"ListItem","item":"https://mmltk.github.io/api/datasets/internal/compileadmission/eligibility.html","name":"Eligibility","position":6}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><div class="topics"><a href="/api/datasets/compilation/" aria-current="location">Compilation</a><a href="/api/datasets/compiled-storage/">Compiled storage</a><a href="/api/datasets/loading/">Loading</a><a href="/api/datasets/formats-and-labels/">Formats and labels</a></div><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/datasets/">Datasets</a> / <a href="/api/datasets/compilation/">Compilation</a> / <a href="/api/datasets/internal/compileadmission.html">CompileAdmission</a> / Eligibility<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">CompileAdmission::<wbr>Eligibility</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Datasets · Implementation detail</div><article id="s-097d2ad973558b4e" data-symbol-id="native-0a1bcf4ed9ff1691060a56f96a67d5dc"><h2><a href="#s-097d2ad973558b4e">mmltk::<wbr>backend::<wbr>data::<wbr>detail::<wbr>CompileAdmission::<wbr>Eligibility</a></h2><p class="brief">Explain whether a request fits and how much offered capacity it needs.</p><pre class="signature"><code><span class="keyword">struct</span> Eligibility</code></pre><p class="meta" data-pagefind-ignore>C++ · record · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiler/execution/detail/compile_admission.h#L178">src/backend/data/compiler/execution/detail/compile_admission.h:178</a></p></article><h2 id="fields">Fields</h2><details class="member"><summary><code>fits</code> Indicate that every applicable constraint permits admission.</summary><article id="s-337e53a91a537214" data-symbol-id="native-ca718d764776fa71af6f43c0004eecc0"><h2><a href="#s-337e53a91a537214">mmltk::<wbr>backend::<wbr>data::<wbr>detail::<wbr>CompileAdmission::<wbr>Eligibility::<wbr>fits</a></h2><p class="brief">Indicate that every applicable constraint permits admission.</p><pre class="signature"><code><span class="keyword">bool</span> fits = false;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiler/execution/detail/compile_admission.h#L180">src/backend/data/compiler/execution/detail/compile_admission.h:180</a></p></article></details><details class="member"><summary><code>loan_bytes</code> Quantify the byte draw required from active producer offers.</summary><article id="s-fe2e8976ad5f9877" data-symbol-id="native-08239be9033c907e27e32f55e312dc42"><h2><a href="#s-fe2e8976ad5f9877">mmltk::<wbr>backend::<wbr>data::<wbr>detail::<wbr>CompileAdmission::<wbr>Eligibility::<wbr>loan_bytes</a></h2><p class="brief">Quantify the byte draw required from active producer offers.</p><pre class="signature"><code>std::uint64_t loan_bytes = 0;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiler/execution/detail/compile_admission.h#L182">src/backend/data/compiler/execution/detail/compile_admission.h:182</a></p></article></details><details class="member"><summary><code>denial</code> Identify the first constraint that prevents this admission.</summary><article id="s-735af4146d20ef07" data-symbol-id="native-efef4c4b10b108ce05717ad1a823e59b"><h2><a href="#s-735af4146d20ef07">mmltk::<wbr>backend::<wbr>data::<wbr>detail::<wbr>CompileAdmission::<wbr>Eligibility::<wbr>denial</a></h2><p class="brief">Identify the first constraint that prevents this admission.</p><pre class="signature"><code><a href="/api/datasets/internal/compileresourcedenial.html">CompileResourceDenial</a> denial = CompileResourceDenial::None;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiler/execution/detail/compile_admission.h#L184">src/backend/data/compiler/execution/detail/compile_admission.h:184</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/api/datasets/internal/compileadmission.html">CompileAdmission</a></li><li><a href="/docs/datasets.html">Handbook · Dataset formats</a></li><li><a href="/api/src/backend/data/compiler/execution/detail/compile_admission.h.html">src/backend/data/compiler/execution/detail/compile_admission.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-097d2ad973558b4e">Declaration</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

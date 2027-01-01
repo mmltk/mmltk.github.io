@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMLTK · Computer vision training and live inference</title>
+<meta name="description" content="Build MMLTK on Linux, run RF-DETR segmentation on a live screen capture, then review detections and turn them into a labeled training set.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="MMLTK · Computer vision training and live inference">
+<meta property="og:description" content="Build MMLTK on Linux, run RF-DETR segmentation on a live screen capture, then review detections and turn them into a labeled training set.">
+<meta property="og:url" content="https://mmltk.github.io/">
+<meta property="og:image" content="https://mmltk.github.io/docs/screenshots/live.webp">
+<meta property="og:image:alt" content="MMLTK Live highlighting people and bags in a group photo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MMLTK · Computer vision training and live inference">
+<meta name="twitter:description" content="Build MMLTK on Linux, run RF-DETR segmentation on a live screen capture, then review detections and turn them into a labeled training set.">
+<meta name="twitter:image" content="https://mmltk.github.io/docs/screenshots/live.webp">
+<meta name="twitter:image:alt" content="MMLTK Live highlighting people and bags in a group photo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"description":"Build MMLTK on Linux, run RF-DETR segmentation on a live screen capture, then review detections and turn them into a labeled training set.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/#article"},"name":"MMLTK · Computer vision training and live inference","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Getting started","description":"Build MMLTK on Linux, run RF-DETR segmentation on a live screen capture, then review detections and turn them into a labeled training set.","headline":"Multi Model Loader Toolkit","image":"https://mmltk.github.io/docs/screenshots/live.webp","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/" aria-current="page">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Introduction<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="multi-model-loader-toolkit">Multi Model Loader Toolkit</h1>
+<p>MMLTK lets you train computer vision models, run them on live video and turn
+the results into labeled training images. Try it first on a photo on your
+screen. You can see what the model picks out without preparing a dataset.</p>
+<p><a href="/docs/screenshots/live.webp"><img src="/docs/screenshots/live-800.webp" width="2560" height="1440" srcset="/docs/screenshots/live-480.webp 480w, /docs/screenshots/live-800.webp 800w, /docs/screenshots/live-1472.webp 1472w" sizes="(max-width: 50rem) calc(100vw - 2.5rem), 46rem" fetchpriority="high" alt="Live draws masks over people and bags in a group photo open in Firefox" /></a></p>
+<p><em>The browser in front shows the original photo. The Live preview behind it
+shows RF-DETR Seg Nano’s masks. Open the image for a closer look.</em></p>
+<h2 id="build-and-launch">Build and launch</h2>
+<p>You’ll need Linux on an x86-64-v3 CPU, Docker with Buildx, an NVIDIA GPU
+available inside containers and a Wayland desktop. On a new machine,
+<a href="/docs/build.html#fresh-ubuntu-host">set up the host</a> first. Then run these
+commands from the root of the <a href="https://github.com/rlewkowicz/mmltk">MMLTK checkout</a>.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./tools/bootstrap/bootstrap_mmltk.sh</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>launch</span> <span class="string quoted double shell"><span class="punctuation definition string begin shell">&quot;</span><span class="meta group expansion parameter shell"><span class="punctuation definition variable shell">$</span><span class="variable other readwrite shell">PWD</span></span><span class="punctuation definition string end shell">&quot;</span></span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>build-tools</span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>build</span></span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>gui</span></span>
+</span></code></pre>
+<p>The first command builds the wrapper. The second packages the application.
+Next time, use just the last line to open the desktop.</p>
+<h2 id="segment-a-photo">Segment a photo</h2>
+<ol>
+<li>Open a group photo on the monitor you want to capture. If you have
+two monitors, put MMLTK on the other one to avoid capturing its preview.</li>
+<li>In <strong>Live</strong>, select <strong>Screen</strong> and choose a GPU. Turn on <strong>Enable model</strong>.
+For the example above, use <strong>RF-DETR Seg Nano</strong> with <strong>TensorRT</strong>.</li>
+<li>Click <strong>Start Live</strong> and choose the monitor in the desktop prompt.
+Live opens the <a href="/docs/gui-interaction.html#models-and-crops">crop editor</a>.</li>
+<li>Use <strong>Full source</strong> if the monitor fits. Otherwise, choose <strong>Add crop</strong>
+below the preview and drag the rectangle and its edges to fit the photo.
+Choose <strong>Apply and save</strong> to start processing.</li>
+<li>When the model is ready, look for masks over the people it detects.
+Move the photo within the capture area to see the masks follow them.</li>
+<li>Click <strong>Stop Live</strong> to end capture. Choose <strong>Show last frame</strong> to
+<a href="/docs/gui-interaction.html#review-the-last-frame">review the last result</a>.</li>
+</ol>
+<p>If you see the photo without any masks, check the model’s status in
+<a href="/docs/gui-interaction.html#models-and-crops">Live</a>. Open
+<a href="/docs/gui-interaction.html#session-status">Status</a> for errors and warnings.</p>
+<h2 id="build-a-training-set">Build a training set</h2>
+<ol>
+<li>Choose <strong>Start Live</strong> again, select the monitor and check the crop.
+Choose <strong>Apply and save</strong> to resume processing.</li>
+<li>In <a href="/docs/live-samples.html#choose-what-to-save">Samples</a>, choose a
+destination. Set <strong>Training sample</strong> to <strong>Full image</strong> and choose
+<strong>Capture size</strong> so you can save without a compiled dataset.</li>
+<li>Choose <strong>Hold frame</strong> and wait for the held image. Choose <strong>Keep</strong> to
+save it, or <strong>Refine</strong> to correct its labels in Annotate and then
+<strong>Save reviewed training sample</strong>.</li>
+<li>After <strong>Keep</strong>, find the <strong>Compilable segment</strong> path in <strong>Samples</strong>.
+For a reviewed sample, use the path in the save receipt in Annotate.
+<a href="/docs/datasets.html#compile-and-inspect">Compile that directory</a> and open
+<strong>Explore</strong> to check the images and masks together.</li>
+</ol>
+<p><a href="/docs/screenshots/explore.webp"><img src="/docs/screenshots/explore-800.webp" width="2560" height="1440" srcset="/docs/screenshots/explore-480.webp 480w, /docs/screenshots/explore-800.webp 800w, /docs/screenshots/explore-1472.webp 1472w" sizes="(max-width: 50rem) calc(100vw - 2.5rem), 46rem" loading="lazy" decoding="async" alt="Explore gallery with labels, boxes and masks over COCO validation images" /></a></p>
+<p>Check the <a href="/docs/gui-interaction.html#explore-gallery-and-displayed-geometry">gallery</a>
+for missing labels. Open an image and zoom in to inspect individual masks.</p>
+<p><a href="/docs/screenshots/explore-viewer.webp"><img src="/docs/screenshots/explore-viewer-800.webp" width="2560" height="1440" srcset="/docs/screenshots/explore-viewer-480.webp 480w, /docs/screenshots/explore-viewer-800.webp 800w, /docs/screenshots/explore-viewer-1472.webp 1472w" sizes="(max-width: 50rem) calc(100vw - 2.5rem), 46rem" loading="lazy" decoding="async" alt="Explore viewer showing where masks meet in a crowd" /></a></p>
+<h2 id="train-a-model">Train a model</h2>
+<p>Choose <a href="/docs/rfdetr-workflows.html#training-inputs-and-output-destination">training inputs and a destination</a>
+in <strong>Train</strong>. Follow the <a href="/docs/rfdetr-workflows.html">RF-DETR workflow</a>
+to select an initialization method, start training and evaluate the result.</p>
+<p><a href="/docs/screenshots/train.webp"><img src="/docs/screenshots/train-800.webp" width="2560" height="1440" srcset="/docs/screenshots/train-480.webp 480w, /docs/screenshots/train-800.webp 800w, /docs/screenshots/train-1472.webp 1472w" sizes="(max-width: 50rem) calc(100vw - 2.5rem), 46rem" loading="lazy" decoding="async" alt="Train dashboard showing loss and learning rates for RF-DETR Nano on COCO" /></a></p>
+<p>The <a href="/docs/gui-interaction.html#training-dashboard">training dashboard</a> tracks
+the active pass and lets you compare saved runs. To use trained weights outside
+the training session, <a href="/docs/rfdetr-workflows.html#deployment-precision">prepare a deployment artifact</a>.</p>
+</div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/website/index.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#build-and-launch">Build and launch</a><a href="#segment-a-photo">Segment a photo</a><a href="#build-a-training-set">Build a training set</a><a href="#train-a-model">Train a model</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

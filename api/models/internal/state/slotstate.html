@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State::SlotState · enum · Models · MMLTK API</title>
+<meta name="description" content="Tracks when an event can be recorded again without overwriting a leased observation.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/models/internal/state/slotstate.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="State::SlotState · enum · Models · MMLTK API">
+<meta property="og:description" content="Tracks when an event can be recorded again without overwriting a leased observation.">
+<meta property="og:url" content="https://mmltk.github.io/api/models/internal/state/slotstate.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="State::SlotState · enum · Models · MMLTK API">
+<meta name="twitter:description" content="Tracks when an event can be recorded again without overwriting a leased observation.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/models/internal/state/slotstate.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/models/internal/state/slotstate.html#breadcrumbs"},"description":"Tracks when an event can be recorded again without overwriting a leased observation.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/models/internal/state/slotstate.html#article"},"name":"State::SlotState · enum · Models · MMLTK API","url":"https://mmltk.github.io/api/models/internal/state/slotstate.html"},{"@id":"https://mmltk.github.io/api/models/internal/state/slotstate.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Tracks when an event can be recorded again without overwriting a leased observation.","headline":"State::SlotState · enum · Models","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/models/internal/state/slotstate.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/models/internal/state/slotstate.html"},{"@id":"https://mmltk.github.io/api/models/internal/state/slotstate.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/","name":"Models","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/neural-network-layers/","name":"Neural network layers","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/internal/cudaeventpool/state.html","name":"State","position":5},{"@type":"ListItem","item":"https://mmltk.github.io/api/models/internal/state/slotstate.html","name":"SlotState","position":6}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><div class="topics"><a href="/api/models/selection/">Selection</a><a href="/api/models/rf-detr/">RF-DETR</a><a href="/api/models/configuration-and-presets/">Configuration and presets</a><a href="/api/models/checkpoints-and-weights/">Checkpoints and weights</a><a href="/api/models/neural-network-layers/" aria-current="location">Neural network layers</a></div><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/models/">Models</a> / <a href="/api/models/neural-network-layers/">Neural network layers</a> / <a href="/api/models/internal/cudaeventpool/state.html">State</a> / SlotState<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">State::<wbr>SlotState</h1><div class="kind" data-pagefind-meta="kind">C++ · enum · Models · Implementation detail</div><article id="s-c88108afe15a5e0f" data-symbol-id="native-0e878df3f951737e992958f59cbe0ff9"><h2><a href="#s-c88108afe15a5e0f">mmltk::<wbr>backend::<wbr>ml::<wbr>cuda::<wbr>CudaEventPool::<wbr>State::<wbr>SlotState</a></h2><p class="brief">Tracks when an event can be recorded again without overwriting a leased observation.</p><pre class="signature"><code><span class="keyword">enum</span> <span class="keyword">class</span> SlotState : std::uint8_t</code></pre><p class="meta" data-pagefind-ignore>C++ · enum · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/cuda/detail/shared_cuda_event_runtime.inc#L39">src/backend/ml/cuda/detail/shared_cuda_event_runtime.inc:39</a></p></article><h2 id="implementation-details">Implementation details</h2><details><summary>Show 4 members</summary><details class="member"><summary><code>free</code> Makes the event available for the next reservation.</summary><article id="s-77c491819a9e7c74" data-symbol-id="native-7fda9cc10c8faa29cadb791f5012c103"><h2><a href="#s-77c491819a9e7c74">mmltk::<wbr>backend::<wbr>ml::<wbr>cuda::<wbr>CudaEventPool::<wbr>State::<wbr>SlotState::<wbr>free</a></h2><p class="brief">Makes the event available for the next reservation.</p><pre class="signature"><code>free</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/cuda/detail/shared_cuda_event_runtime.inc#L41">src/backend/ml/cuda/detail/shared_cuda_event_runtime.inc:41</a></p></article></details><details class="member"><summary><code>recording</code> Protects a slot while an unlocked CUDA record is in flight.</summary><article id="s-11341204175c36cc" data-symbol-id="native-7bac864b1bfaa9f6b79719b8cb5dffb4"><h2><a href="#s-11341204175c36cc">mmltk::<wbr>backend::<wbr>ml::<wbr>cuda::<wbr>CudaEventPool::<wbr>State::<wbr>SlotState::<wbr>recording</a></h2><p class="brief">Protects a slot while an unlocked CUDA record is in flight.</p><pre class="signature"><code>recording</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/cuda/detail/shared_cuda_event_runtime.inc#L43">src/backend/ml/cuda/detail/shared_cuda_event_runtime.inc:43</a></p></article></details><details class="member"><summary><code>leased</code> Allows the current ticket holder to enqueue stream waits.</summary><article id="s-3991820f2ada5d58" data-symbol-id="native-133830e5435e89df23b4ea3f77dc8bfb"><h2><a href="#s-3991820f2ada5d58">mmltk::<wbr>backend::<wbr>ml::<wbr>cuda::<wbr>CudaEventPool::<wbr>State::<wbr>SlotState::<wbr>leased</a></h2><p class="brief">Allows the current ticket holder to enqueue stream waits.</p><pre class="signature"><code>leased</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/cuda/detail/shared_cuda_event_runtime.inc#L45">src/backend/ml/cuda/detail/shared_cuda_event_runtime.inc:45</a></p></article></details><details class="member"><summary><code>retiring</code> Defers reuse until a completion query succeeds.</summary><article id="s-fcc0b0ff41f111c4" data-symbol-id="native-856944c51c78e997eb45c0d97490e6ae"><h2><a href="#s-fcc0b0ff41f111c4">mmltk::<wbr>backend::<wbr>ml::<wbr>cuda::<wbr>CudaEventPool::<wbr>State::<wbr>SlotState::<wbr>retiring</a></h2><p class="brief">Defers reuse until a completion query succeeds.</p><pre class="signature"><code>retiring</code></pre><p class="meta" data-pagefind-ignore>C++ · enum-constant · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/ml/cuda/detail/shared_cuda_event_runtime.inc#L47">src/backend/ml/cuda/detail/shared_cuda_event_runtime.inc:47</a></p></article></details></details><h2 id="see-also">See also</h2><ul><li><a href="/api/models/internal/cudaeventpool/state.html">State</a></li><li><a href="/docs/rfdetr-workflows.html">Handbook · RF-DETR workflows</a></li><li><a href="/api/src/backend/ml/cuda/detail/shared_cuda_event_runtime.inc.html">src/backend/ml/cuda/detail/shared_cuda_event_runtime.inc</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-c88108afe15a5e0f">Declaration</a><a href="#implementation-details">Implementation details</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

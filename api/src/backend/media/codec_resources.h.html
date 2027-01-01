@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/backend/media/codec_resources.h · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/backend/media/codec_resources.h.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/backend/media/codec_resources.h.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/backend/media/codec_resources.h · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/backend/media/codec_resources.h.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/backend/media/codec_resources.h.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/backend/media/codec_resources.h · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/backend/media/codec_resources.h.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/backend/media/codec_resources.h.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/backend/media/codec_resources.h.html#breadcrumbs"},"description":"Declarations and implementations in src/backend/media/codec_resources.h.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/backend/media/codec_resources.h.html#article"},"name":"src/backend/media/codec_resources.h · MMLTK API","url":"https://mmltk.github.io/api/src/backend/media/codec_resources.h.html"},{"@id":"https://mmltk.github.io/api/src/backend/media/codec_resources.h.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/backend/media/codec_resources.h.","headline":"src/backend/media/codec_resources.h","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/backend/media/codec_resources.h.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/backend/media/codec_resources.h.html"},{"@id":"https://mmltk.github.io/api/src/backend/media/codec_resources.h.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/backend/media/","name":"src/backend/media","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/backend/media/codec_resources.h.html","name":"codec_resources.h","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/backend/media/">src/backend/media</a> / codec_resources.h<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>codec_resources.h</h1><span id="s-889142675c7c7a48"></span><details class="member"><summary><code>mmltk::backend::media</code> Acquires, converts and exchanges visual media with camera, desktop, phone and video consumers.</summary><article id="s-98e7044dbba78f10" data-symbol-id="native-fc7468f6b13e8cd4bc83257c7eafe9bc"><h2><a href="#s-98e7044dbba78f10">mmltk::<wbr>backend::<wbr>media</a></h2><p class="brief">Acquires, converts and exchanges visual media with camera, desktop, phone and video consumers.</p><pre class="signature"><code>namespace mmltk::backend::media</code></pre><p class="meta" data-pagefind-ignore>C++ · namespace · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/codec_resources.h#L12">src/backend/media/codec_resources.h:12</a></p></article></details><span id="s-916a9203091ece7a"></span><details class="member"><summary><code>codec</code> Lifetime management for reusable FFmpeg codec and frame resources.</summary><article id="s-1e49290f7b13a10b" data-symbol-id="native-80be675713f0e783526044c7ec5719d1"><h2><a href="#s-1e49290f7b13a10b">mmltk::<wbr>backend::<wbr>media::<wbr>codec</a></h2><p class="brief">Lifetime management for reusable FFmpeg codec and frame resources.</p><pre class="signature"><code>namespace codec</code></pre><p class="meta" data-pagefind-ignore>C++ · namespace · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/codec_resources.h#L14">src/backend/media/codec_resources.h:14</a></p></article></details><div class="source-entry" id="s-795db3a126a348b9" data-pagefind-ignore><a href="/api/live/internal/free.html#s-979f2a86f70edca0">mmltk::backend::media::codec::Free</a> <small>· class · line 16</small></div><div class="source-entry" id="s-ca13fd323e214330" data-pagefind-ignore><a href="/api/live/internal/free.html#s-a4358ba36c179bd0">mmltk::backend::media::codec::Free::operator()</a> <small>· function · line 19</small></div><div class="source-entry" id="s-9e5603a92230d13c" data-pagefind-ignore><a href="/api/live/internal/owned.html#s-feb77b6706c254ff">mmltk::backend::media::codec::Owned</a> <small>· type alias · line 22</small></div><div class="source-entry" id="s-aca2c1dc244718cf" data-pagefind-ignore><a href="/api/live/internal/context.html#s-689501131b4e929b">mmltk::backend::media::codec::Context</a> <small>· type alias · line 25</small></div><div class="source-entry" id="s-64a04d9aa29aa27f" data-pagefind-ignore><a href="/api/live/internal/frame.html#s-e2ab5509f2a052d7">mmltk::backend::media::codec::Frame</a> <small>· type alias · line 27</small></div><div class="source-entry" id="s-9ac78a8441656a53" data-pagefind-ignore><a href="/api/live/internal/packet.html#s-1f2146bea6f3b56b">mmltk::backend::media::codec::Packet</a> <small>· type alias · line 29</small></div><div class="source-entry" id="s-20db27769fc93e33" data-pagefind-ignore><a href="/api/live/internal/resources.html#s-59df8c2d7dfa6f9f">mmltk::backend::media::codec::Resources</a> <small>· struct · line 33</small></div><div class="source-entry" id="s-72f2b5686a830fe4" data-pagefind-ignore><a href="/api/live/internal/resources.html#s-28b23339e8b8c08c">mmltk::backend::media::codec::Resources::context</a> <small>· field · line 35</small></div><div class="source-entry" id="s-8ad834536a4fd7d1" data-pagefind-ignore><a href="/api/live/internal/resources.html#s-c818adae73db5bd2">mmltk::backend::media::codec::Resources::frame</a> <small>· field · line 37</small></div><div class="source-entry" id="s-c4f280d28359a69a" data-pagefind-ignore><a href="/api/live/internal/resources.html#s-816de4d136979822">mmltk::backend::media::codec::Resources::packet</a> <small>· field · line 39</small></div><div class="source-entry" id="s-bf44ea893063a383" data-pagefind-ignore><a href="/api/live/internal/resources.html#s-67d15c34c647db0c">mmltk::backend::media::codec::Resources::Resources</a> <small>· function · line 42</small></div><span id="s-507460e917723d74"></span><details class="member"><summary><code>require_media</code> Throw an operation-specific runtime error for negative FFmpeg results and accept nonnegative returns.</summary><article id="s-a9b28306a254c0d5" data-symbol-id="native-2b4aa7e751a8fa17ddfa6680471e70ad"><h2><a href="#s-a9b28306a254c0d5">mmltk::<wbr>backend::<wbr>media::<wbr>require_media</a></h2><p class="brief">Throw an operation-specific runtime error for negative FFmpeg results and accept nonnegative
+returns.</p><pre class="signature"><code>inline <span class="keyword">void</span> require_media(<span class="keyword">int</span> result, <span class="keyword">const</span> char* operation)</code></pre><h3>Parameters</h3><dl><dt data-argument="result"><code><span class="keyword">int</span> result</code></dt><dt data-argument="operation"><code><span class="keyword">const</span> char* operation</code></dt></dl><p class="meta" data-pagefind-ignore>C++ · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/codec_resources.h#L48">src/backend/media/codec_resources.h:48</a></p></article></details></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/codec_resources.h">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

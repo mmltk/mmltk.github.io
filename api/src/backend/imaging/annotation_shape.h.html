@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/backend/imaging/annotation_shape.h · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/backend/imaging/annotation_shape.h.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/backend/imaging/annotation_shape.h.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/backend/imaging/annotation_shape.h · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/backend/imaging/annotation_shape.h.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/backend/imaging/annotation_shape.h.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/backend/imaging/annotation_shape.h · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/backend/imaging/annotation_shape.h.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/backend/imaging/annotation_shape.h.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/backend/imaging/annotation_shape.h.html#breadcrumbs"},"description":"Declarations and implementations in src/backend/imaging/annotation_shape.h.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/backend/imaging/annotation_shape.h.html#article"},"name":"src/backend/imaging/annotation_shape.h · MMLTK API","url":"https://mmltk.github.io/api/src/backend/imaging/annotation_shape.h.html"},{"@id":"https://mmltk.github.io/api/src/backend/imaging/annotation_shape.h.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/backend/imaging/annotation_shape.h.","headline":"src/backend/imaging/annotation_shape.h","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/backend/imaging/annotation_shape.h.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/backend/imaging/annotation_shape.h.html"},{"@id":"https://mmltk.github.io/api/src/backend/imaging/annotation_shape.h.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/backend/imaging/","name":"src/backend/imaging","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/backend/imaging/annotation_shape.h.html","name":"annotation_shape.h","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/backend/imaging/">src/backend/imaging</a> / annotation_shape.h<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>annotation_shape.h</h1><div class="source-entry" id="s-252e146167829b79" data-pagefind-ignore><a href="/api/annotation/internal/annotationshape.html#s-d89a0b8d35603b05">mmltk::backend::imaging::AnnotationShape</a> <small>· enum · line 13</small></div><div class="source-entry" id="s-1c2b6d69454c5351" data-pagefind-ignore><a href="/api/annotation/internal/annotationshape.html#s-893567354531a75f">mmltk::backend::imaging::AnnotationShape::Box</a> <small>· value · line 15</small></div><div class="source-entry" id="s-30086fbdd2d5af0f" data-pagefind-ignore><a href="/api/annotation/internal/annotationshape.html#s-a32e721026edefcb">mmltk::backend::imaging::AnnotationShape::Mask</a> <small>· value · line 17</small></div><div class="source-entry" id="s-975249d20da41a84" data-pagefind-ignore><a href="/api/annotation/internal/annotationshape.html#s-48dd7eb5cf756bd9">mmltk::backend::imaging::AnnotationShape::Spline</a> <small>· value · line 19</small></div><div class="source-entry" id="s-c2ba00b81b667e65" data-pagefind-ignore><a href="/api/annotation/internal/annotationshape.html#s-086108a901444c07">mmltk::backend::imaging::AnnotationShape::Point</a> <small>· value · line 21</small></div><div class="source-entry" id="s-6adeb4b93a73bcb3" data-pagefind-ignore><a href="/api/annotation/internal/annotationshape.html#s-eac08c2848aecf65">mmltk::backend::imaging::AnnotationShape::Skeleton</a> <small>· value · line 23</small></div><div class="source-entry" id="s-802b176b233e1997" data-pagefind-ignore><a href="/api/annotation/internal/annotationsplinehandlemode.html#s-0ca18e491bb46db7">mmltk::backend::imaging::AnnotationSplineHandleMode</a> <small>· enum · line 26</small></div><div class="source-entry" id="s-976842c475982360" data-pagefind-ignore><a href="/api/annotation/internal/annotationsplinehandlemode.html#s-e0e9c0b2ba2d310e">mmltk::backend::imaging::AnnotationSplineHandleMode::Corner</a> <small>· value · line 28</small></div><div class="source-entry" id="s-5dddbb5e6a69bc88" data-pagefind-ignore><a href="/api/annotation/internal/annotationsplinehandlemode.html#s-b80116b48f5928c4">mmltk::backend::imaging::AnnotationSplineHandleMode::Smooth</a> <small>· value · line 30</small></div><div class="source-entry" id="s-28a745136f1db571" data-pagefind-ignore><a href="/api/annotation/internal/annotationsplinehandlemode.html#s-9f578b1fdf4ffa80">mmltk::backend::imaging::AnnotationSplineHandleMode::Mirrored</a> <small>· value · line 32</small></div><span id="s-b44dd5944a233181"></span><details class="member"><summary><code>materialized_enum_entries</code> MMLTK_REFLECT_ENUM(AnnotationShape)</summary><article id="s-7315dbf2742e5d19" data-symbol-id="native-e4332510077fa583e7a53a867be756f0"><h2><a href="#s-7315dbf2742e5d19">mmltk::<wbr>backend::<wbr>imaging::<wbr>materialized_enum_entries</a></h2><pre class="signature"><code>MMLTK_REFLECT_ENUM(<a href="/api/annotation/internal/annotationshape.html">AnnotationShape</a>)</code></pre><h3>Registered type and macro</h3><ul><li><a href="/api/annotation/internal/annotationshape.html#s-d89a0b8d35603b05">AnnotationShape</a></li><li><a href="/api/src/frameworks/reflection/reflection_metadata.h.html#s-723cf9a19efeea10">MMLTK_REFLECT_ENUM</a></li></ul><p class="meta" data-pagefind-ignore>C++ · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/annotation_shape.h#L34">src/backend/imaging/annotation_shape.h:34</a></p></article></details><span id="s-9564cdbd36855c1c"></span><details class="member"><summary><code>materialized_enum_entries</code> MMLTK_REFLECT_ENUM(AnnotationSplineHandleMode)</summary><article id="s-19447477d74deb84" data-symbol-id="native-1c9ac5f92c8871dc07f09aae4bd23cb9"><h2><a href="#s-19447477d74deb84">mmltk::<wbr>backend::<wbr>imaging::<wbr>materialized_enum_entries</a></h2><pre class="signature"><code>MMLTK_REFLECT_ENUM(<a href="/api/annotation/internal/annotationsplinehandlemode.html">AnnotationSplineHandleMode</a>)</code></pre><h3>Registered type and macro</h3><ul><li><a href="/api/annotation/internal/annotationsplinehandlemode.html#s-0ca18e491bb46db7">AnnotationSplineHandleMode</a></li><li><a href="/api/src/frameworks/reflection/reflection_metadata.h.html#s-723cf9a19efeea10">MMLTK_REFLECT_ENUM</a></li></ul><p class="meta" data-pagefind-ignore>C++ · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/annotation_shape.h#L35">src/backend/imaging/annotation_shape.h:35</a></p></article></details><span id="s-81850e59059ec4b1"></span><details class="member"><summary><code>kAnnotationSceneNames</code> Derive lowercase persisted names in contiguous enumerator order.</summary><article id="s-f050f908f28905fe" data-symbol-id="native-46b2656ecce52b7b6562d992d7bc586a"><h2><a href="#s-f050f908f28905fe">mmltk::<wbr>backend::<wbr>imaging::<wbr>kAnnotationSceneNames</a></h2><p class="brief">Derive lowercase persisted names in contiguous enumerator order.</p><pre class="signature"><code><span class="keyword">template</span> &lt;<span class="keyword">class</span> Enum&gt;
+inline constexpr <span class="keyword">auto</span> kAnnotationSceneNames = [] consteval {
+  static_assert(frameworks::reflection::enum_values_match_positions&lt;Enum&gt;());
+  constexpr <span class="keyword">auto</span> entries = frameworks::reflection::enum_entries&lt;Enum&gt;();
+  std::array&lt;std::string_view, entries.size()&gt; names{};
+  for (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; entry : entries) {
+    std::string name{entry.name};
+    for (char&amp; c : name)
+      if (c &gt;= 'A' &amp;&amp; c &lt;= 'Z')
+        c = static_cast&lt;char&gt;(c - 'A' + 'a');
+    names[static_cast&lt;std::size_t&gt;(entry.value)] = std::define_static_string(name);
+  }
+  return names;
+}();</code></pre><p class="meta" data-pagefind-ignore>C++ · variable · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/annotation_shape.h#L37">src/backend/imaging/annotation_shape.h:37</a></p></article></details><span id="s-5ad8211464ee9581"></span><details class="member"><summary><code>annotation_scene_value</code> Look up an exact persisted spelling, returning no value for unknown names.</summary><article id="s-e04731892aff48fa" data-symbol-id="native-9cc42d27bde593760af13aa2ec77d47a"><h2><a href="#s-e04731892aff48fa">mmltk::<wbr>backend::<wbr>imaging::<wbr>annotation_scene_value</a></h2><p class="brief">Look up an exact persisted spelling, returning no value for unknown names.</p><pre class="signature"><code><span class="keyword">template</span> &lt;<span class="keyword">class</span> Enum&gt;
+[[nodiscard]] constexpr std::optional&lt;Enum&gt; annotation_scene_value(
+    <span class="keyword">const</span> std::string_view name) <span class="keyword">noexcept</span></code></pre><h3>Parameters</h3><dl><dt data-argument="name"><code><span class="keyword">const</span> std::string_view name</code></dt></dl><h3>Returns</h3><code class="result">std::optional&lt;Enum&gt;</code><p class="meta" data-pagefind-ignore>C++ · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/annotation_shape.h#L53">src/backend/imaging/annotation_shape.h:53</a></p></article></details></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/annotation_shape.h">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

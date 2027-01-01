@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TensorPixelSource · struct · Datasets · MMLTK API</title>
+<meta name="description" content="Keep encoded image identity and conversion settings during tensor planning while the journal stores labels and ordinals only.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/datasets/internal/tensorpixelsource.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="TensorPixelSource · struct · Datasets · MMLTK API">
+<meta property="og:description" content="Keep encoded image identity and conversion settings during tensor planning while the journal stores labels and ordinals only.">
+<meta property="og:url" content="https://mmltk.github.io/api/datasets/internal/tensorpixelsource.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TensorPixelSource · struct · Datasets · MMLTK API">
+<meta name="twitter:description" content="Keep encoded image identity and conversion settings during tensor planning while the journal stores labels and ordinals only.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/datasets/internal/tensorpixelsource.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/datasets/internal/tensorpixelsource.html#breadcrumbs"},"description":"Keep encoded image identity and conversion settings during tensor planning while the journal stores labels and ordinals only.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/datasets/internal/tensorpixelsource.html#article"},"name":"TensorPixelSource · struct · Datasets · MMLTK API","url":"https://mmltk.github.io/api/datasets/internal/tensorpixelsource.html"},{"@id":"https://mmltk.github.io/api/datasets/internal/tensorpixelsource.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Keep encoded image identity and conversion settings during tensor planning while the journal stores labels and ordinals only.","headline":"TensorPixelSource · struct · Datasets","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/datasets/internal/tensorpixelsource.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/datasets/internal/tensorpixelsource.html"},{"@id":"https://mmltk.github.io/api/datasets/internal/tensorpixelsource.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/datasets/","name":"Datasets","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/datasets/compiled-storage/","name":"Compiled storage","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/datasets/internal/tensorpixelsource.html","name":"TensorPixelSource","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><div class="topics"><a href="/api/datasets/compilation/">Compilation</a><a href="/api/datasets/compiled-storage/" aria-current="location">Compiled storage</a><a href="/api/datasets/loading/">Loading</a><a href="/api/datasets/formats-and-labels/">Formats and labels</a></div><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/datasets/">Datasets</a> / <a href="/api/datasets/compiled-storage/">Compiled storage</a> / TensorPixelSource<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">TensorPixelSource</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Datasets · Implementation detail</div><article id="s-a8e3fc23b160e17e" data-symbol-id="native-89e6c3df94e3a5481bb430bf85efffe5"><h2><a href="#s-a8e3fc23b160e17e">mmltk::<wbr>backend::<wbr>data::<wbr>detail::<wbr>TensorPixelSource</a></h2><p class="brief">Keep encoded image identity and conversion settings during tensor planning while the journal
+stores labels and ordinals only.</p><pre class="signature"><code><span class="keyword">struct</span> TensorPixelSource <span class="keyword">final</span></code></pre><p class="meta" data-pagefind-ignore>C++ · record · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/storage/compiled_slot_storage.h#L22">src/backend/data/storage/compiled_slot_storage.h:22</a></p></article><h2 id="fields">Fields</h2><details class="member"><summary><code>path</code> Locate the source file to reopen during final tensor materialization.</summary><article id="s-bbf3ebd6a11fcfe4" data-symbol-id="native-2ae7f7e7304880a9c5d1e3eb9cc99751"><h2><a href="#s-bbf3ebd6a11fcfe4">mmltk::<wbr>backend::<wbr>data::<wbr>detail::<wbr>TensorPixelSource::<wbr>path</a></h2><p class="brief">Locate the source file to reopen during final tensor materialization.</p><pre class="signature"><code>std::filesystem::path path;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/storage/compiled_slot_storage.h#L24">src/backend/data/storage/compiled_slot_storage.h:24</a></p></article></details><details class="member"><summary><code>digest</code> Detect any change to the admitted encoded bytes before reuse.</summary><article id="s-1402207eaa85c971" data-symbol-id="native-bad66f463bd7510d27e94c2922d0b058"><h2><a href="#s-1402207eaa85c971">mmltk::<wbr>backend::<wbr>data::<wbr>detail::<wbr>TensorPixelSource::<wbr>digest</a></h2><p class="brief">Detect any change to the admitted encoded bytes before reuse.</p><pre class="signature"><code><a href="/api/shared/sha256digest.html">common::io::Sha256Digest</a> digest{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/storage/compiled_slot_storage.h#L26">src/backend/data/storage/compiled_slot_storage.h:26</a></p></article></details><details class="member"><summary><code>encoded_bytes</code> Record the expected byte count for storage and workspace checks.</summary><article id="s-17495b46971dc586" data-symbol-id="native-799f08c9ad441b39f0073ad0a31bb74c"><h2><a href="#s-17495b46971dc586">mmltk::<wbr>backend::<wbr>data::<wbr>detail::<wbr>TensorPixelSource::<wbr>encoded_bytes</a></h2><p class="brief">Record the expected byte count for storage and workspace checks.</p><pre class="signature"><code>std::size_t encoded_bytes{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/storage/compiled_slot_storage.h#L28">src/backend/data/storage/compiled_slot_storage.h:28</a></p></article></details><details class="member"><summary><code>header</code> Keep the inspected image geometry and decoder selection.</summary><article id="s-712209a11d8a7ba5" data-symbol-id="native-c67538d458cf77c266c9d4e80815f3bc"><h2><a href="#s-712209a11d8a7ba5">mmltk::<wbr>backend::<wbr>data::<wbr>detail::<wbr>TensorPixelSource::<wbr>header</a></h2><p class="brief">Keep the inspected image geometry and decoder selection.</p><pre class="signature"><code><a href="/api/datasets/imageheader.html">ImageHeader</a> header;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/storage/compiled_slot_storage.h#L30">src/backend/data/storage/compiled_slot_storage.h:30</a></p></article></details><details class="member"><summary><code>policy</code> Reproduce the exact target shape and filtering choices at write time.</summary><article id="s-75ebac381fd77a6a" data-symbol-id="native-26c168c8538b18fe413dbb2940ee2263"><h2><a href="#s-75ebac381fd77a6a">mmltk::<wbr>backend::<wbr>data::<wbr>detail::<wbr>TensorPixelSource::<wbr>policy</a></h2><p class="brief">Reproduce the exact target shape and filtering choices at write time.</p><pre class="signature"><code><a href="/api/datasets/internal/compilepixelpolicy.html">CompilePixelPolicy</a> policy;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/storage/compiled_slot_storage.h#L32">src/backend/data/storage/compiled_slot_storage.h:32</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/datasets.html">Handbook · Dataset formats</a></li><li><a href="/api/src/backend/data/storage/compiled_slot_storage.h.html">src/backend/data/storage/compiled_slot_storage.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-a8e3fc23b160e17e">Declaration</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training · MMLTK API</title>
+<meta name="description" content="Schedule a training run, update model weights and save the state needed to resume.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/training/">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Training · MMLTK API">
+<meta property="og:description" content="Schedule a training run, update model weights and save the state needed to resume.">
+<meta property="og:url" content="https://mmltk.github.io/api/training/">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Training · MMLTK API">
+<meta name="twitter:description" content="Schedule a training run, update model weights and save the state needed to resume.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/training/","@type":"CollectionPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/training/#breadcrumbs"},"description":"Schedule a training run, update model weights and save the state needed to resume.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"name":"Training · MMLTK API","url":"https://mmltk.github.io/api/training/"},{"@id":"https://mmltk.github.io/api/training/#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/training/","name":"Training","position":3}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/" aria-current="location">Training</a><div class="topics"><a href="/api/training/run-control/">Run control</a><a href="/api/training/optimization/">Optimization</a><a href="/api/training/augmentation/">Augmentation</a><a href="/api/training/training-loop/">Training loop</a></div><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / Training<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>Training</h1><p class="lead">Schedule a training run, update model weights and save the state needed to resume.</p><h2 id="workflow">Workflow</h2><figure class="flow" aria-label="Workflow" data-pagefind-ignore><svg width="267pt" height="203pt"
+ viewBox="0.00 0.00 267.20 203.20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(3.6 199.6)">
+<title>%3</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<g id="a_node1"><a href="/api/training/trainingsystem.html" aria-label="TrainingSystem">
+<path fill="lightgrey" stroke="black" d="M114.67,-196C114.67,-196 10.33,-196 10.33,-196 5.17,-196 0,-190.83 0,-185.67 0,-185.67 0,-175.33 0,-175.33 0,-170.17 5.17,-165 10.33,-165 10.33,-165 114.67,-165 114.67,-165 119.83,-165 125,-170.17 125,-175.33 125,-175.33 125,-185.67 125,-185.67 125,-190.83 119.83,-196 114.67,-196"/>
+<text text-anchor="middle" x="62.5" y="-177.1" font-family="DejaVu Sans" font-size="13.00">TrainingSystem</text>
+</a>
+</g>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="lightgrey" stroke="black" d="M171.67,-144C171.67,-144 89.33,-144 89.33,-144 84.17,-144 79,-138.83 79,-133.67 79,-133.67 79,-123.33 79,-123.33 79,-118.17 84.17,-113 89.33,-113 89.33,-113 171.67,-113 171.67,-113 176.83,-113 182,-118.17 182,-123.33 182,-123.33 182,-133.67 182,-133.67 182,-138.83 176.83,-144 171.67,-144"/>
+<text text-anchor="middle" x="130.5" y="-125.1" font-family="DejaVu Sans" font-size="13.00">Training run</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M82.53,-164.77C89.66,-159.53 97.79,-153.55 105.29,-148.03"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="106.66,-149.72 110.37,-144.3 104.09,-146.22 106.66,-149.72"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="lightgrey" stroke="black" d="M169.67,-92C169.67,-92 91.33,-92 91.33,-92 86.17,-92 81,-86.83 81,-81.67 81,-81.67 81,-71.33 81,-71.33 81,-66.17 86.17,-61 91.33,-61 91.33,-61 169.67,-61 169.67,-61 174.83,-61 180,-66.17 180,-71.33 180,-71.33 180,-81.67 180,-81.67 180,-86.83 174.83,-92 169.67,-92"/>
+<text text-anchor="middle" x="130.5" y="-73.1" font-family="DejaVu Sans" font-size="13.00">Checkpoint</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M130.5,-112.77C130.5,-108.33 130.5,-103.37 130.5,-98.61"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="132.67,-98.5 130.5,-92.3 128.33,-98.5 132.67,-98.5"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<g id="a_node4"><a href="/api/validation/" aria-label="Validation">
+<path fill="lightgrey" stroke="black" d="M109.67,-35.5C109.67,-35.5 39.33,-35.5 39.33,-35.5 34.17,-35.5 29,-30.33 29,-25.17 29,-25.17 29,-14.83 29,-14.83 29,-9.67 34.17,-4.5 39.33,-4.5 39.33,-4.5 109.67,-4.5 109.67,-4.5 114.83,-4.5 120,-9.67 120,-14.83 120,-14.83 120,-25.17 120,-25.17 120,-30.33 114.83,-35.5 109.67,-35.5"/>
+<text text-anchor="middle" x="74.5" y="-16.6" font-family="DejaVu Sans" font-size="13.00">Validation</text>
+</a>
+</g>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M115.49,-60.9C108.96,-54.54 101.23,-47.01 94.24,-40.21"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="95.51,-38.41 89.55,-35.65 92.48,-41.52 95.51,-38.41"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<g id="a_node6"><a href="/api/deployment/" aria-label="Deployment and export">
+<path fill="lightgrey" stroke="black" d="M227,-40C227,-40 146,-40 146,-40 140,-40 134,-34 134,-28 134,-28 134,-12 134,-12 134,-6 140,0 146,0 146,0 227,0 227,0 233,0 239,-6 239,-12 239,-12 239,-28 239,-28 239,-34 233,-40 227,-40"/>
+<text text-anchor="middle" x="186.5" y="-23.6" font-family="DejaVu Sans" font-size="13.00">Deployment</text>
+<text text-anchor="middle" x="186.5" y="-9.6" font-family="DejaVu Sans" font-size="13.00">and export</text>
+</a>
+</g>
+</g>
+<!-- n2&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n2&#45;&gt;n5</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M145.51,-60.9C150.57,-55.97 156.36,-50.33 161.96,-44.88"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="163.67,-46.24 166.6,-40.36 160.65,-43.13 163.67,-46.24"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<g id="a_node5"><a href="/api/datasets/datasetloader.html" aria-label="DatasetLoader">
+<path fill="lightgrey" stroke="black" d="M249.67,-196C249.67,-196 149.33,-196 149.33,-196 144.17,-196 139,-190.83 139,-185.67 139,-185.67 139,-175.33 139,-175.33 139,-170.17 144.17,-165 149.33,-165 149.33,-165 249.67,-165 249.67,-165 254.83,-165 260,-170.17 260,-175.33 260,-175.33 260,-185.67 260,-185.67 260,-190.83 254.83,-196 249.67,-196"/>
+<text text-anchor="middle" x="199.5" y="-177.1" font-family="DejaVu Sans" font-size="13.00">DatasetLoader</text>
+</a>
+</g>
+</g>
+<!-- n4&#45;&gt;n1 -->
+<g id="edge4" class="edge">
+<title>n4&#45;&gt;n1</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M179.17,-164.77C171.94,-159.53 163.69,-153.55 156.08,-148.03"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="157.22,-146.18 150.92,-144.3 154.67,-149.69 157.22,-146.18"/>
+</g>
+</g>
+</svg>
+</figure><h2 id="entry-points">Entry points</h2><table class="catalog"><thead><tr><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/training/trainingsystem.html">TrainingSystem</a></td><td>Controls local training, checkpoint restoration, recorded runs and remote provider operations.</td></tr><tr><td><a href="/api/datasets/datasetloader.html">DatasetLoader</a></td><td>Schedules compiled images and owns the ring that backs borrowed batches.</td></tr></tbody></table><h2 id="topics">Topics</h2><ul><li><a href="/api/training/run-control/">Run control</a> <small>(9)</small></li><li><a href="/api/training/optimization/">Optimization</a></li><li><a href="/api/training/augmentation/">Augmentation</a> <small>(35)</small></li><li><a href="/api/training/training-loop/">Training loop</a> <small>(32)</small></li></ul></div>
+    <footer><a href="/docs/rfdetr-training.html">Handbook · RF-DETR training</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#workflow">Workflow</a><a href="#entry-points">Entry points</a><a href="#topics">Topics</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

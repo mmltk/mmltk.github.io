@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>usb_writer · struct · Live capture · MMLTK API</title>
+<meta name="description" content="Single-producer work ring with ordered retirement of physical pixel reads.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/live/internal/usb_writer.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="usb_writer · struct · Live capture · MMLTK API">
+<meta property="og:description" content="Single-producer work ring with ordered retirement of physical pixel reads.">
+<meta property="og:url" content="https://mmltk.github.io/api/live/internal/usb_writer.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="usb_writer · struct · Live capture · MMLTK API">
+<meta name="twitter:description" content="Single-producer work ring with ordered retirement of physical pixel reads.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/live/internal/usb_writer.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/live/internal/usb_writer.html#breadcrumbs"},"description":"Single-producer work ring with ordered retirement of physical pixel reads.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/live/internal/usb_writer.html#article"},"name":"usb_writer · struct · Live capture · MMLTK API","url":"https://mmltk.github.io/api/live/internal/usb_writer.html"},{"@id":"https://mmltk.github.io/api/live/internal/usb_writer.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Single-producer work ring with ordered retirement of physical pixel reads.","headline":"usb_writer · struct · Live capture","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/live/internal/usb_writer.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/live/internal/usb_writer.html"},{"@id":"https://mmltk.github.io/api/live/internal/usb_writer.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/live/","name":"Live capture","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/live/capture/","name":"Capture","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/live/internal/usb_writer.html","name":"usb_writer","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><div class="topics"><a href="/api/live/session-control/">Session control</a><a href="/api/live/capture/" aria-current="location">Capture</a><a href="/api/live/analysis-and-samples/">Analysis and samples</a><a href="/api/live/phone-camera/">Phone camera</a></div><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/live/">Live capture</a> / <a href="/api/live/capture/">Capture</a> / usb_writer<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">usb_writer</h1><div class="kind" data-pagefind-meta="kind">C · struct · Live capture · Implementation detail</div><article id="s-76b830d4252683b6" data-symbol-id="native-ed5e132ef85c628e6182c411255d2e38"><h2><a href="#s-76b830d4252683b6">usb_writer</a></h2><p class="brief">Single-producer work ring with ordered retirement of physical pixel reads.</p><pre class="signature"><code><span class="keyword">struct</span> usb_writer</code></pre><p class="meta" data-pagefind-ignore>C · record · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/capture/usb/usb_rgb_writers.c#L56">src/backend/media/capture/usb/usb_rgb_writers.c:56</a></p></article><h2 id="fields">Fields</h2><details class="member"><summary><code>ops</code> Consumer callbacks retained while work can still be submitted or released.</summary><article id="s-9ac167558ee85a7f" data-symbol-id="native-d8127e26b672de3b052109f9b0a093f3"><h2><a href="#s-9ac167558ee85a7f">usb_writer::<wbr>ops</a></h2><p class="brief">Consumer callbacks retained while work can still be submitted or released.</p><pre class="signature"><code><span class="keyword">struct</span> usb_writer_ops ops;</code></pre><p class="meta" data-pagefind-ignore>C · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/capture/usb/usb_rgb_writers.c#L58">src/backend/media/capture/usb/usb_rgb_writers.c:58</a></p></article></details><details class="member"><summary><code>queue</code> Original range descriptors retained through completion even when submissions merge.</summary><article id="s-d6f43480f0119b90" data-symbol-id="native-b87f0ab8666d81883fe14f8ee3066509"><h2><a href="#s-d6f43480f0119b90">usb_writer::<wbr>queue</a></h2><p class="brief">Original range descriptors retained through completion even when submissions merge.</p><pre class="signature"><code><span class="keyword">struct</span> usb_pixel_work queue[USB_WRITER_CAPACITY];</code></pre><p class="meta" data-pagefind-ignore>C · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/capture/usb/usb_rgb_writers.c#L60">src/backend/media/capture/usb/usb_rgb_writers.c:60</a></p></article></details><details class="member"><summary><code>offered</code> Producer cursor publishing new work to the writer.</summary><article id="s-f11e91427948d4b0" data-symbol-id="native-f63dced0d1eb761dde558ac1362ad0f8"><h2><a href="#s-f11e91427948d4b0">usb_writer::<wbr>offered</a></h2><p class="brief">Producer cursor publishing new work to the writer.</p><pre class="signature"><code>_Atomic unsigned offered;</code></pre><p class="meta" data-pagefind-ignore>C · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/capture/usb/usb_rgb_writers.c#L62">src/backend/media/capture/usb/usb_rgb_writers.c:62</a></p></article></details><details class="member"><summary><code>retired</code> Consumer cursor marking the end of completed and released work.</summary><article id="s-33bf2e65e52671d4" data-symbol-id="native-61b1f2193ad26dd5b20b22074e058bbc"><h2><a href="#s-33bf2e65e52671d4">usb_writer::<wbr>retired</a></h2><p class="brief">Consumer cursor marking the end of completed and released work.</p><pre class="signature"><code>_Atomic unsigned retired;</code></pre><p class="meta" data-pagefind-ignore>C · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/capture/usb/usb_rgb_writers.c#L64">src/backend/media/capture/usb/usb_rgb_writers.c:64</a></p></article></details><details class="member"><summary><code>launched</code> Next range awaiting physical submission by the writer.</summary><article id="s-1ead28e60eb27f58" data-symbol-id="native-afa8286bf867f4b31b99375aeb3c3d9e"><h2><a href="#s-1ead28e60eb27f58">usb_writer::<wbr>launched</a></h2><p class="brief">Next range awaiting physical submission by the writer.</p><pre class="signature"><code>unsigned launched;</code></pre><p class="meta" data-pagefind-ignore>C · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/capture/usb/usb_rgb_writers.c#L66">src/backend/media/capture/usb/usb_rgb_writers.c:66</a></p></article></details><details class="member"><summary><code>group_size</code> Count of original ranges covered by the submission at each leading entry.</summary><article id="s-3714ba96aa9e6901" data-symbol-id="native-4a10b102867e41a7dffde579139aa36e"><h2><a href="#s-3714ba96aa9e6901">usb_writer::<wbr>group_size</a></h2><p class="brief">Count of original ranges covered by the submission at each leading entry.</p><pre class="signature"><code>unsigned group_size[USB_WRITER_CAPACITY];</code></pre><p class="meta" data-pagefind-ignore>C · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/capture/usb/usb_rgb_writers.c#L68">src/backend/media/capture/usb/usb_rgb_writers.c:68</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/live-samples.html">Handbook · Collect Live samples</a></li><li><a href="/api/src/backend/media/capture/usb/usb_rgb_writers.c.html">src/backend/media/capture/usb/usb_rgb_writers.c</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-76b830d4252683b6">Declaration</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

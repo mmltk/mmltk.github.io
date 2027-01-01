@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collect and review Live training samples · MMLTK</title>
+<meta name="description" content="Turn Live detections into training samples. Choose crops and classes, refine masks, collect backgrounds and save a directory for compilation.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/live-samples.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Collect and review Live training samples · MMLTK">
+<meta property="og:description" content="Turn Live detections into training samples. Choose crops and classes, refine masks, collect backgrounds and save a directory for compilation.">
+<meta property="og:url" content="https://mmltk.github.io/docs/live-samples.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Collect and review Live training samples · MMLTK">
+<meta name="twitter:description" content="Turn Live detections into training samples. Choose crops and classes, refine masks, collect backgrounds and save a directory for compilation.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/live-samples.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/live-samples.html#breadcrumbs"},"description":"Turn Live detections into training samples. Choose crops and classes, refine masks, collect backgrounds and save a directory for compilation.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/live-samples.html#article"},"name":"Collect and review Live training samples · MMLTK","url":"https://mmltk.github.io/docs/live-samples.html"},{"@id":"https://mmltk.github.io/docs/live-samples.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Workspaces","description":"Turn Live detections into training samples. Choose crops and classes, refine masks, collect backgrounds and save a directory for compilation.","headline":"Collect and review Live training samples","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/live-samples.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/live-samples.html"},{"@id":"https://mmltk.github.io/docs/live-samples.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/live-samples.html","name":"Collect Live samples","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html" aria-current="page">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Collect Live samples<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="collect-and-review-live-training-samples">Collect and review Live training samples</h1>
+<p><a href="/docs/gui-interaction.html#live-capture-and-analysis">Start capture</a>, apply your
+crops and enable a model. Choose a target in <strong>Samples</strong>. Verify the
+decisions with <strong>Hold frame</strong> before collecting automatically.</p>
+<pre><code><span class="text plain">capture → analyze each crop → apply class and region rules → refine masks
+                ├─ numbered target → local proposals and native pixels
+                └─ full image → stitched results and selected output size
+                               ↓
+                  Keep, collect or review → Directory segment
+</span></code></pre>
+<h2 id="live-profiles">Live profiles</h2>
+<p>A Live profile restores capture and display settings. A
+<a href="/docs/rfdetr-workflows.html#learning-profiles">learning profile</a> defines a training
+catalog, native crop size and model preset.</p>
+<ol>
+<li>Apply crop and assist drafts. Name the Live setup, then <strong>Save</strong> or
+<strong>Update</strong>. User profiles normally live in <code>.mmltk-data/live-profiles/</code>.</li>
+<li>Stop Live before loading another setup. Check the source, devices,
+model assignments, class rules, assists and sample destination.</li>
+<li>Start capture and authorize the monitor when prompted. Apply the crops.
+Spatial rules require matching source kind, dimensions and sampled rectangle.</li>
+</ol>
+<h2 id="xbox-1080p-four-crops">Xbox 1080p four crops</h2>
+<p>With Live stopped, load <strong>Built-in · Xbox 1080p — Four crops</strong>. Start Live,
+check the rectangles and select <strong>Apply and save</strong>. The setup retains the selected
+source, GPU and video device. With the <a href="https://github.com/rlewkowicz/mmltk/tree/main/training-profiles">supplied profiles</a>
+the two sides share one model. The inset uses a separate model so it can
+overlap the center.</p>
+<table><thead><tr><th>Crop</th><th>Size</th><th>Horizontal offset</th><th>Model and inference classes</th></tr></thead><tbody>
+<tr><td>1 and 3</td><td>640 × 640</td><td>−495 and +495</td><td>Small, <code>person</code> only</td></tr>
+<tr><td>2</td><td>350 × 350</td><td>Centered</td><td>Seg Medium, all classes</td></tr>
+<tr><td>4</td><td>100 × 100</td><td>Centered</td><td>Seg Nano, all classes</td></tr>
+</tbody></table>
+<p>All three square sizes need matching profiles. The first match in catalog
+order wins. Check the initial target, crop 1 under <code>./dataset/</code>, and save
+a named copy to customize the setup.</p>
+<h2 id="choose-what-to-save">Choose what to save</h2>
+<p>Set a destination outside existing datasets. Confirm size, classes and
+destination in the <a href="/api/src/frontend/iced/src/view/live/samples.rs.html">target controls</a>.</p>
+<ul>
+<li><strong>Full image</strong> uses the bounding rectangle of applied crops and stitched
+training decisions. Match a compiled split, keep the capture size or
+choose custom dimensions. Check Letterbox or Stretch before saving. If
+using a split, retain it through review because publication rechecks its identity.</li>
+<li><strong>Numbered crop</strong> requires an exact square profile match. The
+<a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/live/samples/live_training_sample.cpp">sample writer</a>
+keeps clean native pixels and crop-local proposals before cross-crop
+suppression. Matching classes follow profile order. Find the segment in
+<code>&lt;destination&gt;/&lt;profile-key&gt;/samples-*</code>. Recheck the target after crop edits.</li>
+</ul>
+<p>Incomplete analysis or refinement blocks saving. Raw output slots need a
+named foreground catalog for training.</p>
+<h2 id="classes-and-regions">Classes and regions</h2>
+<p>Choose a class, check its confidence threshold and inspect its count.
+The detection cap and overlay switches affect display. Mask stacking also
+changes saved geometry. Front classes cut covered pixels out of lower
+masks. Equal levels retain overlap and holes stay open.</p>
+<p>Draw a class rectangle to restrict display or a background rectangle
+to reject contained proposals. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/media/live/decision/live_detection_policy.cpp">decision policy</a>
+checks the original box before clipping. A crossing object can still
+retain its training label. Enable <strong>Allow cutoff</strong> to accept positive
+overlap, clip the mask and refit the box. Recheck regions after changing
+source geometry.</p>
+<h3 id="collect-whole-background-crops">Collect whole background crops</h3>
+<p>Mark negative crops <strong>Background</strong> and select <strong>Include in saves</strong> for each
+one to collect. Enable <strong>Save FPs</strong>. A detection meeting its threshold
+triggers one clean image with empty labels per qualifying crop. With no
+whole crops selected, a background rectangle can trigger a sample that
+retains other positive objects. Check <strong>images saved</strong> for completed writes.</p>
+<h2 id="live-assists-and-selections">Live assists and selections</h2>
+<p>Assists reevaluate each frame in layer order. Hold one image while tuning
+the <a href="/api/src/frontend/iced/src/view/shared/image_assist.rs.html">selection controls</a>.</p>
+<ol>
+<li>Select a class and scope. Refine an existing mask or box, or use a class
+region to author a mask without a detection.</li>
+<li>Preview color or edge criteria. Use wand or paint to limit connected
+selection. Seeds stay at their image coordinates on subsequent frames.</li>
+<li>Add, suppress, intersect or replace pixels. For a leaking fill, inspect
+the black and white edge preview, close gaps or require closed boundaries.
+Smart fill needs an existing hint. A layer restricted to prior suppression
+needs an earlier subtraction.</li>
+<li>Check contour smoothing, minimum width, island filtering, enclosed holes
+and maximum width in that order. Inspect thin features and fitted boxes.</li>
+<li>Verify the final mask, then <strong>Save assist settings</strong>. Hiding a preview
+leaves the edit active. Disable the layer to exclude it. Model confidence
+stays unchanged. Authored masks have no model score.</li>
+</ol>
+<h2 id="collect-keep-or-review">Collect, keep or review</h2>
+<p><strong>Hold frame</strong> requests the displayed analysis. If it expired, use <strong>Hold next</strong>
+for the next complete result, even with zero detections. Wait for the held
+image before acting. Capture continues. <strong>Resume</strong> returns to the live stream.</p>
+<table><thead><tr><th>Action</th><th>Result</th></tr></thead><tbody>
+<tr><td><strong>Start collection</strong></td><td>Save qualifying backgrounds automatically, even when a completed frame skips display</td></tr>
+<tr><td><strong>Keep</strong></td><td>Save the held selection. A second request for the same accepted frame and crop returns its receipt.</td></tr>
+<tr><td><strong>Refine</strong></td><td>Open an independent training review, edit objects and masks, then <strong>Save reviewed training sample</strong> in a fresh segment</td></tr>
+<tr><td><a href="/docs/gui-interaction.html#hold-and-annotate">Hold and annotate</a></td><td>Open an ordinary document from visible detections and authored masks</td></tr>
+</tbody></table>
+<p><strong>Stop collection</strong> drains accepted writes. Check failures and the
+<strong>Compilable segment</strong> path in Samples. If reviewed publication is uncertain,
+choose <strong>Check original publication</strong> before retrying. Compile the
+<a href="/docs/datasets.html#live-training-segments">segment directory</a> to use it for training.</p>
+<h2>API reference</h2><ul><li><a href="/api/live/">Live capture</a></li></ul></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/live-samples.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#live-profiles">Live profiles</a><a href="#xbox-1080p-four-crops">Xbox 1080p four crops</a><a href="#choose-what-to-save">Choose what to save</a><a href="#classes-and-regions">Classes and regions</a><small><a href="#collect-whole-background-crops">Collect whole background crops</a></small><a href="#live-assists-and-selections">Live assists and selections</a><a href="#collect-keep-or-review">Collect, keep or review</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tools/cmake/Toolchain.cmake · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in tools/cmake/Toolchain.cmake.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/tools/cmake/Toolchain.cmake.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="tools/cmake/Toolchain.cmake · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in tools/cmake/Toolchain.cmake.">
+<meta property="og:url" content="https://mmltk.github.io/api/tools/cmake/Toolchain.cmake.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="tools/cmake/Toolchain.cmake · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in tools/cmake/Toolchain.cmake.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/tools/cmake/Toolchain.cmake.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/tools/cmake/Toolchain.cmake.html#breadcrumbs"},"description":"Declarations and implementations in tools/cmake/Toolchain.cmake.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/tools/cmake/Toolchain.cmake.html#article"},"name":"tools/cmake/Toolchain.cmake · MMLTK API","url":"https://mmltk.github.io/api/tools/cmake/Toolchain.cmake.html"},{"@id":"https://mmltk.github.io/api/tools/cmake/Toolchain.cmake.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in tools/cmake/Toolchain.cmake.","headline":"tools/cmake/Toolchain.cmake","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/tools/cmake/Toolchain.cmake.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/tools/cmake/Toolchain.cmake.html"},{"@id":"https://mmltk.github.io/api/tools/cmake/Toolchain.cmake.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/tools/cmake/","name":"tools/cmake","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/tools/cmake/Toolchain.cmake.html","name":"Toolchain.cmake","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><div class="topics"><a href="/api/tools/testing/">Testing</a><a href="/api/tools/diagnostics/">Diagnostics</a><a href="/api/tools/documentation/">Documentation</a><a href="/api/tools/build-and-maintenance/">Build and maintenance</a></div><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/tools/cmake/">tools/cmake</a> / Toolchain.cmake<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>Toolchain.cmake</h1><span id="s-1b01b4ad1d97c2f1"></span><details class="member"><summary><code>CMAKE_CXX_COMPILER</code> Use the pinned GCC compiler when configuring the standalone graph.</summary><article id="s-4dc604fcd61f1caa" data-symbol-id="source-16a985b4004fceda1d993c579f8bbb1f"><h2><a href="#s-4dc604fcd61f1caa">tools/cmake/Toolchain.cmake::<wbr>CMAKE_CXX_COMPILER</a></h2><p class="brief">Use the pinned GCC compiler when configuring the standalone graph.</p><pre class="signature"><code>set(CMAKE_CXX_COMPILER "/opt/gcc-16.2/bin/g++" CACHE FILEPATH "Pinned tools compiler")</code></pre><p class="meta" data-pagefind-ignore>CMake · cache · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/cmake/Toolchain.cmake#L7">tools/cmake/Toolchain.cmake:7</a></p></article></details><span id="s-510dad015ab8bdd5"></span><details class="member"><summary><code>CMAKE_CXX_COMPILER_LAUNCHER</code> Prevent bootstrap from depending on the launcher it must build.</summary><article id="s-7d59d92283acfc5f" data-symbol-id="source-23b5fb51c11cdb86a7345850a22f8a3f"><h2><a href="#s-7d59d92283acfc5f">tools/cmake/Toolchain.cmake::<wbr>CMAKE_CXX_COMPILER_LAUNCHER</a></h2><p class="brief">Prevent bootstrap from depending on the launcher it must build.</p><pre class="signature"><code>set(CMAKE_CXX_COMPILER_LAUNCHER "" CACHE STRING "Tools bootstrap has no launcher" FORCE)</code></pre><p class="meta" data-pagefind-ignore>CMake · cache · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/cmake/Toolchain.cmake#L9">tools/cmake/Toolchain.cmake:9</a></p></article></details><span id="s-d1bec5ffc8178caf"></span><details class="member"><summary><code>mmltk_tools_configure_target</code> Enforce Linux and pinned compiler requirements and configure native language options.</summary><article id="s-a21e53852d49eec2" data-symbol-id="source-310cc7f4ca321017a1894aaa1ef3799c"><h2><a href="#s-a21e53852d49eec2">tools/cmake/Toolchain.cmake::<wbr>mmltk_tools_configure_target</a></h2><p class="brief">Enforce Linux and pinned compiler requirements and configure native language options.</p><pre class="signature"><code>function(mmltk_tools_configure_target target)</code></pre><p class="meta" data-pagefind-ignore>CMake · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/cmake/Toolchain.cmake#L13">tools/cmake/Toolchain.cmake:13</a></p></article></details><span id="s-0aee46154524f954"></span><details class="member"><summary><code>mmltk_tools_add_entry_adapter</code> Generate a process or Weston entrypoint forwarding to the specified module function.</summary><article id="s-9f8359571a930cc2" data-symbol-id="source-ea230a90e5018ba39e042b4fa66cc7e0"><h2><a href="#s-9f8359571a930cc2">tools/cmake/Toolchain.cmake::<wbr>mmltk_tools_add_entry_adapter</a></h2><p class="brief">Generate a process or Weston entrypoint forwarding to the specified module function.</p><pre class="signature"><code>function(mmltk_tools_add_entry_adapter target)</code></pre><p class="meta" data-pagefind-ignore>CMake · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/cmake/Toolchain.cmake#L52">tools/cmake/Toolchain.cmake:52</a></p></article></details><span id="s-676415be58d70644"></span><details class="member"><summary><code>mmltk_tools_register_process</code> Register an executable’s module and generated entrypoint in either build graph.</summary><article id="s-d23519fe2051377b" data-symbol-id="source-70dfde9f3393ee139c4e268dd904a22a"><h2><a href="#s-d23519fe2051377b">tools/cmake/Toolchain.cmake::<wbr>mmltk_tools_register_process</a></h2><p class="brief">Register an executable’s module and generated entrypoint in either build graph.</p><pre class="signature"><code>function(mmltk_tools_register_process target source module entry)</code></pre><p class="meta" data-pagefind-ignore>CMake · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/cmake/Toolchain.cmake#L76">tools/cmake/Toolchain.cmake:76</a></p></article></details></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/cmake/Toolchain.cmake">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

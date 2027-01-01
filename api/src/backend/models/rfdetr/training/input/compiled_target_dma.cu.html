@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/backend/models/rfdetr/training/input/compiled_target_dma.cu · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/backend/models/rfdetr/training/input/compiled_target_dma.cu.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/compiled_target_dma.cu.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/backend/models/rfdetr/training/input/compiled_target_dma.cu · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/backend/models/rfdetr/training/input/compiled_target_dma.cu.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/compiled_target_dma.cu.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/backend/models/rfdetr/training/input/compiled_target_dma.cu · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/backend/models/rfdetr/training/input/compiled_target_dma.cu.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/compiled_target_dma.cu.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/compiled_target_dma.cu.html#breadcrumbs"},"description":"Declarations and implementations in src/backend/models/rfdetr/training/input/compiled_target_dma.cu.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/compiled_target_dma.cu.html#article"},"name":"src/backend/models/rfdetr/training/input/compiled_target_dma.cu · MMLTK API","url":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/compiled_target_dma.cu.html"},{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/compiled_target_dma.cu.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/backend/models/rfdetr/training/input/compiled_target_dma.cu.","headline":"src/backend/models/rfdetr/training/input/compiled_target_dma.cu","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/compiled_target_dma.cu.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/compiled_target_dma.cu.html"},{"@id":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/compiled_target_dma.cu.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/backend/models/","name":"src/backend/models","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/backend/models/rfdetr/training/input/compiled_target_dma.cu.html","name":"compiled_target_dma.cu","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/backend/models/">src/backend/models</a> / compiled_target_dma.cu<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>compiled_target_dma.cu</h1><span id="s-2c688849bf496a5a"></span><details class="member"><summary><code>write_support</code> Publishes the reduced support area in pixels and the normalized center and dimensions of one projected instance.</summary><article id="s-61fde25e4f632ee4" data-symbol-id="native-5d369e401bb39ff3bfef912b8a6ba734"><h2><a href="#s-61fde25e4f632ee4">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>(anonymous namespace)::<wbr>write_support</a></h2><p class="brief">Publishes the reduced support area in pixels and the normalized center and dimensions of one
+projected instance.</p><pre class="signature"><code>__device__ <span class="keyword">void</span> write_support(<span class="keyword">const</span> TargetProjection&amp; p, <span class="keyword">const</span> data::PackedInstance&amp; label,
+                              TargetDestination destination,
+                              compiled_annotation::SupportBounds support)</code></pre><h3>Parameters</h3><dl><dt data-argument="p"><code><span class="keyword">const</span> TargetProjection&amp; p</code></dt><dt data-argument="label"><code><span class="keyword">const</span> data::PackedInstance&amp; label</code></dt><dt data-argument="destination"><code>TargetDestination destination</code></dt><dt data-argument="support"><code>compiled_annotation::SupportBounds support</code></dt></dl><p class="meta" data-pagefind-ignore>CUDA · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/input/compiled_target_dma.cu#L13">src/backend/models/rfdetr/training/input/compiled_target_dma.cu:13</a></p></article></details><span id="s-fe9606d5a95ca705"></span><details class="member"><summary><code>project</code> Projects one instance across CUDA blocks and uses block zero for its class, optional masks, transforms and joints.</summary><article id="s-07f6350eba38886e" data-symbol-id="native-4c72996496531efd97364a0b5745967d"><h2><a href="#s-07f6350eba38886e">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>(anonymous namespace)::<wbr>project</a></h2><p class="brief">Projects one instance across CUDA blocks and uses block zero for its class, optional masks,
+transforms and joints.</p><pre class="signature"><code>__global__ <span class="keyword">void</span> project(TargetProjection p, TargetDestination destination)</code></pre><h3>Parameters</h3><dl><dt data-argument="p"><code>TargetProjection p</code></dt><dt data-argument="destination"><code>TargetDestination destination</code></dt></dl><p class="meta" data-pagefind-ignore>CUDA · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/input/compiled_target_dma.cu#L26">src/backend/models/rfdetr/training/input/compiled_target_dma.cu:26</a></p></article></details><span id="s-aeb6e97255400ef3"></span><details class="member"><summary><code>finish_support</code> Combines one partial bound per block and emits the final box and area from the first thread.</summary><article id="s-484f180df05a0bfd" data-symbol-id="native-83576d0f56e0efd5d879cf3626428a04"><h2><a href="#s-484f180df05a0bfd">mmltk::<wbr>backend::<wbr>models::<wbr>rfdetr::<wbr>(anonymous namespace)::<wbr>finish_support</a></h2><p class="brief">Combines one partial bound per block and emits the final box and area from the first thread.</p><pre class="signature"><code>__global__ <span class="keyword">void</span> finish_support(TargetProjection p, TargetDestination destination, unsigned blocks)</code></pre><h3>Parameters</h3><dl><dt data-argument="p"><code>TargetProjection p</code></dt><dt data-argument="destination"><code>TargetDestination destination</code></dt><dt data-argument="blocks"><code>unsigned blocks</code></dt></dl><p class="meta" data-pagefind-ignore>CUDA · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/input/compiled_target_dma.cu#L65">src/backend/models/rfdetr/training/input/compiled_target_dma.cu:65</a></p></article></details></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/models/rfdetr/training/input/compiled_target_dma.cu">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

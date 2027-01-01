@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application and presentation · MMLTK API</title>
+<meta name="description" content="Trace requests through the application shell, workflow controllers and the system that presents their images.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/application/">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Application and presentation · MMLTK API">
+<meta property="og:description" content="Trace requests through the application shell, workflow controllers and the system that presents their images.">
+<meta property="og:url" content="https://mmltk.github.io/api/application/">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Application and presentation · MMLTK API">
+<meta name="twitter:description" content="Trace requests through the application shell, workflow controllers and the system that presents their images.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/application/","@type":"CollectionPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/application/#breadcrumbs"},"description":"Trace requests through the application shell, workflow controllers and the system that presents their images.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"name":"Application and presentation · MMLTK API","url":"https://mmltk.github.io/api/application/"},{"@id":"https://mmltk.github.io/api/application/#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/application/","name":"Application and presentation","position":3}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/" aria-current="location">Application and presentation</a><div class="topics"><a href="/api/application/composition/">Composition</a><a href="/api/application/presentation/">Presentation</a><a href="/api/application/services/">Services</a><a href="/api/application/settings/">Settings</a><a href="/api/application/workflow-contracts/">Workflow contracts</a><a href="/api/application/requests-and-state/">Requests and state</a></div><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / Application and presentation<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>Application and presentation</h1><p class="lead">Trace requests through the application shell, workflow controllers and the system that presents their images.</p><h2 id="workflow">Workflow</h2><figure class="flow" aria-label="Workflow" data-pagefind-ignore><svg width="241pt" height="255pt"
+ viewBox="0.00 0.00 240.70 255.20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(3.6 251.6)">
+<title>%3</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<g id="a_node1"><a href="/api/application/applicationsystems.html" aria-label="ApplicationSystems">
+<path fill="lightgrey" stroke="black" d="M206.17,-248C206.17,-248 72.83,-248 72.83,-248 67.67,-248 62.5,-242.83 62.5,-237.67 62.5,-237.67 62.5,-227.33 62.5,-227.33 62.5,-222.17 67.67,-217 72.83,-217 72.83,-217 206.17,-217 206.17,-217 211.33,-217 216.5,-222.17 216.5,-227.33 216.5,-227.33 216.5,-237.67 216.5,-237.67 216.5,-242.83 211.33,-248 206.17,-248"/>
+<text text-anchor="middle" x="139.5" y="-229.1" font-family="DejaVu Sans" font-size="13.00">ApplicationSystems</text>
+</a>
+</g>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="lightgrey" stroke="black" d="M194.17,-196C194.17,-196 84.83,-196 84.83,-196 79.67,-196 74.5,-190.83 74.5,-185.67 74.5,-185.67 74.5,-175.33 74.5,-175.33 74.5,-170.17 79.67,-165 84.83,-165 84.83,-165 194.17,-165 194.17,-165 199.33,-165 204.5,-170.17 204.5,-175.33 204.5,-175.33 204.5,-185.67 204.5,-185.67 204.5,-190.83 199.33,-196 194.17,-196"/>
+<text text-anchor="middle" x="139.5" y="-177.1" font-family="DejaVu Sans" font-size="13.00">Workflow owner</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M139.5,-216.77C139.5,-212.33 139.5,-207.37 139.5,-202.61"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="141.67,-202.5 139.5,-196.3 137.33,-202.5 141.67,-202.5"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="lightgrey" stroke="black" d="M150.67,-144C150.67,-144 42.33,-144 42.33,-144 37.17,-144 32,-138.83 32,-133.67 32,-133.67 32,-123.33 32,-123.33 32,-118.17 37.17,-113 42.33,-113 42.33,-113 150.67,-113 150.67,-113 155.83,-113 161,-118.17 161,-123.33 161,-123.33 161,-133.67 161,-133.67 161,-138.83 155.83,-144 150.67,-144"/>
+<text text-anchor="middle" x="96.5" y="-125.1" font-family="DejaVu Sans" font-size="13.00">Retained image</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M126.83,-164.77C122.67,-159.93 117.97,-154.47 113.54,-149.32"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="114.91,-147.58 109.23,-144.3 111.62,-150.41 114.91,-147.58"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="lightgrey" stroke="black" d="M223.17,-92C223.17,-92 181.83,-92 181.83,-92 176.67,-92 171.5,-86.83 171.5,-81.67 171.5,-81.67 171.5,-71.33 171.5,-71.33 171.5,-66.17 176.67,-61 181.83,-61 181.83,-61 223.17,-61 223.17,-61 228.33,-61 233.5,-66.17 233.5,-71.33 233.5,-71.33 233.5,-81.67 233.5,-81.67 233.5,-86.83 228.33,-92 223.17,-92"/>
+<text text-anchor="middle" x="202.5" y="-73.1" font-family="DejaVu Sans" font-size="13.00">Event</text>
+</g>
+<!-- n1&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n1&#45;&gt;n5</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M152.66,-164.84C157.9,-158.64 163.8,-151.19 168.5,-144 178.1,-129.32 187.04,-111.58 193.35,-98.12"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="195.43,-98.8 196.05,-92.26 191.49,-96.98 195.43,-98.8"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<g id="a_node4"><a href="/api/application/presentationsystem.html" aria-label="PresentationSystem">
+<path fill="lightgrey" stroke="black" d="M146.67,-92C146.67,-92 10.33,-92 10.33,-92 5.17,-92 0,-86.83 0,-81.67 0,-81.67 0,-71.33 0,-71.33 0,-66.17 5.17,-61 10.33,-61 10.33,-61 146.67,-61 146.67,-61 151.83,-61 157,-66.17 157,-71.33 157,-71.33 157,-81.67 157,-81.67 157,-86.83 151.83,-92 146.67,-92"/>
+<text text-anchor="middle" x="78.5" y="-73.1" font-family="DejaVu Sans" font-size="13.00">PresentationSystem</text>
+</a>
+</g>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M91.2,-112.77C89.56,-108.23 87.73,-103.15 85.98,-98.28"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="87.97,-97.4 83.83,-92.3 83.89,-98.87 87.97,-97.4"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<g id="a_node5"><a href="/api/frontend/" aria-label="Browser and frontend">
+<path fill="lightgrey" stroke="black" d="M183.5,-40C183.5,-40 97.5,-40 97.5,-40 91.5,-40 85.5,-34 85.5,-28 85.5,-28 85.5,-12 85.5,-12 85.5,-6 91.5,0 97.5,0 97.5,0 183.5,0 183.5,0 189.5,0 195.5,-6 195.5,-12 195.5,-12 195.5,-28 195.5,-28 195.5,-34 189.5,-40 183.5,-40"/>
+<text text-anchor="middle" x="140.5" y="-23.6" font-family="DejaVu Sans" font-size="13.00">Browser</text>
+<text text-anchor="middle" x="140.5" y="-9.6" font-family="DejaVu Sans" font-size="13.00">and frontend</text>
+</a>
+</g>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M95.11,-60.9C100.83,-55.87 107.39,-50.11 113.7,-44.55"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="115.25,-46.09 118.47,-40.36 112.38,-42.83 115.25,-46.09"/>
+</g>
+<!-- n5&#45;&gt;n4 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n4</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M185.89,-60.9C180.17,-55.87 173.61,-50.11 167.3,-44.55"/>
+<polygon fill="black" stroke="black" stroke-width="1.3" points="168.62,-42.83 162.53,-40.36 165.75,-46.09 168.62,-42.83"/>
+</g>
+</g>
+</svg>
+</figure><h2 id="entry-points">Entry points</h2><table class="catalog"><thead><tr><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><a href="/api/application/applicationsystems.html">ApplicationSystems</a></td><td>Borrow the live systems for dispatch, snapshot collection and event routing.</td></tr><tr><td><a href="/api/application/presentationsystem.html">PresentationSystem</a></td><td>Coordinates producer selection, native publication and browser-dependent shutdown.</td></tr></tbody></table><h2 id="topics">Topics</h2><ul><li><a href="/api/application/composition/">Composition</a> <small>(5)</small></li><li><a href="/api/application/presentation/">Presentation</a> <small>(76)</small></li><li><a href="/api/application/services/">Services</a> <small>(172)</small></li><li><a href="/api/application/settings/">Settings</a> <small>(91)</small></li><li><a href="/api/application/workflow-contracts/">Workflow contracts</a> <small>(94)</small></li><li><a href="/api/application/requests-and-state/">Requests and state</a> <small>(187)</small></li></ul></div>
+    <footer><a href="/docs/architecture.html">Handbook · Source guide</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#workflow">Workflow</a><a href="#entry-points">Entry points</a><a href="#topics">Topics</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

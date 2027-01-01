@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlatValue::operator= · function · Shared infrastructure · MMLTK API</title>
+<meta name="description" content="Replace the leaf with an independent copy of the source.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/shared/flatvalue/operator.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="FlatValue::operator= · function · Shared infrastructure · MMLTK API">
+<meta property="og:description" content="Replace the leaf with an independent copy of the source.">
+<meta property="og:url" content="https://mmltk.github.io/api/shared/flatvalue/operator.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FlatValue::operator= · function · Shared infrastructure · MMLTK API">
+<meta name="twitter:description" content="Replace the leaf with an independent copy of the source.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/shared/flatvalue/operator.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/shared/flatvalue/operator.html#breadcrumbs"},"description":"Replace the leaf with an independent copy of the source.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/shared/flatvalue/operator.html#article"},"name":"FlatValue::operator= · function · Shared infrastructure · MMLTK API","url":"https://mmltk.github.io/api/shared/flatvalue/operator.html"},{"@id":"https://mmltk.github.io/api/shared/flatvalue/operator.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Replace the leaf with an independent copy of the source.","headline":"FlatValue::operator= · function · Shared infrastructure","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/shared/flatvalue/operator.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/shared/flatvalue/operator.html"},{"@id":"https://mmltk.github.io/api/shared/flatvalue/operator.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/shared/","name":"Shared infrastructure","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/shared/serialization/","name":"Serialization","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/shared/flatvalue.html","name":"FlatValue","position":5},{"@type":"ListItem","item":"https://mmltk.github.io/api/shared/flatvalue/operator.html","name":"operator=","position":6}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><div class="topics"><a href="/api/shared/concurrency/">Concurrency</a><a href="/api/shared/reflection/">Reflection</a><a href="/api/shared/serialization/" aria-current="location">Serialization</a><a href="/api/shared/system-facilities/">System facilities</a></div><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/shared/">Shared infrastructure</a> / <a href="/api/shared/serialization/">Serialization</a> / <a href="/api/shared/flatvalue.html">FlatValue</a> / operator=<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">FlatValue::<wbr>operator=</h1><div class="kind" data-pagefind-meta="kind">C++ · method · Shared infrastructure</div><h2 id="overloads">Overloads</h2><ol class="overloads"><li><code><a href="#s-664a5697fdd2fd22">FlatValue&amp; operator=(const FlatValue&amp;) = default;</a></code></li><li><code><a href="#s-02bd7f1a87c30d65">FlatValue&amp; operator=(FlatValue&amp;&amp;) noexcept = default;</a></code></li></ol><article id="s-664a5697fdd2fd22" data-symbol-id="native-e4121b81782b11852ce3fe82b1af1820"><h2><a href="#s-664a5697fdd2fd22">mmltk::<wbr>frameworks::<wbr>serialization::<wbr>wire::<wbr>FlatValue::<wbr>operator=</a></h2><p class="brief">Replace the leaf with an independent copy of the source.</p><pre class="signature"><code><a href="/api/shared/flatvalue/flatvalue.html">FlatValue</a>&amp; operator=(<span class="keyword">const</span> <a href="/api/shared/flatvalue/flatvalue.html">FlatValue</a>&amp;) = default;</code></pre><h3>Parameters</h3><dl><dt data-argument=""><code><span class="keyword">const</span> <a href="/api/shared/flatvalue/flatvalue.html">FlatValue</a>&amp;</code></dt></dl><h3>Returns</h3><code class="result"><a href="/api/shared/flatvalue/flatvalue.html">FlatValue</a>&amp;</code><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/serialization/cbor_wire.h#L159">src/frameworks/serialization/cbor_wire.h:159</a></p></article><article id="s-02bd7f1a87c30d65" data-symbol-id="native-753402f415c6c7e7cf0e0fd958f212cb"><h2><a href="#s-02bd7f1a87c30d65">mmltk::<wbr>frameworks::<wbr>serialization::<wbr>wire::<wbr>FlatValue::<wbr>operator=</a></h2><p class="brief">Replace the leaf by transferring the source storage.</p><pre class="signature"><code><a href="/api/shared/flatvalue/flatvalue.html">FlatValue</a>&amp; operator=(<a href="/api/shared/flatvalue/flatvalue.html">FlatValue</a>&amp;&amp;) <span class="keyword">noexcept</span> = default;</code></pre><h3>Parameters</h3><dl><dt data-argument=""><code><a href="/api/shared/flatvalue/flatvalue.html">FlatValue</a>&amp;&amp;</code></dt></dl><h3>Returns</h3><code class="result"><a href="/api/shared/flatvalue/flatvalue.html">FlatValue</a>&amp;</code><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frameworks/serialization/cbor_wire.h#L161">src/frameworks/serialization/cbor_wire.h:161</a></p></article><h2 id="see-also">See also</h2><ul><li><a href="/api/shared/flatvalue.html">FlatValue</a></li><li><a href="/docs/architecture.html">Handbook · Source guide</a></li><li><a href="/api/src/frameworks/serialization/cbor_wire.h.html">src/frameworks/serialization/cbor_wire.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#overloads">Overloads</a><small><a href="#s-664a5697fdd2fd22">Overload 1</a></small><small><a href="#s-02bd7f1a87c30d65">Overload 2</a></small><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

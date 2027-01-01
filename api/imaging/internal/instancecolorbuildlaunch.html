@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InstanceColorBuildLaunch · struct · Imaging and upscaling · MMLTK API</title>
+<meta name="description" content="Generate one palette color per zero-based class label.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/imaging/internal/instancecolorbuildlaunch.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="InstanceColorBuildLaunch · struct · Imaging and upscaling · MMLTK API">
+<meta property="og:description" content="Generate one palette color per zero-based class label.">
+<meta property="og:url" content="https://mmltk.github.io/api/imaging/internal/instancecolorbuildlaunch.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="InstanceColorBuildLaunch · struct · Imaging and upscaling · MMLTK API">
+<meta name="twitter:description" content="Generate one palette color per zero-based class label.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/imaging/internal/instancecolorbuildlaunch.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/imaging/internal/instancecolorbuildlaunch.html#breadcrumbs"},"description":"Generate one palette color per zero-based class label.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/imaging/internal/instancecolorbuildlaunch.html#article"},"name":"InstanceColorBuildLaunch · struct · Imaging and upscaling · MMLTK API","url":"https://mmltk.github.io/api/imaging/internal/instancecolorbuildlaunch.html"},{"@id":"https://mmltk.github.io/api/imaging/internal/instancecolorbuildlaunch.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Generate one palette color per zero-based class label.","headline":"InstanceColorBuildLaunch · struct · Imaging and upscaling","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/imaging/internal/instancecolorbuildlaunch.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/imaging/internal/instancecolorbuildlaunch.html"},{"@id":"https://mmltk.github.io/api/imaging/internal/instancecolorbuildlaunch.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/imaging/","name":"Imaging and upscaling","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/imaging/rasterization/","name":"Rasterization","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/imaging/internal/instancecolorbuildlaunch.html","name":"InstanceColorBuildLaunch","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><div class="topics"><a href="/api/imaging/upscaling/">Upscaling</a><a href="/api/imaging/rasterization/" aria-current="location">Rasterization</a><a href="/api/imaging/image-processing/">Image processing</a></div><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/imaging/">Imaging and upscaling</a> / <a href="/api/imaging/rasterization/">Rasterization</a> / InstanceColorBuildLaunch<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">InstanceColorBuildLaunch</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Imaging and upscaling · Implementation detail</div><article id="s-af63da09ba1fcff3" data-symbol-id="native-7c5c75aeb7a2a08604d6eac3a90a5fb5"><h2><a href="#s-af63da09ba1fcff3">mmltk::<wbr>backend::<wbr>imaging::<wbr>raster::<wbr>detail::<wbr>draw_launch::<wbr>InstanceColorBuildLaunch</a></h2><p class="brief">Generate one palette color per zero-based class label.</p><pre class="signature"><code><span class="keyword">struct</span> InstanceColorBuildLaunch</code></pre><p class="meta" data-pagefind-ignore>C++ · record · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/detail/raster_cuda_abi.h#L89">src/backend/imaging/raster/detail/raster_cuda_abi.h:89</a></p></article><h2 id="fields">Fields</h2><details class="member"><summary><code>labels</code> Read one device integer per instance.</summary><article id="s-8df199f91f6182e5" data-symbol-id="native-2e26677abef5574f0a85bb12775d1937"><h2><a href="#s-8df199f91f6182e5">mmltk::<wbr>backend::<wbr>imaging::<wbr>raster::<wbr>detail::<wbr>draw_launch::<wbr>InstanceColorBuildLaunch::<wbr>labels</a></h2><p class="brief">Read one device integer per instance.</p><pre class="signature"><code><span class="keyword">const</span> <span class="keyword">int</span>* labels = nullptr;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/detail/raster_cuda_abi.h#L91">src/backend/imaging/raster/detail/raster_cuda_abi.h:91</a></p></article></details><details class="member"><summary><code>count</code> Number of RGB triples to generate.</summary><article id="s-8309daae524759e3" data-symbol-id="native-1b366626d56765273c2a9e6302e4a138"><h2><a href="#s-8309daae524759e3">mmltk::<wbr>backend::<wbr>imaging::<wbr>raster::<wbr>detail::<wbr>draw_launch::<wbr>InstanceColorBuildLaunch::<wbr>count</a></h2><p class="brief">Number of RGB triples to generate.</p><pre class="signature"><code>std::size_t count = 0;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/detail/raster_cuda_abi.h#L93">src/backend/imaging/raster/detail/raster_cuda_abi.h:93</a></p></article></details><details class="member"><summary><code>num_classes</code> Palette size used for hue spacing and label bounds.</summary><article id="s-590af63513042ba9" data-symbol-id="native-65ffa3199f60c79174590f8c5b2801e3"><h2><a href="#s-590af63513042ba9">mmltk::<wbr>backend::<wbr>imaging::<wbr>raster::<wbr>detail::<wbr>draw_launch::<wbr>InstanceColorBuildLaunch::<wbr>num_classes</a></h2><p class="brief">Palette size used for hue spacing and label bounds.</p><pre class="signature"><code><span class="keyword">int</span> num_classes = 0;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/detail/raster_cuda_abi.h#L95">src/backend/imaging/raster/detail/raster_cuda_abi.h:95</a></p></article></details><details class="member"><summary><code>colors_rgb</code> Writable device buffer of three bytes per instance.</summary><article id="s-3e76444d86447f1f" data-symbol-id="native-1aa610105ba012d499b3651bca7d08e9"><h2><a href="#s-3e76444d86447f1f">mmltk::<wbr>backend::<wbr>imaging::<wbr>raster::<wbr>detail::<wbr>draw_launch::<wbr>InstanceColorBuildLaunch::<wbr>colors_rgb</a></h2><p class="brief">Writable device buffer of three bytes per instance.</p><pre class="signature"><code>std::uint8_t* colors_rgb = nullptr;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/detail/raster_cuda_abi.h#L97">src/backend/imaging/raster/detail/raster_cuda_abi.h:97</a></p></article></details><details class="member"><summary><code>stream</code> Execution stream ordering palette generation before drawing.</summary><article id="s-9e1fda3fbfe7dc81" data-symbol-id="native-ff963b9ac07673b0596f905fc6cb0c01"><h2><a href="#s-9e1fda3fbfe7dc81">mmltk::<wbr>backend::<wbr>imaging::<wbr>raster::<wbr>detail::<wbr>draw_launch::<wbr>InstanceColorBuildLaunch::<wbr>stream</a></h2><p class="brief">Execution stream ordering palette generation before drawing.</p><pre class="signature"><code>cudaStream_t stream = nullptr;</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/imaging/raster/detail/raster_cuda_abi.h#L99">src/backend/imaging/raster/detail/raster_cuda_abi.h:99</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/gpu-execution.html">Handbook · GPU execution</a></li><li><a href="/api/src/backend/imaging/raster/detail/raster_cuda_abi.h.html">src/backend/imaging/raster/detail/raster_cuda_abi.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-af63da09ba1fcff3">Declaration</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

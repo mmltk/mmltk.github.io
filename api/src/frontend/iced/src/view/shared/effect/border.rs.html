@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/frontend/iced/src/view/shared/effect/border.rs · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in src/frontend/iced/src/view/shared/effect/border.rs.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/src/frontend/iced/src/view/shared/effect/border.rs.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="src/frontend/iced/src/view/shared/effect/border.rs · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in src/frontend/iced/src/view/shared/effect/border.rs.">
+<meta property="og:url" content="https://mmltk.github.io/api/src/frontend/iced/src/view/shared/effect/border.rs.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="src/frontend/iced/src/view/shared/effect/border.rs · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in src/frontend/iced/src/view/shared/effect/border.rs.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/view/shared/effect/border.rs.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/view/shared/effect/border.rs.html#breadcrumbs"},"description":"Declarations and implementations in src/frontend/iced/src/view/shared/effect/border.rs.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/view/shared/effect/border.rs.html#article"},"name":"src/frontend/iced/src/view/shared/effect/border.rs · MMLTK API","url":"https://mmltk.github.io/api/src/frontend/iced/src/view/shared/effect/border.rs.html"},{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/view/shared/effect/border.rs.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in src/frontend/iced/src/view/shared/effect/border.rs.","headline":"src/frontend/iced/src/view/shared/effect/border.rs","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/view/shared/effect/border.rs.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/src/frontend/iced/src/view/shared/effect/border.rs.html"},{"@id":"https://mmltk.github.io/api/src/frontend/iced/src/view/shared/effect/border.rs.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/src/frontend/iced/","name":"src/frontend/iced","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/src/frontend/iced/src/view/shared/effect/border.rs.html","name":"border.rs","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/src/frontend/iced/">src/frontend/iced</a> / border.rs<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>border.rs</h1><div class="source-entry" id="s-cfdccdfcde42c777" data-pagefind-ignore><a href="/api/frontend/internal/border.html#s-e47ac73e01c25c7c">src/frontend/iced/src/view/shared/effect/border.rs::Border</a> <small>· struct · line 9</small></div><div class="source-entry" id="s-22ad9263d27ef028" data-pagefind-ignore><a href="/api/frontend/internal/border.html#s-ff610a1cde460e1b">src/frontend/iced/src/view/shared/effect/border.rs::Border::phase</a> <small>· field · line 11</small></div><div class="source-entry" id="s-613632ad9becae15" data-pagefind-ignore><a href="/api/frontend/internal/border.html#s-64606b004db18959">src/frontend/iced/src/view/shared/effect/border.rs::Border::blue</a> <small>· field · line 13</small></div><div class="source-entry" id="s-30e1d94f71bce7b2" data-pagefind-ignore><a href="/api/frontend/internal/border.html#s-10458d77f3633af5">src/frontend/iced/src/view/shared/effect/border.rs::Border::radius</a> <small>· field · line 15</small></div><div class="source-entry" id="s-d5d56a6f3d1245b1" data-pagefind-ignore><a href="/api/frontend/internal/border.html#s-35ad6c5b30e4875b">src/frontend/iced/src/view/shared/effect/border.rs::Border::width</a> <small>· field · line 17</small></div><span id="s-2be752a750a7763c"></span><details class="member"><summary><code>dimensions</code> Clamp thickness to half the smaller extent and reserve at least half the band for corner radius.</summary><article id="s-62518b353bd184a1" data-symbol-id="source-83aec15c46b7db3b6fb4d59dab990ca5"><h2><a href="#s-62518b353bd184a1">src/frontend/iced/src/view/shared/effect/border.rs::<wbr>dimensions</a></h2><p class="brief">Clamp thickness to half the smaller extent and reserve at least half the band for corner radius.</p><pre class="signature"><code><span class="keyword">pub</span>(super) <span class="keyword">fn</span> dimensions(bounds: Rectangle, radius: f32, width: f32) -&gt; (f32, f32)</code></pre><h3>Parameters</h3><dl><dt data-argument="bounds"><code>bounds: Rectangle</code></dt><dt data-argument="radius"><code>radius: f32</code></dt><dt data-argument="width"><code>width: f32</code></dt></dl><h3>Returns</h3><code class="result">(f32, f32)</code><p class="meta" data-pagefind-ignore>Rust · function · internal · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/shared/effect/border.rs#L21">src/frontend/iced/src/view/shared/effect/border.rs:21</a></p></article></details><div class="source-entry" id="s-1dca2ff3ae9e4381" data-pagefind-ignore><a href="/api/frontend/internal/border.html#s-7987d1126714c7ad">src/frontend/iced/src/view/shared/effect/border.rs::impl&lt;Message&gt; shader::Program&lt;Message&gt; for Border::State</a> <small>· assoc_type · line 30</small></div><div class="source-entry" id="s-96884ad63fbc92cd" data-pagefind-ignore><a href="/api/frontend/internal/border.html#s-88904c7fa6e30490">src/frontend/iced/src/view/shared/effect/border.rs::impl&lt;Message&gt; shader::Program&lt;Message&gt; for Border::Primitive</a> <small>· assoc_type · line 32</small></div><div class="source-entry" id="s-047167387ecf179d" data-pagefind-ignore><a href="/api/frontend/internal/border.html#s-3010fb60b571429b">src/frontend/iced/src/view/shared/effect/border.rs::impl&lt;Message&gt; shader::Program&lt;Message&gt; for Border::draw</a> <small>· function · line 34</small></div><div class="source-entry" id="s-77ab9b1c25d130cb" data-pagefind-ignore><a href="/api/frontend/internal/border.html#s-508d8d701ab553a1">src/frontend/iced/src/view/shared/effect/border.rs::impl quad::Paint&lt;3&gt; for Border::LABEL</a> <small>· assoc_const · line 44</small></div><div class="source-entry" id="s-b49fa0f1dca05da5" data-pagefind-ignore><a href="/api/frontend/internal/border.html#s-937f0ae5f800f6c7">src/frontend/iced/src/view/shared/effect/border.rs::impl quad::Paint&lt;3&gt; for Border::SOURCE</a> <small>· assoc_const · line 46</small></div><div class="source-entry" id="s-860f9d0c1bb6ccd0" data-pagefind-ignore><a href="/api/frontend/internal/border.html#s-22d80526ab64eaf6">src/frontend/iced/src/view/shared/effect/border.rs::impl quad::Paint&lt;3&gt; for Border::INSTANCES</a> <small>· assoc_const · line 48</small></div><div class="source-entry" id="s-ffb08cdb001b381d" data-pagefind-ignore><a href="/api/frontend/internal/border.html#s-b05b311659f373bf">src/frontend/iced/src/view/shared/effect/border.rs::impl quad::Paint&lt;3&gt; for Border::params</a> <small>· function · line 50</small></div><span id="s-cb661ecdcc6c42c1"></span><details class="member"><summary><code>SHADER</code> Measure clockwise distance around the band centerline, joining straight edges and quarter circles across the wrap.</summary><article id="s-dd1f1102e6464186" data-symbol-id="source-5a61592fa175e3d2fcb0980b5a538b54"><h2><a href="#s-dd1f1102e6464186">src/frontend/iced/src/view/shared/effect/border.rs::<wbr>SHADER</a></h2><p class="brief">Measure clockwise distance around the band centerline, joining straight edges and quarter
+circles across the wrap.</p><pre class="signature"><code><span class="keyword">const</span> SHADER: &amp;str = r#"
+<span class="keyword">struct</span> Uniforms { size: vec4&lt;f32&gt;, motion: vec4&lt;f32&gt;, blue: vec4&lt;f32&gt; }
+@group(0) @binding(0) var&lt;uniform&gt; u: Uniforms;
+<span class="keyword">struct</span> Vertex { @builtin(position) position: vec4&lt;f32&gt;, @location(0) point: vec2&lt;f32&gt; }
+@vertex <span class="keyword">fn</span> vertex(@builtin(vertex_index) index: u32, @builtin(instance_index) instance: u32) -&gt; Vertex {
+    let corners = array&lt;vec2&lt;f32&gt;,6&gt;(vec2(0.,0.), vec2(1.,0.), vec2(0.,1.), vec2(0.,1.), vec2(1.,0.), vec2(1.,1.));
+    let limit = min(u.size.x, u.size.y) * 0.5;
+    let r = min(limit, max(u.size.z, u.size.w + 0.5 / u.motion.x));
+    let strip = min(r, max(u.size.w * 2., u.size.w + 0.5 / u.motion.x));
+    let w = u.size.x;
+    let h = u.size.y;
+    // Four tightly sized straight strips plus four corner squares: no core
+    // fragment work, mesh construction, or vertex-buffer upload.
+    let regions = array&lt;vec4&lt;f32&gt;,8&gt;(
+        vec4(r,0.,w-2.*r,strip), vec4(w-strip,r,strip,h-2.*r),
+        vec4(r,h-strip,w-2.*r,strip), vec4(0.,r,strip,h-2.*r),
+        vec4(0.,0.,r,r), vec4(w-r,0.,r,r),
+        vec4(w-r,h-r,r,r), vec4(0.,h-r,r,r));
+    let region = regions[instance];
+    let point = region.xy + corners[index] * region.zw;
+    // Iced already places this primitive in its physical widget viewport.
+    // Emit viewport-local NDC while preserving logical fragment coordinates.
+    let ndc = point / u.size.xy * 2. - 1.;
+    return Vertex(vec4(ndc.x, -ndc.y, 0., 1.), point);
+}
+@fragment <span class="keyword">fn</span> fragment(v: Vertex) -&gt; @location(0) vec4&lt;f32&gt; {
+    let radius = min(u.size.z, min(u.size.x, u.size.y) * 0.5);
+    let half_band = u.size.w * 0.5;
+    let r = max(radius - half_band, 0.001);
+    let half = u.size.xy * 0.5;
+    let q = abs(v.point - half) - (half - vec2(radius));
+    let distance = length(max(q, vec2(0.))) + min(max(q.x,q.y),0.) - r;
+    let coverage = clamp((half_band - abs(distance)) * u.motion.x + 0.5, 0., 1.);
+    if coverage &lt;= 0. { discard; }
+    let w = u.size.x - 2. * radius;
+    let h = u.size.y - 2. * radius;
+    let arc = r * 1.5707963267948966;
+    let perimeter = 2. * (w + h) + 4. * arc;
+    let p = v.point;
+    var distance_along = 0.;
+    if p.y &lt; radius &amp;&amp; p.x &gt;= radius &amp;&amp; p.x &lt;= u.size.x-radius {
+        distance_along = p.x-radius;
+    } else if p.x &gt; u.size.x-radius &amp;&amp; p.y &lt; radius {
+        distance_along = w + r * (atan2(p.y-radius, p.x-(u.size.x-radius)) + 1.5707963267948966);
+    } else if p.x &gt; u.size.x-radius &amp;&amp; p.y &lt;= u.size.y-radius {
+        distance_along = w + arc + p.y-radius;
+    } else if p.x &gt; u.size.x-radius {
+        distance_along = w + arc + h + r * atan2(p.y-(u.size.y-radius), p.x-(u.size.x-radius));
+    } else if p.y &gt; u.size.y-radius &amp;&amp; p.x &gt;= radius {
+        distance_along = w + 2.*arc + h + u.size.x-radius-p.x;
+    } else if p.y &gt; u.size.y-radius {
+        distance_along = 2.*w + 2.*arc + h + r * (atan2(p.y-(u.size.y-radius), p.x-radius)-1.5707963267948966);
+    } else if p.x &lt; radius &amp;&amp; p.y &gt;= radius {
+        distance_along = 2.*w + 3.*arc + h + u.size.y-radius-p.y;
+    } else if p.x &lt; radius {
+        distance_along = 2.*(w+h) + 3.*arc + r * (atan2(p.y-radius,p.x-radius)+3.141592653589793);
+    } else {
+        // A small corner can be narrower than the band. <a href="/api/frontend/project.html">Project</a> the
+        // remaining inner pixels onto their nearest straight edge.
+        let d = min(p, u.size.xy - p);
+        if d.x &lt; d.y {
+            distance_along = select(w + arc + p.y - radius,
+                2.*w + 3.*arc + h + u.size.y-radius-p.y, p.x &lt; half.x);
+        } else {
+            distance_along = select(w + 2.*arc + h + u.size.x-radius-p.x,
+                p.x-radius, p.y &lt; half.y);
+        }
+    }
+    let interval = perimeter / 10.;
+    let within = fract(distance_along / perimeter * 10. - u.motion.y * 10.) * interval;
+    let edge = min(within, interval * 0.5 - within);
+    let blue = clamp(edge * u.motion.x + 0.5, 0., 1.);
+    return vec4(u.blue.rgb, u.blue.a * coverage * blue);
+}
+"#;</code></pre><p class="meta" data-pagefind-ignore>Rust · constant · private · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/shared/effect/border.rs#L61">src/frontend/iced/src/view/shared/effect/border.rs:61</a></p></article></details></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/frontend/iced/src/view/shared/effect/border.rs">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

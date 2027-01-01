@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnnotationImageMetadata · struct · Annotation and exploration · MMLTK API</title>
+<meta name="description" content="Describes a published annotation image and its interaction context.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/annotation/annotationimagemetadata.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="AnnotationImageMetadata · struct · Annotation and exploration · MMLTK API">
+<meta property="og:description" content="Describes a published annotation image and its interaction context.">
+<meta property="og:url" content="https://mmltk.github.io/api/annotation/annotationimagemetadata.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AnnotationImageMetadata · struct · Annotation and exploration · MMLTK API">
+<meta name="twitter:description" content="Describes a published annotation image and its interaction context.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/annotation/annotationimagemetadata.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/annotation/annotationimagemetadata.html#breadcrumbs"},"description":"Describes a published annotation image and its interaction context.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/annotation/annotationimagemetadata.html#article"},"name":"AnnotationImageMetadata · struct · Annotation and exploration · MMLTK API","url":"https://mmltk.github.io/api/annotation/annotationimagemetadata.html"},{"@id":"https://mmltk.github.io/api/annotation/annotationimagemetadata.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Describes a published annotation image and its interaction context.","headline":"AnnotationImageMetadata · struct · Annotation and exploration","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/annotation/annotationimagemetadata.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/annotation/annotationimagemetadata.html"},{"@id":"https://mmltk.github.io/api/annotation/annotationimagemetadata.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/annotation/","name":"Annotation and exploration","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/annotation/annotation/","name":"Annotation","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/annotation/annotationimagemetadata.html","name":"AnnotationImageMetadata","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><div class="topics"><a href="/api/annotation/annotation/" aria-current="location">Annotation</a><a href="/api/annotation/exploration/">Exploration</a></div><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/annotation/">Annotation and exploration</a> / <a href="/api/annotation/annotation/">Annotation</a> / AnnotationImageMetadata<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 data-pagefind-meta="title" data-pagefind-weight="10">AnnotationImageMetadata</h1><div class="kind" data-pagefind-meta="kind">C++ · struct · Annotation and exploration</div><article id="s-89f66360eab08801" data-symbol-id="native-c9c0e3e1856cacdfeaee36127363ee86"><h2><a href="#s-89f66360eab08801">mmltk::<wbr>controller::<wbr>AnnotationImageMetadata</a></h2><p class="brief">Describes a published annotation image and its interaction context.</p><pre class="signature"><code><span class="keyword">struct</span> AnnotationImageMetadata <span class="keyword">final</span></code></pre><p class="meta" data-pagefind-ignore>C++ · record · shared interface · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/annotation/annotation_system.h#L264">src/controller/subsystems/annotation/annotation_system.h:264</a></p></article><h2 id="fields">Fields</h2><details class="member"><summary><code>frame</code> Identifies the rendered product and underlying clean image revision.</summary><article id="s-b4dc722e5a749874" data-symbol-id="native-3fc25781a1f0bca8722584d6219049f4"><h2><a href="#s-b4dc722e5a749874">mmltk::<wbr>controller::<wbr>AnnotationImageMetadata::<wbr>frame</a></h2><p class="brief">Identifies the rendered product and underlying clean image revision.</p><pre class="signature"><code><a href="/api/application/visualframe.html">VisualFrame</a> frame{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/annotation/annotation_system.h#L266">src/controller/subsystems/annotation/annotation_system.h:266</a></p></article></details><details class="member"><summary><code>diagnostics</code> Provides optional render evidence without granting input authority.</summary><article id="s-44a3951d4470cd03" data-symbol-id="native-e095f865e3b8c8b84bd687408c3a17f5"><h2><a href="#s-44a3951d4470cd03">mmltk::<wbr>controller::<wbr>AnnotationImageMetadata::<wbr>diagnostics</a></h2><p class="brief">Provides optional render evidence without granting input authority.</p><pre class="signature"><code>std::optional&lt;<a href="/api/annotation/annotationrenderedfacts.html">AnnotationRenderedFacts</a>&gt; diagnostics{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/annotation/annotation_system.h#L268">src/controller/subsystems/annotation/annotation_system.h:268</a></p></article></details><details class="member"><summary><code>assist_revision</code> Identifies the assist preview incorporated into these pixels.</summary><article id="s-6395ef207ae664ff" data-symbol-id="native-bb19942abd9d9a7b060eaec4007da4b7"><h2><a href="#s-6395ef207ae664ff">mmltk::<wbr>controller::<wbr>AnnotationImageMetadata::<wbr>assist_revision</a></h2><p class="brief">Identifies the assist preview incorporated into these pixels.</p><pre class="signature"><code>std::uint64_t assist_revision{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/annotation/annotation_system.h#L270">src/controller/subsystems/annotation/annotation_system.h:270</a></p></article></details><details class="member"><summary><code>input_document_epoch</code> Binds pointer input to the document paired with this image.</summary><article id="s-1acebd88e19db7db" data-symbol-id="native-89e8b3cec35c227c6e7d1891fd077f1e"><h2><a href="#s-1acebd88e19db7db">mmltk::<wbr>controller::<wbr>AnnotationImageMetadata::<wbr>input_document_epoch</a></h2><p class="brief">Binds pointer input to the document paired with this image.</p><pre class="signature"><code>std::uint64_t input_document_epoch{};</code></pre><p class="meta" data-pagefind-ignore>C++ · field · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/controller/subsystems/annotation/annotation_system.h#L272">src/controller/subsystems/annotation/annotation_system.h:272</a></p></article></details><h2 id="see-also">See also</h2><ul><li><a href="/docs/gui-interaction.html">Handbook · Desktop controls</a></li><li><a href="/api/src/controller/subsystems/annotation/annotation_system.h.html">src/controller/subsystems/annotation/annotation_system.h</a></li></ul></div>
+    <footer></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#s-89f66360eab08801">Declaration</a><a href="#fields">Fields</a><a href="#see-also">See also</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source datasets and compilation · MMLTK</title>
+<meta name="description" content="Prepare image and annotation pairs, define categories, masks and keypoints, compile the dataset and inspect how MMLTK loads the resulting split.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/docs/datasets.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="Source datasets and compilation · MMLTK">
+<meta property="og:description" content="Prepare image and annotation pairs, define categories, masks and keypoints, compile the dataset and inspect how MMLTK loads the resulting split.">
+<meta property="og:url" content="https://mmltk.github.io/docs/datasets.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Source datasets and compilation · MMLTK">
+<meta name="twitter:description" content="Prepare image and annotation pairs, define categories, masks and keypoints, compile the dataset and inspect how MMLTK loads the resulting split.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/docs/datasets.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/docs/datasets.html#breadcrumbs"},"description":"Prepare image and annotation pairs, define categories, masks and keypoints, compile the dataset and inspect how MMLTK loads the resulting split.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/docs/datasets.html#article"},"name":"Source datasets and compilation · MMLTK","url":"https://mmltk.github.io/docs/datasets.html"},{"@id":"https://mmltk.github.io/docs/datasets.html#article","@type":"TechArticle","about":{"@id":"https://mmltk.github.io/#source"},"articleSection":"Data and training","description":"Prepare image and annotation pairs, define categories, masks and keypoints, compile the dataset and inspect how MMLTK loads the resulting split.","headline":"Source datasets and compilation","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/docs/datasets.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/docs/datasets.html"},{"@id":"https://mmltk.github.io/docs/datasets.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/docs/datasets.html","name":"Dataset formats","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/" aria-current="location">Handbook</a>
+    <a href="/api/">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="Handbook">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <h2>Getting started</h2><a href="/">Introduction</a><a href="/docs/build.html">Build and install</a><a href="/docs/commands.html">Command reference</a><a href="/docs/README.html">Find a guide</a><h2>Workspaces</h2><a href="/docs/gui-interaction.html">Desktop controls</a><a href="/docs/layout.html">Workspace atlas</a><a href="/docs/live-samples.html">Collect Live samples</a><a href="/docs/phone-camera.html">Use an iPhone camera</a><a href="/docs/rfdetr-workflows.html">RF-DETR workflows</a><h2>Data and training</h2><a href="/docs/datasets.html" aria-current="page">Dataset formats</a><a href="/docs/benchmark-datasets.html">Benchmark datasets</a><a href="/docs/compile-execution.html">Dataset compilation</a><a href="/docs/rfdetr-training.html">RF-DETR training</a><a href="/docs/model-merging.html">Model merging</a><a href="/docs/benchmark-performance.html">Performance</a><h2>Architecture</h2><a href="/docs/CONTRACT.html">System boundaries</a><a href="/docs/design.html">Desktop design</a><a href="/docs/architecture.html">Source guide</a><a href="/docs/reflection.html">Reflection</a><a href="/docs/application-wire.html">Application protocol</a><a href="/docs/gpu-execution.html">GPU execution</a><a href="/docs/gpu-dma.html">Storage and capture DMA</a><a href="/docs/studio.html">Studio templates</a><a href="/docs/studio-css.html">Styles and layout</a><h2>Engineering</h2><a href="/docs/validation.html">Validation</a><a href="/docs/gui-inspection.html">GUI inspection</a><a href="/docs/headless-wayland.html">Headless Wayland</a><a href="/docs/logging.html">Logging</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / Dataset formats<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1 id="source-datasets-and-compilation">Source datasets and compilation</h1>
+<p>Choose a Directory source for your own images, a <a href="/docs/benchmark-datasets.html">benchmark recipe</a>
+for a managed download or a <a href="#projected-training-splits">projection</a> to share
+compiled pixels between learning profiles.</p>
+<h2 id="compile-and-inspect">Compile and inspect</h2>
+<p>Pair each PNG with a JSONL file. Start each split at <code>000001</code>, number
+consecutively and leave the JSONL file empty for a background image.</p>
+<pre><code><span class="text plain">dataset/
+  categories.json
+  train/000001.png
+  train/000001.jsonl
+  val/000001.png
+  val/000001.jsonl
+</span></code></pre><pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> compile<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>source-dir</span> ./dataset<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>output-dir</span> ./compiled<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>split</span> train<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>width</span> 432<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>height</span> 432</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> compile<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>source-dir</span> ./dataset<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>output-dir</span> ./compiled<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>split</span> val<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>width</span> 432<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>height</span> 432</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> info<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>compiled</span> ./compiled/train.bin</span>
+<span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> bench<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>compiled</span> ./compiled/train.bin<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>batch-size</span> 32<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>epochs</span> 1</span>
+</span></code></pre>
+<p>Keep the destination outside the source. <code>compile</code> writes one split. To
+compile both splits at one square size, use this command.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> rfdetr compile<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>source-dir</span> ./dataset<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>output-dir</span> ./compiled<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>resolution</span> 432</span>
+</span></code></pre>
+<p>Confirm the count, class order and stride in <code>info</code>. Use <code>bench</code> to measure
+the actual reader, including the reported consumer workload. For a slow
+build, check <a href="/docs/compile-execution.html">where work is waiting</a>.</p>
+<h2 id="category-table">Category table</h2>
+<p>Define one to 256 classes in <code>categories.json</code>. Give each a unique name
+of up to 31 bytes and a consecutive ID starting at zero or one. The compiler
+normalizes IDs to a zero-based foreground catalog. Optional
+<code>splits.&lt;name&gt;.total</code> lets it open exactly that many pairs without discovery.</p>
+<pre><code><span class="source json"><span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span><span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>classes<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span><span class="meta structure array json"><span class="punctuation section array begin json">[</span><span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span><span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>id<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span><span class="constant numeric json">1</span><span class="punctuation separator dictionary pair json">,</span></span><span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>name<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>animal<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span><span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>keypoints<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span><span class="meta structure array json"><span class="punctuation section array begin json">[</span><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>left_eye<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator array json">,</span><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>right_eye<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation section array end json">]</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+ <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>skeleton<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span><span class="meta structure array json"><span class="punctuation section array begin json">[</span><span class="meta structure array json"><span class="punctuation section array begin json">[</span><span class="constant numeric json">0</span><span class="punctuation separator array json">,</span><span class="constant numeric json">1</span><span class="punctuation section array end json">]</span></span><span class="punctuation section array end json">]</span></span><span class="punctuation separator dictionary pair json">,</span></span><span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>horizontal_flip<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span><span class="meta structure array json"><span class="punctuation section array begin json">[</span><span class="constant numeric json">1</span><span class="punctuation separator array json">,</span><span class="constant numeric json">0</span><span class="punctuation section array end json">]</span></span><span class="punctuation separator dictionary pair json">,</span></span><span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>oks_sigmas<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span><span class="meta structure array json"><span class="punctuation section array begin json">[</span><span class="constant numeric json">0.025</span><span class="punctuation separator array json">,</span><span class="constant numeric json">0.025</span><span class="punctuation section array end json">]</span></span></span><span class="punctuation section dictionary end json">}</span></span><span class="punctuation section array end json">]</span></span></span><span class="punctuation section dictionary end json">}</span></span>
+</span></code></pre>
+<p>Omit the four joint fields for detection or masks alone. For keypoints,
+use unique joint names, zero-based undirected skeleton edges, one flip
+partner and one finite positive evaluation sigma per joint. Two flips
+must restore the joint order. Match <a href="/api/src/backend/data/catalog/keypoint_schema.h.html">joint meaning</a>
+across training, validation and model admission.</p>
+<h2 id="instance-records">Instance records</h2>
+<p>Write one object per line in <strong>source pixel coordinates</strong>. For the example
+above, three 24-pixel runs start at x = 10 on rows 20, 21 and 22.</p>
+<pre><code><span class="source json"><span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span><span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>class<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>animal<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span><span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>bbox_xyxy<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span><span class="meta structure array json"><span class="punctuation section array begin json">[</span><span class="constant numeric json">10</span><span class="punctuation separator array json">,</span><span class="constant numeric json">20</span><span class="punctuation separator array json">,</span><span class="constant numeric json">34</span><span class="punctuation separator array json">,</span><span class="constant numeric json">23</span><span class="punctuation section array end json">]</span></span><span class="punctuation separator dictionary pair json">,</span></span><span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>image_size_wh<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span><span class="meta structure array json"><span class="punctuation section array begin json">[</span><span class="constant numeric json">432</span><span class="punctuation separator array json">,</span><span class="constant numeric json">432</span><span class="punctuation section array end json">]</span></span><span class="punctuation separator dictionary pair json">,</span></span><span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>mask_rle_encoding<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>row_major_start_length<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span><span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>mask_rle<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>8650:24 9082:24 9514:24<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span><span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>keypoints<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span><span class="meta structure array json"><span class="punctuation section array begin json">[</span><span class="constant numeric json">15</span><span class="punctuation separator array json">,</span><span class="constant numeric json">21</span><span class="punctuation separator array json">,</span><span class="constant numeric json">2</span><span class="punctuation separator array json">,</span><span class="constant numeric json">28</span><span class="punctuation separator array json">,</span><span class="constant numeric json">21</span><span class="punctuation separator array json">,</span><span class="constant numeric json">1</span><span class="punctuation section array end json">]</span></span></span><span class="punctuation section dictionary end json">}</span></span>
+</span></code></pre>
+<ul>
+<li>Match <code>class</code> by name. Supply a finite, strictly ordered box or a mask
+with foreground. A supplied box takes precedence. To convert normalized
+boxes, multiply x by width and y by height.</li>
+<li>For masks, encode sorted, disjoint <code>start:length</code> runs using zero-based
+<code>y × width + x</code> and positive lengths. Include <code>mask_rle_encoding</code>. An
+empty string preserves mask presence. Box-only objects support detection.</li>
+<li>For each declared joint, supply x, y and visibility in order. Use
+<code>0,0,0</code> for an unannotated joint, visibility 1 for occluded and 2 for visible.</li>
+<li>When present, <code>image_size_wh</code> must match the PNG and all <code>image_id</code> values
+in a file must agree. Preserve original <code>id</code>, <code>category_id</code>, <code>iscrowd</code>,
+<code>ignore</code> and <code>area</code> where available. Missing area uses mask pixels if
+supplied, otherwise box area.</li>
+</ul>
+<p>If admission fails, check the <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiler/dataset_compiler_scan_labels.cpp">label reader</a>
+against the original image and the exact line reported.</p>
+<h2 id="resize-geometry">Resize geometry</h2>
+<p><strong>Stretch</strong> scales each axis independently. <code>--resize-mode Letterbox</code> fits the
+image inside the target, centers it and pads with black. A single transform
+places RGB, boxes, masks and joints. The <a href="/docs/gui-interaction.html#original-view-and-annotation-import">Original view</a>
+uses the saved geometry to restore aspect. Recompile to change geometry or
+sampling.</p>
+<h3 id="rgb-resampling-methods">RGB resampling methods</h3>
+<table><thead><tr><th><code>--resize-method</code></th><th>Choose it for</th></tr></thead><tbody>
+<tr><td><code>Native</code></td><td>Default AVIR byte resize followed by planar float conversion</td></tr>
+<tr><td><code>TorchBilinear</code></td><td>Float bilinear comparison with ordinary upstream file prediction</td></tr>
+<tr><td><code>TorchBilinearAntialias</code></td><td>Antialiased float shrinking without an intermediate RGB8 rounding step</td></tr>
+</tbody></table>
+<h3 id="categorical-mask-sampling">Categorical mask sampling</h3>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/mask_rle_utils.cpp">Mask resampling</a> maps class membership
+by nearest pixel center. A thin mask can vanish after shrinking while the
+continuous box remains valid. Inspect small objects at training resolution.</p>
+<h3 id="optional-perceptual-downscaling">Optional perceptual downscaling</h3>
+<p>Use <code>--perceptual-downscale</code> with Native to change RGB shrinking. Enlarging
+either axis uses AVIR. Compare validation quality at the same split, geometry
+and model settings before adopting a different sampler.</p>
+<h2 id="projected-training-splits">Projected training splits</h2>
+<p>Compile one file-backed Stretch Tensor13 pair. For each
+<a href="/docs/rfdetr-workflows.html#learning-profiles">learning profile</a>, project to a new
+directory. The supplied profiles all begin with <code>person</code>.</p>
+<pre><code><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> rfdetr compile<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>source-dir</span> ./dataset<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>output-dir</span> ./compiled-xbox/source640 <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>resolution</span> 640<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>resize-mode</span> Stretch<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>format</span> Tensor13<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>backend</span> File</span>
+<span class="keyword control for shell">for</span><span class="meta group for shell"> profile <span class="keyword control in shell">in</span> person scope hud</span>
+<span class="keyword control do shell">do</span>
+  <span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> project<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>profile</span> <span class="string quoted double shell"><span class="punctuation definition string begin shell">&quot;</span><span class="meta group expansion parameter shell"><span class="punctuation definition variable shell">$</span><span class="variable other readwrite shell">profile</span></span><span class="punctuation definition string end shell">&quot;</span></span><span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>source</span> ./compiled-xbox/source640 <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">    --</span>output</span> <span class="string quoted double shell"><span class="punctuation definition string begin shell">&quot;</span>./compiled-xbox/<span class="meta group expansion parameter shell"><span class="punctuation definition variable shell">$</span><span class="variable other readwrite shell">profile</span></span><span class="punctuation definition string end shell">&quot;</span></span></span>
+  <span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> info<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>compiled</span> <span class="string quoted double shell"><span class="punctuation definition string begin shell">&quot;</span>./compiled-xbox/<span class="meta group expansion parameter shell"><span class="punctuation definition variable shell">$</span><span class="variable other readwrite shell">profile</span></span>/train.bin<span class="punctuation definition string end shell">&quot;</span></span></span>
+  <span class="meta function-call shell"><span class="variable function shell">./mmltk</span></span><span class="meta function-call arguments shell"> info<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>compiled</span> <span class="string quoted double shell"><span class="punctuation definition string begin shell">&quot;</span>./compiled-xbox/<span class="meta group expansion parameter shell"><span class="punctuation definition variable shell">$</span><span class="variable other readwrite shell">profile</span></span>/val.bin<span class="punctuation definition string end shell">&quot;</span></span></span>
+<span class="keyword control done shell">done</span>
+</span></code></pre>
+<p>The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiled/images/compiled_projection.cpp">projector</a>
+retains only images and labels matching the profile's first class. Both splits
+need matches. The full profile catalog survives, so other classes still need
+positive examples. Pixels are resampled on read. Keep the source, symlinks
+and shards in place. A missing or replaced generation breaks the binding.
+Use automatic transfer for this gather path.</p>
+<h2 id="directory-datasets-exported-by-explore">Directory datasets exported by Explore</h2>
+<p><a href="/docs/gui-interaction.html#export-visible-classes">Export visible classes</a> uses the
+committed filtered order, including offscreen images. Each object must belong
+to a visible class and supply every requested annotation type. Images with
+no qualifying objects are skipped. The clean PNG and labels share the
+compiled canvas including padding. Check <code>export.json</code> for class remapping,
+physical slots and source provenance before compiling the new dataset.</p>
+<h2 id="live-training-segments">Live training segments</h2>
+<p>Compile the <strong>segment</strong> reported by <a href="/docs/live-samples.html">Live or Annotation</a>.
+Its <code>train</code> split contains numbered pairs and per-image provenance sidecars.
+A numbered crop retains native dimensions and profile-local labels. Full
+image uses one transform for pixels and labels. Check <code>segment.json</code> for
+source geometry and models, and <code>policy-&lt;revision&gt;.json</code> for selection rules.</p>
+<p>A new geometry, model generation, catalog or destination starts a new
+segment. Each reviewed revision has its own segment. The <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/directory_writer.cpp">publisher</a>
+advances <code>categories.json</code> through consecutive complete pairs, so a later
+failure leaves the published prefix usable.</p>
+<h2 id="compiled-binary-format">Compiled binary format</h2>
+<table><thead><tr><th>Use</th><th>Storage</th><th>Dependency</th></tr></thead><tbody>
+<tr><td>Default <code>Legacy12</code></td><td>Indexed split file</td><td>Self-contained RGB and labels</td></tr>
+<tr><td><code>Tensor13</code></td><td><code>dataset.mmltk</code> coordinator and split links</td><td>Shards shared across splits</td></tr>
+<tr><td><code>project</code> output</td><td>Local split index and labels</td><td>Immutable Tensor13 source</td></tr>
+</tbody></table>
+<h3 id="payload-placement-and-publication">Payload placement and publication</h3>
+<pre><code><span class="text plain">Directory pairs or benchmark members
+  ├─ pixels ──────┐
+  └─ annotations ─┴─ join by source ID → seal index → publish
+</span></code></pre>
+<p>Directory pixels follow input order. A benchmark build can interleave
+pixel runs and labels as sources become ready. Use the published index
+for random access. <a href="/docs/compile-execution.html#file-preparation-and-settlement">Settlement</a>
+waits for required writes. See <a href="/docs/gpu-dma.html#storage-and-tensor-layout">storage and migration</a>
+for Tensor13 publication.</p>
+<h3 id="file-header">File header</h3>
+<p>Check the <a href="/api/src/backend/data/compiled/compiled_format.h.html">split header</a>
+for compiled dimensions, class order, resize mode and maximum label size.
+The <a href="/api/src/backend/data/compiled/compiled_tensor_format.h.html">Tensor13 layout</a>
+keeps pixel, target and semantic extents independently addressable.</p>
+<h3 id="per-image-index">Per-image index</h3>
+<p>Use the eligible count for work estimates and the physical slot extent
+for indexing. A slot can be inactive. Projected slots point back to source
+images. Preserve the distinction between source image identity and display
+position when tracing a bad sample.</p>
+<h3 id="instances-and-masks">Instances and masks</h3>
+<p>Instance records, runs and optional joint spans use the same object order.
+Check mask presence separately from run count. A partial source ordinal
+locates an annotation only within its known source extent. Use the
+<a href="/api/src/backend/data/compiled/compiled_format.h.html">packed declarations</a> for field
+units, presence flags and source identity.</p>
+<h2 id="loading-a-compiled-file">Loading a compiled file</h2>
+<p><a href="https://github.com/rlewkowicz/mmltk/blob/main/src/backend/data/compiled/compiled_dataset.cpp">Compiled readers</a> open
+the recorded index and read payloads on demand. A fast open does not
+demonstrate that every payload is readable.</p>
+<h3 id="consume-a-batch">Consume a batch</h3>
+<p>Keep a <a href="/api/src/backend/models/rfdetr/core/dataset_batch_lease.h.html">batch lease</a>
+through the last GPU read. Order the consumer stream after transfer, consume
+borrowed fragments on that stream and release on every path. Refill waits
+for completion. Use the <a href="https://github.com/rlewkowicz/mmltk/blob/main/src/entrypoints/cli/cli.cpp">CLI benchmark</a> as a
+worked example.</p>
+<h3 id="epoch-order-and-read-planning">Epoch order and read planning</h3>
+<p>Sequential reads follow eligible IDs. Ordinary shuffle groups nearby
+reads for locality. Training preserves the <a href="/docs/rfdetr-training.html#sparse-data-planning-and-stochastic-identity">session schedule</a>
+and Resume offset. Physical reads may coalesce without changing logical
+sample or annotation order.</p>
+<h3 id="prepared-batch-storage">Prepared batch storage</h3>
+<p>Prefetch depth bounds the number of reusable slots. Staged labels reserve
+space for the largest record. A background-only split needs no label arena.
+If host memory is tight, compare a smaller prefetch depth before adding
+gather workers.</p>
+<h2 id="why-compiled-loading-is-fast">Why compiled loading is fast</h2>
+<p>Compilation pays decode and resize costs once. The index locates planar
+float RGB directly. <a href="/docs/gpu-dma.html#select-a-reader">Transfer selection</a> decides
+how those bytes reach the model.</p>
+<h3 id="default-h2d-path">Default H2D path</h3>
+<p>When direct transfer is unavailable, workers gather into pinned host
+buffers and overlap CUDA copies with consumption of ready slots.</p>
+<h3 id="gdrcopy-path">GDRCopy path</h3>
+<p>On a supported host, compare <code>./mmltk bench --compiled ./compiled/train.bin --batch-size 32 --epochs 1 --gdrcopy</code> against the same H2D workload.
+Check the reported route and <a href="/docs/gpu-execution.html#functional-gdr-checks">functional checks</a>.</p>
+<h2 id="explore-thumbnails-and-atlas-residency">Explore thumbnails and atlas residency</h2>
+<p><a href="/docs/gui-interaction.html#explore-gallery-and-displayed-geometry">Explore</a> prioritizes
+visible tiles, then nearby rows in the scroll direction. A clean tile can
+serve several overlay choices. Reroll keeps the prior image and matching
+geometry visible until the replacement is ready. Detail has its own read
+lane, so scrolling can continue while a full image loads.</p>
+<h2>API reference</h2><ul><li><a href="/api/datasets/">Datasets</a></li></ul></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/docs/datasets.md">View Markdown on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div><a href="#compile-and-inspect">Compile and inspect</a><a href="#category-table">Category table</a><a href="#instance-records">Instance records</a><a href="#resize-geometry">Resize geometry</a><small><a href="#rgb-resampling-methods">RGB resampling methods</a></small><small><a href="#categorical-mask-sampling">Categorical mask sampling</a></small><small><a href="#optional-perceptual-downscaling">Optional perceptual downscaling</a></small><a href="#projected-training-splits">Projected training splits</a><a href="#directory-datasets-exported-by-explore">Directory datasets exported by Explore</a><a href="#live-training-segments">Live training segments</a><a href="#compiled-binary-format">Compiled binary format</a><small><a href="#payload-placement-and-publication">Payload placement and publication</a></small><small><a href="#file-header">File header</a></small><small><a href="#per-image-index">Per-image index</a></small><small><a href="#instances-and-masks">Instances and masks</a></small><a href="#loading-a-compiled-file">Loading a compiled file</a><small><a href="#consume-a-batch">Consume a batch</a></small><small><a href="#epoch-order-and-read-planning">Epoch order and read planning</a></small><small><a href="#prepared-batch-storage">Prepared batch storage</a></small><a href="#why-compiled-loading-is-fast">Why compiled loading is fast</a><small><a href="#default-h2d-path">Default H2D path</a></small><small><a href="#gdrcopy-path">GDRCopy path</a></small><a href="#explore-thumbnails-and-atlas-residency">Explore thumbnails and atlas residency</a></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>

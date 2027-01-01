@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tools/support/cpp_digest.cpp · MMLTK API</title>
+<meta name="description" content="Declarations and implementations in tools/support/cpp_digest.cpp.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mmltk.github.io/api/tools/support/cpp_digest.cpp.html">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MMLTK">
+<meta property="og:title" content="tools/support/cpp_digest.cpp · MMLTK API">
+<meta property="og:description" content="Declarations and implementations in tools/support/cpp_digest.cpp.">
+<meta property="og:url" content="https://mmltk.github.io/api/tools/support/cpp_digest.cpp.html">
+<meta property="og:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta property="og:image:alt" content="MMLTK logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="tools/support/cpp_digest.cpp · MMLTK API">
+<meta name="twitter:description" content="Declarations and implementations in tools/support/cpp_digest.cpp.">
+<meta name="twitter:image" content="https://mmltk.github.io/assets/mmltk.png">
+<meta name="twitter:image:alt" content="MMLTK logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://mmltk.github.io/#organization","@type":"Organization","logo":"https://mmltk.github.io/assets/mmltk.png","name":"MMLTK","url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#website","@type":"WebSite","alternateName":"Multi Model Loader Toolkit","inLanguage":"en","name":"MMLTK","publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/"},{"@id":"https://mmltk.github.io/#source","@type":"SoftwareSourceCode","alternateName":"MMLTK","codeRepository":"https://github.com/rlewkowicz/mmltk","license":"https://github.com/rlewkowicz/mmltk/blob/main/LICENSE","name":"Multi Model Loader Toolkit","programmingLanguage":["C++","CUDA","Rust"],"runtimePlatform":"Linux"},{"@id":"https://mmltk.github.io/api/tools/support/cpp_digest.cpp.html","@type":"WebPage","about":{"@id":"https://mmltk.github.io/#source"},"breadcrumb":{"@id":"https://mmltk.github.io/api/tools/support/cpp_digest.cpp.html#breadcrumbs"},"description":"Declarations and implementations in tools/support/cpp_digest.cpp.","inLanguage":"en","isPartOf":{"@id":"https://mmltk.github.io/#website"},"mainEntity":{"@id":"https://mmltk.github.io/api/tools/support/cpp_digest.cpp.html#article"},"name":"tools/support/cpp_digest.cpp · MMLTK API","url":"https://mmltk.github.io/api/tools/support/cpp_digest.cpp.html"},{"@id":"https://mmltk.github.io/api/tools/support/cpp_digest.cpp.html#article","@type":"APIReference","about":{"@id":"https://mmltk.github.io/#source"},"description":"Declarations and implementations in tools/support/cpp_digest.cpp.","headline":"tools/support/cpp_digest.cpp","inLanguage":"en","mainEntityOfPage":{"@id":"https://mmltk.github.io/api/tools/support/cpp_digest.cpp.html"},"publisher":{"@id":"https://mmltk.github.io/#organization"},"url":"https://mmltk.github.io/api/tools/support/cpp_digest.cpp.html"},{"@id":"https://mmltk.github.io/api/tools/support/cpp_digest.cpp.html#breadcrumbs","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://mmltk.github.io/","name":"Handbook","position":1},{"@type":"ListItem","item":"https://mmltk.github.io/api/","name":"API reference","position":2},{"@type":"ListItem","item":"https://mmltk.github.io/api/files/","name":"Source files","position":3},{"@type":"ListItem","item":"https://mmltk.github.io/api/groups/tools/support/","name":"tools/support","position":4},{"@type":"ListItem","item":"https://mmltk.github.io/api/tools/support/cpp_digest.cpp.html","name":"cpp_digest.cpp","position":5}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="menu" href="#sidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" width="30" height="30" alt="">MMLTK</a>
+  <nav aria-label="Sections">
+    <a href="/">Handbook</a>
+    <a href="/api/" aria-current="location">API reference</a>
+  </nav>
+  <button hidden id="search" aria-label="Search documentation"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+  <a class="repo" href="https://github.com/rlewkowicz/mmltk">GitHub<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <button hidden id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+</div></header>
+<div class="layout">
+  <nav id="sidebar" tabindex="-1" aria-label="API reference">
+    <a class="close" href="#main">Close navigation</a>
+    <a href="/api/">API reference</a>
+    <a class="mobile" href="/">Handbook</a><h2>Data and models</h2><a href="/api/datasets/">Datasets</a><a href="/api/models/">Models</a><a href="/api/training/">Training</a><a href="/api/validation/">Validation</a><a href="/api/prediction/">Prediction</a><a href="/api/deployment/">Deployment and export</a><h2>Capture and imaging</h2><a href="/api/live/">Live capture</a><a href="/api/annotation/">Annotation and exploration</a><a href="/api/imaging/">Imaging and upscaling</a><h2>Runtime and tools</h2><a href="/api/gpu/">GPU execution</a><a href="/api/application/">Application and presentation</a><a href="/api/frontend/">Browser and frontend</a><a href="/api/shared/">Shared infrastructure</a><a href="/api/tools/">Developer tooling</a><div class="topics"><a href="/api/tools/testing/">Testing</a><a href="/api/tools/diagnostics/">Diagnostics</a><a href="/api/tools/documentation/">Documentation</a><a href="/api/tools/build-and-maintenance/">Build and maintenance</a></div><h2>Browse by</h2><a href="/api/types/">Types</a><a href="/api/functions/">Functions and methods</a><a href="/api/namespaces/">Namespaces</a><a href="/api/internals/">Implementation details</a><a href="/api/files/" aria-current="location">Source files</a>
+    <a class="mobile" href="https://github.com/rlewkowicz/mmltk">GitHub</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/">Handbook</a> / <a href="/api/">API reference</a> / <a href="/api/files/">Source files</a> / <a href="/api/groups/tools/support/">tools/support</a> / cpp_digest.cpp<span class="mobile"></span></nav>
+    <div data-pagefind-body><h1>cpp_digest.cpp</h1><span id="s-83fdd16e13d79f3d"></span><details class="member"><summary><code>mmltk.tools.cpp_digest</code> Compute reproducible content fingerprints for tool inputs and published evidence.</summary><article id="s-dd41cea235a9d2c7" data-symbol-id="native-4eb07b982d96703b1cbcc41c9909fc31"><h2><a href="#s-dd41cea235a9d2c7">mmltk.tools.cpp_digest</a></h2><p class="brief">Compute reproducible content fingerprints for tool inputs and published evidence.</p><pre class="signature"><code>export module mmltk.tools.cpp_digest;</code></pre><p class="meta" data-pagefind-ignore>C++ · module · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/support/cpp_digest.cpp#L4">tools/support/cpp_digest.cpp:4</a></p></article></details><span id="s-bd49a8b28ec9bee3"></span><details class="member"><summary><code>hex_bytes</code> Render each byte as two lowercase hexadecimal digits.</summary><article id="s-c8b0a99d83dbf7be" data-symbol-id="native-f8907c6dd35c1522c618d405ebf3b236"><h2><a href="#s-c8b0a99d83dbf7be">mmltk::<wbr>tools::<wbr>hex_bytes</a></h2><p class="brief">Render each byte as two lowercase hexadecimal digits.</p><pre class="signature"><code>inline std::string hex_bytes(std::span&lt;<span class="keyword">const</span> unsigned char&gt; bytes)</code></pre><h3>Parameters</h3><dl><dt data-argument="bytes"><code>std::span&lt;<span class="keyword">const</span> unsigned char&gt; bytes</code></dt></dl><h3>Returns</h3><code class="result">std::string</code><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/support/cpp_digest.cpp#L10">tools/support/cpp_digest.cpp:10</a></p></article></details><div class="source-entry" id="s-c9ceb0c4c6fca752" data-pagefind-ignore><a href="/api/tools/internal/sha256.html#s-e27e0c6ebb0dd765">mmltk::tools::Sha256</a> <small>· class · line 21</small></div><div class="source-entry" id="s-c79f5cf694df9c0e" data-pagefind-ignore><a href="/api/tools/internal/sha256.html#s-b9cb2c0d0e7f483c">mmltk::tools::Sha256::Sha256</a> <small>· function · line 24</small></div><div class="source-entry" id="s-aa8f56f0f81aa142" data-pagefind-ignore><a href="/api/tools/internal/sha256.html#s-7c8100eb72d669be">mmltk::tools::Sha256::reset</a> <small>· function · line 31</small></div><div class="source-entry" id="s-6ab073aadcdc8116" data-pagefind-ignore><a href="/api/tools/internal/sha256.html#s-f4e551acae87e919">mmltk::tools::Sha256::append</a> <small>· function · line 37</small></div><div class="source-entry" id="s-edbf8875382b1639" data-pagefind-ignore><a href="/api/tools/internal/sha256.html#s-7692d0b6a2d49b9d">mmltk::tools::Sha256::field</a> <small>· function · line 43</small></div><div class="source-entry" id="s-9f3a2c85a78b1a56" data-pagefind-ignore><a href="/api/tools/internal/sha256.html#s-8765b3fa613c7330">mmltk::tools::Sha256::finish</a> <small>· function · line 49</small></div><div class="source-entry" id="s-da76b4881819b248" data-pagefind-ignore><a href="/api/tools/internal/sha256.html#s-2ff8210dc91cfff5">mmltk::tools::Sha256::context_</a> <small>· field · line 59</small></div><span id="s-72eaee72bd82271a"></span><details class="member"><summary><code>sha256</code> Hash an in-memory byte span or report the supplied failure message.</summary><article id="s-5c82aaec4fc97324" data-symbol-id="native-cb0c2f5b2360b4ffc8220371a9e6d01c"><h2><a href="#s-5c82aaec4fc97324">mmltk::<wbr>tools::<wbr>sha256</a></h2><p class="brief">Hash an in-memory byte span or report the supplied failure message.</p><pre class="signature"><code>inline std::string sha256(std::span&lt;<span class="keyword">const</span> unsigned char&gt; bytes, std::string_view failure)</code></pre><h3>Parameters</h3><dl><dt data-argument="bytes"><code>std::span&lt;<span class="keyword">const</span> unsigned char&gt; bytes</code></dt><dt data-argument="failure"><code>std::string_view failure</code></dt></dl><h3>Returns</h3><code class="result">std::string</code><p class="meta" data-pagefind-ignore>C++ · function · public · <a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/support/cpp_digest.cpp#L63">tools/support/cpp_digest.cpp:63</a></p></article></details><div class="source-entry" id="s-061649c5d4484924" data-pagefind-ignore><a href="/api/tools/internal/filehasher.html#s-4bf7672496849cf5">mmltk::tools::FileHasher</a> <small>· class · line 73</small></div><div class="source-entry" id="s-07e46bdcee22bc5a" data-pagefind-ignore><a href="/api/tools/internal/filehasher.html#s-c2d1177a8b98106b">mmltk::tools::FileHasher::FileHasher</a> <small>· function · line 76</small></div><div class="source-entry" id="s-df4ceb6f9873a438" data-pagefind-ignore><a href="/api/tools/internal/filehasher.html#s-11b68b173a3d4e38">mmltk::tools::FileHasher::operator()</a> <small>· function · line 79</small></div><div class="source-entry" id="s-7a6850fd64edf002" data-pagefind-ignore><a href="/api/tools/internal/filehasher.html#s-aefe4c871456ce57">mmltk::tools::FileHasher::digest_</a> <small>· field · line 99</small></div><div class="source-entry" id="s-740f14982e15c41d" data-pagefind-ignore><a href="/api/tools/internal/filehasher.html#s-674b494d1e7c1ba2">mmltk::tools::FileHasher::buffer_</a> <small>· field · line 101</small></div></div>
+    <footer><a href="https://github.com/rlewkowicz/mmltk/blob/main/tools/support/cpp_digest.cpp">View file on GitHub</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><div></div></nav>
+</div>
+<dialog id="lookup" aria-label="Search the handbook and API">
+  <form method="dialog">
+    <input type="search" aria-label="Search documentation" placeholder="Search guides and declarations" autofocus>
+    <button>Close</button>
+  </form>
+  <p role="status"></p><ol></ol>
+</dialog>
+</body>
+</html>
